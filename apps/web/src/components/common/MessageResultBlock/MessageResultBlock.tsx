@@ -6,6 +6,7 @@ import { UserData } from "@db"
 import { WorkspaceFields } from "@hooks/useWorkspaces"
 import { UserAvatar } from "@components/features/message/UserAvatar"
 import { MessageContent, MessageBody } from "@components/features/message/renderers/MessageContent"
+import { isSearchSnippet } from "@components/features/message/renderers/searchSnippet"
 import { ChannelIcon } from "@components/common/ChannelIcon/ChannelIcon"
 import { formatRelativeDate } from "@lib/date"
 import { cn } from "@lib/utils"
@@ -105,7 +106,7 @@ const MessageResultBlockInner = ({ message, user, channel, dmChannel, peer, work
                             highlights) instead of the live poll card — a votable card in a
                             search list would fire get_poll per row and drop the highlight. */}
                         {message.message_type === "Poll"
-                            ? <MessageBody content={message.text} />
+                            ? <MessageBody content={message.text} snippet={isSearchSnippet(message)} />
                             : <MessageContent message={message} showLinkPreview={false} showLinkedDocument={false} />}
                     </div>
                     {footer}

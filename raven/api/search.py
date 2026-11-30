@@ -292,7 +292,8 @@ class RavenSearch(SQLiteSearch):
 
 		# Permission filters win over a caller filter on the same field.
 		conditions, params = self._filter_conditions({**(filters or {}), **self.get_search_filters()})
-		query = (query or "").strip()
+		# FTS5 reads NUL as the end of the query string.
+		query = (query or "").replace("\x00", "").strip()
 		select_fields, select_params = self._select_fields(highlight=bool(query))
 
 		if query:
@@ -322,6 +323,9 @@ class RavenSearch(SQLiteSearch):
 
 def remove_channel_from_search(channel_id: str):
 	"""Drop a channel's messages from search; they are deleted in bulk, skipping their own hooks."""
+	# A savepoint rollback keeps this callback queued, with the channel still there.
+	if frappe.db.exists("Raven Channel", channel_id):
+		return
 	try:
 		RavenSearch().remove_channel(channel_id)
 	except SQLiteSearchIndexMissingError:

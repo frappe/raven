@@ -114,6 +114,9 @@ class TestSearchOrder(IntegrationTestCase):
 			with self.subTest(query=query):
 				self.assertEqual(self.search.get_page(query), [])
 
+	def test_a_nul_character_in_the_query_is_ignored(self):
+		self.assertEqual(_names(self.search.get_page("dep\x00loy", limit=2)), ["m5", "m4"])
+
 	def test_an_index_error_reaches_the_caller(self):
 		locked = sqlite3.OperationalError("database is locked")
 		for query in ("deploy", None):

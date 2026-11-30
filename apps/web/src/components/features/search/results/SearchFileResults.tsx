@@ -34,21 +34,22 @@ interface SearchFileResultsProps {
 }
 
 const SearchFileResults = ({ searchValue, filters, onSelect, selectedID }: SearchFileResultsProps) => {
-    const { results, isLoading, error } = useSqliteSearch(
+    const { results, isLoading, error, loadMore } = useSqliteSearch(
         searchValue,
         { ...filters, message_type: filters.message_type || ['File', 'Image'] },
-        100,
     )
     const { usersById, channelById, dmById, workspaceById } = useMessageRowLookups()
 
-    if (error) return <div className="p-3"><ErrorBanner error={error} /></div>
-    if (isLoading || !results) return <MessageListSkeleton />
+    // A later page failing keeps the rows already shown; SWR retries that page.
+    if (error && results.length === 0) return <div className="p-3"><ErrorBanner error={error} /></div>
+    if (isLoading) return <MessageListSkeleton />
     if (results.length === 0) return <SearchNoResults title={_('No files found')} />
 
     return (
         <Virtuoso
             data={results}
             style={{ height: '100%' }}
+            endReached={loadMore}
             initialItemCount={Math.min(results.length, 10)}
             computeItemKey={(idx, file) => file ? `${file.id}::${file.internal_link ?? ''}` : idx}
             itemContent={(_idx, file) => {

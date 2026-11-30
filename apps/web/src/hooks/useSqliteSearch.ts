@@ -1,15 +1,11 @@
-import { useFrappeGetCall } from "frappe-react-sdk"
-import { useMemo } from "react"
+import { FrappeConfig, FrappeContext, useSWRInfinite } from "frappe-react-sdk"
+import { useCallback, useContext, useEffect, useMemo } from "react"
 import { expandFileTypeGroups } from "@components/common/filters/FileTypeFilter"
 import { SearchFilters } from "@components/features/search/types";
 
 export type SearchResult = {
     name: string;
     id: string;
-    score: number;
-    original_rank: number;
-    modified_rank: number;
-    bm25_score: number | null;
     title: string;
     content: string;
     author: string;
@@ -52,59 +48,88 @@ const normalizeFilters = (filters: SearchFilters): ApiFilters => {
     return out
 }
 
+type SearchPageKey = {
+    api: "raven.api.search.sqlite_search"
+    query: string
+    filters?: string
+    limit: number
+    cursor_creation?: string
+    cursor_id?: string
+}
+
 /**
- * Hook to search messages, files, links, polls and threads via the sqlite FTS index.
+ * Messages, files, polls and threads from the sqlite FTS index, newest first,
+ * one page at a time: call `loadMore` as the list nears its end.
  *
- * The index is the single source of results: every query goes to the server as typed.
- * Short queries therefore behave as sqlite FTS defines them — tokens under 4 chars match
+ * Short queries behave as sqlite FTS defines them — tokens under 4 chars match
  * exactly rather than by prefix.
  *
- * @param query - User search input. `query` is used AS GIVEN — no debounce here;
+ * @param query - User search input, used AS GIVEN — no debounce here;
  *                callers own debouncing (see useLinkSearch for the reasoning).
  * @param filters - Server-side filters (channel, author, message_type, etc.).
- * @param limit - Max rows fetched. Default 20.
+ * @param pageSize - Rows per page. Default 50.
  */
 export const useSqliteSearch = (
     query?: string,
     filters?: SearchFilters,
-    limit: number = 20,
+    pageSize: number = 50,
 ) => {
+    const { call } = useContext(FrappeContext) as FrappeConfig
     const searchText = query ?? ''
 
-    const apiFilters = useMemo(() => {
-        if (filters) {
-            return normalizeFilters(filters)
-        }
-    }, [JSON.stringify(filters)])
+    // A string, so the page keys stay equal across renders for the same filters.
+    const normalized = filters ? normalizeFilters(filters) : {}
+    const apiFilters = Object.keys(normalized).length ? JSON.stringify(normalized) : undefined
 
-    const swrKey = useMemo(() =>
-        `raven.api.search.sqlite_search?query=${searchText}&filters=${JSON.stringify(apiFilters)}&limit=${limit}`,
-        [searchText, apiFilters, limit]
+    const getKey = useCallback(
+        (pageIndex: number, previousPage: SearchResult[] | null): SearchPageKey | null => {
+            // A short page means the previous fetch drained the set.
+            if (previousPage && previousPage.length < pageSize) return null
+            const last = previousPage?.[previousPage.length - 1]
+            return {
+                api: "raven.api.search.sqlite_search",
+                query: searchText,
+                filters: apiFilters,
+                limit: pageSize,
+                cursor_creation: last?.creation,
+                cursor_id: last?.id,
+            }
+        },
+        [searchText, apiFilters, pageSize],
     )
 
-    const { data, error, isLoading, mutate } = useFrappeGetCall<{
-        message: SearchResult[]
-    }>(
-        'raven.api.search.sqlite_search',
-        {
-            query: searchText,
-            filters: apiFilters,
-            limit
-        },
-        swrKey,
+    const { data, error, isLoading, size, setSize } = useSWRInfinite<SearchResult[]>(
+        getKey,
+        ({ api, ...params }: SearchPageKey) =>
+            call.get<{ message: SearchResult[] }>(api, params).then((res) => res.message),
         {
             revalidateOnFocus: false,
             revalidateIfStale: false,
-            revalidateOnReconnect: true
-        }
+            // A search shows its cached rows at once, then refetches its first page so new
+            // messages appear; callers remount per query (key) for this to run per search.
+            revalidateOnMount: true,
+            revalidateFirstPage: false,
+        },
     )
 
-    const results = data?.message || []
+    // Each page holds only rows older than the previous page's last row, so pages never overlap.
+    const results = useMemo(() => data?.flat() ?? [], [data])
 
-    return {
-        results,
-        error,
-        isLoading,
-        mutate
-    }
+    // A requested page that has not landed yet.
+    const isLoadingMore = !!data && data.length < size
+    const lastPage = data?.[data.length - 1]
+    // A failed page never lands in data; SWR's error retry fetches it again.
+    const hasMore = !!lastPage && lastPage.length === pageSize
+
+    // Leaving drops back to one page, so a return refetches only that page, not every page loaded.
+    useEffect(() => () => {
+        setSize(1)
+    }, [setSize])
+
+    const loadMore = useCallback(() => {
+        if (!hasMore || isLoadingMore) return
+        setSize((current) => current + 1)
+    }, [hasMore, isLoadingMore, setSize])
+
+    return { results, error, isLoading, loadMore }
 }

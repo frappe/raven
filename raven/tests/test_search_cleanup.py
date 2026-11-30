@@ -84,6 +84,15 @@ class TestIndexCleanup(IntegrationTestCase):
 		self.assertEqual(removed, 2)
 		self.assertEqual(_names(self.search.get_page("deploy")), [real.name])
 
+	def test_a_savepoint_rollback_keeps_the_channel_searchable(self):
+		# Bots without write access run functions inside a savepoint and roll it back.
+		with patch("raven.api.search.RavenSearch", OrderTestSearch):
+			frappe.db.savepoint("before_delete")
+			frappe.delete_doc("Raven Channel", self.channel)
+			frappe.db.rollback(save_point="before_delete")
+			frappe.db.after_commit.run()
+		self.assertIn("gone", _names(self.search.get_page("deploy")))
+
 	def test_an_index_error_does_not_block_deleting_a_channel(self):
 		locked = sqlite3.OperationalError("database is locked")
 		with patch("raven.api.search.RavenSearch", OrderTestSearch), patch.object(

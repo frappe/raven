@@ -121,6 +121,9 @@ export default function Search() {
         link_provider: linkProviderFromURL,
     }
 
+    // A new search remounts its result tab, which refetches the first page (see useSqliteSearch).
+    const searchKey = JSON.stringify(filters)
+
     const { channels, dmChannels } = useChannelList()
     const users = useUsers()
 
@@ -330,15 +333,15 @@ export default function Search() {
                         <div className="mx-auto w-full h-full">
                             {hasActiveSearch && (
                                 <>
-                                    {activeTab === 'messages' && <SearchMessageResults searchValue={filters.query} filters={filters} onSelect={onSelect} selectedID={selectedMessageID} />}
+                                    {activeTab === 'messages' && <SearchMessageResults key={searchKey} searchValue={filters.query} filters={filters} onSelect={onSelect} selectedID={selectedMessageID} />}
                                     {/* Tab switches are plain state updates (not router
                                         transitions), so a first visit to a lazy tab shows
                                         this skeleton while its chunk loads — same rows the
                                         results themselves show while fetching. */}
                                     <Suspense fallback={<MessageListSkeleton />}>
-                                        {activeTab === 'files' && <SearchFileResults searchValue={filters.query} filters={filters} onSelect={onSelect} selectedID={selectedMessageID} />}
+                                        {activeTab === 'files' && <SearchFileResults key={searchKey} searchValue={filters.query} filters={filters} onSelect={onSelect} selectedID={selectedMessageID} />}
                                         {activeTab === 'links' && <SearchLinkResults searchValue={filters.query} filters={filters} onSelect={onSelect} selectedID={selectedMessageID} />}
-                                        {activeTab === 'polls' && <SearchPollResults searchValue={filters.query} filters={filters} onSelect={onSelect} selectedID={selectedMessageID} />}
+                                        {activeTab === 'polls' && <SearchPollResults key={searchKey} searchValue={filters.query} filters={filters} onSelect={onSelect} selectedID={selectedMessageID} />}
                                     </Suspense>
                                 </>
                             )}
