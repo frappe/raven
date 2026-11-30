@@ -27,11 +27,14 @@ export const useMarkUnread = () => {
                 ...(messageID ? { message_id: messageID } : {}),
             })
                 .then((response: { message?: number | { unread_count: number; last_visit: string } | null }) => {
-                    // Null means the server had nothing to anchor on (no member row
-                    // on a non-Open channel, or no messages from anyone else) and
-                    // no-oped — don't claim success for it.
+                    // Null means the server changed nothing. The usual reason is that
+                    // every message in the channel is your own. Say so, or the
+                    // action looks broken.
                     const result = response?.message
-                    if (result == null) return
+                    if (result == null) {
+                        toast.info(_("No messages from others to mark as unread"))
+                        return
+                    }
                     toast.success(_("Marked as unread"))
                     // A site on an older Raven returns only the count; its realtime event carries the rest.
                     if (typeof result === "object") {

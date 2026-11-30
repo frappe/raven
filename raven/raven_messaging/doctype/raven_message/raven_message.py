@@ -13,6 +13,7 @@ from pytz import timezone, utc
 from raven.api.raven_channel import get_peer_user_id_from_dm_users
 from raven.links import detect_provider, normalize_url
 from raven.notification import (
+	get_muted_members_to_notify,
 	send_notification_for_message,
 	send_notification_to_topic,
 	send_notification_to_user,
@@ -743,14 +744,21 @@ class RavenMessage(Document):
 		"""
 		The message is sent on a DM channel. Get the other user in the channel and send a push notification
 		"""
-		peer_raven_user = frappe.db.get_value(
+		peer = frappe.db.get_value(
 			"Raven Channel Member",
 			{"channel_id": self.channel_id, "user_id": ("!=", self.owner)},
-			"user_id",
+			["user_id", "muted"],
+			as_dict=True,
 		)
 
-		if not peer_raven_user:
+		if not peer:
 			return
+
+		# Someone who muted this conversation only hears about a reply or a mention.
+		if peer.muted and peer.user_id not in get_muted_members_to_notify(self):
+			return
+
+		peer_raven_user = peer.user_id
 
 		peer_raven_user_doc = frappe.get_cached_doc("Raven User", peer_raven_user)
 
@@ -812,23 +820,30 @@ class RavenMessage(Document):
 		if self.message_type == "Text":
 			content = truncate_notification_content(content)
 
-		send_notification_to_topic(
-			channel_id=self.channel_id,
-			user_image_path=owner_image,
-			title=title,
-			message=truncated_message,
-			data={
-				"message_id": self.name,
-				"channel_id": self.channel_id,
-				"raven_message_type": self.message_type,
-				"channel_type": "Channel",
-				"content": content,
-				"from_user": self.owner,
-				"type": "New message",
-				"is_thread": "1" if is_thread else "0",
-				"creation": get_milliseconds_since_epoch(self.creation),
-			},
-		)
+		data = {
+			"message_id": self.name,
+			"channel_id": self.channel_id,
+			"raven_message_type": self.message_type,
+			"channel_type": "Channel",
+			"content": content,
+			"from_user": self.owner,
+			"type": "New message",
+			"is_thread": "1" if is_thread else "0",
+			"creation": get_milliseconds_since_epoch(self.creation),
+		}
+		push = {
+			"user_image_path": owner_image,
+			"title": title,
+			"message": truncated_message,
+			"data": data,
+		}
+
+		send_notification_to_topic(channel_id=self.channel_id, **push)
+
+		# A member who muted the channel is not on its topic.
+		# A reply or a mention still reaches them, one by one.
+		for member in get_muted_members_to_notify(self):
+			send_notification_to_user(user_id=frappe.get_cached_value("Raven User", member, "user"), **push)
 
 	def after_delete(self):
 		frappe.publish_realtime(

@@ -281,7 +281,6 @@ const DMRow = memo(function DMRow({ dmChannel, peerUser }: DMRowProps) {
                 forceHover={menuOpen || sheetOpen}
                 menuOpen={menuOpen}
                 muted={dmChannel.muted === 1}
-                notificationsOff={dmChannel.allow_notifications === 0}
                 actions={
                     <ChannelRowActions
                         channelID={dmChannel.name}
@@ -364,13 +363,8 @@ interface DMRowShellProps {
     menuOpen?: boolean
     /** Pin the hover look while the row's menu/sheet is open (pointer may have left). */
     forceHover?: boolean
-    /** `muted` member flag: badge and unread-bold suppressed. Currently has no
-     *  writer (see TODO(unify-mute) in ChannelRowActions) — kept for parity with
-     *  channel rows, which carry the same dormant suppression. */
+    /** The conversation is muted: no badge, no bold name, and the bell-off marker shows. */
     muted?: boolean
-    /** `allow_notifications` off — the flag the kebab's Mute flips — shows the
-     *  bell-off marker in the badge slot. */
-    notificationsOff?: boolean
 }
 
 function DMRowShell({
@@ -385,9 +379,26 @@ function DMRowShell({
     menuOpen = false,
     forceHover = false,
     muted = false,
-    notificationsOff = false,
 }: DMRowShellProps) {
 
+    // The unread badge, the muted bell and the kebab share one slot at the end of the row.
+    // On hover the badge and the bell give way to the kebab.
+    const hiddenForKebab = cn("md:group-hover/row:hidden", menuOpen && "hidden")
+    const trailing = <>
+        {unread > 0 && !muted && (
+            <Badge size="sm" variant="subtle" theme="gray" className={hiddenForKebab}>
+                {unread > 9 ? "9+" : unread}
+            </Badge>
+        )}
+        {/* Shown on a muted conversation. Stronger on the open row, whose background is lighter. */}
+        {muted && (
+            <BellOff className={cn("size-6 shrink-0 p-1 -my-1 -me-[5px]", isActive ? "text-ink-gray-5" : "text-ink-gray-3", hiddenForKebab)} />
+        )}
+        {actions}
+    </>
+    // A conversation with no messages has only the name line. The slot moves up to it,
+    // so the kebab does not open a second line and make the row taller.
+    const hasPreviewLine = Boolean(lastMessage) || unread > 0
 
     return (
         <div
@@ -408,7 +419,7 @@ function DMRowShell({
                 />
             </div>
             <div className="flex-1 min-w-0">
-                <div className="flex justify-between items-center gap-2 mb-0.5">
+                <div className={cn("flex justify-between items-center gap-2", hasPreviewLine && "mb-0.5")}>
                     <span
                         className={cn(
                             // leading-snug: the type scale's 1.15 line-height is too tight to
@@ -420,16 +431,16 @@ function DMRowShell({
                     >
                         {name}
                     </span>
-                    {date && (
-                        <span className="text-sm md:text-2xs text-ink-gray-4 shrink-0">
-                            {date}
-                        </span>
-                    )}
+                    <div className="flex shrink-0 items-center gap-2">
+                        {date && (
+                            <span className="text-sm md:text-2xs text-ink-gray-4">
+                                {date}
+                            </span>
+                        )}
+                        {!hasPreviewLine && trailing}
+                    </div>
                 </div>
-                {/* The bottom line also hosts the in-flow marker + kebab (the badge's
-                    slot) — rendered even with no preview/unread so the kebab stays
-                    reachable on empty conversations. */}
-                {(lastMessage || unread > 0 || notificationsOff || actions) && <div className="flex items-center gap-2">
+                {hasPreviewLine && <div className="flex items-center justify-end gap-2">
                     {lastMessage && <div
                         className={cn(
                             // truncate, NOT line-clamp-1: line-clamp truncates per WORD —
@@ -448,20 +459,7 @@ function DMRowShell({
                         {isDraft && <span className="font-medium text-ink-gray-6">{_("Draft")}: </span>}
                         <TeaserText text={lastMessage} />
                     </div>}
-                    {/* Badge yields its slot to the kebab on hover/menu-open (display
-                        swap, like the muted marker below). */}
-                    {unread > 0 && !muted && (
-                        <Badge size="sm" variant="subtle" theme="gray" className={cn("md:group-hover/row:hidden", menuOpen && "hidden")}>
-                            {unread > 9 ? "9+" : unread}
-                        </Badge>
-                    )}
-                    {/* Notifications-muted marker (allow_notifications — the flag the
-                        kebab's Mute flips): in-flow in the badge slot, swapping display
-                        with the kebab (hover/menu-open). Mirrors ChannelRow's marker. */}
-                    {notificationsOff && (
-                        <BellOff className={cn("size-6 shrink-0 p-1 text-ink-gray-5 -my-1 -mr-[5px]", "md:group-hover/row:hidden", menuOpen && "hidden")} />
-                    )}
-                    {actions}
+                    {trailing}
                 </div>}
             </div>
         </div>

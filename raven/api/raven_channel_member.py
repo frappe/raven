@@ -74,6 +74,24 @@ def mark_channel_as_unread(channel_id: str, message_id: str = None):
 
 
 @frappe.whitelist(methods=["POST"])
+def set_channel_muted(channel_id: str, muted: bool) -> None:
+	"""
+	Mute or unmute a channel or a DM for the current user.
+
+	A muted channel sends them no push and shows no unread badge. Their
+	notification setting for the channel is kept, and applies again on unmute.
+	"""
+	frappe.has_permission("Raven Channel", doc=channel_id, throw=True)
+	member = get_channel_member(channel_id)
+	if not member:
+		frappe.throw(_("Join this channel to mute it."), frappe.PermissionError)
+
+	member_doc = frappe.get_doc("Raven Channel Member", member["name"])
+	member_doc.muted = muted
+	member_doc.save()
+
+
+@frappe.whitelist(methods=["POST"])
 def add_channel_members(channel_id: str, members: list[str]):
 	"""
 	Add members to a channel

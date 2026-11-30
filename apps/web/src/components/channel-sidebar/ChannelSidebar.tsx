@@ -519,12 +519,11 @@ const ChannelRow = ({ channel, workspaceID }: { channel: ChannelListItem; worksp
                     {unread > 9 ? "9+" : unread}
                 </Badge>
             )}
-            {/* Notifications-muted marker (allow_notifications — the flag the kebab's
-                Mute and the settings panel's bell both flip): in-flow in the badge
-                slot, swapping display with the kebab (hover/menu-open) so the two
-                never occupy space together. */}
-            {channel.allow_notifications === 0 && (
-                <BellOff className={cn("size-6 shrink-0 p-1 text-ink-gray-5 -my-1 -mr-[5px]", "md:group-hover/row:hidden", menuOpen && "hidden")} />
+            {/* Shown on a muted channel. It sits in the badge slot and gives way to
+                the kebab on hover or while the menu is open. Stronger on the open
+                channel's row, whose background is lighter. */}
+            {channel.muted === 1 && (
+                <BellOff className={cn("size-6 shrink-0 p-1 text-ink-gray-3 group-aria-[current=page]/row:text-ink-gray-5 -my-1 -me-[5px]", "md:group-hover/row:hidden", menuOpen && "hidden")} />
             )}
             <ChannelRowActions
                 channelID={channel.name}
