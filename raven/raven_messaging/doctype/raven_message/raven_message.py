@@ -969,6 +969,7 @@ class RavenMessage(Document):
 				doctype="Raven Channel",
 				# Adding this to automatically add the room for the event via Frappe
 				docname=self.channel_id,
+				after_commit=bool(self.flags.publish_after_commit),
 			)
 		else:
 			if self.message_type in ("File", "Image") and not self.file:
