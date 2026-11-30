@@ -1,13 +1,17 @@
 import json
 import mimetypes
+import sqlite3
 
 import frappe
 from frappe import _
-from frappe.search.sqlite_search import SQLiteSearch
+from frappe.search.sqlite_search import SNIPPET_LENGTH, SQLiteSearch, SQLiteSearchIndexMissingError
 from pypika import Case, JoinType, Order
 
 from raven.api.document_link import get_preview_data
 from raven.api.raven_channel import get_channel_list
+
+# The most rows one search request returns.
+MAX_PAGE_SIZE = 100
 
 
 class RavenSearch(SQLiteSearch):
@@ -167,92 +171,165 @@ class RavenSearch(SQLiteSearch):
 			return ""
 		return content
 
-	def get_list(self, filters=None, limit: int = 20):
-		"""Get list of documents without a search query, applying filters and permissions."""
-		if not self.is_search_enabled():
-			return []
+	def _correct_spelling(self, query: str, conditions: list[str], params: list) -> str:
+		"""Swap each word that matches nothing this search can return for its closest known word.
 
+		Matching words stay, since the vocabulary has only words from the last index build.
+		Matching within the search's filters keeps hidden channels out of the decision.
+		"""
+		where = " AND ".join(["search_fts MATCH ?", *conditions])
+		words = []
+		for word in query.split():
+			matches = self.sql(
+				f"SELECT 1 FROM search_fts WHERE {where} LIMIT 1",
+				[self._prepare_fts_query(word), *params],
+				read_only=True,
+			)
+			similar = [] if matches else self._find_similar_words(word)
+			words.append(similar[0] if similar else word)
+		return " ".join(words)
+
+	def remove_channel(self, channel_id: str):
+		"""Remove every indexed message of a channel."""
 		self.raise_if_not_indexed()
+		self.sql("DELETE FROM search_fts WHERE channel_id = ?", (channel_id,), commit=True)
 
-		# Prepare filters
-		filters = filters or {}
-		permission_filters = self.get_search_filters()
-		all_filters = {**filters, **permission_filters}
+	def remove_missing_messages(self, batch_size: int = 500) -> int:
+		"""Remove indexed rows whose message has been deleted. Returns how many were removed."""
+		self.raise_if_not_indexed()
+		removed = 0
+		last_rowid = 0
 
-		# Build filter conditions
-		filter_conditions = []
-		filter_params = []
+		while True:
+			# rowid is the table's only key: paging and deleting by it never scans the index.
+			rows = self.sql(
+				"SELECT rowid, doc_id FROM search_fts WHERE rowid > ? ORDER BY rowid LIMIT ?",
+				(last_rowid, batch_size),
+				read_only=True,
+			)
+			if not rows:
+				return removed
+			last_rowid = rows[-1]["rowid"]
 
-		for field, values in all_filters.items():
+			names = {row["rowid"]: row["doc_id"].removeprefix("Raven Message:") for row in rows}
+			existing = set(
+				frappe.get_all("Raven Message", filters={"name": ["in", list(names.values())]}, pluck="name")
+			)
+			missing = [rowid for rowid, name in names.items() if name not in existing]
+			if missing:
+				self.sql(
+					f"DELETE FROM search_fts WHERE rowid IN ({','.join('?' for _ in missing)})",
+					missing,
+					commit=True,
+				)
+				removed += len(missing)
+
+	def _filter_conditions(self, filters: dict) -> tuple[list[str], list]:
+		"""WHERE conditions (to be ANDed) and their params for the given filters."""
+		conditions = []
+		params = []
+
+		for field, values in filters.items():
 			if not values and isinstance(values, list):
-				filter_conditions.append("1=0")
+				conditions.append("1=0")
 				continue
 
 			if not values:
 				continue
 
 			if isinstance(values, list) and len(values) == 2 and values[0] == "LIKE":
-				like_values = values[1]
-				if isinstance(like_values, list):
-					like_conditions = []
-					for like_val in like_values:
-						like_conditions.append(f"{field} LIKE ?")
-						filter_params.append(f"%{like_val}%")
-					filter_conditions.append(f"({' OR '.join(like_conditions)})")
-				else:
-					filter_conditions.append(f"{field} LIKE ?")
-					filter_params.append(f"%{like_values}%")
+				like_values = values[1] if isinstance(values[1], list) else [values[1]]
+				conditions.append("(" + " OR ".join(f"{field} LIKE ?" for _ in like_values) + ")")
+				params.extend(f"%{like_val}%" for like_val in like_values)
 			elif isinstance(values, list):
-				if len(values) == 1:
-					filter_conditions.append(f"{field} = ?")
-					filter_params.append(values[0])
-				else:
-					placeholders = ",".join(["?" for _ in values])
-					filter_conditions.append(f"{field} IN ({placeholders})")
-					filter_params.extend(values)
+				conditions.append(f"{field} IN ({','.join('?' for _ in values)})")
+				params.extend(values)
 			else:
-				filter_conditions.append(f"{field} = ?")
-				filter_params.append(values)
+				conditions.append(f"{field} = ?")
+				params.append(values)
 
-		filter_clause = ""
-		if filter_conditions:
-			filter_clause = "WHERE " + " AND ".join(filter_conditions)
+		return conditions, params
 
-		# Build SELECT clause
-		text_fields = self.INDEX_SCHEMA["text_fields"]
-		metadata_fields = self.INDEX_SCHEMA["metadata_fields"]
+	def _select_fields(self, highlight: bool) -> tuple[list[str], list]:
+		"""A result row's columns and their params; highlighting marks the matched words."""
+		fields, params = ["doc_id as id"], []
+		for field in self.schema["text_fields"]:
+			index = self._get_text_field_column_index(field)
+			if highlight and field == "title":
+				fields.append(f"highlight(search_fts, {index}, '<mark>', '</mark>') as title")
+			elif highlight and field == "content":
+				fields.append(f"snippet(search_fts, {index}, '<mark>', '</mark>', '...', ?) as content")
+				params.append(SNIPPET_LENGTH)
+			else:
+				fields.append(field)
 
-		select_fields = ["doc_id"]
-		# Add text fields (title as title, etc.)
-		for field in text_fields:
-			select_fields.append(field)
+		# Frappe's search results call the owner "author"; the client reads that.
+		fields += [
+			"owner as author" if field == "owner" else field for field in self.schema["metadata_fields"]
+		]
+		return fields, params
 
-		# Add metadata fields
-		for field in metadata_fields:
-			if field != "doc_id":
-				select_fields.append(field)
+	def get_page(
+		self,
+		query: str | None = None,
+		filters: dict | None = None,
+		limit: int = 20,
+		cursor_creation: str | None = None,
+		cursor_id: str | None = None,
+	) -> list[dict]:
+		"""One page of matches (or, without a query, of all messages), newest first.
 
-		# Add compatibility fields for _process_search_results
-		title_field = text_fields[0] if text_fields else "doc_id"
-		select_fields.append("0.0 as bm25_score")
-		select_fields.append(f"{title_field} as original_title")
-
-		select_clause = ", ".join(select_fields)
-
-		# Execute SQL. doc_id tiebreaks identical creation values for a
-		# deterministic order. int() on limit: it is interpolated, never
-		# trust it as a string.
-		sql = f"""
-			SELECT {select_clause}
-			FROM search_fts
-			{filter_clause}
-			ORDER BY creation DESC, doc_id DESC
-			LIMIT {int(limit)}
+		Pass the last row's creation and id as the cursor for the next page.
 		"""
-		raw_results = self.sql(sql, filter_params, read_only=True)
+		if bool(cursor_creation) != bool(cursor_id):
+			# Paging by creation alone skips rows that share a timestamp.
+			frappe.throw(_("Pass both cursor_creation and cursor_id"), frappe.ValidationError)
+		validate_filter_keys(filters or {})
+		if not self.is_search_enabled():
+			return []
 
-		# Process results through base class's processing logic
-		return self._process_search_results(raw_results, "")
+		self.raise_if_not_indexed()
+
+		# Permission filters win over a caller filter on the same field.
+		conditions, params = self._filter_conditions({**(filters or {}), **self.get_search_filters()})
+		query = (query or "").strip()
+		select_fields, select_params = self._select_fields(highlight=bool(query))
+
+		if query:
+			# Corrected against the filters, not the cursor: pages agree while the index is unchanged.
+			corrected = self._correct_spelling(query, conditions, params)
+			conditions = ["search_fts MATCH ?", *conditions]
+			params = [self._prepare_fts_query(corrected), *params]
+
+		if cursor_creation:
+			conditions.append("(creation < ? OR (creation = ? AND doc_id < ?))")
+			params += [cursor_creation, cursor_creation, cursor_id]
+
+		where_clause = f"WHERE {' AND '.join(conditions)}" if conditions else ""
+		sql = f"""
+			SELECT {", ".join(select_fields)}
+			FROM search_fts
+			{where_clause}
+			ORDER BY creation DESC, doc_id DESC
+			LIMIT ?
+		"""
+		page_size = max(1, min(int(limit), MAX_PAGE_SIZE))
+
+		# Errors propagate: an empty page ends the client's paging, so a fault must not pass for one.
+		rows = self.sql(sql, [*select_params, *params, page_size], read_only=True)
+		return [dict(row) for row in rows]
+
+
+def remove_channel_from_search(channel_id: str):
+	"""Drop a channel's messages from search; they are deleted in bulk, skipping their own hooks."""
+	try:
+		RavenSearch().remove_channel(channel_id)
+	except SQLiteSearchIndexMissingError:
+		# No index built yet (fresh site, CI): nothing to remove.
+		pass
+	except sqlite3.Error:
+		# A search index problem must not block deleting the channel.
+		frappe.log_error(title=f"Could not remove channel {channel_id} from search")
 
 
 def validate_filter_keys(filters: dict):
@@ -269,8 +346,14 @@ def validate_filter_keys(filters: dict):
 
 
 @frappe.whitelist()
-def sqlite_search(query: str | None = None, filters: str | None = None, limit: int = 20):
-	"""Search (or, without a query, list) indexed messages, capped at limit."""
+def sqlite_search(
+	query: str | None = None,
+	filters: str | None = None,
+	limit: int = 20,
+	cursor_creation: str | None = None,
+	cursor_id: str | None = None,
+):
+	"""One page of indexed messages, newest first. Without a query, lists them."""
 	parsed_filters: dict = json.loads(filters) if filters else {}
 
 	if parsed_filters.pop("saved", None):
@@ -279,15 +362,7 @@ def sqlite_search(query: str | None = None, filters: str | None = None, limit: i
 	if parsed_filters.pop("mentions_me", None):
 		parsed_filters["mentions"] = ["LIKE", f"|{frappe.session.user}|"]
 
-	validate_filter_keys(parsed_filters)
-
-	search = RavenSearch()
-	if not query:
-		results = search.get_list(filters=parsed_filters, limit=limit)
-	else:
-		results = search.search(query, filters=parsed_filters)["results"]
-
-	return results[: int(limit)]
+	return RavenSearch().get_page(query, parsed_filters, limit, cursor_creation, cursor_id)
 
 
 def channel_access_condition(perm_channel, perm_member, workspace_member, user):
