@@ -53,6 +53,8 @@ class IntegrationTestRavenIncomingWebhook(IntegrationTestCase):
 			data=json.dumps(payload),
 			content_type="application/json",
 		)
+		# The endpoint is rate limited by IP. A real request always has one; a test request does not.
+		frappe.local.request_ip = "127.0.0.1"
 		frappe.response.http_status_code = None
 		return handle_incoming_webhook()
 
