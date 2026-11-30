@@ -5,7 +5,7 @@ import { Badge } from "@components/ui/badge"
 import _ from "@lib/translate"
 import { cn } from "@lib/utils"
 
-/** The open DM's header as the app shows it: avatar and name, then the "On Leave" badge while they're on leave. */
+/** The open DM's header as the app shows it: avatar and name, then the "On leave" badge while they're on leave. */
 export const PreviewDMHeader = ({ name, image, onLeave }: { name: string; image?: string; onLeave: boolean }) => (
     <div className="flex min-w-0 items-center gap-2 px-1.5 animate-setup-blur-in">
         {/* Capped as the app's header caps it, so a long name truncates and the badge stays in view. */}
