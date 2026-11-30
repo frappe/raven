@@ -1,8 +1,6 @@
 import { CheckIcon, CircleDot } from "lucide-react"
 import {
     DropdownMenuItem,
-    DropdownMenuLabel,
-    DropdownMenuSeparator,
     DropdownMenuSub,
     DropdownMenuSubContent,
     DropdownMenuSubTrigger,
@@ -31,11 +29,15 @@ export const StatusSubMenu = ({ onChooseEnd }: { onChooseEnd: (availability: Ava
             </DropdownMenuSubTrigger>
             <DropdownMenuSubContent className="min-w-48">
                 {availabilityOptions().map((option) => {
+                    const isCurrent = availability === option.value
                     const label = (
                         <>
                             <span className={cn("size-2 shrink-0 rounded-full", getStatusIndicatorColor(option.value))} />
-                            <span className="flex-1">{option.label}</span>
-                            {availability === option.value && <CheckIcon className="size-4 shrink-0" aria-label={_("Current")} />}
+                            <span className="flex flex-1 flex-col">
+                                <span>{option.label}</span>
+                                {isCurrent && until && <span className="text-xs text-ink-gray-5">{until}</span>}
+                            </span>
+                            {isCurrent && <CheckIcon className="size-4 shrink-0" aria-label={_("Current")} />}
                         </>
                     )
 
@@ -43,15 +45,14 @@ export const StatusSubMenu = ({ onChooseEnd }: { onChooseEnd: (availability: Ava
                         return (
                             <DropdownMenuItem key={option.value} onSelect={() => setAvailability(option.value)}>
                                 {label}
-                                {/* Holds the chevron's lane, so every row's check lines up. */}
-                                <span className="size-4 shrink-0" aria-hidden="true" />
                             </DropdownMenuItem>
                         )
                     }
 
                     return (
                         <DropdownMenuSub key={option.value}>
-                            <DropdownMenuSubTrigger>{label}</DropdownMenuSubTrigger>
+                            {/* One suffix per row, as in frappe-ui: the check takes the chevron's place. */}
+                            <DropdownMenuSubTrigger className={cn(isCurrent && "[&>svg:last-child]:hidden")}>{label}</DropdownMenuSubTrigger>
                             <DropdownMenuSubContent>
                                 {getAvailabilityDurations().map((duration) => (
                                     <DropdownMenuItem
@@ -69,12 +70,6 @@ export const StatusSubMenu = ({ onChooseEnd }: { onChooseEnd: (availability: Ava
                         </DropdownMenuSub>
                     )
                 })}
-                {until && (
-                    <>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuLabel>{until}</DropdownMenuLabel>
-                    </>
-                )}
             </DropdownMenuSubContent>
         </DropdownMenuSub>
     )

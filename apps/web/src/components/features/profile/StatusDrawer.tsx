@@ -26,8 +26,13 @@ export const StatusDrawer = ({
 }) => {
     const { availability, endsAt, setAvailability } = useSetAvailability()
     const [durationsFor, setDurationsFor] = useState<AvailabilityStatus | null>(null)
-    const [choosingEndFor, setChoosingEndFor] = useState<AvailabilityStatus | null>(null)
-    const [endPickerQueued, setEndPickerQueued] = useState(false)
+    const [choosingEnd, setChoosingEnd] = useState(false)
+    // Opening starts from the status list, not a durations step left open last time.
+    const [wasOpen, setWasOpen] = useState(open)
+    if (open !== wasOpen) {
+        setWasOpen(open)
+        if (open) setDurationsFor(null)
+    }
 
     // Fire-and-close: the request settles in the background and reports through the hook's toast.
     const set = (status: AvailabilityStatus, statusEndsAt: string | null = null) => {
@@ -37,18 +42,7 @@ export const StatusDrawer = ({
 
     return (
         <>
-            <Drawer
-                open={open}
-                onOpenChange={onOpenChange}
-                onAnimationEnd={(isOpen) => {
-                    if (isOpen) return
-                    // The end-time sheet waits for this one to finish closing, so two never slide at once.
-                    if (endPickerQueued) setChoosingEndFor(durationsFor)
-                    setEndPickerQueued(false)
-                    // Reopening starts from the status list, not a durations step left open.
-                    setDurationsFor(null)
-                }}
-            >
+            <Drawer open={open} onOpenChange={onOpenChange}>
                 <DrawerContent>
                     <DrawerHeader className="flex flex-row items-center gap-1 px-4 pb-2 pt-0 text-left">
                         {durationsFor && (
@@ -69,12 +63,8 @@ export const StatusDrawer = ({
                                         type="button"
                                         className={ROW}
                                         onClick={() => {
-                                            if (duration.id === "custom") {
-                                                setEndPickerQueued(true)
-                                                onOpenChange(false)
-                                            } else {
-                                                set(durationsFor, durationEndsAt(duration.id))
-                                            }
+                                            if (duration.id === "custom") setChoosingEnd(true)
+                                            else set(durationsFor, durationEndsAt(duration.id))
                                         }}
                                     >
                                         <span className="flex-1 text-base text-ink-gray-8">{duration.label}</span>
@@ -88,6 +78,7 @@ export const StatusDrawer = ({
                                         <button
                                             type="button"
                                             className={ROW}
+                                            aria-current={isCurrent || undefined}
                                             onClick={() => (option.value === "Available" ? set(option.value) : setDurationsFor(option.value))}
                                         >
                                             <span className={cn("size-3 shrink-0 rounded-full", getStatusIndicatorColor(option.value))} />
@@ -95,8 +86,12 @@ export const StatusDrawer = ({
                                                 <span className="text-base text-ink-gray-8">{option.label}</span>
                                                 {isCurrent && <StatusUntil endsAt={endsAt} className="text-sm text-ink-gray-5" />}
                                             </span>
-                                            {isCurrent && <CheckIcon className="size-4.5 shrink-0 text-ink-gray-7" />}
-                                            {option.value !== "Available" && <ChevronRight className="size-4.5 shrink-0 text-ink-gray-5" />}
+                                            {/* One suffix per row, as in frappe-ui: the check takes the chevron's place. */}
+                                            {isCurrent ? (
+                                                <CheckIcon className="size-4.5 shrink-0 text-ink-gray-7" />
+                                            ) : (
+                                                option.value !== "Available" && <ChevronRight className="size-4.5 shrink-0 text-ink-gray-5" />
+                                            )}
                                         </button>
                                     </li>
                                 )
@@ -104,7 +99,12 @@ export const StatusDrawer = ({
                     </ul>
                 </DrawerContent>
             </Drawer>
-            <AvailabilityEndTimeDialog availability={choosingEndFor} onClose={() => setChoosingEndFor(null)} />
+            {/* Opens over this sheet: Cancel returns to the durations, Set closes both. */}
+            <AvailabilityEndTimeDialog
+                availability={choosingEnd ? durationsFor : null}
+                onClose={() => setChoosingEnd(false)}
+                onSet={() => onOpenChange(false)}
+            />
         </>
     )
 }

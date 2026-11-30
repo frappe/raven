@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react"
 import { useFormContext, useWatch } from "react-hook-form"
-import { SelectFormField } from "@components/ui/form-elements"
-import { SelectItem } from "@components/ui/select"
+import { FormControl, FormField, FormItem, FormLabel } from "@components/ui/form"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@components/ui/select"
 import { useStatusUntilLabel } from "@components/common/StatusUntil"
 import { StatusEndTimeDialog } from "@components/features/profile/StatusEndTimeDialog"
 import { getStatusDurations } from "@lib/statusExpiry"
@@ -9,11 +9,14 @@ import _ from "@lib/translate"
 import type { StatusFormValues } from "./statusForm"
 
 /**
- * "Clear after" for the written status, shared by the desktop panel and the mobile sheet.
- * Hidden while the status is empty. Editing the text moves it to Today until the user picks
+ * When the written status clears, shared by the desktop panel and the mobile sheet.
+ * Disabled while the status is empty. Editing the text moves it to Today until the user picks
  * one themselves.
  */
-export const ClearAfterField = ({ triggerClassName }: { triggerClassName?: string }) => {
+export const ClearAfterField = ({ inline = false }: {
+    /** A muted row tucked under the status input, label beside the value. */
+    inline?: boolean
+}) => {
     const { control, setValue, getValues, formState } = useFormContext<StatusFormValues>()
     const [customStatus, clearAfter, clearAfterAt] = useWatch({ control, name: ["custom_status", "clear_after", "clear_after_at"] })
     const untilLabel = useStatusUntilLabel(clearAfterAt)
@@ -30,37 +33,58 @@ export const ClearAfterField = ({ triggerClassName }: { triggerClassName?: strin
     }, [seededStatus, seededClearAfter])
     useEffect(() => {
         if (picked.current) return
-        setValue("clear_after", customStatus !== seededStatus ? "today" : (seededClearAfter ?? "never"))
-    }, [customStatus, seededStatus, seededClearAfter, setValue])
+        const next = customStatus !== seededStatus ? "today" : (seededClearAfter ?? "never")
+        // setValue notifies watchers even when the value is unchanged.
+        if (getValues("clear_after") !== next) setValue("clear_after", next)
+    }, [customStatus, seededStatus, seededClearAfter, getValues, setValue])
 
     useEffect(() => {
         if (clearAfter !== "custom") beforePicking.current = clearAfter
     }, [clearAfter])
 
-    if (!customStatus?.trim()) return null
+    const hasStatus = Boolean(customStatus?.trim())
 
     return (
         <>
-            <SelectFormField
+            <FormField
+                control={control}
                 name="clear_after"
-                label={_("Clear after")}
-                triggerClassName={triggerClassName}
-                onValueChange={() => {
-                    picked.current = true
-                }}
-            >
-                {untilLabel && <SelectItem value="at">{untilLabel}</SelectItem>}
-                {getStatusDurations().map((duration) => (
-                    <SelectItem key={duration.id} value={duration.id}>
-                        {duration.label}
-                    </SelectItem>
-                ))}
-            </SelectFormField>
+                render={({ field }) => (
+                    <FormItem className={inline ? "flex items-center gap-1" : undefined}>
+                        <FormLabel className={inline ? "text-p-base text-ink-gray-6" : undefined}>{_("Duration")}</FormLabel>
+                        <Select
+                            // Radix shows a blank trigger when the picked item mounts in the same render as the value.
+                            key={untilLabel ? "with-end" : "no-end"}
+                            // With no status there is nothing to clear.
+                            value={hasStatus ? field.value : "never"}
+                            disabled={!hasStatus}
+                            onValueChange={(value) => {
+                                picked.current = true
+                                field.onChange(value)
+                            }}
+                        >
+                            <FormControl>
+                                <SelectTrigger variant={inline ? "ghost" : "subtle"} inputSize={inline ? "sm" : "md"} className={inline ? "h-9" : "w-40"}>
+                                    <SelectValue />
+                                </SelectTrigger>
+                            </FormControl>
+                            <SelectContent align="start">
+                                {untilLabel && <SelectItem value="at">{untilLabel}</SelectItem>}
+                                {getStatusDurations().map((duration) => (
+                                    <SelectItem key={duration.id} value={duration.id}>
+                                        {duration.label}
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    </FormItem>
+                )}
+            />
             <StatusEndTimeDialog
                 // Open while "Choose date and time…" is selected; a pick replaces it with "at".
                 open={clearAfter === "custom"}
                 onClose={() => {
-                    if (getValues("clear_after") === "custom") setValue("clear_after", beforePicking.current)
+                    if (getValues("clear_after") === "custom") setValue("clear_after", beforePicking.current, { shouldDirty: true })
                 }}
                 title={_("Clear status after")}
                 onPick={(endsAt) => {

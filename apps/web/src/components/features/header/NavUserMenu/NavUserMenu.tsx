@@ -59,7 +59,9 @@ const NavUserMenu = () => {
 
     // Source of truth for "enabled on this device" is the stored FCM token (lib/push).
     const [pushOn, setPushOn] = useState<boolean>(() => isPushEnabled())
-    // Owned here, not by the status submenu: the menu closes before the dialog opens.
+    // Owned here, not by the status submenu, which closes with the menu. The dialog opens once
+    // the menu has refocused the avatar, so closing the dialog returns focus there.
+    const [pendingEndFor, setPendingEndFor] = useState<AvailabilityStatus | null>(null)
     const [choosingEndFor, setChoosingEndFor] = useState<AvailabilityStatus | null>(null)
 
     const togglePush = (next: boolean) => {
@@ -99,6 +101,11 @@ const NavUserMenu = () => {
                     align="end"
                     sideOffset={12}
                     collisionPadding={16}
+                    onCloseAutoFocus={() => {
+                        if (!pendingEndFor) return
+                        setChoosingEndFor(pendingEndFor)
+                        setPendingEndFor(null)
+                    }}
                 >
                     <DropdownMenuLabel className="p-0 font-normal">
                         <div className="flex items-center gap-2 p-1.5 text-left text-sm">
@@ -110,7 +117,7 @@ const NavUserMenu = () => {
                         </div>
                     </DropdownMenuLabel>
                     <DropdownMenuSeparator />
-                    <StatusSubMenu onChooseEnd={setChoosingEndFor} />
+                    <StatusSubMenu onChooseEnd={setPendingEndFor} />
                     <DropdownMenuItem onClick={() => setOpenSettingsDialog("profile")}>
                         <SettingsIcon />
                         <span>{_("Settings")}</span>

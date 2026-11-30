@@ -159,16 +159,17 @@ const ProfileForm = ({ myProfile }: { myProfile: RavenUser }) => {
                                 ))}
                             </SelectFormField>
 
-                            <DataField
-                                name="custom_status"
-                                label={_("Status")}
-                                formDescription={_("Share what you are up to")}
-                                inputProps={{ placeholder: _("e.g. Out of office") }}
-                                rules={{
-                                    maxLength: { value: 140, message: _("Status cannot be more than 140 characters.") },
-                                }}
-                            />
-                            <ClearAfterField />
+                            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
+                                <DataField
+                                    name="custom_status"
+                                    label={_("Status")}
+                                    inputProps={{ placeholder: _("e.g. Out of office") }}
+                                    rules={{
+                                        maxLength: { value: 140, message: _("Status cannot be more than 140 characters.") },
+                                    }}
+                                />
+                                <ClearAfterField />
+                            </div>
 
                             <DataField
                                 name="contact_number"

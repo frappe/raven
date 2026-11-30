@@ -128,22 +128,23 @@ export function EditProfileDrawer({ open, onOpenChange }: { open: boolean; onOpe
                             )}
                         />
 
-                        {/* Custom status */}
-                        <FormField
-                            control={form.control}
-                            name="custom_status"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>{_("Status")}</FormLabel>
-                                    <FormControl>
-                                        <Input {...field} placeholder={_("What's your status?")} className="h-9 text-xl md:text-base" />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-
-                        <ClearAfterField triggerClassName="h-9 text-xl md:text-base" />
+                        {/* Custom status, with its duration tucked under the input */}
+                        <div className="flex flex-col gap-1">
+                            <FormField
+                                control={form.control}
+                                name="custom_status"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>{_("Status")}</FormLabel>
+                                        <FormControl>
+                                            <Input {...field} placeholder={_("What's your status?")} className="h-9 text-xl md:text-base" />
+                                        </FormControl>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                            <ClearAfterField inline />
+                        </div>
 
                         <div className="flex gap-2 pt-4">
                             <Button type="button" variant="outline" size="lg" className="flex-1" onClick={() => onOpenChange(false)}>{_("Cancel")}</Button>

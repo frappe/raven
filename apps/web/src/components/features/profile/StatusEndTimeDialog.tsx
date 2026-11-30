@@ -36,9 +36,12 @@ export const StatusEndTimeDialog = ({
 export const AvailabilityEndTimeDialog = ({
     availability,
     onClose,
+    onSet,
 }: {
     availability: AvailabilityStatus | null
     onClose: () => void
+    /** After a pick is sent, e.g. to close the sheet it opened from. */
+    onSet?: () => void
 }) => {
     const { setAvailability } = useSetAvailability()
     // The title keeps the last availability while the dialog animates closed.
@@ -49,7 +52,11 @@ export const AvailabilityEndTimeDialog = ({
             open={!!availability}
             onClose={onClose}
             title={titled ? _("{0} until", [availabilityLabel(titled)]) : ""}
-            onPick={(endsAt) => availability && setAvailability(availability, endsAt)}
+            onPick={(endsAt) => {
+                if (!availability) return
+                setAvailability(availability, endsAt)
+                onSet?.()
+            }}
         />
     )
 }
