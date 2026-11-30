@@ -15,7 +15,7 @@ export const OnLeaveBadge = ({ userID, size = "md", className }: { userID: strin
     return (
         <Badge variant="subtle" theme="amber" size={size} className={className}>
             <TreePalm />
-            {_("On Leave")}
+            {_("On leave")}
         </Badge>
     )
 }

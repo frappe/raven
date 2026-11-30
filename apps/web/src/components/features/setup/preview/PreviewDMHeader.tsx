@@ -21,7 +21,7 @@ export const PreviewDMHeader = ({ name, image, onLeave }: { name: string; image?
         {onLeave && (
             <Badge variant="subtle" theme="amber" size="md" className="animate-setup-blur-in">
                 <TreePalm />
-                {_("On Leave")}
+                {_("On leave")}
             </Badge>
         )}
     </div>
