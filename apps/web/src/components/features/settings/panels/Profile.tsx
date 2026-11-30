@@ -84,9 +84,10 @@ const ProfileForm = ({ myProfile }: { myProfile: RavenUser }) => {
                     clear_after: status.custom_status_expires_at ? "at" : "never",
                     clear_after_at: status.custom_status_expires_at,
                 } as const
-                form.setValue("availability_expires_at", savedEnds.availability_expires_at)
-                form.setValue("clear_after", savedEnds.clear_after)
-                form.setValue("clear_after_at", savedEnds.clear_after_at)
+                // Only fields untouched since the submit: a pick made during the request stays.
+                if (form.getValues("availability_expires_at") === values.availability_expires_at) form.setValue("availability_expires_at", savedEnds.availability_expires_at)
+                if (form.getValues("clear_after") === values.clear_after) form.setValue("clear_after", savedEnds.clear_after)
+                if (form.getValues("clear_after_at") === values.clear_after_at) form.setValue("clear_after_at", savedEnds.clear_after_at)
                 // The submitted values, not live ones: edits typed during the request stay unsaved.
                 const saved = { ...values, ...savedEnds }
                 // The saved values become the new PRISTINE state (Save disables
