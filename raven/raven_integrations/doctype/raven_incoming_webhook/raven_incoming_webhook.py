@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, TypedDict
 
 import frappe
 from frappe.model.document import Document
+from frappe.rate_limiter import rate_limit
 from frappe.utils import md_to_html
 from werkzeug import Response
 
@@ -37,7 +38,8 @@ class RavenIncomingWebhook(Document):
 		self.name = f"{secrets.token_urlsafe(3 * 16)[:64]}"
 
 
-@frappe.whitelist(allow_guest=True, methods=["POST", "GET"])
+@frappe.whitelist(allow_guest=True, methods=["POST", "GET"])  # nosemgrep: guest-whitelisted-method
+@rate_limit(limit=300, seconds=60)
 def handle_incoming_webhook(*args, **kwargs):
 	if frappe.request.method == "GET":
 		frappe.response.http_status_code = 400

@@ -13,6 +13,7 @@ from pytz import timezone, utc
 from raven.api.raven_channel import get_peer_user_id_from_dm_users
 from raven.links import detect_provider, normalize_url
 from raven.notification import (
+	get_muted_members_to_notify,
 	send_notification_for_message,
 	send_notification_to_topic,
 	send_notification_to_user,
@@ -201,19 +202,28 @@ class RavenMessage(Document):
 		"""
 		Extract all user mentions from the HTML content
 		"""
-		# On an edit, a mention that survives keeps its is_read and gets no new
-		# realtime ping — rebuilding the rows from scratch re-notified users who
-		# had already viewed the mention. A mention removed and added back later
-		# is a fresh row again.
+		# On an edit, a surviving mention keeps its row (name + is_read) and gets
+		# no realtime ping. The notifications feed keys rows by that name.
+		# Frappe stamps child rows before this runs, and an update writes the row
+		# as it is. So a kept row carries its owner and creation over as well.
 		before = self.get_doc_before_save()
-		previous = {mention.user: mention.is_read for mention in before.mentions} if before else {}
+		previous = (
+			{
+				m.user: {"name": m.name, "is_read": m.is_read, "owner": m.owner, "creation": m.creation}
+				for m in before.mentions
+			}
+			if before
+			else {}
+		)
+		modified = {"modified": self.modified, "modified_by": self.modified_by}
 
 		self.mentions = []
 		unique_mentions = set()
 		for d in soup.find_all("span", attrs={"data-type": "userMention"}):
 			mention_id = d.get("data-id")
 			if mention_id and mention_id not in unique_mentions:
-				self.append("mentions", {"user": mention_id, "is_read": previous.get(mention_id, 0)})
+				kept = previous.get(mention_id, {})
+				self.append("mentions", {"user": mention_id, "is_read": 0, **modified, **kept})
 
 				# The owner's own mentions never notify (the queries exclude them).
 				if mention_id not in previous and mention_id != self.owner:
@@ -734,14 +744,21 @@ class RavenMessage(Document):
 		"""
 		The message is sent on a DM channel. Get the other user in the channel and send a push notification
 		"""
-		peer_raven_user = frappe.db.get_value(
+		peer = frappe.db.get_value(
 			"Raven Channel Member",
 			{"channel_id": self.channel_id, "user_id": ("!=", self.owner)},
-			"user_id",
+			["user_id", "muted"],
+			as_dict=True,
 		)
 
-		if not peer_raven_user:
+		if not peer:
 			return
+
+		# Someone who muted this conversation only hears about a reply or a mention.
+		if peer.muted and peer.user_id not in get_muted_members_to_notify(self):
+			return
+
+		peer_raven_user = peer.user_id
 
 		peer_raven_user_doc = frappe.get_cached_doc("Raven User", peer_raven_user)
 
@@ -803,23 +820,30 @@ class RavenMessage(Document):
 		if self.message_type == "Text":
 			content = truncate_notification_content(content)
 
-		send_notification_to_topic(
-			channel_id=self.channel_id,
-			user_image_path=owner_image,
-			title=title,
-			message=truncated_message,
-			data={
-				"message_id": self.name,
-				"channel_id": self.channel_id,
-				"raven_message_type": self.message_type,
-				"channel_type": "Channel",
-				"content": content,
-				"from_user": self.owner,
-				"type": "New message",
-				"is_thread": "1" if is_thread else "0",
-				"creation": get_milliseconds_since_epoch(self.creation),
-			},
-		)
+		data = {
+			"message_id": self.name,
+			"channel_id": self.channel_id,
+			"raven_message_type": self.message_type,
+			"channel_type": "Channel",
+			"content": content,
+			"from_user": self.owner,
+			"type": "New message",
+			"is_thread": "1" if is_thread else "0",
+			"creation": get_milliseconds_since_epoch(self.creation),
+		}
+		push = {
+			"user_image_path": owner_image,
+			"title": title,
+			"message": truncated_message,
+			"data": data,
+		}
+
+		send_notification_to_topic(channel_id=self.channel_id, **push)
+
+		# A member who muted the channel is not on its topic.
+		# A reply or a mention still reaches them, one by one.
+		for member in get_muted_members_to_notify(self):
+			send_notification_to_user(user_id=frappe.get_cached_value("Raven User", member, "user"), **push)
 
 	def after_delete(self):
 		frappe.publish_realtime(

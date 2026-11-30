@@ -1,4 +1,4 @@
-import { memo, useEffect, useMemo, useRef, type ReactNode } from "react"
+import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { NavLink, useMatch, useNavigate } from "react-router-dom"
 import { useHotkeys } from "react-hotkeys-hook"
 import { Virtuoso, type VirtuosoHandle } from "react-virtuoso"
@@ -24,7 +24,10 @@ import { usePrefetchChannel, setChannelListScrolling } from "@stores/messages/us
 import { useUserCookieData } from "@hooks/useUserCookieData"
 import { MobileSearchButton } from "@components/features/header/QuickSearch/SearchButton"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@components/ui/empty"
-import { UsersRoundIcon } from "lucide-react"
+import { BellOff, UsersRoundIcon } from "lucide-react"
+import { ChannelRowActions } from "@components/common/ChannelRowActions"
+import { useMediaQuery } from "usehooks-ts"
+import { useLongPress } from "@hooks/useLongPress"
 
 /** A DM channel joined to its resolved peer — what a sidebar row renders. */
 type DMRowData = { dm: DMChannelListItem; peer: UserData }
@@ -245,7 +248,25 @@ const DMRow = memo(function DMRow({ dmChannel, peerUser }: DMRowProps) {
     // it's the thing you'd want to be reminded of when scanning the list.
     const draft = useChannelDraft(dmChannel.name)
 
-    return <NavLink {...prefetchHandlers} to={`/dm-channel/${encodeURIComponent(dmChannel.name)}`} className="block px-2 py-0.5">
+    // Touch screens open the sheet by long-press, tablets in the wide layout included: they have no hover for the kebab.
+    const touch = useMediaQuery("(pointer: coarse)")
+    const [sheetOpen, setSheetOpen] = useState(false)
+    const [menuOpen, setMenuOpen] = useState(false)
+    const { handlers: longPress, consumeLongPress } = useLongPress(() => setSheetOpen(true))
+
+    return <NavLink
+        {...prefetchHandlers}
+        {...(touch ? longPress : {})}
+        // Both hooks need the leave: a spread would keep only one.
+        onPointerLeave={() => {
+            prefetchHandlers.onPointerLeave()
+            if (touch) longPress.onPointerLeave()
+        }}
+        // The press that opened the sheet must not also open the conversation.
+        onClick={(event) => { if (consumeLongPress()) event.preventDefault() }}
+        to={`/dm-channel/${encodeURIComponent(dmChannel.name)}`}
+        className="group/row block px-2 py-0.5"
+    >
         {({ isActive }) => (
             <DMRowShell
                 user={peerUser}
@@ -255,6 +276,21 @@ const DMRow = memo(function DMRow({ dmChannel, peerUser }: DMRowProps) {
                 isDraft={Boolean(draft)}
                 unread={unread}
                 isActive={isActive}
+                // Menu/sheet open pins the hover look — the pointer may leave the row
+                // while its menu is up, and the highlight should hold until it closes.
+                forceHover={menuOpen || sheetOpen}
+                menuOpen={menuOpen}
+                muted={dmChannel.muted === 1}
+                actions={
+                    <ChannelRowActions
+                        channelID={dmChannel.name}
+                        channelName={displayName}
+                        isDM
+                        sheetOpen={sheetOpen}
+                        onSheetOpenChange={setSheetOpen}
+                        onMenuOpenChange={setMenuOpen}
+                    />
+                }
             />
         )}
     </NavLink>
@@ -321,6 +357,14 @@ interface DMRowShellProps {
     isDraft?: boolean
     unread?: number
     isActive: boolean
+    /** The row's ChannelRowActions (kebab + sheet), rendered in-flow in the badge slot. */
+    actions?: ReactNode
+    /** The kebab's dropdown is open — hide the muted marker so they don't stack. */
+    menuOpen?: boolean
+    /** Pin the hover look while the row's menu/sheet is open (pointer may have left). */
+    forceHover?: boolean
+    /** The conversation is muted: no badge, no bold name, and the bell-off marker shows. */
+    muted?: boolean
 }
 
 function DMRowShell({
@@ -331,8 +375,30 @@ function DMRowShell({
     isDraft = false,
     unread = 0,
     isActive,
+    actions,
+    menuOpen = false,
+    forceHover = false,
+    muted = false,
 }: DMRowShellProps) {
 
+    // The unread badge, the muted bell and the kebab share one slot at the end of the row.
+    // On hover the badge and the bell give way to the kebab.
+    const hiddenForKebab = cn("md:group-hover/row:hidden", menuOpen && "hidden")
+    const trailing = <>
+        {unread > 0 && !muted && (
+            <Badge size="sm" variant="subtle" theme="gray" className={hiddenForKebab}>
+                {unread > 9 ? "9+" : unread}
+            </Badge>
+        )}
+        {/* Shown on a muted conversation. Stronger on the open row, whose background is lighter. */}
+        {muted && (
+            <BellOff className={cn("size-6 shrink-0 p-1 -my-1 -me-[5px]", isActive ? "text-ink-gray-5" : "text-ink-gray-3", hiddenForKebab)} />
+        )}
+        {actions}
+    </>
+    // A conversation with no messages has only the name line. The slot moves up to it,
+    // so the kebab does not open a second line and make the row taller.
+    const hasPreviewLine = Boolean(lastMessage) || unread > 0
 
     return (
         <div
@@ -340,6 +406,7 @@ function DMRowShell({
                 "flex w-full items-center gap-3 px-2 py-2 md:py-2 text-sm rounded transition-colors relative text-left",
                 "select-none",
                 "hover:bg-surface-gray-3 active:bg-surface-gray-3",
+                forceHover && "bg-surface-gray-3",
                 isActive && "bg-surface-elevation-3 hover:bg-surface-elevation-3 active:bg-surface-elevation-3 shadow-sm"
             )}
         >
@@ -352,25 +419,28 @@ function DMRowShell({
                 />
             </div>
             <div className="flex-1 min-w-0">
-                <div className="flex justify-between items-center gap-2 mb-0.5">
+                <div className={cn("flex justify-between items-center gap-2", hasPreviewLine && "mb-0.5")}>
                     <span
                         className={cn(
                             // leading-snug: the type scale's 1.15 line-height is too tight to
                             // contain descenders (g/y/p) once `truncate` clips overflow — Safari
                             // cuts them on some DPIs. A looser single-line height fixes it.
                             "truncate text-lg md:text-sm leading-snug text-ink-gray-8",
-                            unread > 0 ? "font-semibold" : "font-normal"
+                            unread > 0 && !muted ? "font-semibold" : "font-normal"
                         )}
                     >
                         {name}
                     </span>
-                    {date && (
-                        <span className="text-sm md:text-2xs text-ink-gray-4 shrink-0">
-                            {date}
-                        </span>
-                    )}
+                    <div className="flex shrink-0 items-center gap-2">
+                        {date && (
+                            <span className="text-sm md:text-2xs text-ink-gray-4">
+                                {date}
+                            </span>
+                        )}
+                        {!hasPreviewLine && trailing}
+                    </div>
                 </div>
-                {(lastMessage || unread > 0) && <div className="flex items-center gap-2">
+                {hasPreviewLine && <div className="flex items-center justify-end gap-2">
                     {lastMessage && <div
                         className={cn(
                             // truncate, NOT line-clamp-1: line-clamp truncates per WORD —
@@ -381,7 +451,7 @@ function DMRowShell({
                             // leading-snug: the tight 1.15 line-height clips descenders
                             // (g/y/p) once overflow is hidden — Safari cuts them.
                             "truncate text-base md:text-xs leading-snug flex-1 min-w-0",
-                            unread > 0
+                            unread > 0 && !muted
                                 ? "font-medium text-ink-gray-8"
                                 : "text-ink-gray-4"
                         )}
@@ -389,11 +459,7 @@ function DMRowShell({
                         {isDraft && <span className="font-medium text-ink-gray-6">{_("Draft")}: </span>}
                         <TeaserText text={lastMessage} />
                     </div>}
-                    {unread > 0 && (
-                        <Badge size="sm" variant="subtle" theme="gray">
-                            {unread > 9 ? "9+" : unread}
-                        </Badge>
-                    )}
+                    {trailing}
                 </div>}
             </div>
         </div>
