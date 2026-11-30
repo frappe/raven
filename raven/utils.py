@@ -193,6 +193,8 @@ def set_channel_unread(channel_id: str, message_id: str = None, user: str = None
 	result = {
 		"unread_count": get_unread_count_for_channel(channel_id),
 		"last_visit": str(new_watermark),
+		# The reply and the event below carry the same id, so a client applies one mark once.
+		"mark_id": frappe.generate_hash(length=10),
 	}
 	frappe.publish_realtime(
 		"raven:unread_channel_count_updated",

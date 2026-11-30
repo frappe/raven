@@ -48,6 +48,8 @@ class ChannelUnreadStore {
     private serverWatermarks = new Map<string, string>()
     /** Channels marked unread: the open one stays unread until re-entered or sent to. */
     private heldReads = new Set<string>()
+    /** Id of the last mark-unread applied per channel (see markUnread). */
+    private appliedMarks = new Map<string, string>()
 
     /** Reference-stable per channel: unchanged state returns the same object (and unknown → EMPTY). */
     getState(channelID: string): ChannelUnreadState {
@@ -134,10 +136,16 @@ class ChannelUnreadStore {
      * last_visit backward server-side, so we set lastSeen backward and the count
      * directly. Mirrors set_channel_unread's guard bypass on the backend.
      */
-    markUnread(channelID: string, watermark: string, count: number) {
-        // The POST response and the realtime event carry the same mark: the second
-        // must not undo a message counted in between.
-        if (this.getState(channelID).lastSeen === watermark) return
+    markUnread(channelID: string, watermark: string, count: number, markID?: string) {
+        // The POST response and the realtime event carry the same mark. Apply it once:
+        // the second copy must not undo a message counted, or a read done, in between.
+        // The id tells a late copy from a new mark at the same message.
+        // A server that sends no id falls back on comparing the watermark.
+        const alreadyApplied = markID
+            ? this.appliedMarks.get(channelID) === markID
+            : this.getState(channelID).lastSeen === watermark
+        if (alreadyApplied) return
+        if (markID) this.appliedMarks.set(channelID, markID)
         this.update(channelID, { count, lastSeen: watermark })
         // Roll the PRISTINE server baseline back too — the server's last_visit
         // just moved backward, and the read tracker seeds its "don't re-post"

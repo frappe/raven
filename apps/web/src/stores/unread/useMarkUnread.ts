@@ -26,7 +26,7 @@ export const useMarkUnread = () => {
                 channel_id: channelID,
                 ...(messageID ? { message_id: messageID } : {}),
             })
-                .then((response: { message?: number | { unread_count: number; last_visit: string } | null }) => {
+                .then((response: { message?: number | { unread_count: number; last_visit: string; mark_id?: string } | null }) => {
                     // Null means the server changed nothing. The usual reason is that
                     // every message in the channel is your own. Say so, or the
                     // action looks broken.
@@ -38,7 +38,7 @@ export const useMarkUnread = () => {
                     toast.success(_("Marked as unread"))
                     // A site on an older Raven returns only the count; its realtime event carries the rest.
                     if (typeof result === "object") {
-                        channelUnreadStore.markUnread(channelID, result.last_visit, result.unread_count)
+                        channelUnreadStore.markUnread(channelID, result.last_visit, result.unread_count, result.mark_id)
                     }
                 })
                 .catch((error) => errorResponseToast(_("Could not mark as unread"), error))

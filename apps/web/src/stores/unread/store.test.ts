@@ -48,6 +48,27 @@ describe("channelUnreadStore.markUnread", () => {
 		expect(channelUnreadStore.getState(ch).count).toBe(2)
 	})
 
+	it("ignores a late copy of a mark after the channel was read", () => {
+		const ch = "ch-markunread-late"
+		channelUnreadStore.markUnread(ch, "2026-06-10 10:00:00.000000", 1, "mark-1")
+		// The user opens the channel and reads it.
+		channelUnreadStore.releaseRead(ch)
+		channelUnreadStore.markRead(ch, "2026-06-10 11:00:00.000000", true)
+		// The other copy of the same mark (reply or event) arrives late.
+		channelUnreadStore.markUnread(ch, "2026-06-10 10:00:00.000000", 1, "mark-1")
+		expect(channelUnreadStore.getState(ch).count).toBe(0)
+		expect(channelUnreadStore.isReadHeld(ch)).toBe(false)
+	})
+
+	it("applies a new mark at the same message", () => {
+		const ch = "ch-markunread-again"
+		channelUnreadStore.markUnread(ch, "2026-06-10 10:00:00.000000", 1, "mark-1")
+		channelUnreadStore.releaseRead(ch)
+		channelUnreadStore.markRead(ch, "2026-06-10 11:00:00.000000", true)
+		channelUnreadStore.markUnread(ch, "2026-06-10 10:00:00.000000", 1, "mark-2")
+		expect(channelUnreadStore.getState(ch).count).toBe(1)
+	})
+
 	it("notifies that channel's subscribers", () => {
 		const ch = "ch-markunread-3"
 		let calls = 0
