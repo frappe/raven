@@ -610,22 +610,26 @@ class TestPermissions(IntegrationTestCase):
 			create_thread(message_id=test_message.name)
 
 	def test_thread_reply_before_join(self):
-		"""A user who can join a thread gets a ValidationError, so they know to join first."""
+		"""A user who can join a thread is told to join first. Others get a plain refusal."""
 		frappe.set_user("test@example.com")
 		self.create_test_workspace().insert()
 		test_channel = self.create_test_channel(channel_type="Public")
 		test_channel.insert()
 		frappe.get_doc(
-			{"doctype": "Raven Channel Member", "channel_id": test_channel.name, "user_id": "test1@example.com"}
+			{
+				"doctype": "Raven Channel Member",
+				"channel_id": test_channel.name,
+				"user_id": "test1@example.com",
+			}
 		).insert(ignore_permissions=True)
 		test_message = self.create_test_message(channel_id=test_channel.name)
 		test_message.insert()
 		thread_id = create_thread(message_id=test_message.name)["thread_id"]
 
 		frappe.set_user("test1@example.com")
-		with self.assertRaises(frappe.ValidationError) as context:
+		with self.assertRaises(frappe.PermissionError) as context:
 			send_message(channel_id=thread_id, text="<p>Hi</p>")
-		self.assertNotIsInstance(context.exception, frappe.PermissionError)
+		self.assertIn("Join this thread", str(context.exception))
 
 		frappe.get_doc(
 			{"doctype": "Raven Channel Member", "channel_id": thread_id, "user_id": "test1@example.com"}
@@ -634,8 +638,9 @@ class TestPermissions(IntegrationTestCase):
 
 		# test3 is not in the parent channel, so they cannot join the thread
 		frappe.set_user("test3@example.com")
-		with self.assertRaises(frappe.PermissionError):
+		with self.assertRaises(frappe.PermissionError) as context:
 			send_message(channel_id=thread_id, text="<p>Hi</p>")
+		self.assertNotIn("Join this thread", str(context.exception))
 
 	def test_channel_create_needs_workspace_membership(self):
 		"""

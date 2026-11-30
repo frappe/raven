@@ -323,15 +323,21 @@ def message_has_permission(doc, user=None, ptype=None):
 
 
 def throw_if_thread_can_be_joined(channel_id: str | None, user: str | None) -> None:
-	"""A user who can join the thread gets the next step to take, not a bare PermissionError."""
+	"""A user who can join the thread gets the next step to take, not a bare PermissionError.
+
+	It stays a PermissionError: the apps stop retrying a queued message only on that.
+	"""
 	if not channel_id or not frappe.get_cached_value("Raven Channel", channel_id, "is_thread"):
 		return
 	user = user or frappe.session.user
-	member = frappe.get_doc({"doctype": "Raven Channel Member", "channel_id": channel_id, "user_id": user})
+	member = frappe.get_doc(
+		{"doctype": "Raven Channel Member", "channel_id": channel_id, "user_id": user}
+	)
 	if frappe.has_permission("Raven Channel Member", "create", doc=member, user=user):
 		frappe.throw(
 			_("Join this thread before you send a message in it."),
-			title=_("Not a Thread Member"),
+			frappe.PermissionError,
+			title=_("Not a thread member"),
 		)
 
 
