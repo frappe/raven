@@ -203,17 +203,26 @@ class RavenMessage(Document):
 		"""
 		# On an edit, a surviving mention keeps its row (name + is_read) and gets
 		# no realtime ping. The notifications feed keys rows by that name.
+		# Frappe stamps child rows before this runs, and an update writes the row
+		# as it is. So a kept row carries its owner and creation over as well.
 		before = self.get_doc_before_save()
 		previous = (
-			{m.user: {"name": m.name, "is_read": m.is_read} for m in before.mentions} if before else {}
+			{
+				m.user: {"name": m.name, "is_read": m.is_read, "owner": m.owner, "creation": m.creation}
+				for m in before.mentions
+			}
+			if before
+			else {}
 		)
+		modified = {"modified": self.modified, "modified_by": self.modified_by}
 
 		self.mentions = []
 		unique_mentions = set()
 		for d in soup.find_all("span", attrs={"data-type": "userMention"}):
 			mention_id = d.get("data-id")
 			if mention_id and mention_id not in unique_mentions:
-				self.append("mentions", {"user": mention_id, "is_read": 0, **previous.get(mention_id, {})})
+				kept = previous.get(mention_id, {})
+				self.append("mentions", {"user": mention_id, "is_read": 0, **modified, **kept})
 
 				# The owner's own mentions never notify (the queries exclude them).
 				if mention_id not in previous and mention_id != self.owner:

@@ -59,6 +59,7 @@ class TestRavenMessage(FrappeTestCase):
 		).insert()
 
 		original_row = message.mentions[0].name
+		created_at = frappe.db.get_value("Raven Mention", original_row, "creation")
 		# The user viewed the mention, then the message gets edited.
 		frappe.db.set_value("Raven Mention", message.mentions[0].name, "is_read", 1)
 		message.reload()
@@ -72,3 +73,5 @@ class TestRavenMessage(FrappeTestCase):
 		self.assertEqual(read_by_user["test1@example.com"], 0)
 		# The notifications feed keys rows by name, so an edit keeps it.
 		self.assertIn(original_row, [mention.name for mention in message.mentions])
+		# The kept row is updated, not inserted: its creation must survive that.
+		self.assertEqual(frappe.db.get_value("Raven Mention", original_row, "creation"), created_at)
