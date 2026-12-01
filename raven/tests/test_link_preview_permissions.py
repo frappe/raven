@@ -100,3 +100,8 @@ class TestHideLinkPreview(IntegrationTestCase):
 		frappe.cache().delete_value(f"raven:channel_members:{self.channel}")
 		with self.assertRaises(frappe.PermissionError):
 			hide_link_preview(self.message.name)
+
+	def test_sender_brings_the_preview_back(self):
+		hide_link_preview(self.message.name)
+		hide_link_preview(self.message.name, hide=False)
+		self.assertEqual(frappe.db.get_value("Raven Message", self.message.name, "hide_link_preview"), 0)

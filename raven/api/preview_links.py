@@ -1,6 +1,7 @@
 import json
 
 import frappe
+from frappe.utils import sbool
 
 from raven.links import is_preview_blocked, normalize_url
 
@@ -143,12 +144,15 @@ def get_previews(urls: list[str] | str):
 
 
 @frappe.whitelist(methods=["POST"])
-def hide_link_preview(message_id: str):
-	"""Remove a message's link preview for everyone. It changes what every reader sees, so only its sender may."""
+def hide_link_preview(message_id: str, hide: bool = True):
+	"""Remove a message's link preview for everyone, or bring it back with hide=False.
+
+	It changes what every reader sees, so only its sender may.
+	"""
 	message = frappe.get_doc("Raven Message", message_id)
 	# Same rule as editing the message: its sender, while still a channel member.
 	message.check_permission("write")
 
-	message.hide_link_preview = 1
+	message.hide_link_preview = 1 if sbool(hide) else 0
 	message.flags.editing_metadata = True
 	message.save()
