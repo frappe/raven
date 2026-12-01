@@ -133,9 +133,9 @@ export function FileTypeFilter({ value, onValueChange, placeholder, triggerClass
                                 // visit is the point of a multi-select.
                                 onClick={() => toggleFileType(fileType.id)}
                                 aria-pressed={checked}
-                                // Checked rows sit at gray-2 and darken to gray-3 on hover —
-                                // the base hover would otherwise lighten them.
-                                className={cn(FILTER_ITEM_STYLES, "w-full", checked && "bg-surface-gray-2 hover:bg-surface-gray-3")}
+                                // Checked rows stay gray-3 on hover: the base hover (gray-2)
+                                // would otherwise lighten them.
+                                className={cn(FILTER_ITEM_STYLES, "w-full", checked && "bg-surface-gray-3 hover:bg-surface-gray-3 text-ink-gray-8")}
                             >
                                 {/* The row itself is the hit target; the box only reflects state. */}
                                 <CheckboxMark checked={checked} className="pointer-events-none" />

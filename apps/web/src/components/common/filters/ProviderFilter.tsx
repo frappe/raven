@@ -151,7 +151,7 @@ export function ProviderFilter({ value, onValueChange, placeholder, triggerClass
                 >
                     {PROVIDER_CATEGORIES.map((category) => (
                         <div key={category.label} className='gap-0.5 flex flex-col'>
-                            <div className="px-2 pt-2 text-xs-medium pb-0.5 text-ink-gray-4">
+                            <div className="flex h-7 items-center px-2 text-sm-medium text-ink-gray-4">
                                 {_(category.label)}
                             </div>
                             {category.options.map((option) => {
@@ -165,7 +165,7 @@ export function ProviderFilter({ value, onValueChange, placeholder, triggerClass
                                         // in one visit is the point of a multi-select.
                                         onClick={() => toggleProvider(option.id)}
                                         aria-pressed={checked}
-                                        className={cn(FILTER_ITEM_STYLES, "w-full", checked && "bg-surface-gray-2 hover:bg-surface-gray-3")}
+                                        className={cn(FILTER_ITEM_STYLES, "w-full", checked && "bg-surface-gray-3 hover:bg-surface-gray-3 text-ink-gray-8")}
                                     >
                                         <CheckboxMark checked={checked} className="pointer-events-none" />
                                         {option.brand ? (
