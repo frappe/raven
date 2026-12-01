@@ -190,7 +190,7 @@ export default function Search() {
             size="md"
             // The label replaces the button's content, so it carries the count the dot shows.
             aria-label={activeFilterCount > 0 ? _('Filters, {0} on', [String(activeFilterCount)]) : _('Filters')}
-            className="relative shrink-0"
+            className="relative h-9 md:h-8 shrink-0"
         >
             <ListFilter />
             {_("Filters")}
@@ -218,7 +218,7 @@ export default function Search() {
 
     const searchInput = (
         <div className="flex items-center gap-2">
-            <InputGroup className='pr-0.5'>
+            <InputGroup className='pr-0.5 h-9 md:h-8'>
                 <InputGroupAddon>
                     <SearchIcon className="h-4 w-4 text-ink-gray-4 pointer-events-none" />
                 </InputGroupAddon>
@@ -226,7 +226,8 @@ export default function Search() {
                     value={searchValue}
                     onChange={(e) => setSearchValue(e.target.value)}
                     placeholder={_('Type to search')}
-                    // className="pl-9 pr-9 h-9 md:h-8 text-xl md:text-base"
+                    // Phones get the composer's 16px text in a 36px box.
+                    className="h-full text-xl md:text-base"
                     autoFocus={!isMobile}
                 />
                 {searchValue && <InputGroupAddon align="inline-end">
@@ -236,7 +237,7 @@ export default function Search() {
                         isIconButton
                         onClick={() => setSearchValue('')}
                         aria-label={_('Clear search')}
-                        className="rounded-full"
+                        className="size-8 md:size-6 rounded-full"
                     >
                         <X />
                     </InputGroupButton>

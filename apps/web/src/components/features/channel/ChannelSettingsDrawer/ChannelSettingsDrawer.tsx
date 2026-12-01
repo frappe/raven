@@ -19,6 +19,9 @@ import { TAB_PANEL } from './tabPanel';
 import { useState } from 'react';
 import { onLeaveTab, type DrawerFilters } from './drawerFilters';
 
+/** 36px tabs on phones, and tighter padding so five fit a 320px screen; the tabs' own padding wins without "!". */
+const TAB_TRIGGER = "w-full min-h-9 md:min-h-0 max-sm:px-1.5!"
+
 interface ChannelSettingsDrawerProps {
     peerUser?: UserData
 }
@@ -84,11 +87,11 @@ const ChannelSettingsDrawer = ({ peerUser }: ChannelSettingsDrawerProps) => {
             <Tabs value={drawerType} onValueChange={onTabChange} className="flex-1 min-h-0 px-3">
 
                 <TabsList variant="subtle" className="w-full shrink-0">
-                    <TabsTrigger value="files" className="w-full">{_('Files')}</TabsTrigger>
-                    <TabsTrigger value="links" className="w-full">{_('Links')}</TabsTrigger>
-                    <TabsTrigger value="threads" className="w-full">{_('Threads')}</TabsTrigger>
-                    <TabsTrigger value="pins" className="w-full">{_('Pins')}</TabsTrigger>
-                    {!isDM && <TabsTrigger value="settings" className="w-full">{_('Settings')}</TabsTrigger>}
+                    <TabsTrigger value="files" className={TAB_TRIGGER}>{_('Files')}</TabsTrigger>
+                    <TabsTrigger value="links" className={TAB_TRIGGER}>{_('Links')}</TabsTrigger>
+                    <TabsTrigger value="threads" className={TAB_TRIGGER}>{_('Threads')}</TabsTrigger>
+                    <TabsTrigger value="pins" className={TAB_TRIGGER}>{_('Pins')}</TabsTrigger>
+                    {!isDM && <TabsTrigger value="settings" className={TAB_TRIGGER}>{_('Settings')}</TabsTrigger>}
                 </TabsList>
 
                 {/* NOT a scroller: each tab pins its filter row and scrolls only its

@@ -38,14 +38,14 @@ export const DrawerFilterButton = ({ channelID, filters, onChange, showProviderF
     }
 
     const trigger = (
-        // size-8 matches the search field beside it.
+        // Matches the search field beside it: 36px on phones, 32px on desktop.
         // The label replaces the button's content, so it carries the count the dot shows.
         <Button
             variant="subtle"
             size="sm"
             isIconButton
             aria-label={count > 0 ? _("Filters, {0} on", [String(count)]) : _("Filters")}
-            className="relative size-8 shrink-0"
+            className="relative size-9 md:size-8 shrink-0"
         >
             <ListFilter />
             {count > 0 && (

@@ -62,12 +62,13 @@ const ChannelLinks = ({ channelID, filters, onFiltersChange }: DrawerTabProps) =
         <div className="flex flex-1 min-h-0 flex-col gap-3">
             {/* Search + filters */}
             <div className="flex shrink-0 items-center gap-2">
-                <InputGroup>
+                <InputGroup className="h-9 md:h-8">
                     <InputGroupAddon>
                         <SearchIcon />
                     </InputGroupAddon>
                     <Input
                         inputSize="sm"
+                        className="h-full text-xl md:text-base"
                         placeholder={_("Search...")}
                         onChange={(e) => setSearchQuery(e.target.value)}
                     />

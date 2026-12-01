@@ -195,22 +195,23 @@ const ChannelFiles = ({ channelID, filters, onFiltersChange }: DrawerTabProps) =
         <div className="flex flex-1 min-h-0 flex-col gap-3">
             {/* Search, filters, view toggle */}
             <div className="flex shrink-0 items-center gap-2">
-                <InputGroup>
+                <InputGroup className="h-9 md:h-8">
                     <InputGroupAddon>
                         <SearchIcon />
                     </InputGroupAddon>
                     <Input
                         inputSize="sm"
+                        className="h-full text-xl md:text-base"
                         placeholder={_("Search...")}
                         onChange={(e) => setSearchQuery(e.target.value)}
                     />
                 </InputGroup>
                 <DrawerFilterButton channelID={channelID} filters={filters} onChange={onFiltersChange} />
                 <TabsButton value={view} size="md" onValueChange={(value) => setView(value as FilesView)} aria-label={_("Files view")}>
-                    <TabsButtonItem value="grid" iconOnly aria-label={_("Grid view")} title={_("Grid view")}>
+                    <TabsButtonItem value="grid" iconOnly className="size-8.5 md:size-7" aria-label={_("Grid view")} title={_("Grid view")}>
                         <LayoutGridIcon />
                     </TabsButtonItem>
-                    <TabsButtonItem value="list" iconOnly aria-label={_("List view")} title={_("List view")}>
+                    <TabsButtonItem value="list" iconOnly className="size-8.5 md:size-7" aria-label={_("List view")} title={_("List view")}>
                         <ListIcon />
                     </TabsButtonItem>
                 </TabsButton>

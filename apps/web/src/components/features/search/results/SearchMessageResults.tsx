@@ -36,6 +36,8 @@ const SearchMessageResults = ({ searchValue, filters, onSelect, selectedID }: Se
 
     return (
         <Virtuoso
+            // Rows are the Tab stops and scroll into view; the scroller needs none.
+            tabIndex={-1}
             data={results}
             style={{ height: '100%' }}
             endReached={loadMore}

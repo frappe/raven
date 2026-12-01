@@ -34,7 +34,7 @@ const SearchTabsBar: React.FC<SearchTabsBarProps> = ({ activeTab, setActiveTab }
             className="w-full"
         >
             {tabs().map(tab => (
-                <TabsTrigger key={tab.key} value={tab.key} className="w-full">
+                <TabsTrigger key={tab.key} value={tab.key} className="w-full min-h-9 md:min-h-0">
                     {tab.label}
                 </TabsTrigger>
             ))}

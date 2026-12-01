@@ -42,6 +42,8 @@ const SearchLinkResults = ({ searchValue, filters, onSelect, selectedID }: Searc
 
     return (
         <Virtuoso
+            // Rows are the Tab stops and scroll into view; the scroller needs none.
+            tabIndex={-1}
             data={results}
             style={{ height: '100%' }}
             initialItemCount={Math.min(results.length, 10)}
