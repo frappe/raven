@@ -16,18 +16,9 @@ interface SearchTabsBarProps {
     setActiveTab: (tab: SearchTab) => void
 }
 
-/**
- * The tabs have a row to themselves, but they only stretch across it on a phone, where
- * full-width tabs are the touch target. On desktop they size to their labels — spanning
- * a 45% pane left the four of them floating far apart.
- */
+/** The result tabs, on a row of their own: equal widths across it, taller on phones for touch. */
 const SearchTabsBar: React.FC<SearchTabsBarProps> = ({ activeTab, setActiveTab }) => (
     <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as SearchTab)} className="w-full">
-        {/* A grid of equal columns rather than a flex row: flex sizes each tab to its own
-            label ("Messages" 87px, "Files" 51px), and equal 1fr columns make every tab as
-            wide as the widest one. Under md:w-fit those columns settle on the widest label
-            instead of stretching, so the set stays compact on desktop and spans the row on
-            a phone. Column count from tabs() so it can't drift as tabs are added. */}
         <TabsList
             variant="subtle"
             size="md"

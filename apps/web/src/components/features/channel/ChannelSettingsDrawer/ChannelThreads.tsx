@@ -143,7 +143,7 @@ const ThreadCard = ({ thread, member, to, replace, onOpen }: ThreadCardProps) =>
                 </h3>
             </div>
         </div>
-        <div className="flex items-center gap-2 text-xs leading-nug text-ink-gray-5 pt-1">
+        <div className="flex items-center gap-2 text-xs leading-snug text-ink-gray-5 pt-1">
             {member && <>
                 <UserAvatar user={member} size="xs" showStatusIndicator={false} />
                 <span>{member.full_name}</span>

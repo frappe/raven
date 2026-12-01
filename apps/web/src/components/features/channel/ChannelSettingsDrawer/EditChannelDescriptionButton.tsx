@@ -154,7 +154,7 @@ export const EditChannelDescriptionButton = ({
           rules={channelNameRules()}
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{_("Channel Name")}</FormLabel>
+              <FormLabel>{_("Channel name")}</FormLabel>
               <FormControl>
                 <ChannelNameInput
                   value={field.value}
@@ -172,7 +172,7 @@ export const EditChannelDescriptionButton = ({
           name="channel_description"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{_("Channel Description")}</FormLabel>
+              <FormLabel>{_("Channel description")}</FormLabel>
               <FormControl>
                 <ChannelDescriptionInput
                   value={field.value ?? ""}

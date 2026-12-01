@@ -40,12 +40,8 @@ export default function Search() {
     const [searchParams, setSearchParams] = useSearchParams()
     const searchValue = searchParams.get('q') ?? ''
 
-    // The ONE debounce for all result tabs (the search hooks don't debounce
-    // internally anymore). The URL is the source of truth and updates per
-    // keystroke by design (deep-linkable state), so this page re-renders per
-    // keystroke regardless — the debounce here is about not FETCHING per
-    // keystroke. Synced from the URL value via effect because useDebounceValue
-    // doesn't track its initial value.
+    // The one debounce for every result tab: the URL updates per keystroke (deep links), fetches
+    // don't. Synced by effect because useDebounceValue ignores later initial values.
     const [debouncedQuery, setDebouncedQuery] = useDebounceValue(searchValue, 200)
     useEffect(() => {
         setDebouncedQuery(searchValue)
@@ -69,8 +65,8 @@ export default function Search() {
     const isMobile = useIsMobile()
 
     // How many filter CONTROLS are active — the dot on the filter button.
-    // A deep link that arrives with filters needs no auto-open anymore:
-    // the badge row below the tabs already explains the results.
+    // A deep link with filters leaves the panel closed: the badge row below
+    // the tabs already explains the results.
     const activeFilterCount =
         (channelFromURL ? 1 : 0) +
         (userFromURL ? 1 : 0) +

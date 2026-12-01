@@ -80,10 +80,9 @@ const ChannelSettingsDrawer = ({ peerUser }: ChannelSettingsDrawerProps) => {
                 )}
             </div>
 
-            {/* min-h-0 chain: Tabs fills the leftover height, and the div below the
-                trigger row is the ONE scroll container — without min-h-0 at each flex
-                level the panels size to their content and the whole drawer overflows
-                instead of the panel scrolling. */}
+            {/* min-h-0 chain: Tabs fills the leftover height and each tab's TAB_SCROLLER
+                scrolls; without min-h-0 at every flex level the panels size to their
+                content and the whole drawer overflows. */}
             <Tabs value={drawerType} onValueChange={onTabChange} className="flex-1 min-h-0 px-3">
 
                 <TabsList variant="subtle" className="w-full shrink-0">

@@ -1,10 +1,8 @@
 /**
  * Layout classes for the settings-drawer tab panels.
  *
- * Why this exists: the drawer's panel wrapper used to be one big scroller, so
- * a tab's filter row (search, provider picker, view toggle) scrolled away with
- * its list. Now the wrapper is a plain flex column and each tab pins its
- * filters and scrolls ONLY its list.
+ * The drawer's panel wrapper is a plain flex column, not a scroller: each tab
+ * pins its filter row (search, filters, view toggle) and scrolls ONLY its list.
  *
  * TAB_PANEL goes on each TabsContent: a min-h-0 flex column so the tab's
  * scroller can size to the leftover height. The py-0 override (same variant

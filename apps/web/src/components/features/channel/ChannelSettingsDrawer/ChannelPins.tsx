@@ -79,7 +79,7 @@ const ChannelPins = ({ channelID }: { channelID: string }) => {
     }
 
     // No filters to pin, so the whole panel is the scroller (fade + safe-area
-    // padding inside the scroll — the drawer wrapper no longer scrolls).
+    // padding inside the scroll; the drawer wrapper doesn't scroll).
     return (
         <div className={TAB_SCROLLER}>
             {isLoading || !pins ? <PinsSkeleton /> :

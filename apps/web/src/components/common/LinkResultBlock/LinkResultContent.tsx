@@ -24,11 +24,11 @@ import { SAFE_HREF } from '@utils/htmlUtils'
  * the meeting's human identity (number / room / code) parsed from the URL
  * by the same matchers the chat embeds use.
  */
-const MEETING_ROWS: Record<string, { brand: BrandSpec; label: string; match: (href: string) => { detail: string } | null }> = {
+const meetingRows = (): Record<string, { brand: BrandSpec; label: string; match: (href: string) => { detail: string } | null }> => ({
     'Frappe Meet': { brand: BRAND.frappeMeet, label: 'Frappe Meet', match: matchFrappeMeet },
     'Google Meet': { brand: BRAND.googleMeet, label: 'Google Meet', match: matchGoogleMeet },
-    'Zoom': { brand: BRAND.zoom, label: 'Zoom meeting', match: matchZoom },
-}
+    'Zoom': { brand: BRAND.zoom, label: _('Zoom meeting'), match: matchZoom },
+})
 
 /** Opens the page itself; the row's RowButton opens the message. A bigger hit area on touch, same glyph. */
 const OpenLink = ({ url }: { url: string }) => {
@@ -58,7 +58,7 @@ export const LinkResultContent = ({ link, compact = false }: {
 }) => {
     const url = link.url
     const hostname = (() => { try { return new URL(url).hostname } catch { return url } })()
-    const meeting = MEETING_ROWS[link.provider ?? '']
+    const meeting = meetingRows()[link.provider ?? '']
     // No favicon service (it leaked every reader's result list to a third
     // party). Known providers show their brand glyph; the rest a plain box.
     const brand = PROVIDER_BRAND[link.provider ?? '']
@@ -76,7 +76,7 @@ export const LinkResultContent = ({ link, compact = false }: {
                 </div>
                 <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
-                        <h3 className="truncate text-p-base-medium text-ink-gray-8">{_(meeting.label)}</h3>
+                        <h3 className="truncate text-p-base-medium text-ink-gray-8">{meeting.label}</h3>
                         <OpenLink url={url} />
                     </div>
                     {/* The meeting's identity — a formatted number, a room, a
