@@ -11,6 +11,7 @@ import {
     BookmarkMinus,
     Copy,
     Link,
+    Link2Off,
     MessageSquareDot,
     MessageSquareText,
     Edit3Icon,
@@ -490,6 +491,21 @@ export const useMessageActions = (
                     label: _("Edit"),
                     icon: Edit3Icon,
                     onSelect: () => getDefaultStore().set(editingMessageAtom(editTarget.channel_id), editTarget.name),
+                })
+            }
+            // Hides the message's previews, card and hover, for every reader: so sender only.
+            if (message.links?.trim() && !message.hide_link_preview) {
+                owner.push({
+                    id: "remove-link-preview",
+                    label: _("Remove preview"),
+                    icon: Link2Off,
+                    onSelect: () => {
+                        channelMessagesStore.messageEdited(message.channel_id, message.name, { hide_link_preview: 1 })
+                        call.post("raven.api.preview_links.hide_link_preview", { message_id: message.name }).catch((e) => {
+                            channelMessagesStore.messageEdited(message.channel_id, message.name, { hide_link_preview: 0 })
+                            errorResponseToast(_("Could not remove the preview"), e)
+                        })
+                    },
                 })
             }
             owner.push(deleteAction)
