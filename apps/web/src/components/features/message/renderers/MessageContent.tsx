@@ -96,7 +96,7 @@ export const EditableMessageBody = ({ message, bubble = false }: { message: Mess
         ? <EditedMessageBody text={message.text} bubble={bubble} />
         : <MessageBody content={message.text} bubble={bubble} />
     // A removed preview is removed for every reader, hover mode included.
-    return message.hide_link_preview ? <LinkPreviewsOff value>{body}</LinkPreviewsOff> : body
+    return <LinkPreviewsOff value={Boolean(message.hide_link_preview)}>{body}</LinkPreviewsOff>
 }
 
 /**
