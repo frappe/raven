@@ -13,6 +13,9 @@ from raven.api.raven_channel import get_channel_list
 # The most rows one search request returns.
 MAX_PAGE_SIZE = 100
 
+# Frappe v16+ deletes a document's old row before indexing it again; v15 only inserts.
+INDEX_REPLACES_ROWS = int(frappe.__version__.split(".")[0]) >= 16
+
 
 class RavenSearch(SQLiteSearch):
 	# Database file name
@@ -158,12 +161,12 @@ class RavenSearch(SQLiteSearch):
 
 		self.raise_if_not_indexed()
 		document = self.prepare_document(doc)
-		if document:
-			# Replaces the existing row: _index_documents deletes by doc_id before inserting.
-			self._index_documents([document])
-		else:
-			# Each delete by doc_id scans the whole index, so only remove when nothing replaces it.
+		# Delete the old row when nothing replaces it, or when Frappe's insert won't (v15).
+		# Each delete by doc_id scans the whole index, so v16+ skips this one.
+		if not document or not INDEX_REPLACES_ROWS:
 			self.remove_doc(doctype, name)
+		if document:
+			self._index_documents([document])
 
 	def _process_content(self, content):
 		"""Override _process_content since our content is already processed"""
@@ -172,21 +175,23 @@ class RavenSearch(SQLiteSearch):
 		return content
 
 	def _correct_spelling(self, query: str, conditions: list[str], params: list) -> str:
-		"""Swap each word that matches nothing this search can return for its closest known word.
+		"""Swap each word that matches nothing this search can return for its closest word that does.
 
 		Matching words stay, since the vocabulary has only words from the last index build.
-		Matching within the search's filters keeps hidden channels out of the decision.
+		Every check runs within the search's filters, so hidden channels never decide a correction.
 		"""
 		where = " AND ".join(["search_fts MATCH ?", *conditions])
+		sql = f"SELECT 1 FROM search_fts WHERE {where} LIMIT 1"
+
+		def matches(word: str) -> bool:
+			return bool(self.sql(sql, [self._prepare_fts_query(word), *params], read_only=True))
+
 		words = []
 		for word in query.split():
-			matches = self.sql(
-				f"SELECT 1 FROM search_fts WHERE {where} LIMIT 1",
-				[self._prepare_fts_query(word), *params],
-				read_only=True,
-			)
-			similar = [] if matches else self._find_similar_words(word)
-			words.append(similar[0] if similar else word)
+			if not matches(word):
+				# The vocabulary is site-wide: a suggestion may exist only in hidden channels.
+				word = next((similar for similar in self._find_similar_words(word) if matches(similar)), word)
+			words.append(word)
 		return " ".join(words)
 
 	def remove_channel(self, channel_id: str):

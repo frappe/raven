@@ -213,5 +213,7 @@ class TestSpellingCorrection(IntegrationTestCase):
 		self.search._index_documents(
 			[_doc("secret", "ask gauravi", "2026-02-09 10:00:00.000000", channel="ch-c")]
 		)
+		# A full index build puts the hidden word into the vocabulary too.
+		self.search._build_vocabulary_incremental()
 		self.assertTrue(before)
 		self.assertEqual(_names(self.search.get_page("gauravi")), before)

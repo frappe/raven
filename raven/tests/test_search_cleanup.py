@@ -10,6 +10,17 @@ from raven.tests.test_search_order import OrderTestSearch, _doc, _drop_index, _n
 EXTRA_TEST_RECORD_DEPENDENCIES = ["User", "Raven User"]
 
 
+def _insert_only(search, documents):
+	"""Frappe v15's _index_documents: it inserts without deleting the document's old row first."""
+	fields = ["doc_id", *search.schema["text_fields"], *search.schema["metadata_fields"]]
+	rows = [
+		tuple(doc["id"] if field == "doc_id" else doc.get(field, "") for field in fields)
+		for doc in documents
+	]
+	sql = f"INSERT INTO search_fts ({', '.join(fields)}) VALUES ({', '.join('?' for _ in fields)})"
+	search._with_connection(lambda cursor: cursor.executemany(sql, rows))
+
+
 class TestIndexCleanup(IntegrationTestCase):
 	def setUp(self):
 		frappe.get_doc("User", "test@example.com").add_roles("Raven Admin", "Raven User")
@@ -45,6 +56,13 @@ class TestIndexCleanup(IntegrationTestCase):
 		frappe.db.rollback()
 		frappe.set_user("Administrator")
 
+	def _message(self, text):
+		# Saving indexes the message, so point that at the test index, never the site's own.
+		with patch("raven.api.search.RavenSearch", OrderTestSearch):
+			return frappe.get_doc(
+				{"doctype": "Raven Message", "channel_id": self.channel, "message_type": "Text", "text": text}
+			).insert()
+
 	def test_deleting_a_channel_removes_its_messages_from_search(self):
 		# Deleting a thread's root message deletes its thread channel the same way.
 		with patch("raven.api.search.RavenSearch", OrderTestSearch):
@@ -66,16 +84,7 @@ class TestIndexCleanup(IntegrationTestCase):
 		self.assertIn("gone", _names(self.search.get_page("deploy")))
 
 	def test_cleanup_removes_rows_of_messages_that_no_longer_exist(self):
-		# Indexed into the test index, never the site's own.
-		with patch("raven.api.search.RavenSearch", OrderTestSearch):
-			real = frappe.get_doc(
-				{
-					"doctype": "Raven Message",
-					"channel_id": self.channel,
-					"message_type": "Text",
-					"text": "<p>deploy live</p>",
-				}
-			).insert()
+		real = self._message("<p>deploy live</p>")
 		self.search.index_doc("Raven Message", real.name)
 
 		# batch_size=1 walks every batch boundary.
@@ -97,14 +106,7 @@ class TestIndexCleanup(IntegrationTestCase):
 		from raven.api.threads import create_thread
 
 		with patch("raven.api.search.RavenSearch", OrderTestSearch):
-			root = frappe.get_doc(
-				{
-					"doctype": "Raven Message",
-					"channel_id": self.channel,
-					"message_type": "Text",
-					"text": "deploy plan",
-				}
-			).insert()
+			root = self._message("deploy plan")
 			create_thread(root.name)
 			self.assertIn(root.name, _names(self.search.get_page("deploy", {"is_thread": 1})))
 
@@ -123,32 +125,34 @@ class TestIndexCleanup(IntegrationTestCase):
 		self.assertFalse(frappe.db.exists("Raven Channel", self.channel))
 
 	def test_reindexing_a_message_keeps_one_row(self):
-		with patch("raven.api.search.RavenSearch", OrderTestSearch):
-			message = frappe.get_doc(
-				{
-					"doctype": "Raven Message",
-					"channel_id": self.channel,
-					"message_type": "Text",
-					"text": "deploy twice",
-				}
-			).insert()
-			self.search.index_doc("Raven Message", message.name)
-			self.search.index_doc("Raven Message", message.name)
+		message = self._message("deploy twice")
+		self.search.index_doc("Raven Message", message.name)
+		self.search.index_doc("Raven Message", message.name)
 		self.assertEqual(_names(self.search.get_page("twice")), [message.name])
 
+	def test_reindexing_deletes_once_when_frappe_replaces_rows(self):
+		# Each delete by doc_id scans the whole index, and Frappe v16+ deletes before inserting.
+		message = self._message("deploy once")
+		with patch("raven.api.search.INDEX_REPLACES_ROWS", True), patch.object(
+			OrderTestSearch, "remove_doc"
+		) as remove_doc:
+			self.search.index_doc("Raven Message", message.name)
+		remove_doc.assert_not_called()
+
+	def test_reindexing_keeps_one_row_on_frappe_v15(self):
+		message = self._message("deploy v15")
+		with patch("raven.api.search.INDEX_REPLACES_ROWS", False), patch.object(
+			OrderTestSearch, "_index_documents", _insert_only
+		):
+			self.search.index_doc("Raven Message", message.name)
+			self.search.index_doc("Raven Message", message.name)
+		self.assertEqual(_names(self.search.get_page("v15")), [message.name])
+
 	def test_reindexing_a_message_that_no_longer_indexes_removes_it(self):
-		with patch("raven.api.search.RavenSearch", OrderTestSearch):
-			message = frappe.get_doc(
-				{
-					"doctype": "Raven Message",
-					"channel_id": self.channel,
-					"message_type": "Text",
-					"text": "deploy gone",
-				}
-			).insert()
-			# prepare_document returns None when, say, the message's channel can't be resolved.
-			with patch.object(OrderTestSearch, "prepare_document", return_value=None):
-				self.search.index_doc("Raven Message", message.name)
+		message = self._message("deploy gone")
+		# prepare_document returns None when, say, the message's channel can't be resolved.
+		with patch.object(OrderTestSearch, "prepare_document", return_value=None):
+			self.search.index_doc("Raven Message", message.name)
 		self.assertEqual(_names(self.search.get_page("gone")), [])
 
 

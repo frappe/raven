@@ -11,7 +11,7 @@ import { subscribeConnectionEpoch } from "@stores/connectionFreshness"
 import { useInView } from "@hooks/useHasBeenInView"
 import { NavLink, useLocation } from "react-router-dom"
 import { cn } from "@lib/utils"
-import { channelPathOf, isThreadOpen } from "@utils/routes"
+import { threadLinkFor } from "@utils/routes"
 import _ from "@lib/translate"
 
 /** Curved line joining a thread parent to its reply pill: full height from the
@@ -67,33 +67,11 @@ export const ThreadButton = ({ participants, messageCount, threadID, channelID, 
     // No threadID → render non-interactive (shouldn't happen for a real pill).
     if (!threadID) return <div className={className}>{content}</div>
 
-    // Destination: the thread route under its REAL parent channel, resolved from the
-    // channel store — so the pill works from anywhere, including the notification/
-    // search/saved panes where the URL carries no channel. On the channel/DM pages this
-    // resolves to the same base the URL would give. Fallback (channel not in the store,
-    // e.g. a message inside a thread stream): derive from the current path by stripping
-    // any open `/thread/...`, as before. Closing the channel drawer is a click
-    // side-effect (navigating to a thread shouldn't leave the members/files drawer open).
-    const base = parentChannel
-        ? parentChannel.is_direct_message === 1
-            ? `/dm-channel/${encodeURIComponent(parentChannel.name)}`
-            : `/${encodeURIComponent(parentChannel.workspace ?? "")}/${encodeURIComponent(parentChannel.name)}`
-        : channelPathOf(location.pathname)
-    const inThread = isThreadOpen(location.pathname)
-    // Already viewing the channel → just open the thread beside it, don't move the
-    // channel. Coming from ELSEWHERE (notifications/search/saved pane) → the channel is
-    // opening fresh, so also select the thread's ROOT message in it (thread id = root
-    // message id) — the conversation's place in the channel is visible on arrival.
-    const onChannelRoute = location.pathname.startsWith(base)
-    const to = onChannelRoute
-        ? `${base}/thread/${threadID}`
-        : `${base}/thread/${threadID}?message_id=${encodeURIComponent(threadID)}`
+    // Resolved from the channel store, so the pill works from panes too (see threadLinkFor).
+    const { to, replace } = threadLinkFor(threadID, parentChannel, location.pathname)
 
     return (
-        // Push on the FIRST thread open, so one back closes the thread and returns to the
-        // channel (an unconditional `replace` made back skip straight past the channel).
-        // Replace when a thread is already open, so back never cycles through threads.
-        <NavLink to={to} replace={inThread} onClick={openThread} className={({ isActive }) => cn(className, isActive && "text-ink-gray-9")}>
+        <NavLink to={to} replace={replace} onClick={openThread} className={({ isActive }) => cn(className, isActive && "text-ink-gray-9")}>
             {content}
         </NavLink>
     )

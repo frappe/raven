@@ -10,7 +10,8 @@ import { UserAvatar } from '@components/features/message/UserAvatar'
 import { SearchHighlightedText } from '@components/features/message/renderers/SearchTextRenderer'
 import { Skeleton } from '@components/ui/skeleton'
 import { channelDrawerAtom } from '@utils/channelAtoms'
-import { channelPathOf, isThreadOpen } from '@utils/routes'
+import { threadLinkFor } from '@utils/routes'
+import { useChannelById } from '@stores/channels/useChannelList'
 import { useSqliteSearch } from '@hooks/useSqliteSearch'
 import { useChannelThreads, type ChannelThreadRow } from '@hooks/useChannelThreads'
 import { useChannelMembers, type ChannelMemberData } from '@hooks/useChannelMembers'
@@ -76,9 +77,8 @@ const ThreadList = ({ channelID, results, isLoading, isLoadingMore, error, loadM
     const setDrawerType = useSetAtom(channelDrawerAtom(channelID))
     const closeDrawer = useCallback(() => setDrawerType(''), [setDrawerType])
     const { pathname } = useLocation()
-    const channelPath = channelPathOf(pathname)
-    // Replace when a thread is already open, so back never cycles through threads.
-    const threadOpen = isThreadOpen(pathname)
+    // From the channel record: this drawer also opens inside search and notification panes.
+    const channel = useChannelById(channelID)
     const membersByName = useMemo(() => new Map(members.map((member) => [member.name, member])), [members])
     // Virtuoso scrolls THIS element (customScrollParent), so the tab keeps its scroller:
     // scroll-fade, safe-area padding and the drawer's drag handling stay on it.
@@ -104,8 +104,7 @@ const ThreadList = ({ channelID, results, isLoading, isLoadingMore, error, loadM
                                         <ThreadCard
                                             thread={thread}
                                             member={membersByName.get(thread.author)}
-                                            to={`${channelPath}/thread/${encodeURIComponent(thread.name)}`}
-                                            replace={threadOpen}
+                                            {...threadLinkFor(thread.name, channel, pathname)}
                                             onOpen={closeDrawer}
                                         />
                                     </div>
