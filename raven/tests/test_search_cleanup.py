@@ -5,7 +5,7 @@ import frappe
 from frappe.tests import IntegrationTestCase
 
 from raven.patches.v3_0 import remove_deleted_messages_from_search
-from raven.tests.test_search_order import OrderTestSearch, _doc, _names
+from raven.tests.test_search_order import OrderTestSearch, _doc, _drop_index, _names
 
 EXTRA_TEST_RECORD_DEPENDENCIES = ["User", "Raven User"]
 
@@ -31,7 +31,7 @@ class TestIndexCleanup(IntegrationTestCase):
 		)
 		OrderTestSearch.allowed = [self.channel, "ch-a"]
 		self.search = OrderTestSearch()
-		self.search.drop_index()
+		_drop_index(self.search)
 		self.search._ensure_fts_table()
 		self.search._index_documents(
 			[
@@ -41,7 +41,7 @@ class TestIndexCleanup(IntegrationTestCase):
 		)
 
 	def tearDown(self):
-		self.search.drop_index()
+		_drop_index(self.search)
 		frappe.db.rollback()
 		frappe.set_user("Administrator")
 
@@ -93,6 +93,26 @@ class TestIndexCleanup(IntegrationTestCase):
 			frappe.db.after_commit.run()
 		self.assertIn("gone", _names(self.search.get_page("deploy")))
 
+	def test_deleting_a_thread_unflags_its_root_in_search(self):
+		from raven.api.threads import create_thread
+
+		with patch("raven.api.search.RavenSearch", OrderTestSearch):
+			root = frappe.get_doc(
+				{
+					"doctype": "Raven Message",
+					"channel_id": self.channel,
+					"message_type": "Text",
+					"text": "deploy plan",
+				}
+			).insert()
+			create_thread(root.name)
+			self.assertIn(root.name, _names(self.search.get_page("deploy", {"is_thread": 1})))
+
+			# "Delete thread" deletes the thread channel; the root message stays.
+			frappe.delete_doc("Raven Channel", root.name)
+			frappe.db.after_commit.run()
+		self.assertNotIn(root.name, _names(self.search.get_page("deploy", {"is_thread": 1})))
+
 	def test_an_index_error_does_not_block_deleting_a_channel(self):
 		locked = sqlite3.OperationalError("database is locked")
 		with patch("raven.api.search.RavenSearch", OrderTestSearch), patch.object(
@@ -101,6 +121,35 @@ class TestIndexCleanup(IntegrationTestCase):
 			frappe.delete_doc("Raven Channel", self.channel)
 			frappe.db.after_commit.run()
 		self.assertFalse(frappe.db.exists("Raven Channel", self.channel))
+
+	def test_reindexing_a_message_keeps_one_row(self):
+		with patch("raven.api.search.RavenSearch", OrderTestSearch):
+			message = frappe.get_doc(
+				{
+					"doctype": "Raven Message",
+					"channel_id": self.channel,
+					"message_type": "Text",
+					"text": "deploy twice",
+				}
+			).insert()
+			self.search.index_doc("Raven Message", message.name)
+			self.search.index_doc("Raven Message", message.name)
+		self.assertEqual(_names(self.search.get_page("twice")), [message.name])
+
+	def test_reindexing_a_message_that_no_longer_indexes_removes_it(self):
+		with patch("raven.api.search.RavenSearch", OrderTestSearch):
+			message = frappe.get_doc(
+				{
+					"doctype": "Raven Message",
+					"channel_id": self.channel,
+					"message_type": "Text",
+					"text": "deploy gone",
+				}
+			).insert()
+			# prepare_document returns None when, say, the message's channel can't be resolved.
+			with patch.object(OrderTestSearch, "prepare_document", return_value=None):
+				self.search.index_doc("Raven Message", message.name)
+		self.assertEqual(_names(self.search.get_page("gone")), [])
 
 
 class TestCleanupPatch(IntegrationTestCase):

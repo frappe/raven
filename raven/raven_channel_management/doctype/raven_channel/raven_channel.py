@@ -95,6 +95,10 @@ class RavenChannel(Document):
 		if self.is_thread and frappe.db.exists("Raven Message", {"name": self.name}):
 			message_channel_id = frappe.get_cached_value("Raven Message", self.name, "channel_id")
 			frappe.db.set_value("Raven Message", self.name, "is_thread", 0)
+			# set_value skips the message's hooks, so search would still list it as a thread.
+			from raven.api.search import reindex_message_in_search
+
+			frappe.db.after_commit.add(lambda: reindex_message_in_search(self.name))
 			# Update the message which used to be a thread
 			frappe.publish_realtime(
 				"message_edited",

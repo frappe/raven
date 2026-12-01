@@ -1,35 +1,34 @@
-import { UserAvatar } from '@components/features/message/UserAvatar'
-import { MessageSquareText, Search, SearchIcon } from 'lucide-react'
+import { useCallback, useMemo, useState } from 'react'
+import type { FrappeError } from 'frappe-react-sdk'
+import { SearchIcon } from 'lucide-react'
+import { Virtuoso } from 'react-virtuoso'
+import { NavLink, useLocation } from 'react-router-dom'
+import { useSetAtom } from 'jotai'
 import { useDebounceValue } from 'usehooks-ts'
 import _ from '@lib/translate'
+import { UserAvatar } from '@components/features/message/UserAvatar'
+import { SearchHighlightedText } from '@components/features/message/renderers/SearchTextRenderer'
+import { Skeleton } from '@components/ui/skeleton'
+import { channelDrawerAtom } from '@utils/channelAtoms'
+import { channelPathOf, isThreadOpen } from '@utils/routes'
 import { useSqliteSearch } from '@hooks/useSqliteSearch'
-import { MessageListSkeleton } from '@components/features/dm-channel/DirectMessagePageSkeleton'
-import { useChannelMembers } from '@hooks/useChannelMembers'
+import { useChannelThreads, type ChannelThreadRow } from '@hooks/useChannelThreads'
+import { useChannelMembers, type ChannelMemberData } from '@hooks/useChannelMembers'
 import { formatRelativeDate } from '@lib/date'
-import MarkdownRenderer from '@components/ui/markdown'
 import ErrorBanner from '@components/ui/error-banner'
 import { Input } from '@components/ui/input'
-import { TAB_SCROLLER } from './tabPanel'
 import { InputGroup, InputGroupAddon } from '@components/ui/input-group'
+import { TAB_SCROLLER } from './tabPanel'
 
 const ChannelThreads = ({ channelID }: { channelID: string }) => {
-
     // Debounced at the INPUT (uncontrolled below): keystrokes render nothing;
-    // the tab re-renders once per settled query. The search hooks no longer
-    // debounce internally — this is the one debounce.
+    // the tab re-renders once per settled query.
     const [searchQuery, setSearchQuery] = useDebounceValue('', 200)
-    const { members } = useChannelMembers(channelID)
-
-    const { results, isLoading, error } = useSqliteSearch(searchQuery, {
-        channel_id: channelID,
-        is_thread: 1
-    }, 100)
-
+    const query = searchQuery.trim()
 
     return (
         // Flex column: the search bar stays pinned; only the list below scrolls.
         <div className="flex flex-1 min-h-0 flex-col gap-3">
-            {/* Search Bar */}
             <InputGroup>
                 <InputGroupAddon>
                     <SearchIcon />
@@ -40,59 +39,132 @@ const ChannelThreads = ({ channelID }: { channelID: string }) => {
                     onChange={(e) => setSearchQuery(e.target.value)}
                 />
             </InputGroup>
-            {error && <ErrorBanner error={error} />}
-            {/* Threads List — the tab's one scroller (fade + safe-area padding). */}
-            <div className={TAB_SCROLLER}>
-                {isLoading || !results ? <MessageListSkeleton /> :
-                    results.length === 0 ? <div className="text-p-sm text-ink-gray-4 text-center py-8">{searchQuery ? _("No threads found matching your search.") : _("No threads in this channel yet.")}</div> :
-                        <div className="space-y-2 pb-1">
-                            {results.map((thread) => {
-                                const member = members.find((m) => m.name === thread.author)
-                                return (
-                                    <div
-                                        key={thread.id}
-                                        className="group p-3 border border-outline-gray-1 rounded-md hover:bg-surface-gray-1 transition-colors cursor-pointer w-full"
-                                        tabIndex={0}
-                                        role="button"
-                                        aria-label={`Open thread: ${thread.content}`}>
-                                        <div className="flex items-start justify-between gap-3 mb-1 min-w-0">
-                                            <div className="flex items-center gap-2 flex-1 min-w-0">
-                                                <h3 className="text-p-sm text-ink-gray-8 truncate">
-                                                    <MarkdownRenderer content={thread.content} />
-                                                </h3>
-                                            </div>
-                                            {/* {thread.reply_count ? (
-                                                <Badge
-                                                    variant="secondary"
-                                                    className="text-xs bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-300">
-                                                    {thread.reply_count > 9 ? '9+' : thread.reply_count}
-                                                </Badge>
-                                            ) : null} */}
-                                        </div>
-
-                                        {/* <div className="text-sm mb-2 line-clamp-2">
-                                            {channel?.last_message_details?.content}
-                                        </div> */}
-
-                                        <div className="flex items-center gap-2 text-xs leading-nug text-ink-gray-5 pt-1">
-                                            {member && <><UserAvatar
-                                                user={member}
-                                                size="xs"
-                                                // fontSize="xs"
-                                                // radius="full"
-                                                showStatusIndicator={false}
-                                            />
-                                                <span>{member.full_name}</span>
-                                                <span>•</span></>}
-                                            <span>{formatRelativeDate(thread.creation)}</span>
-                                        </div>
-                                    </div>)
-                            }
-                            )}
-                        </div>}
-            </div>
+            {/* Each list remounts per channel and query: its hook refetches on mount. */}
+            {query
+                ? <SearchedThreads key={`${channelID}:${query}`} channelID={channelID} query={query} />
+                : <RecentThreads key={channelID} channelID={channelID} />}
         </div>
     )
 }
+
+/** The empty-box list, from MariaDB: the search index can only full-scan for it. */
+const RecentThreads = ({ channelID }: { channelID: string }) => (
+    <ThreadList channelID={channelID} {...useChannelThreads(channelID)} emptyText={_("No threads in this channel yet.")} />
+)
+
+const SearchedThreads = ({ channelID, query }: { channelID: string; query: string }) => (
+    <ThreadList
+        channelID={channelID}
+        {...useSqliteSearch(query, { channel_id: channelID, is_thread: 1 })}
+        emptyText={_("No threads found matching your search.")}
+    />
+)
+
+interface ThreadListProps {
+    channelID: string
+    results: ChannelThreadRow[]
+    isLoading: boolean
+    isLoadingMore: boolean
+    error?: FrappeError
+    loadMore: () => void
+    emptyText: string
+}
+
+const ThreadList = ({ channelID, results, isLoading, isLoadingMore, error, loadMore, emptyText }: ThreadListProps) => {
+    const { members } = useChannelMembers(channelID)
+    // The thread opens where this drawer sits, so the drawer closes (as ThreadMessage does).
+    const setDrawerType = useSetAtom(channelDrawerAtom(channelID))
+    const closeDrawer = useCallback(() => setDrawerType(''), [setDrawerType])
+    const { pathname } = useLocation()
+    const channelPath = channelPathOf(pathname)
+    // Replace when a thread is already open, so back never cycles through threads.
+    const threadOpen = isThreadOpen(pathname)
+    const membersByName = useMemo(() => new Map(members.map((member) => [member.name, member])), [members])
+    // Virtuoso scrolls THIS element (customScrollParent), so the tab keeps its scroller:
+    // scroll-fade, safe-area padding and the drawer's drag handling stay on it.
+    const [scrollerEl, setScrollerEl] = useState<HTMLDivElement | null>(null)
+
+    return (
+        <>
+            {/* A later page failing keeps the rows already shown; SWR retries that page. */}
+            {!!error && results.length === 0 && <ErrorBanner error={error} />}
+            <div ref={setScrollerEl} className={TAB_SCROLLER}>
+                {isLoading ? <ThreadCardSkeletons count={4} /> :
+                    results.length === 0 ? (!error && <div className="text-p-sm text-ink-gray-4 text-center py-8">{emptyText}</div>) :
+                        scrollerEl && (
+                            <Virtuoso
+                                customScrollParent={scrollerEl}
+                                data={results}
+                                overscan={200}
+                                endReached={loadMore}
+                                computeItemKey={(_index, thread) => thread.name}
+                                itemContent={(_index, thread) => (
+                                    // Row gap lives INSIDE the item (padding, not margin) so Virtuoso measures it.
+                                    <div className="pb-2">
+                                        <ThreadCard
+                                            thread={thread}
+                                            member={membersByName.get(thread.author)}
+                                            to={`${channelPath}/thread/${encodeURIComponent(thread.name)}`}
+                                            replace={threadOpen}
+                                            onOpen={closeDrawer}
+                                        />
+                                    </div>
+                                )}
+                            />
+                        )}
+                {/* Next-page placeholder, shaped like one card. */}
+                {isLoadingMore && <ThreadCardSkeletons count={1} />}
+            </div>
+        </>
+    )
+}
+
+interface ThreadCardProps {
+    thread: ChannelThreadRow
+    member?: ChannelMemberData
+    to: string
+    replace: boolean
+    onOpen: () => void
+}
+
+const ThreadCard = ({ thread, member, to, replace, onOpen }: ThreadCardProps) => (
+    <NavLink
+        to={to}
+        replace={replace}
+        onClick={onOpen}
+        className="group block p-3 border border-outline-gray-1 rounded-md hover:bg-surface-gray-1 transition-colors w-full">
+        <div className="flex items-start justify-between gap-3 mb-1 min-w-0">
+            <div className="flex items-center gap-2 flex-1 min-w-0">
+                {/* Escaped text with search highlights: content is what the sender typed, never markup. */}
+                <h3 className="text-p-sm text-ink-gray-8 truncate">
+                    <SearchHighlightedText content={thread.content} />
+                </h3>
+            </div>
+        </div>
+        <div className="flex items-center gap-2 text-xs leading-nug text-ink-gray-5 pt-1">
+            {member && <>
+                <UserAvatar user={member} size="xs" showStatusIndicator={false} />
+                <span>{member.full_name}</span>
+                <span aria-hidden="true">•</span>
+            </>}
+            <span>{formatRelativeDate(thread.creation)}</span>
+        </div>
+    </NavLink>
+)
+
+/** Loading cards shaped like ThreadCard, so the swap to real rows doesn't shift the list. */
+const ThreadCardSkeletons = ({ count }: { count: number }) => (
+    <div className="space-y-2 pb-2">
+        {Array.from({ length: count }).map((_item, index) => (
+            <div key={index} className="p-3 border border-outline-gray-1 rounded-md space-y-2">
+                <Skeleton className="h-4" style={{ width: `${55 + (index % 3) * 15}%` }} />
+                <div className="flex items-center gap-2">
+                    <Skeleton className="size-4 rounded-full" />
+                    <Skeleton className="h-3 w-24" />
+                </div>
+            </div>
+        ))}
+    </div>
+)
 
 export default ChannelThreads

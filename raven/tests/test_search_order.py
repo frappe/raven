@@ -1,3 +1,5 @@
+import contextlib
+import os
 import sqlite3
 from unittest.mock import patch
 
@@ -13,6 +15,14 @@ class OrderTestSearch(RavenSearch):
 
 	def get_search_filters(self):
 		return {"parent_channel_id": list(self.allowed)}
+
+
+def _drop_index(search):
+	"""drop_index removes only the .db file; SQLite's WAL sidecar files stay behind."""
+	search.drop_index()
+	for suffix in ("-wal", "-shm"):
+		with contextlib.suppress(FileNotFoundError):
+			os.remove(search.db_path + suffix)
 
 
 def _doc(name, content, creation, channel="ch-a"):
@@ -48,7 +58,7 @@ class TestSearchOrder(IntegrationTestCase):
 	def setUp(self):
 		OrderTestSearch.allowed = ["ch-a", "ch-b"]
 		self.search = OrderTestSearch()
-		self.search.drop_index()
+		_drop_index(self.search)
 		self.search._ensure_fts_table()
 		# m1 is the strongest word match but the oldest message.
 		self.search._index_documents(
@@ -62,7 +72,7 @@ class TestSearchOrder(IntegrationTestCase):
 		)
 
 	def tearDown(self):
-		self.search.drop_index()
+		_drop_index(self.search)
 
 	def test_text_search_is_newest_first(self):
 		rows = self.search.get_page("deploy", limit=10)
@@ -174,7 +184,7 @@ class TestSpellingCorrection(IntegrationTestCase):
 	def setUp(self):
 		OrderTestSearch.allowed = ["ch-a"]
 		self.search = OrderTestSearch()
-		self.search.drop_index()
+		_drop_index(self.search)
 		self.search._ensure_fts_table()
 		self.search._index_documents(
 			[_doc(f"p{i}", "ask priyanka", f"2026-01-0{i} 10:00:00.000000") for i in range(1, 6)]
@@ -184,7 +194,7 @@ class TestSpellingCorrection(IntegrationTestCase):
 		self.search._index_documents([_doc("new", "ask priya", "2026-01-09 10:00:00.000000")])
 
 	def tearDown(self):
-		self.search.drop_index()
+		_drop_index(self.search)
 
 	def test_a_word_that_matches_is_not_corrected(self):
 		# Corrected to "priyanka", the search would miss the one message that says "priya".

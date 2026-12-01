@@ -11,6 +11,7 @@ import { subscribeConnectionEpoch } from "@stores/connectionFreshness"
 import { useInView } from "@hooks/useHasBeenInView"
 import { NavLink, useLocation } from "react-router-dom"
 import { cn } from "@lib/utils"
+import { channelPathOf, isThreadOpen } from "@utils/routes"
 import _ from "@lib/translate"
 
 /** Curved line joining a thread parent to its reply pill: full height from the
@@ -77,8 +78,8 @@ export const ThreadButton = ({ participants, messageCount, threadID, channelID, 
         ? parentChannel.is_direct_message === 1
             ? `/dm-channel/${encodeURIComponent(parentChannel.name)}`
             : `/${encodeURIComponent(parentChannel.workspace ?? "")}/${encodeURIComponent(parentChannel.name)}`
-        : location.pathname.split("/thread")[0]
-    const inThread = location.pathname.includes("/thread/")
+        : channelPathOf(location.pathname)
+    const inThread = isThreadOpen(location.pathname)
     // Already viewing the channel → just open the thread beside it, don't move the
     // channel. Coming from ELSEWHERE (notifications/search/saved pane) → the channel is
     // opening fresh, so also select the thread's ROOT message in it (thread id = root

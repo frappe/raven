@@ -157,13 +157,13 @@ class RavenSearch(SQLiteSearch):
 		doc["name"] = name
 
 		self.raise_if_not_indexed()
-		# Remove existing document first to prevent duplicates
-		self.remove_doc(doctype, name)
-		# Prepare the document with our custom fields
 		document = self.prepare_document(doc)
 		if document:
-			# Index the prepared document
+			# Replaces the existing row: _index_documents deletes by doc_id before inserting.
 			self._index_documents([document])
+		else:
+			# Each delete by doc_id scans the whole index, so only remove when nothing replaces it.
+			self.remove_doc(doctype, name)
 
 	def _process_content(self, content):
 		"""Override _process_content since our content is already processed"""
@@ -334,6 +334,18 @@ def remove_channel_from_search(channel_id: str):
 	except sqlite3.Error:
 		# A search index problem must not block deleting the channel.
 		frappe.log_error(title=f"Could not remove channel {channel_id} from search")
+
+
+def reindex_message_in_search(message_id: str):
+	"""Refresh one message in search after a write that skipped its hooks (frappe.db.set_value)."""
+	try:
+		RavenSearch().index_doc("Raven Message", message_id)
+	except SQLiteSearchIndexMissingError:
+		# No index built yet (fresh site, CI): the first build reads the current value.
+		pass
+	except sqlite3.Error:
+		# A search index problem must not fail the request that made the write.
+		frappe.log_error(title=f"Could not refresh message {message_id} in search")
 
 
 def validate_filter_keys(filters: dict):
