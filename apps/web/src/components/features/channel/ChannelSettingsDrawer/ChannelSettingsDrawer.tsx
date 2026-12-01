@@ -16,6 +16,8 @@ import type { UserData } from '@db';
 import _ from '@lib/translate'
 import ChannelSettingsTab from './ChannelSettingsTab';
 import { TAB_PANEL } from './tabPanel';
+import { useState } from 'react';
+import { onLeaveTab, type DrawerFilters } from './drawerFilters';
 
 interface ChannelSettingsDrawerProps {
     peerUser?: UserData
@@ -28,6 +30,16 @@ const ChannelSettingsDrawer = ({ peerUser }: ChannelSettingsDrawerProps) => {
     const [drawerType, setDrawerType] = useAtom(channelDrawerAtom(channelID))
 
     const isDM = !!peerUser
+
+    // Shared by the search tabs so a picked person carries across them.
+    const [filters, setFilters] = useState<DrawerFilters>({})
+    // On drawerType, not onTabChange: the channel header and menu switch tabs too.
+    // Adjusted while rendering, so the new tab never paints the old tab's filters.
+    const [filtersTab, setFiltersTab] = useState(drawerType)
+    if (filtersTab !== drawerType) {
+        setFiltersTab(drawerType)
+        setFilters(onLeaveTab(filters, drawerType))
+    }
 
     // useHotkeys keeps the callback fresh, so this always closes the drawer for the *current* channelID
     useEscHotkey(() => handleClose(), { enableOnFormTags: true })
@@ -95,15 +107,15 @@ const ChannelSettingsDrawer = ({ peerUser }: ChannelSettingsDrawerProps) => {
                     )}
 
                     <TabsContent value="threads" className={TAB_PANEL}>
-                        <ChannelThreads channelID={channelID} />
+                        <ChannelThreads channelID={channelID} filters={filters} onFiltersChange={setFilters} />
                     </TabsContent>
 
                     <TabsContent value="files" className={TAB_PANEL}>
-                        <ChannelFiles channelID={channelID} />
+                        <ChannelFiles channelID={channelID} filters={filters} onFiltersChange={setFilters} />
                     </TabsContent>
 
                     <TabsContent value="links" className={TAB_PANEL}>
-                        <ChannelLinks channelID={channelID} />
+                        <ChannelLinks channelID={channelID} filters={filters} onFiltersChange={setFilters} />
                     </TabsContent>
 
                     <TabsContent value="pins" className={TAB_PANEL}>

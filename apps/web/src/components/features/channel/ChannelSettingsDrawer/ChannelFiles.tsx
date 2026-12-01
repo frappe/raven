@@ -20,6 +20,8 @@ import { TabsButton, TabsButtonItem } from '@components/ui/tab-buttons'
 import { attachmentPreviewAtom, getAttachmentKind, type Attachment } from '@utils/attachmentPreview'
 import { getFileExtension } from '@lib/file'
 import { TAB_SCROLLER } from './tabPanel'
+import { DrawerFilterButton } from './DrawerFilterButton'
+import type { DrawerTabProps } from './drawerFilters'
 import { InputGroup, InputGroupAddon } from '@components/ui/input-group'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@components/ui/tooltip'
 
@@ -40,7 +42,7 @@ const toAttachment = (file: ChannelFile): Attachment => ({
     creation: file.creation,
 })
 
-const ChannelFiles = ({ channelID }: { channelID: string }) => {
+const ChannelFiles = ({ channelID, filters, onFiltersChange }: DrawerTabProps) => {
     // Debounced at the INPUT (uncontrolled below): keystrokes render nothing;
     // the tab re-renders once per settled query. The search hooks no longer
     // debounce internally — this is the one debounce.
@@ -189,7 +191,7 @@ const ChannelFiles = ({ channelID }: { channelID: string }) => {
     return (
         // Flex column: the filter row stays pinned; only the list below scrolls.
         <div className="flex flex-1 min-h-0 flex-col gap-3">
-            {/* Search + view toggle */}
+            {/* Search, filters, view toggle */}
             <div className="flex shrink-0 items-center gap-2">
                 <InputGroup>
                     <InputGroupAddon>
@@ -201,6 +203,7 @@ const ChannelFiles = ({ channelID }: { channelID: string }) => {
                         onChange={(e) => setSearchQuery(e.target.value)}
                     />
                 </InputGroup>
+                <DrawerFilterButton channelID={channelID} filters={filters} onChange={onFiltersChange} />
                 <TabsButton value={view} size="md" onValueChange={(value) => setView(value as FilesView)} aria-label={_("Files view")}>
                     <TabsButtonItem value="grid" iconOnly aria-label={_("Grid view")} title={_("Grid view")}>
                         <LayoutGridIcon />

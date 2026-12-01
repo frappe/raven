@@ -16,9 +16,11 @@ import ErrorBanner from '@components/ui/error-banner'
 import { LinkSearchResult, useLinkSearch } from '@hooks/useLinkSearch'
 import { Input } from '@components/ui/input'
 import { TAB_SCROLLER } from './tabPanel'
+import { DrawerFilterButton } from './DrawerFilterButton'
+import type { DrawerTabProps } from './drawerFilters'
 import { InputGroup, InputGroupAddon } from '@components/ui/input-group'
 
-const ChannelLinks = ({ channelID }: { channelID: string }) => {
+const ChannelLinks = ({ channelID, filters, onFiltersChange }: DrawerTabProps) => {
     const { members } = useChannelMembers(channelID)
     // Debounced at the INPUT (uncontrolled below): keystrokes render nothing;
     // the tab re-renders once per settled query. The search hooks no longer
@@ -70,6 +72,7 @@ const ChannelLinks = ({ channelID }: { channelID: string }) => {
                         onChange={(e) => setSearchQuery(e.target.value)}
                     />
                 </InputGroup>
+                <DrawerFilterButton channelID={channelID} filters={filters} onChange={onFiltersChange} showProviderFilter />
                 {/* Icon trigger: a labeled trigger's width changes with the
                     selection and would squeeze the search box beside it. */}
                 <ProviderFilter

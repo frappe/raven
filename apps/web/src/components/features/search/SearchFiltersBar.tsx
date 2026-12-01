@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import { ChannelFilter } from '@components/common/filters/ChannelFilter'
 import { UserFilter } from '@components/common/filters/UserFilter'
 import { FileTypeFilter } from '@components/common/filters/FileTypeFilter'
@@ -27,12 +27,20 @@ interface SearchFiltersProps {
     showFileTypeFilter?: boolean
     /** Provider only narrows link results — shown on the links tab. */
     showProviderFilter?: boolean
+    /** For a caller whose channel is fixed (the channel drawer). */
+    hideChannelFilter?: boolean
+    /** Leave bots out of the people list: their messages are stored under whoever triggered them. */
+    excludeBots?: boolean
 }
-export function SearchFiltersBar({ filters, channels, dmChannels, onChannelChange, onUserChange, onFileTypeChange, onProviderChange, showFileTypeFilter, showProviderFilter }: SearchFiltersProps) {
+export function SearchFiltersBar({ filters, channels, dmChannels, onChannelChange, onUserChange, onFileTypeChange, onProviderChange, showFileTypeFilter, showProviderFilter, hideChannelFilter, excludeBots }: SearchFiltersProps) {
     const users = useUsers()
     const { members, isLoading: isMembersLoading } = useChannelMembers(filters.channel_id || '')
 
-    const userFilterOptions = filters.channel_id && members.length > 0 ? members : users
+    const people = filters.channel_id && members.length > 0 ? members : users
+    const userFilterOptions = useMemo(
+        () => (excludeBots ? people.filter((user) => user.type !== 'Bot') : people),
+        [people, excludeBots],
+    )
 
     // Ensure that if a channel is selected and a user is selected, the user must be a member of the channel, else clear the filter.
     useEffect(() => {
@@ -63,7 +71,7 @@ export function SearchFiltersBar({ filters, channels, dmChannels, onChannelChang
                     className="w-full min-w-0"
                 />
             </Field>
-            <Field label={_("Channel")}>
+            {!hideChannelFilter && <Field label={_("Channel")}>
                 <ChannelFilter
                     channels={channels}
                     dmChannels={dmChannels}
@@ -74,7 +82,7 @@ export function SearchFiltersBar({ filters, channels, dmChannels, onChannelChang
                     triggerClassName="w-full"
                     className="w-full min-w-0"
                 />
-            </Field>
+            </Field>}
             {/* Tab-scoped: leaving the files tab clears this selection
                 (see onTabChange) — its badge lingering on other tabs read
                 like a filter that wasn't filtering. */}

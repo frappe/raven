@@ -20,8 +20,10 @@ import ErrorBanner from '@components/ui/error-banner'
 import { Input } from '@components/ui/input'
 import { InputGroup, InputGroupAddon } from '@components/ui/input-group'
 import { TAB_SCROLLER } from './tabPanel'
+import { DrawerFilterButton } from './DrawerFilterButton'
+import type { DrawerTabProps } from './drawerFilters'
 
-const ChannelThreads = ({ channelID }: { channelID: string }) => {
+const ChannelThreads = ({ channelID, filters, onFiltersChange }: DrawerTabProps) => {
     // Debounced at the INPUT (uncontrolled below): keystrokes render nothing;
     // the tab re-renders once per settled query.
     const [searchQuery, setSearchQuery] = useDebounceValue('', 200)
@@ -30,16 +32,19 @@ const ChannelThreads = ({ channelID }: { channelID: string }) => {
     return (
         // Flex column: the search bar stays pinned; only the list below scrolls.
         <div className="flex flex-1 min-h-0 flex-col gap-3">
-            <InputGroup>
-                <InputGroupAddon>
-                    <SearchIcon />
-                </InputGroupAddon>
-                <Input
-                    inputSize="sm"
-                    placeholder={_("Search...")}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                />
-            </InputGroup>
+            <div className="flex shrink-0 items-center gap-2">
+                <InputGroup>
+                    <InputGroupAddon>
+                        <SearchIcon />
+                    </InputGroupAddon>
+                    <Input
+                        inputSize="sm"
+                        placeholder={_("Search...")}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                    />
+                </InputGroup>
+                <DrawerFilterButton channelID={channelID} filters={filters} onChange={onFiltersChange} />
+            </div>
             {/* Each list remounts per channel and query: its hook refetches on mount. */}
             {query
                 ? <SearchedThreads key={`${channelID}:${query}`} channelID={channelID} query={query} />
