@@ -16,7 +16,7 @@ import { cn } from "@lib/utils"
 import { MessageLinkPreview } from "./LinkPreview"
 import { PollMessageContent } from "./PollMessageContent"
 import SearchTextRenderer from "./SearchTextRenderer"
-import { isSearchSnippet } from "./searchSnippet"
+import { compactSnippet, isSearchSnippet } from "./searchSnippet"
 import { MessageReactionsRow } from "./MessageReactions"
 import { DocumentLinkRenderer } from "./DocumentLinkRenderer"
 import { getAttachmentKind } from "@utils/attachmentPreview"
@@ -45,6 +45,8 @@ export const MessageBody = ({ content, bubble = false, snippet = false }: { cont
         return <RichTextRenderer html={trimmed} jumbomoji />
     }
     if (bubble) return <div className={messageBubbleClass}><SearchTextRenderer content={trimmed} /></div>
+    // A results list wants the match at a glance, not the message's layout.
+    if (snippet) return <SearchTextRenderer content={compactSnippet(trimmed)} className="line-clamp-4" />
     return <SearchTextRenderer content={trimmed} />
 }
 

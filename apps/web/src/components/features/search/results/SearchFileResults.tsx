@@ -1,6 +1,7 @@
 import { memo } from 'react'
+import { compactSnippet } from "@components/features/message/renderers/searchSnippet"
+import { ResultMetaLine } from "@components/common/MessageResultBlock/ResultMetaLine"
 import { Virtuoso } from 'react-virtuoso'
-import { MessageSquareMore } from 'lucide-react'
 import _ from '@lib/translate'
 import { FileImage } from '@components/common/FileImage'
 import { getMessageAuthorId } from '@utils/messageUtils'
@@ -8,7 +9,6 @@ import { formatRelativeDate } from '@lib/date'
 import { useSqliteSearch, SearchResult } from '@hooks/useSqliteSearch'
 import { useMessageRowLookups } from '@hooks/useMessageRowLookups'
 import { UserAvatar } from '@components/features/message/UserAvatar'
-import { ChannelIcon } from '@components/common/ChannelIcon/ChannelIcon'
 import FileTypeIcon from '@components/common/FileIcons/FileTypeIcon'
 import { MessageListSkeleton } from '@components/features/dm-channel/DirectMessagePageSkeleton'
 import ErrorBanner from '@components/ui/error-banner'
@@ -125,31 +125,21 @@ const FileResultRowInner = ({ file, user, channel, dmChannel, peer, workspace, o
             >
                 {user && <UserAvatar user={user} size="md" showStatusIndicator={false} />}
                 <div className="flex-1 min-w-0">
-                    <div className="flex items-baseline gap-1.5 flex-wrap text-content">
-                        {user && <span className="font-medium text-ink-gray-8 truncate">{user.full_name}</span>}
-                        <span className="shrink-0 text-xs text-ink-gray-4">{relativeDate}</span>
-                        {workspace && (
-                            <>
-                                <span className="text-ink-gray-4 shrink-0">·</span>
-                                <span className="text-ink-gray-4 truncate min-w-0">{workspace.workspace_name}</span>
-                            </>
-                        )}
-                        {channel && (
-                            <>
-                                <span className="text-ink-gray-4 shrink-0">·</span>
-                                <ChannelIcon type={channel.type} className="h-3 w-3 shrink-0 self-center text-ink-gray-4" />
-                                <span className="text-ink-gray-4 truncate min-w-0 -ml-0.5">{channel.channel_name}</span>
-                            </>
-                        )}
-                        {dmChannel && (
-                            <>
-                                <span className="text-ink-gray-4 shrink-0">·</span>
-                                <MessageSquareMore className="h-3 w-3 shrink-0 self-center text-ink-gray-4" />
-                                <span className="text-ink-gray-4 truncate min-w-0 -ml-0.5">{peerName}</span>
-                            </>
-                        )}
-                    </div>
+                    <ResultMetaLine
+                        name={user?.full_name}
+                        date={relativeDate}
+                        workspace={workspace?.workspace_name}
+                        channel={channel}
+                        peerName={dmChannel ? peerName : undefined}
+                    />
 
+                    {/* The match is in the message sent with the file: show it, so the result explains itself.
+                        Skipped when that text is just the file's name, already the title below. */}
+                    {file.content?.includes('<mark>') && stripSearchHighlights(file.content).trim() !== plainTitle && (
+                        <p className="mt-1 line-clamp-2 text-p-sm text-ink-gray-6 whitespace-pre-wrap wrap-break-words">
+                            <SearchHighlightedText content={compactSnippet(file.content)} />
+                        </p>
+                    )}
                     <div className="flex gap-2 items-center mt-2">
                         {isImage && file.internal_link ? (
                             <FileImage

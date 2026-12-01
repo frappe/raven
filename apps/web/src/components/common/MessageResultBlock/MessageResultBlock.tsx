@@ -1,5 +1,5 @@
 import { memo } from "react"
-import { MessageSquareMore } from "lucide-react"
+import { ResultMetaLine } from "@components/common/MessageResultBlock/ResultMetaLine"
 import { Message } from "@raven/types/common/Message"
 import { ChannelListItem, DMChannelListItem } from "@raven/types/common/ChannelListItem"
 import { UserData } from "@db"
@@ -7,7 +7,6 @@ import { WorkspaceFields } from "@hooks/useWorkspaces"
 import { UserAvatar } from "@components/features/message/UserAvatar"
 import { MessageContent, MessageBody } from "@components/features/message/renderers/MessageContent"
 import { isSearchSnippet } from "@components/features/message/renderers/searchSnippet"
-import { ChannelIcon } from "@components/common/ChannelIcon/ChannelIcon"
 import { formatRelativeDate } from "@lib/date"
 import { cn } from "@lib/utils"
 
@@ -28,7 +27,7 @@ interface MessageResultBlockProps {
     workspace?: WorkspaceFields
     onClick?: () => void
     className?: string
-    /** Unread notification-row treatment: tint, semibold author, avatar dot. */
+    /** Unread notification-row treatment: semibold author and body, avatar dot. */
     unread?: boolean
     /** Extra row under the body (e.g. the reminder note). */
     footer?: React.ReactNode
@@ -59,8 +58,6 @@ const MessageResultBlockInner = ({ message, user, channel, dmChannel, peer, work
                 className={cn(
                     "group flex gap-3 px-2 py-3 md:py-2 rounded transition-colors text-left select-none",
                     onClick && "cursor-pointer hover:bg-surface-gray-3 active:bg-surface-gray-3 focus-visible:bg-surface-gray-3",
-                    // NotificationItem's unread tint; the active class wins when both apply.
-                    unread && "bg-surface-gray-2/10",
                     className
                 )}
             >
@@ -71,32 +68,14 @@ const MessageResultBlockInner = ({ message, user, channel, dmChannel, peer, work
                     </div>
                 )}
                 <div className="flex-1 min-w-0">
-                    <div className="flex items-baseline gap-1.5 flex-wrap text-content">
-                        {user && (
-                            <span className={cn("text-ink-gray-8 truncate", unread ? "font-semibold" : "font-medium")}>{user.full_name}</span>
-                        )}
-                        <span className="shrink-0 text-xs text-ink-gray-4">{relativeDate}</span>
-                        {workspace && (
-                            <>
-                                <span className="text-ink-gray-4 shrink-0">·</span>
-                                <span className="text-ink-gray-4 truncate min-w-0">{workspace.workspace_name}</span>
-                            </>
-                        )}
-                        {channel && (
-                            <>
-                                <span className="text-ink-gray-4 shrink-0">·</span>
-                                <ChannelIcon type={channel.type} className="h-3 w-3 shrink-0 self-center text-ink-gray-4" />
-                                <span className="text-ink-gray-4 truncate min-w-0 -ml-0.5">{channel.channel_name}</span>
-                            </>
-                        )}
-                        {dmChannel && (
-                            <>
-                                <span className="text-ink-gray-4 shrink-0">·</span>
-                                <MessageSquareMore className="h-3 w-3 shrink-0 self-center text-ink-gray-4" />
-                                <span className="text-ink-gray-4 truncate min-w-0 -ml-0.5">{peerName}</span>
-                            </>
-                        )}
-                    </div>
+                    <ResultMetaLine
+                        name={user?.full_name}
+                        strong={unread}
+                        date={relativeDate}
+                        workspace={workspace?.workspace_name}
+                        channel={channel}
+                        peerName={dmChannel ? peerName : undefined}
+                    />
                     {/* Mentions are INERT on mobile — a live mention double-fired (popover +
                         row navigation), and the popover outlived the inerted layer. Same
                         rule as BaseThreadMessage. Unread also bolds the body — the name
