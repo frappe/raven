@@ -1,4 +1,5 @@
 import { memo } from 'react'
+import { RowButton } from '@components/common/RowButton'
 import { ResultMetaLine } from "@components/common/MessageResultBlock/ResultMetaLine"
 import { Virtuoso } from 'react-virtuoso'
 import { useFrappeEventListener } from 'frappe-react-sdk'
@@ -18,7 +19,7 @@ import { RESULT_ROW_ACTIVE_CLASS } from '@components/common/MessageResultBlock/M
 import { searchResultToSelection } from '@components/common/MessageResultBlock/searchResultToSelection'
 import { cn } from '@lib/utils'
 import { SearchFilters } from '../types'
-import { SearchNoResults } from './SearchNoResults'
+import { NoResults } from '@components/common/ResultsEmpty'
 import { LinkResultContent } from '@components/common/LinkResultBlock/LinkResultContent'
 
 interface SearchLinkResultsProps {
@@ -38,7 +39,7 @@ const SearchLinkResults = ({ searchValue, filters, onSelect, selectedID }: Searc
 
     if (error) return <div className="p-3"><ErrorBanner error={error} /></div>
     if (isLoading) return <LinkPreviewSkeletonList />
-    if (results.length === 0) return <SearchNoResults title={_('No links found')} />
+    if (results.length === 0) return <NoResults title={_('No links found')} overlay />
 
     return (
         <Virtuoso
@@ -103,15 +104,12 @@ const LinkResultRowInner = ({ link, user, channel, dmChannel, peer, workspace, o
         // Inset rounded rows at every width, like the message and file results.
         <div className="px-2 py-0.5">
             <div
-                role="button"
-                tabIndex={0}
-                onClick={onClick}
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick() } }}
                 className={cn(
-                    "group flex gap-3 px-2 py-3 md:py-2 rounded transition-colors text-left select-none cursor-pointer hover:bg-surface-gray-3 active:bg-surface-gray-3 focus-visible:bg-surface-gray-3",
+                    "group relative flex gap-3 px-2 py-3 md:py-2 rounded transition-colors select-none hover:bg-surface-gray-3 active:bg-surface-gray-3 has-[>button:focus-visible]:bg-surface-gray-3",
                     className
                 )}
             >
+                <RowButton label={_('Jump to message with link: {0}', [link.title || link.url])} onClick={onClick} />
                 {user && <UserAvatar user={user} size="md" showStatusIndicator={false} />}
                 <div className="flex-1 min-w-0">
                     <ResultMetaLine

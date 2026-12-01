@@ -24,3 +24,6 @@ export const TAB_PANEL = "flex min-h-0 flex-col group-data-[orientation=horizont
 // thumbnails and cards, where the full dim reads as too heavy.
 export const TAB_SCROLLER =
 	"flex-1 min-h-0 overflow-y-auto scroll-fade [--scroll-fade-floor:0.5] pb-[calc(var(--inset-bottom)+1.5rem)]"
+
+/** The drawer's list card: Threads, Files (list view) and Links rows and their skeletons. */
+export const DRAWER_CARD = "rounded-md border border-outline-gray-1"

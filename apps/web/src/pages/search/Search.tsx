@@ -1,8 +1,9 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { SearchField } from '@components/common/SearchField'
 import { Outlet, useMatch, useNavigate, useSearchParams } from 'react-router-dom'
 import { useDebounceValue } from 'usehooks-ts'
 import { useEscHotkey } from '@hooks/useEscHotkey'
-import { ListFilter, Search as SearchIcon, X } from 'lucide-react'
+import { ListFilter, Search as SearchIcon } from 'lucide-react'
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import { Drawer, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger } from '@components/ui/drawer'
 
@@ -28,13 +29,11 @@ import { SearchFilters } from '@components/features/search/types'
 
 import { useChannelList } from "@stores/channels/useChannelList"
 import { useUsers } from '@hooks/useUsers'
-import { Input } from '@components/ui/input'
 import { Button } from '@components/ui/button'
 import { useIsMobile } from '@hooks/use-mobile'
 import { useLayerInAnimation } from "@hooks/useLayerInAnimation"
 import { cn } from '@lib/utils'
 import _ from '@lib/translate'
-import { InputGroup, InputGroupAddon, InputGroupButton } from '@components/ui/input-group'
 
 export default function Search() {
     // All search state lives in URL params so links like /search?q=foo&channel=general work.
@@ -218,31 +217,7 @@ export default function Search() {
 
     const searchInput = (
         <div className="flex items-center gap-2">
-            <InputGroup className='pr-0.5 h-9 md:h-8'>
-                <InputGroupAddon>
-                    <SearchIcon className="h-4 w-4 text-ink-gray-4 pointer-events-none" />
-                </InputGroupAddon>
-                <Input
-                    value={searchValue}
-                    onChange={(e) => setSearchValue(e.target.value)}
-                    placeholder={_('Type to search')}
-                    // Phones get the composer's 16px text in a 36px box.
-                    className="h-full text-xl md:text-base"
-                    autoFocus={!isMobile}
-                />
-                {searchValue && <InputGroupAddon align="inline-end">
-                    <InputGroupButton
-                        variant="ghost"
-                        size="icon-xs"
-                        isIconButton
-                        onClick={() => setSearchValue('')}
-                        aria-label={_('Clear search')}
-                        className="size-8 md:size-6 rounded-full"
-                    >
-                        <X />
-                    </InputGroupButton>
-                </InputGroupAddon>}
-            </InputGroup>
+            <SearchField value={searchValue} onChange={setSearchValue} autoFocus={!isMobile} />
             {/* Filters live behind this button — no filter row on the page.
                 The active-filter badges below the tabs stay as the persistent
                 trace of what's on; the dot here just says "something is".

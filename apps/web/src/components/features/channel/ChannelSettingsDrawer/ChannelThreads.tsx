@@ -1,6 +1,9 @@
 import { useCallback, useMemo, useState } from 'react'
+import { cn } from '@lib/utils'
+import { NoResults, NothingYet } from '@components/common/ResultsEmpty'
+import { MessagesSquare } from 'lucide-react'
+import { SearchField } from '@components/common/SearchField'
 import type { FrappeError } from 'frappe-react-sdk'
-import { SearchIcon } from 'lucide-react'
 import { Virtuoso } from 'react-virtuoso'
 import { NavLink, useLocation } from 'react-router-dom'
 import { useSetAtom } from 'jotai'
@@ -17,15 +20,13 @@ import { useChannelThreads, type ChannelThreadRow } from '@hooks/useChannelThrea
 import { useChannelMembers, type ChannelMemberData } from '@hooks/useChannelMembers'
 import { formatRelativeDate } from '@lib/date'
 import ErrorBanner from '@components/ui/error-banner'
-import { Input } from '@components/ui/input'
-import { InputGroup, InputGroupAddon } from '@components/ui/input-group'
-import { TAB_SCROLLER } from './tabPanel'
+import { DRAWER_CARD, TAB_SCROLLER } from './tabPanel'
 import { DrawerFilterButton } from './DrawerFilterButton'
 import { ownerParam, type DrawerTabProps } from './drawerFilters'
 
 const ChannelThreads = ({ channelID, filters, onFiltersChange }: DrawerTabProps) => {
-    // Debounced at the INPUT (uncontrolled below): keystrokes render nothing;
-    // the tab re-renders once per settled query.
+    // SearchField keeps its own text, so a keystroke re-renders only the field; the tab
+    // re-renders once per settled query. The search hooks don't debounce, so this is the one.
     const [searchQuery, setSearchQuery] = useDebounceValue('', 200)
     const query = searchQuery.trim()
     const owner = ownerParam(filters.owner)
@@ -34,17 +35,7 @@ const ChannelThreads = ({ channelID, filters, onFiltersChange }: DrawerTabProps)
         // Flex column: the search bar stays pinned; only the list below scrolls.
         <div className="flex flex-1 min-h-0 flex-col gap-3">
             <div className="flex shrink-0 items-center gap-2">
-                <InputGroup className="h-9 md:h-8">
-                    <InputGroupAddon>
-                        <SearchIcon />
-                    </InputGroupAddon>
-                    <Input
-                        inputSize="sm"
-                        className="h-full text-xl md:text-base"
-                        placeholder={_("Search...")}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                    />
-                </InputGroup>
+                <SearchField onChange={setSearchQuery} />
                 <DrawerFilterButton channelID={channelID} filters={filters} onChange={onFiltersChange} />
             </div>
             {/* Each list remounts per channel, query and person: its hook refetches on mount. */}
@@ -60,7 +51,7 @@ const RecentThreads = ({ channelID, owner }: { channelID: string; owner?: string
     <ThreadList
         channelID={channelID}
         {...useChannelThreads(channelID, owner)}
-        emptyText={owner ? _("No threads found matching your search.") : _("No threads in this channel yet.")}
+        empty={owner ? <NoResults title={_("No threads found")} /> : <NothingYet icon={MessagesSquare} title={_("No threads in this channel yet")} />}
     />
 )
 
@@ -69,7 +60,7 @@ const SearchedThreads = ({ channelID, query, owner }: { channelID: string; query
         channelID={channelID}
         // A bot's message is stored under whoever triggered the bot; [0] because a falsy filter is skipped.
         {...useSqliteSearch(query, { channel_id: channelID, is_thread: 1, owner, is_bot_message: owner ? [0] : undefined })}
-        emptyText={_("No threads found matching your search.")}
+        empty={<NoResults title={_("No threads found")} />}
     />
 )
 
@@ -80,10 +71,10 @@ interface ThreadListProps {
     isLoadingMore: boolean
     error?: FrappeError
     loadMore: () => void
-    emptyText: string
+    empty: React.ReactNode
 }
 
-const ThreadList = ({ channelID, results, isLoading, isLoadingMore, error, loadMore, emptyText }: ThreadListProps) => {
+const ThreadList = ({ channelID, results, isLoading, isLoadingMore, error, loadMore, empty }: ThreadListProps) => {
     const { members } = useChannelMembers(channelID)
     // The thread opens where this drawer sits, so the drawer closes (as ThreadMessage does).
     const setDrawerType = useSetAtom(channelDrawerAtom(channelID))
@@ -102,7 +93,7 @@ const ThreadList = ({ channelID, results, isLoading, isLoadingMore, error, loadM
             {!!error && results.length === 0 && <ErrorBanner error={error} />}
             <div ref={setScrollerEl} className={TAB_SCROLLER}>
                 {isLoading ? <ThreadCardSkeletons count={4} /> :
-                    results.length === 0 ? (!error && <div className="text-p-sm text-ink-gray-4 text-center py-8">{emptyText}</div>) :
+                    results.length === 0 ? (!error && empty) :
                         scrollerEl && (
                             <Virtuoso
                                 customScrollParent={scrollerEl}
@@ -143,7 +134,7 @@ const ThreadCard = ({ thread, member, to, replace, onOpen }: ThreadCardProps) =>
         to={to}
         replace={replace}
         onClick={onOpen}
-        className="group block p-3 border border-outline-gray-1 rounded-md hover:bg-surface-gray-1 transition-colors w-full">
+        className={cn(DRAWER_CARD, "group block w-full p-3 transition-colors hover:bg-surface-gray-1")}>
         <div className="flex items-start justify-between gap-3 mb-1 min-w-0">
             <div className="flex items-center gap-2 flex-1 min-w-0">
                 {/* Escaped text with search highlights: content is what the sender typed, never markup. */}
@@ -156,7 +147,7 @@ const ThreadCard = ({ thread, member, to, replace, onOpen }: ThreadCardProps) =>
             {member && <>
                 <UserAvatar user={member} size="xs" showStatusIndicator={false} />
                 <span>{member.full_name}</span>
-                <span aria-hidden="true">•</span>
+                <span aria-hidden="true">·</span>
             </>}
             <span>{formatRelativeDate(thread.creation)}</span>
         </div>
@@ -167,7 +158,7 @@ const ThreadCard = ({ thread, member, to, replace, onOpen }: ThreadCardProps) =>
 const ThreadCardSkeletons = ({ count }: { count: number }) => (
     <div className="space-y-2 pb-2">
         {Array.from({ length: count }).map((_item, index) => (
-            <div key={index} className="p-3 border border-outline-gray-1 rounded-md space-y-2">
+            <div key={index} className={cn(DRAWER_CARD, "space-y-2 p-3")}>
                 <Skeleton className="h-4" style={{ width: `${55 + (index % 3) * 15}%` }} />
                 <div className="flex items-center gap-2">
                     <Skeleton className="size-4 rounded-full" />

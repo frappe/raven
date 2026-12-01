@@ -10,7 +10,7 @@ import { searchResultToSelection } from '@components/common/MessageResultBlock/s
 import { useMessageRowLookups } from '@hooks/useMessageRowLookups'
 import type { SelectedNotification } from '@pages/notifications/NotificationChat'
 import { SearchFilters } from '../types'
-import { SearchNoResults } from './SearchNoResults'
+import { NoResults } from '@components/common/ResultsEmpty'
 
 interface SearchPollResultsProps {
     searchValue?: string
@@ -32,7 +32,7 @@ const SearchPollResults = ({ searchValue, filters, onSelect, selectedID }: Searc
     // A later page failing keeps the rows already shown; SWR retries that page.
     if (error && results.length === 0) return <div className="p-3"><ErrorBanner error={error} /></div>
     if (isLoading) return <MessageListSkeleton />
-    if (results.length === 0) return <SearchNoResults title={_('No polls found')} />
+    if (results.length === 0) return <NoResults title={_('No polls found')} overlay />
 
     return (
         <Virtuoso

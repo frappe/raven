@@ -30,7 +30,7 @@ const MEETING_ROWS: Record<string, { brand: BrandSpec; label: string; match: (hr
     'Zoom': { brand: BRAND.zoom, label: 'Zoom meeting', match: matchZoom },
 }
 
-/** Opens the page itself; the row around it opens the message. A bigger hit area on touch, same glyph. */
+/** Opens the page itself; the row's RowButton opens the message. A bigger hit area on touch, same glyph. */
 const OpenLink = ({ url }: { url: string }) => {
     // The stored href is whatever the sender typed; only a safe scheme becomes a link.
     if (!SAFE_HREF.test(url)) return null
@@ -40,9 +40,7 @@ const OpenLink = ({ url }: { url: string }) => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={_("Open link")}
-            onClick={(e) => e.stopPropagation()}
-            onKeyDown={(e) => e.stopPropagation()}
-            className="-m-2 shrink-0 rounded p-2 md:-m-0.5 md:p-0.5 text-ink-gray-4 transition-opacity hover:text-ink-gray-8 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100"
+            className="relative z-10 -m-2 shrink-0 rounded p-2 md:-m-0.5 md:p-0.5 text-ink-gray-4 transition-opacity hover:text-ink-gray-8 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100"
         >
             <ExternalLink className="size-3" aria-hidden="true" />
         </a>
