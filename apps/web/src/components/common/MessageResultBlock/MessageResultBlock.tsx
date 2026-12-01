@@ -58,7 +58,7 @@ const MessageResultBlockInner = ({ message, user, channel, dmChannel, peer, work
                 onKeyDown={handleKeyDown}
                 className={cn(
                     "group flex gap-3 px-2 py-3 md:py-2 rounded transition-colors text-left select-none",
-                    onClick && "cursor-pointer hover:bg-surface-gray-3 active:bg-surface-gray-3 focus-visible:bg-surface-gray-3 focus-visible:outline-none",
+                    onClick && "cursor-pointer hover:bg-surface-gray-3 active:bg-surface-gray-3 focus-visible:bg-surface-gray-3",
                     // NotificationItem's unread tint; the active class wins when both apply.
                     unread && "bg-surface-gray-2/10",
                     className

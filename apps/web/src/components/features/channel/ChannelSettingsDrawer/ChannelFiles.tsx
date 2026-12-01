@@ -288,7 +288,7 @@ const FileListRow = memo(({ file, member, index, onOpen }: {
         // <a> for download, and an anchor inside a <button> is invalid HTML.
         <div
             data-file-id={file.id}
-            className="group flex w-full cursor-pointer items-center gap-2 rounded-md border border-outline-gray-1 p-1.5 transition-colors hover:bg-surface-gray-1 outline-none"
+            className="group flex w-full cursor-pointer items-center gap-2 rounded-md border border-outline-gray-1 p-1.5 transition-colors hover:bg-surface-gray-1"
             tabIndex={0}
             role="button"
             onClick={() => onOpen(index)}

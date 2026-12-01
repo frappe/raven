@@ -1,5 +1,5 @@
 import { ChevronDownIcon, Globe2Icon, LaptopIcon, XIcon, type LucideIcon } from 'lucide-react';
-import { Checkbox } from '@components/ui/checkbox';
+import { CheckboxMark } from '@components/ui/checkbox';
 import { Button } from '@components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover';
 import { FILTER_DROPDOWN_WIDTH, FILTER_ITEM_STYLES, FILTER_TRIGGER_STYLES, PAGE_GUTTER } from './FilterCombobox';
@@ -131,8 +131,6 @@ export function ProviderFilter({ value, onValueChange, placeholder, triggerClass
                     <Button
                         variant="subtle"
                         size="sm"
-                        role="combobox"
-                        aria-expanded={open}
                         className={cn(FILTER_TRIGGER_STYLES, triggerClassName)}
                     >
                         <span className={cn(
@@ -166,9 +164,10 @@ export function ProviderFilter({ value, onValueChange, placeholder, triggerClass
                                         // Rows stay open on click — picking several providers
                                         // in one visit is the point of a multi-select.
                                         onClick={() => toggleProvider(option.id)}
+                                        aria-pressed={checked}
                                         className={cn(FILTER_ITEM_STYLES, "w-full", checked && "bg-surface-gray-2 hover:bg-surface-gray-3")}
                                     >
-                                        <Checkbox checked={checked} tabIndex={-1} className="pointer-events-none" />
+                                        <CheckboxMark checked={checked} className="pointer-events-none" />
                                         {option.brand ? (
                                             <BrandIcon brand={option.brand} className="size-4 shrink-0" />
                                         ) : Icon ? (

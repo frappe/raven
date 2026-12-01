@@ -1,5 +1,5 @@
 import { FileText, Image, FileSpreadsheet, Presentation, ChevronDownIcon, XIcon } from 'lucide-react';
-import { Checkbox } from '@components/ui/checkbox';
+import { CheckboxMark } from '@components/ui/checkbox';
 import { Button } from '@components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover';
 import { FILTER_DROPDOWN_WIDTH, FILTER_ITEM_STYLES, FILTER_TRIGGER_STYLES, PAGE_GUTTER } from './FilterCombobox';
@@ -101,8 +101,6 @@ export function FileTypeFilter({ value, onValueChange, placeholder, triggerClass
                     <Button
                         variant="subtle"
                         size="sm"
-                        role="combobox"
-                        aria-expanded={open}
                         className={cn(FILTER_TRIGGER_STYLES, triggerClassName)}
                     >
                         <span className={cn(
@@ -134,12 +132,13 @@ export function FileTypeFilter({ value, onValueChange, placeholder, triggerClass
                                 // Rows stay open on click — picking several types in one
                                 // visit is the point of a multi-select.
                                 onClick={() => toggleFileType(fileType.id)}
+                                aria-pressed={checked}
                                 // Checked rows sit at gray-2 and darken to gray-3 on hover —
                                 // the base hover would otherwise lighten them.
                                 className={cn(FILTER_ITEM_STYLES, "w-full", checked && "bg-surface-gray-2 hover:bg-surface-gray-3")}
                             >
                                 {/* The row itself is the hit target; the box only reflects state. */}
-                                <Checkbox checked={checked} tabIndex={-1} className="pointer-events-none" />
+                                <CheckboxMark checked={checked} className="pointer-events-none" />
                                 <IconComponent className={cn("size-4 shrink-0", checked ? "text-ink-gray-8" : "text-ink-gray-4")} />
                                 <span className="min-w-0 flex-1 truncate text-left leading-snug">{_(fileType.label)}</span>
                             </button>

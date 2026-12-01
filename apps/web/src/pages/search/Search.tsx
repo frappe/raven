@@ -188,7 +188,8 @@ export default function Search() {
         <Button
             variant="subtle"
             size="md"
-            aria-label={_('Filters')}
+            // The label replaces the button's content, so it carries the count the dot shows.
+            aria-label={activeFilterCount > 0 ? _('Filters, {0} on', [String(activeFilterCount)]) : _('Filters')}
             className="relative shrink-0"
         >
             <ListFilter />

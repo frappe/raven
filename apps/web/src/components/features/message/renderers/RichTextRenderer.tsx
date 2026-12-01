@@ -11,6 +11,7 @@ import {
     type CustomEmojiShortcodes,
 } from "@lib/customEmojiShortcodes"
 import { cn } from "@lib/utils"
+import { SAFE_HREF } from "@utils/htmlUtils"
 import _ from "@lib/translate"
 
 /**
@@ -25,9 +26,6 @@ import _ from "@lib/translate"
  * Output is wrapped in `.tiptap` — the SAME class Tiptap puts on its editor
  * root — so reading and editing share one stylesheet (see styles/rich-text.css).
  */
-
-/** Schemes safe to keep on an <a href>. Everything else (javascript:, data:) is dropped. */
-const SAFE_HREF = /^(https?:|mailto:|tel:|\/|#)/i
 
 /** Custom-emoji image src: same-origin (relative) or http(s) only — never data:/js:. */
 const SAFE_IMG_SRC = /^(https?:|\/)/i
