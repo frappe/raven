@@ -8,5 +8,5 @@ export type ChannelThreadRow = {
 }
 
 /** A channel's thread roots from MariaDB, newest first: the list shown while the threads search is empty. */
-export const useChannelThreads = (channelID: string) =>
-    useCursorPages<ChannelThreadRow>("raven.api.threads.get_channel_threads", { channel_id: channelID }, "name")
+export const useChannelThreads = (channelID: string, owner?: string) =>
+    useCursorPages<ChannelThreadRow>("raven.api.threads.get_channel_threads", { channel_id: channelID, owner }, "name")

@@ -78,6 +78,16 @@ class TestSearchOrder(IntegrationTestCase):
 		rows = self.search.get_page("deploy", limit=10)
 		self.assertEqual(_names(rows), ["m5", "m4", "m3", "m2", "m1"])
 
+	def test_bot_filter_needs_a_list_to_leave_out_bots(self):
+		# A falsy scalar filter is skipped, so the drawer sends is_bot_message as [0].
+		self.search._index_documents(
+			[
+				{**_doc("human", "standup notes", "2026-02-01 10:00:00.000000"), "is_bot_message": 0},
+				{**_doc("bot", "standup reminder", "2026-02-02 10:00:00.000000"), "is_bot_message": 1},
+			]
+		)
+		self.assertEqual(_names(self.search.get_page("standup", {"is_bot_message": [0]})), ["human"])
+
 	def test_cursor_pages_cover_every_match_once(self):
 		self.assertEqual(_walk(self.search, "deploy"), ["m5", "m4", "m3", "m2", "m1"])
 

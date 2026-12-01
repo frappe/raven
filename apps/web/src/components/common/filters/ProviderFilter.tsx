@@ -1,11 +1,10 @@
-import { ChevronDownIcon, Globe2Icon, LaptopIcon, ListFilterIcon, XIcon, type LucideIcon } from 'lucide-react';
+import { ChevronDownIcon, Globe2Icon, LaptopIcon, XIcon, type LucideIcon } from 'lucide-react';
 import { Checkbox } from '@components/ui/checkbox';
 import { Button } from '@components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover';
 import { FILTER_DROPDOWN_WIDTH, FILTER_ITEM_STYLES, FILTER_TRIGGER_STYLES, PAGE_GUTTER } from './FilterCombobox';
 import { BRAND, BrandIcon, type BrandSpec } from '@components/features/message/renderers/BrandIcons';
 import { useCallback, useState } from 'react';
-import { useIsMobile } from '@hooks/use-mobile';
 import { cn } from '@lib/utils';
 import _ from '@lib/translate';
 
@@ -98,12 +97,6 @@ interface ProviderFilterProps {
     onValueChange: (value: string[]) => void
     /** Trigger text while nothing is picked — see UserFilter's placeholder. */
     placeholder?: string
-    /**
-     * Icon-only trigger with a count dot, for toolbars where a labeled
-     * trigger's width changes with the selection and would squeeze its
-     * neighbours (the channel drawer's search box).
-     */
-    iconTrigger?: boolean
     triggerClassName?: string
     className?: string
 }
@@ -113,11 +106,10 @@ interface ProviderFilterProps {
  * (multi-select checkbox rows borrowing FilterCombobox's styles), with
  * category headers; the list is long, so it scrolls.
  */
-export function ProviderFilter({ value, onValueChange, placeholder, iconTrigger, triggerClassName, className }: ProviderFilterProps) {
+export function ProviderFilter({ value, onValueChange, placeholder, triggerClassName, className }: ProviderFilterProps) {
     const selected = value
     const checkedCount = selected.length
     const [open, setOpen] = useState(false)
-    const isMobile = useIsMobile()
 
     const toggleProvider = useCallback((id: string) => {
         onValueChange(selected.includes(id)
@@ -133,49 +125,24 @@ export function ProviderFilter({ value, onValueChange, placeholder, iconTrigger,
 
     return (
         <div className={cn("flex shrink-0", className)}>
-            {/* modal on MOBILE only: in the channel drawer's Links tab this popover
-                floats over a modal vaul sheet, whose scroll lock preventDefaults
-                touchmove everywhere outside the sheet — including this portalled
-                list, which therefore never scrolled. A modal popover layers its own
-                scroll lock whose allowed region IS the list. Desktop stays
-                non-modal so the page behind keeps scrolling. */}
-            <Popover open={open} onOpenChange={setOpen} modal={isMobile}>
+            {/* Desktop only: phones pick sources as chips in the filter sheet. */}
+            <Popover open={open} onOpenChange={setOpen}>
                 <PopoverTrigger asChild>
-                    {iconTrigger ? (
-                        <Button
-                            variant="subtle"
-                            size="sm"
-                            isIconButton
-                            role="combobox"
-                            aria-expanded={open}
-                            aria-label={_('Filter by source')}
-                            className={cn("relative", triggerClassName)}
-                        >
-                            <ListFilterIcon />
-                            {/* Same count dot as the search page's filter button. */}
-                            {checkedCount > 0 && (
-                                <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-surface-gray-10 px-1 text-[10px] leading-none text-ink-blue-1">
-                                    {checkedCount}
-                                </span>
-                            )}
-                        </Button>
-                    ) : (
-                        <Button
-                            variant="subtle"
-                            size="sm"
-                            role="combobox"
-                            aria-expanded={open}
-                            className={cn(FILTER_TRIGGER_STYLES, triggerClassName)}
-                        >
-                            <span className={cn(
-                                "min-w-0 flex-1 truncate text-left leading-snug",
-                                checkedCount === 0 && "text-ink-gray-4",
-                            )}>
-                                {triggerLabel}
-                            </span>
-                            <ChevronDownIcon className="size-4 shrink-0 text-ink-gray-4" />
-                        </Button>
-                    )}
+                    <Button
+                        variant="subtle"
+                        size="sm"
+                        role="combobox"
+                        aria-expanded={open}
+                        className={cn(FILTER_TRIGGER_STYLES, triggerClassName)}
+                    >
+                        <span className={cn(
+                            "min-w-0 flex-1 truncate text-left leading-snug",
+                            checkedCount === 0 && "text-ink-gray-4",
+                        )}>
+                            {triggerLabel}
+                        </span>
+                        <ChevronDownIcon className="size-4 shrink-0 text-ink-gray-4" />
+                    </Button>
                 </PopoverTrigger>
                 <PopoverContent
                     align="start"

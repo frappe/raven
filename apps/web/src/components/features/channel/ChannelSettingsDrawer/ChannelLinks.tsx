@@ -1,8 +1,6 @@
-import { useState } from 'react'
-import { Search, SearchIcon } from 'lucide-react'
+import { SearchIcon } from 'lucide-react'
 import { useSetAtom } from 'jotai'
 import { LinkResultContent } from '@components/common/LinkResultBlock/LinkResultContent'
-import { ProviderFilter } from '@components/common/filters/ProviderFilter'
 import { channelDrawerAtom, makeMessageTarget, messageTargetAtom } from '@utils/channelAtoms'
 import { useIsMobile } from '@hooks/use-mobile'
 import { useDebounceValue } from 'usehooks-ts'
@@ -17,7 +15,7 @@ import { LinkSearchResult, useLinkSearch } from '@hooks/useLinkSearch'
 import { Input } from '@components/ui/input'
 import { TAB_SCROLLER } from './tabPanel'
 import { DrawerFilterButton } from './DrawerFilterButton'
-import type { DrawerTabProps } from './drawerFilters'
+import { ownerParam, type DrawerTabProps } from './drawerFilters'
 import { InputGroup, InputGroupAddon } from '@components/ui/input-group'
 
 const ChannelLinks = ({ channelID, filters, onFiltersChange }: DrawerTabProps) => {
@@ -26,9 +24,8 @@ const ChannelLinks = ({ channelID, filters, onFiltersChange }: DrawerTabProps) =
     // the tab re-renders once per settled query. The search hooks no longer
     // debounce internally — this is the one debounce.
     const [searchQuery, setSearchQuery] = useDebounceValue('', 200)
-    // Same picker as the search page's links tab. Local state — the
-    // drawer has no URL to keep it in.
-    const [providers, setProviders] = useState<string[]>([])
+    const owner = ownerParam(filters.owner)
+    const providers = filters.link_provider ?? []
     const isMobile = useIsMobile()
 
     const setMessageTarget = useSetAtom(messageTargetAtom(channelID))
@@ -49,6 +46,9 @@ const ChannelLinks = ({ channelID, filters, onFiltersChange }: DrawerTabProps) =
     const { results, isLoading, error, mutate } = useLinkSearch(searchQuery, {
         channel_id: channelID,
         link_provider: providers,
+        owner,
+        // A bot's message is stored under whoever triggered the bot.
+        is_bot_message: owner ? 0 : undefined,
     }, 100)
 
     useFrappeEventListener("link_previews_updated", (data: { channel_id: string }) => {
@@ -60,7 +60,7 @@ const ChannelLinks = ({ channelID, filters, onFiltersChange }: DrawerTabProps) =
     return (
         // Flex column: the filter row stays pinned; only the list below scrolls.
         <div className="flex flex-1 min-h-0 flex-col gap-3">
-            {/* Search bar + source picker */}
+            {/* Search + filters */}
             <div className="flex shrink-0 items-center gap-2">
                 <InputGroup>
                     <InputGroupAddon>
@@ -73,22 +73,12 @@ const ChannelLinks = ({ channelID, filters, onFiltersChange }: DrawerTabProps) =
                     />
                 </InputGroup>
                 <DrawerFilterButton channelID={channelID} filters={filters} onChange={onFiltersChange} showProviderFilter />
-                {/* Icon trigger: a labeled trigger's width changes with the
-                    selection and would squeeze the search box beside it. */}
-                <ProviderFilter
-                    value={providers}
-                    onValueChange={setProviders}
-                    iconTrigger
-                    // size-8 matches the search field beside it.
-                    triggerClassName="size-8"
-                    className="shrink-0"
-                />
             </div>
             {error && <ErrorBanner error={error} />}
             {/* Links List — the tab's one scroller (fade + safe-area padding). */}
             <div className={TAB_SCROLLER}>
                 {isLoading ? <LinkPreviewSkeletonList /> :
-                    results.length === 0 ? <div className="text-sm text-ink-gray-4 text-center py-8">{searchQuery || providers.length > 0 ? _("No links found matching your search.") : _("No links shared in this channel yet.")}</div> :
+                    results.length === 0 ? <div className="text-sm text-ink-gray-4 text-center py-8">{searchQuery || owner || providers.length > 0 ? _("No links found matching your search.") : _("No links shared in this channel yet.")}</div> :
                         <div className='space-y-2'>
                             {results.map((link) => {
                                 const member = members.find((m) => m.name === link.author)

@@ -21,13 +21,14 @@ import { Input } from '@components/ui/input'
 import { InputGroup, InputGroupAddon } from '@components/ui/input-group'
 import { TAB_SCROLLER } from './tabPanel'
 import { DrawerFilterButton } from './DrawerFilterButton'
-import type { DrawerTabProps } from './drawerFilters'
+import { ownerParam, type DrawerTabProps } from './drawerFilters'
 
 const ChannelThreads = ({ channelID, filters, onFiltersChange }: DrawerTabProps) => {
     // Debounced at the INPUT (uncontrolled below): keystrokes render nothing;
     // the tab re-renders once per settled query.
     const [searchQuery, setSearchQuery] = useDebounceValue('', 200)
     const query = searchQuery.trim()
+    const owner = ownerParam(filters.owner)
 
     return (
         // Flex column: the search bar stays pinned; only the list below scrolls.
@@ -45,23 +46,28 @@ const ChannelThreads = ({ channelID, filters, onFiltersChange }: DrawerTabProps)
                 </InputGroup>
                 <DrawerFilterButton channelID={channelID} filters={filters} onChange={onFiltersChange} />
             </div>
-            {/* Each list remounts per channel and query: its hook refetches on mount. */}
+            {/* Each list remounts per channel, query and person: its hook refetches on mount. */}
             {query
-                ? <SearchedThreads key={`${channelID}:${query}`} channelID={channelID} query={query} />
-                : <RecentThreads key={channelID} channelID={channelID} />}
+                ? <SearchedThreads key={`${channelID}:${query}:${owner ?? ''}`} channelID={channelID} query={query} owner={owner} />
+                : <RecentThreads key={`${channelID}:${owner ?? ''}`} channelID={channelID} owner={owner} />}
         </div>
     )
 }
 
 /** The empty-box list, from MariaDB: the search index can only full-scan for it. */
-const RecentThreads = ({ channelID }: { channelID: string }) => (
-    <ThreadList channelID={channelID} {...useChannelThreads(channelID)} emptyText={_("No threads in this channel yet.")} />
-)
-
-const SearchedThreads = ({ channelID, query }: { channelID: string; query: string }) => (
+const RecentThreads = ({ channelID, owner }: { channelID: string; owner?: string }) => (
     <ThreadList
         channelID={channelID}
-        {...useSqliteSearch(query, { channel_id: channelID, is_thread: 1 })}
+        {...useChannelThreads(channelID, owner)}
+        emptyText={owner ? _("No threads found matching your search.") : _("No threads in this channel yet.")}
+    />
+)
+
+const SearchedThreads = ({ channelID, query, owner }: { channelID: string; query: string; owner?: string }) => (
+    <ThreadList
+        channelID={channelID}
+        // A bot's message is stored under whoever triggered the bot; [0] because a falsy filter is skipped.
+        {...useSqliteSearch(query, { channel_id: channelID, is_thread: 1, owner, is_bot_message: owner ? [0] : undefined })}
         emptyText={_("No threads found matching your search.")}
     />
 )

@@ -21,7 +21,7 @@ import { attachmentPreviewAtom, getAttachmentKind, type Attachment } from '@util
 import { getFileExtension } from '@lib/file'
 import { TAB_SCROLLER } from './tabPanel'
 import { DrawerFilterButton } from './DrawerFilterButton'
-import type { DrawerTabProps } from './drawerFilters'
+import { ownerParam, type DrawerTabProps } from './drawerFilters'
 import { InputGroup, InputGroupAddon } from '@components/ui/input-group'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@components/ui/tooltip'
 
@@ -48,12 +48,14 @@ const ChannelFiles = ({ channelID, filters, onFiltersChange }: DrawerTabProps) =
     // debounce internally — this is the one debounce.
     const [searchQuery, setSearchQuery] = useDebounceValue('', 200)
     const [view, setView] = useState<FilesView>('grid')
+    const owner = ownerParam(filters.owner)
     // Paginated straight from MariaDB (20/page, keyset cursor) — NOT the search
     // index, which lags ~5 min behind uploads. search is a filename match.
     const { results, isLoading, error, hasMore, isLoadingMore, loadMore, mutate } = useChannelFilesInfinite(
         channelID,
         searchQuery,
         20,
+        owner,
     )
     const { members } = useChannelMembers(channelID)
 
@@ -219,7 +221,7 @@ const ChannelFiles = ({ channelID, filters, onFiltersChange }: DrawerTabProps) =
                 instead of bringing their own scroller. */}
             <div ref={setScrollerEl} className={TAB_SCROLLER}>
                 {isLoading ? (view === 'grid' ? <FilesGridSkeleton /> : <FilesListSkeleton />) :
-                    files.length === 0 ? <div className="text-p-sm text-ink-gray-4 text-center py-8">{searchQuery ? _("No files found matching your search.") : _("No files shared in this channel yet.")}</div> :
+                    files.length === 0 ? <div className="text-p-sm text-ink-gray-4 text-center py-8">{searchQuery || owner ? _("No files found matching your search.") : _("No files shared in this channel yet.")}</div> :
                         scrollerEl && (view === 'grid' ? (
                             <VirtuosoGrid
                                 ref={gridRef}
