@@ -412,6 +412,7 @@ def get_channel_files(
 	limit: int = 20,
 	cursor_creation: str | None = None,
 	cursor_id: str | None = None,
+	owner: str | None = None,
 ):
 	"""List a channel's File/Image messages straight from MariaDB.
 
@@ -456,6 +457,9 @@ def get_channel_files(
 
 	if search_text:
 		query = query.where(message.file.like(f"%{search_text}%"))
+	if owner:
+		# A bot's message is stored under whoever triggered the bot, so leave those out.
+		query = query.where((message.owner == owner) & (message.is_bot_message == 0))
 
 	# Keyset cursor: rows strictly older than the cursor row. name breaks ties
 	# on identical creation timestamps so no row is skipped or repeated.

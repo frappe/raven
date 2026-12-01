@@ -2,6 +2,7 @@ import frappe
 from frappe.tests import IntegrationTestCase
 
 from raven.api.raven_message import get_all_files_shared_in_channel
+from raven.api.search import get_channel_files
 
 EXTRA_TEST_RECORD_DEPENDENCIES = ["User", "Raven User"]
 
@@ -51,3 +52,52 @@ class TestChannelFiles(IntegrationTestCase):
 		for channel in self.channels.values():
 			with self.assertRaises(frappe.PermissionError):
 				get_all_files_shared_in_channel(channel)
+
+
+class TestChannelFilesOwner(IntegrationTestCase):
+	def setUp(self):
+		frappe.get_doc("User", "test@example.com").add_roles("Raven Admin", "Raven User")
+		frappe.set_user("test@example.com")
+		workspace = frappe.get_doc(
+			{"doctype": "Raven Workspace", "workspace_name": "Files Owner Workspace", "type": "Public"}
+		).insert()
+		self.channel = (
+			frappe.get_doc(
+				{
+					"doctype": "Raven Channel",
+					"channel_name": "files-owner",
+					"type": "Public",
+					"workspace": workspace.name,
+				}
+			)
+			.insert()
+			.name
+		)
+		# db_insert skips hooks, so nothing reaches the site's search index.
+		# The last is a bot's message, stored under whoever triggered the bot.
+		senders = [("test@example.com", 0), ("test1@example.com", 0), ("test1@example.com", 1)]
+		for index, (owner, is_bot) in enumerate(senders):
+			name = f"files-owner-{index}"
+			frappe.get_doc(
+				{
+					"doctype": "Raven Message",
+					"name": name,
+					"channel_id": self.channel,
+					"message_type": "File",
+					"file": f"/files/{index}.png",
+					"is_bot_message": is_bot,
+				}
+			).db_insert()
+			# db_insert stamps the session user as owner.
+			frappe.db.set_value("Raven Message", name, "owner", owner, update_modified=False)
+
+	def tearDown(self):
+		frappe.db.rollback()
+		frappe.set_user("Administrator")
+
+	def test_filters_by_sender_leaving_out_bot_messages(self):
+		rows = get_channel_files(self.channel, owner="test1@example.com")
+		self.assertEqual([row["id"] for row in rows], ["files-owner-1"])
+
+	def test_no_owner_lists_everyone(self):
+		self.assertEqual(len(get_channel_files(self.channel)), 3)

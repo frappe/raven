@@ -40,6 +40,7 @@ def get_channel_threads(
 	limit: int = 50,
 	cursor_creation: str | None = None,
 	cursor_id: str | None = None,
+	owner: str | None = None,
 ):
 	"""A channel's thread roots, newest first. Pass the last row's creation and name for the next page."""
 	if bool(cursor_creation) != bool(cursor_id):
@@ -68,6 +69,9 @@ def get_channel_threads(
 			(message.creation < cursor_creation)
 			| ((message.creation == cursor_creation) & (message.name < cursor_id))
 		)
+	if owner:
+		# A bot's message is stored under whoever triggered the bot, so leave those out.
+		query = query.where((message.owner == owner) & (message.is_bot_message == 0))
 	return query.run(as_dict=True)
 
 

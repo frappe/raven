@@ -83,6 +83,18 @@ class TestChannelThreads(IntegrationTestCase):
 			cursor = {"cursor_creation": str(page[-1]["creation"]), "cursor_id": page[-1]["name"]}
 		self.assertEqual(names, self.roots[::-1])
 
+	def test_filters_by_root_author_leaving_out_bot_messages(self):
+		# A bot's message is stored under whoever triggered the bot.
+		for root, is_bot in ((self.roots[0], 0), (self.roots[1], 1)):
+			frappe.db.set_value(
+				"Raven Message",
+				root,
+				{"owner": "test3@example.com", "is_bot_message": is_bot},
+				update_modified=False,
+			)
+		names = [row["name"] for row in get_channel_threads(self.channel, owner="test3@example.com")]
+		self.assertEqual(names, [self.roots[0]])
+
 	def test_other_channel_threads_excluded(self):
 		names = [row["name"] for row in get_channel_threads(self.channel, limit=100)]
 		self.assertNotIn(self.other_root, names)
