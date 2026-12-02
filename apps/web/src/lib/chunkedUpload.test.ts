@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { getChunkPlan, getFileChunkSize, isTransientUploadError, uploadInChunks, type SendChunk, type UploadFields } from "./chunkedUpload"
+import { getChunkPlan, getFileChunkSize, getUploadName, isTransientUploadError, uploadInChunks, type SendChunk, type UploadFields } from "./chunkedUpload"
 
 const makeFile = (size: number, name = "report.pdf") => new File([new Uint8Array(size)], name, { type: "application/pdf" })
 
@@ -26,6 +26,16 @@ describe("getChunkPlan", () => {
         const plan = getChunkPlan(25, 10)
         expect(plan.map((c) => c.index)).toEqual([0, 1, 2])
         expect(plan.map((c) => c.end)).toEqual([10, 20, 25])
+    })
+})
+
+describe("getUploadName", () => {
+    it("puts the token before the extension", () => {
+        expect(getUploadName("report.final.pdf", "abc123")).toBe("report.final-abc123.pdf")
+    })
+    it("puts the token at the end of a name with no extension", () => {
+        expect(getUploadName("Makefile", "abc123")).toBe("Makefile-abc123")
+        expect(getUploadName(".env", "abc123")).toBe(".env-abc123")
     })
 })
 
@@ -61,7 +71,9 @@ describe("uploadInChunks", () => {
             { chunk_index: 2, total_chunk_count: 3, chunk_byte_offset: 20, total_file_size: 25 },
         ])
         expect(calls.map((c) => c.blob.size)).toEqual([10, 10, 5])
-        expect(calls.every((c) => c.blob.name === "report.pdf")).toBe(true)
+        // One upload name for the whole file, or the server would start a new buffer per chunk.
+        expect(calls[0].blob.name).toMatch(/^report-[0-9a-f]{8}\.pdf$/)
+        expect(new Set(calls.map((c) => c.blob.name)).size).toBe(1)
         expect(outcome).toEqual({ cancelled: false, result: "response-2" })
     })
 
@@ -73,6 +85,14 @@ describe("uploadInChunks", () => {
         expect(calls).toHaveLength(1)
         expect(calls[0].blob).toBe(file)
         expect(calls[0].fields).toEqual({ total_file_size: 5 })
+    })
+
+    it("gives two chunked uploads of the same file different upload names", async () => {
+        // The server buffers chunks by name, so the same name would mix the two files.
+        const { calls, send } = recordingSender()
+        await Promise.all([uploadInChunks(makeFile(15), 10, send), uploadInChunks(makeFile(15), 10, send)])
+
+        expect(new Set(calls.map((c) => c.blob.name)).size).toBe(2)
     })
 
     it("stops before the next chunk once the upload is no longer wanted", async () => {
@@ -136,6 +156,20 @@ describe("automatic restart", () => {
         expect(outcome).toEqual({ cancelled: false, result: "response-4" })
     })
 
+    it("restarts under the same upload name", async () => {
+        // The first chunk of a restart clears the server's buffer only if the name matches.
+        const names: string[] = []
+        const send: SendChunk<string> = async (blob) => {
+            names.push(blob.name)
+            if (names.length === 2) throw { httpStatus: 0 }
+            return "ok"
+        }
+        await uploadInChunks(makeFile(15, "net.pdf"), 10, send, noWait)
+
+        expect(names).toHaveLength(4)
+        expect(new Set(names).size).toBe(1)
+    })
+
     it("retries a single-request upload after a gateway error", async () => {
         const { calls, send } = flakySender({ 0: { httpStatus: 502 } })
         const outcome = await uploadInChunks(makeFile(5, "gw.pdf"), 10, send, noWait)
@@ -177,70 +211,5 @@ describe("automatic restart", () => {
         await uploadInChunks(makeFile(20, "prog.pdf"), 10, send, { ...noWait, onProgress: (f) => fractions.push(f) })
 
         expect(fractions).toEqual([0.5, 0, 0.5, 1])
-    })
-})
-
-describe("same-name uploads", () => {
-    /** A sender that logs start/end per file and holds each send until its gate opens. */
-    const gatedSender = () => {
-        const order: string[] = []
-        const gates = new Map<string, () => void>()
-        const send = (label: string): SendChunk<string> => async (blob) => {
-            order.push(`${label}:start`)
-            await new Promise<void>((resolve) => gates.set(label, resolve))
-            order.push(`${label}:end`)
-            return blob.name
-        }
-        const open = (label: string) => gates.get(label)?.()
-        return { order, send, open }
-    }
-    const flush = () => new Promise((r) => setTimeout(r, 0))
-
-    it("runs chunked uploads with the same name one after another", async () => {
-        const { order, send, open } = gatedSender()
-        const first = uploadInChunks(makeFile(15, "image.png"), 10, send("a"))
-        const second = uploadInChunks(makeFile(15, "image.png"), 10, send("b"))
-
-        await flush()
-        expect(order).toEqual(["a:start"])
-        open("a"); await flush(); open("a"); await first
-        await flush()
-        expect(order.slice(-1)).toEqual(["b:start"])
-        open("b"); await flush(); open("b"); await second
-    })
-
-    it("runs single-request uploads with the same name one after another", async () => {
-        // Each request writes the same server temp file, so in parallel they corrupt each other.
-        const { order, send, open } = gatedSender()
-        const first = uploadInChunks(makeFile(5, "image.png"), 10, send("a"))
-        const second = uploadInChunks(makeFile(5, "image.png"), 10, send("b"))
-
-        await flush()
-        expect(order).toEqual(["a:start"])
-        open("a"); await first
-        await flush()
-        expect(order.slice(-1)).toEqual(["b:start"])
-        open("b"); await second
-    })
-
-    it("runs the next chunked upload even when the previous one failed", async () => {
-        const failing: SendChunk<string> = async () => { throw new Error("boom") }
-        const { send } = recordingSender()
-        const failed = uploadInChunks(makeFile(15, "image.png"), 10, failing)
-        const next = uploadInChunks(makeFile(15, "image.png"), 10, send)
-
-        await expect(failed).rejects.toThrow("boom")
-        await expect(next).resolves.toEqual({ cancelled: false, result: "response-1" })
-    })
-
-    it("runs chunked uploads with different names at the same time", async () => {
-        const { order, send, open } = gatedSender()
-        const a = uploadInChunks(makeFile(15, "a.png"), 10, send("a"))
-        const b = uploadInChunks(makeFile(15, "b.png"), 10, send("b"))
-
-        await flush()
-        expect(order).toEqual(["a:start", "b:start"])
-        open("a"); open("b"); await flush(); open("a"); open("b")
-        await Promise.all([a, b])
     })
 })

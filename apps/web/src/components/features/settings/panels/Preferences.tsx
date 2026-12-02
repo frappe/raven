@@ -214,8 +214,8 @@ const Preferences = () => {
                         {isAdmin && <SettingsSectionHeader>{_("Link previews")}</SettingsSectionHeader>}
                         <LinkSettingsAdminSection withLeadingSeparator={false} />
 
-                        {/* ---- File uploads (admin-only row; header gated the same) ---- */}
-                        {isAdmin && <SettingsSectionHeader>{_("File uploads")}</SettingsSectionHeader>}
+                        {/* ---- File uploads (System Manager only; header gated the same) ---- */}
+                        {hasRole("System Manager") && <SettingsSectionHeader>{_("File uploads")}</SettingsSectionHeader>}
                         <FileUploadsAdminSection withLeadingSeparator={false} />
                     </div>
 

@@ -4,6 +4,8 @@
  * file; chunks only keep each request under proxy body limits.
  */
 
+import { randomUUID } from "@lib/uuid"
+
 /**
  * Chunk size the server boots with. Frappe v15 can't chunk and sends none, so every
  * file then goes in one request.
@@ -24,6 +26,18 @@ export const getChunkPlan = (fileSize: number, chunkSize: number): ChunkPlanItem
         start: index * chunkSize,
         end: Math.min(fileSize, (index + 1) * chunkSize),
     }))
+}
+
+/**
+ * The name a chunked file is uploaded under: its own name with a random token before the extension.
+ *
+ * Frappe keeps the chunks in a temp file named after the file until the last one arrives.
+ * Two uploads of the same name at the same time would write to the same temp file.
+ * The token keeps them apart. A file sent in one request keeps its own name.
+ */
+export const getUploadName = (fileName: string, token: string = randomUUID().slice(0, 8)): string => {
+    const dot = fileName.lastIndexOf(".")
+    return dot > 0 ? `${fileName.slice(0, dot)}-${token}${fileName.slice(dot)}` : `${fileName}-${token}`
 }
 
 /** Form fields Frappe's `upload_file` reads alongside the file. */
@@ -62,9 +76,9 @@ export const uploadInChunks = <T>(
     options: UploadOptions = {},
 ): Promise<ChunkedUploadOutcome<T>> => {
     const plan = getChunkPlan(file.size, chunkSize)
-    // Frappe keys its upload temp file on user + file name, chunked or not, so
-    // same-name uploads in parallel overwrite each other.
-    return withUploadLock(file.name, () => sendWithRestarts(file, plan, sendChunk, options))
+    // Named once, so every chunk and every restart of this upload uses the same name.
+    const upload = plan.length > 1 ? new File([file], getUploadName(file.name), { type: file.type }) : file
+    return sendWithRestarts(upload, plan, sendChunk, options)
 }
 
 const sendWithRestarts = async <T>(
@@ -96,7 +110,7 @@ const sendPlan = async <T>(
     const send = ({ index, start, end }: ChunkPlanItem) => {
         const onLoaded = (loaded: number) => onProgress?.(file.size ? Math.min(1, (start + loaded) / file.size) : 1)
         if (plan.length === 1) return sendChunk(file, { total_file_size: file.size }, onLoaded)
-        // Re-wrap the slice so the server sees the original file name on every chunk.
+        // Re-wrap the slice so the server sees the same file name on every chunk.
         const blob = new File([file.slice(start, end)], file.name, { type: file.type })
         const fields = { chunk_index: index, total_chunk_count: plan.length, chunk_byte_offset: start, total_file_size: file.size }
         return sendChunk(blob, fields, onLoaded)
@@ -109,17 +123,4 @@ const sendPlan = async <T>(
     }
     if (stopped()) return { cancelled: true }
     return { cancelled: false, result: await send(plan[plan.length - 1]) }
-}
-
-/** Tail of the uploads queued per file name; never rejects. */
-const uploadTails = new Map<string, Promise<unknown>>()
-
-const withUploadLock = <T>(key: string, task: () => Promise<T>): Promise<T> => {
-    const run = (uploadTails.get(key) ?? Promise.resolve()).then(task)
-    const tail = run.catch(() => undefined)
-    uploadTails.set(key, tail)
-    tail.then(() => {
-        if (uploadTails.get(key) === tail) uploadTails.delete(key)
-    })
-    return run
 }
