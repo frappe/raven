@@ -19,6 +19,11 @@ def send_message(
 	json_content: dict | str | None = None,
 	send_silently: bool = False,
 ):
+	"""Send a text message to a channel, DM or thread.
+
+	`text` is HTML. Set `is_reply` and `linked_message` to quote a message.
+	`send_silently` sends no notifications.
+	"""
 	if is_reply:
 		doc = frappe.get_doc(
 			{
@@ -222,9 +227,9 @@ def send_message_with_attachments(
 	`send_silently` suppresses notifications for the whole batch (the flag is set on
 	every message before insert).
 
-	Returns the created messages in order. The client reconciles its optimistic
-	insert against this response — the ack, not the realtime echo, is authoritative
-	for the sender.
+	Returns the created messages in order. The client replaces its optimistic
+	placeholders with whichever arrives first: this response or the realtime
+	broadcast (sent after commit).
 
 	`client_id` is a client-generated id used as the batch id AND the idempotency
 	key: a retried send (same client_id) returns the already-created messages
@@ -418,6 +423,7 @@ def save_message(message_id: str, add: str | bool = False):
 
 @frappe.whitelist()
 def get_pinned_messages(channel_id: str):
+	"""Pinned messages of a channel."""
 
 	# check if the user has permission to view the channel
 	frappe.has_permission("Raven Channel", doc=channel_id, ptype="read", throw=True)
