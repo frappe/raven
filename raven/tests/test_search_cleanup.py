@@ -2,6 +2,7 @@ import sqlite3
 from unittest.mock import MagicMock, patch
 
 import frappe
+from frappe.search.sqlite_search import SQLiteSearch
 from frappe.tests import IntegrationTestCase
 
 from raven.patches.v3_0 import remove_deleted_messages_from_search
@@ -24,6 +25,10 @@ def _insert_only(search, documents):
 
 class TestIndexCleanup(IntegrationTestCase):
 	def setUp(self):
+		# These cover indexing on save, which Raven keeps where Frappe can't size its queue.
+		immediate = patch("raven.api.search.INDEX_QUEUE", False)
+		immediate.start()
+		self.addCleanup(immediate.stop)
 		frappe.get_doc("User", "test@example.com").add_roles("Raven Admin", "Raven User")
 		frappe.set_user("test@example.com")
 		workspace = frappe.get_doc(
@@ -142,6 +147,37 @@ class TestIndexCleanup(IntegrationTestCase):
 			frappe.db.after_commit.run()
 		self.assertFalse(frappe.db.exists("Raven Channel", self.channel))
 
+	def test_a_saved_message_is_searchable_once_the_queue_runs(self):
+		if not hasattr(SQLiteSearch, "add_to_queue"):
+			self.skipTest("This Frappe indexes on save; it has no index queue.")
+		from frappe.search.sqlite_search import index_docs_in_queue
+
+		with patch("raven.api.search.INDEX_QUEUE", True):
+			message = self._message("deploy queued")
+			self.assertEqual(_names(self.search.get_page("queued")), [])
+			with patch("frappe.search.sqlite_search.get_search_classes", return_value=[OrderTestSearch]):
+				index_docs_in_queue()
+		self.assertEqual(_names(self.search.get_page("queued")), [message.name])
+
+	def test_an_edit_is_searchable_at_once_and_queued_again(self):
+		# Queued alone, text the sender removed would stay searchable until the next run. Queued
+		# again too, so a run that read the message before the edit can't leave its old text.
+		if not hasattr(SQLiteSearch, "add_to_queue"):
+			self.skipTest("This Frappe indexes on save; it has no index queue.")
+		from frappe.search.sqlite_search import index_docs_in_queue
+
+		with patch("raven.api.search.INDEX_QUEUE", True):
+			message = self._message("deploy secret")
+			with patch("frappe.search.sqlite_search.get_search_classes", return_value=[OrderTestSearch]):
+				index_docs_in_queue()
+			with patch("raven.api.search.RavenSearch", OrderTestSearch):
+				message.text = "<p>deploy redacted</p>"
+				message.save()
+		self.assertEqual(_names(self.search.get_page("secret")), [])
+		self.assertEqual(_names(self.search.get_page("redacted")), [message.name])
+		queued = self.search.sql("SELECT doc_id FROM search_index_queue", read_only=True)
+		self.assertEqual([row["doc_id"] for row in queued], [f"Raven Message:{message.name}"])
+
 	def test_reindexing_a_message_keeps_one_row(self):
 		message = self._message("deploy twice")
 		self.search.index_doc("Raven Message", message.name)
@@ -158,6 +194,8 @@ class TestIndexCleanup(IntegrationTestCase):
 		remove_doc.assert_not_called()
 
 	def test_reindexing_keeps_one_row_on_frappe_v15(self):
+		# A v15 index has no row map; with one, rows inserted below would go untracked.
+		self.search.sql("DROP TABLE IF EXISTS search_fts_rows", commit=True)
 		message = self._message("deploy v15")
 		with patch("raven.api.search.INDEX_REPLACES_ROWS", False), patch.object(
 			OrderTestSearch, "_index_documents", _insert_only

@@ -16,10 +16,17 @@ MAX_PAGE_SIZE = 100
 # Frappe v16+ deletes a document's old row before indexing it again; v15 only inserts.
 INDEX_REPLACES_ROWS = int(frappe.__version__.split(".")[0]) >= 16
 
+# Frappe v17+ indexes saved documents from a queue every 5 minutes. Raven queues only where each
+# index sizes its own batch: Frappe's default of 30 per run would leave chat far behind.
+INDEX_QUEUE = hasattr(SQLiteSearch, "INDEX_QUEUE_BATCH_SIZE")
+
 
 class RavenSearch(SQLiteSearch):
 	# Database file name
 	INDEX_NAME = "raven_search.db"
+
+	# Chat outruns Frappe's default of 30 per run; 5000 messages take about 4 seconds to index.
+	INDEX_QUEUE_BATCH_SIZE = 5000
 
 	# Define the search schema
 	INDEX_SCHEMA = {
@@ -125,9 +132,8 @@ class RavenSearch(SQLiteSearch):
 		document["has_poll"] = 1 if doc.poll_id else 0
 
 		mentions = frappe.db.get_all("Raven Mention", {"parent": doc.name}, pluck="user")
-		if mentions:
-			# Convert list to | separated string for SQLite storage
-			document["mentions"] = "|" + "|".join(mentions) + "|"
+		# "|"-separated for SQLite. Always set: a full document's mentions is its child table.
+		document["mentions"] = "|" + "|".join(mentions) + "|" if mentions else ""
 		if is_thread_channel:
 			parent_channel_id = frappe.db.get_value("Raven Message", doc.channel_id, "channel_id")
 			document["parent_channel_id"] = parent_channel_id
@@ -150,7 +156,13 @@ class RavenSearch(SQLiteSearch):
 		return document
 
 	def index_doc(self, doctype, name):
-		"""Override index_doc to handle field mappings properly"""
+		"""Index a message. New ones wait for the queue where Frappe sizes it per index; edits, and
+		every message on older Frappe, are indexed at once."""
+		# Edits skip the queue, so text the sender removed leaves search at once.
+		if INDEX_QUEUE and not frappe.db.get_value(doctype, name, "is_edited"):
+			super().index_doc(doctype, name)
+			return
+
 		# Get the document
 		doc = frappe.db.get_value(doctype, name, self.INDEXABLE_DOCTYPES[doctype]["fields"], as_dict=1)
 		if not doc:
@@ -162,11 +174,14 @@ class RavenSearch(SQLiteSearch):
 		self.raise_if_not_indexed()
 		document = self.prepare_document(doc)
 		# Delete the old row when nothing replaces it, or when Frappe's insert won't (v15).
-		# Each delete by doc_id scans the whole index, so v16+ skips this one.
+		# Without Frappe's row map each delete by doc_id scans the whole index, so v16+ skips this one.
 		if not document or not INDEX_REPLACES_ROWS:
 			self.remove_doc(doctype, name)
 		if document:
 			self._index_documents([document])
+		if INDEX_QUEUE:
+			# A queue run that read this message before the edit would write its old text back.
+			self.add_to_queue(f"{doctype}:{name}")
 
 	def _process_content(self, content):
 		"""Override _process_content since our content is already processed"""
