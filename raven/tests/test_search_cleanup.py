@@ -138,6 +138,28 @@ class TestIndexCleanup(IntegrationTestCase):
 			frappe.db.after_commit.run()
 		self.assertNotIn(root.name, _names(self.search.get_page("deploy", {"is_thread": 1})))
 
+	def test_deleting_a_thread_unflags_its_root_at_once_with_the_queue(self):
+		# Queued, the root would stay a thread in search until the next run, leading to no thread.
+		if not hasattr(SQLiteSearch, "add_to_queue"):
+			self.skipTest("This Frappe indexes on save; it has no index queue.")
+		from frappe.search.sqlite_search import index_docs_in_queue
+
+		from raven.api.threads import create_thread
+
+		with (
+			patch("raven.api.search.INDEX_QUEUE", True),
+			patch("raven.api.search.RavenSearch", OrderTestSearch),
+			patch("frappe.search.sqlite_search.get_search_classes", return_value=[OrderTestSearch]),
+		):
+			root = self._message("deploy plan")
+			create_thread(root.name)
+			index_docs_in_queue()
+			self.assertIn(root.name, _names(self.search.get_page("deploy", {"is_thread": 1})))
+
+			frappe.delete_doc("Raven Channel", root.name)
+			frappe.db.after_commit.run()
+		self.assertNotIn(root.name, _names(self.search.get_page("deploy", {"is_thread": 1})))
+
 	def test_an_index_error_does_not_block_deleting_a_channel(self):
 		locked = sqlite3.OperationalError("database is locked")
 		with patch("raven.api.search.RavenSearch", OrderTestSearch), patch.object(

@@ -162,7 +162,10 @@ class RavenSearch(SQLiteSearch):
 		if INDEX_QUEUE and not frappe.db.get_value(doctype, name, "is_edited"):
 			super().index_doc(doctype, name)
 			return
+		self.index_doc_now(doctype, name)
 
+	def index_doc_now(self, doctype, name):
+		"""Index a message at once, whatever the queue holds for it."""
 		# Get the document
 		doc = frappe.db.get_value(doctype, name, self.INDEXABLE_DOCTYPES[doctype]["fields"], as_dict=1)
 		if not doc:
@@ -180,7 +183,7 @@ class RavenSearch(SQLiteSearch):
 		if document:
 			self._index_documents([document])
 		if INDEX_QUEUE:
-			# A queue run that read this message before the edit would write its old text back.
+			# A queue run that read this message before this write would put its old version back.
 			self.add_to_queue(f"{doctype}:{name}")
 
 	def _process_content(self, content):
@@ -370,9 +373,12 @@ def remove_channel_from_search(channel_id: str):
 
 
 def reindex_message_in_search(message_id: str):
-	"""Refresh one message in search after a write that skipped its hooks (frappe.db.set_value)."""
+	"""Refresh one message in search at once, after a write that skipped its hooks (frappe.db.set_value).
+
+	Not queued: the root of a deleted thread, say, would otherwise still show as a thread.
+	"""
 	try:
-		RavenSearch().index_doc("Raven Message", message_id)
+		RavenSearch().index_doc_now("Raven Message", message_id)
 	except SQLiteSearchIndexMissingError:
 		# No index built yet (fresh site, CI): the first build reads the current value.
 		pass
