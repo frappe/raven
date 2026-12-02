@@ -2,13 +2,15 @@ import { useContext } from "react"
 import { FrappeConfig, FrappeContext, useFrappeEventListener, useSWRConfig } from "frappe-react-sdk"
 import { UNREAD_NOTIFICATION_IDS_KEY } from "@hooks/useNotifications"
 import { notificationListStore } from "./store"
+import type { NotificationMessageEdit } from "./reducers"
 import { isMessageOnScreen, markNotificationsReadOnView, unreadNotificationsStore } from "./unreadStore"
 import { reconcileFirstPage, type NotificationCall } from "./loaders"
 
 /**
- * Global notifications realtime, mounted once in AppListeners. The list-affecting events
- * carry no row data, so a new mention/reaction triggers a page-0 reconcile of every loaded
- * view that could contain it. The read events flip is_read in place across all views.
+ * Global notifications realtime, mounted once in AppListeners. New mention/reaction events
+ * carry no row data, so they trigger a page-0 reconcile of every loaded view that could
+ * contain them. Read events flip is_read, and message edits patch text and the removed
+ * preview, in place across all views.
  *
  * The badge is the unread-id SET's size (unreadNotificationsStore) — events apply to it
  * locally (add / remove / clear) with no count refetch. The only refetch left is the ids
@@ -73,6 +75,15 @@ export const useNotificationsRealtime = () => {
         unreadNotificationsStore.remove(ids)
         for (const id of ids) notificationListStore.markMessageRead(id)
     })
+
+    // Rows show the message's text and its links, so an edit or a removed preview reaches them too.
+    useFrappeEventListener(
+        "message_edited",
+        (event: { message_id?: string; message_details?: NotificationMessageEdit }) => {
+            if (!event?.message_id || !event.message_details) return
+            notificationListStore.messageEdited(event.message_id, event.message_details)
+        },
+    )
 
     useFrappeEventListener("all_notifications_read", () => {
         notificationListStore.markAllRead()
