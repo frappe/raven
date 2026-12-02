@@ -195,12 +195,16 @@ class RavenSearch(SQLiteSearch):
 		return " ".join(words)
 
 	def remove_channel(self, channel_id: str):
-		"""Remove every indexed message of a channel."""
+		"""Remove every indexed message of a channel, its threads' replies included."""
 		self.raise_if_not_indexed()
-		self.sql("DELETE FROM search_fts WHERE channel_id = ?", (channel_id,), commit=True)
+		self.sql(
+			"DELETE FROM search_fts WHERE channel_id = ? OR parent_channel_id = ?",
+			(channel_id, channel_id),
+			commit=True,
+		)
 
 	def remove_missing_messages(self, batch_size: int = 500) -> int:
-		"""Remove indexed rows whose message has been deleted. Returns how many were removed."""
+		"""Remove indexed rows whose message or channel has been deleted. Returns how many were removed."""
 		self.raise_if_not_indexed()
 		removed = 0
 		last_rowid = 0
@@ -208,7 +212,7 @@ class RavenSearch(SQLiteSearch):
 		while True:
 			# rowid is the table's only key: paging and deleting by it never scans the index.
 			rows = self.sql(
-				"SELECT rowid, doc_id FROM search_fts WHERE rowid > ? ORDER BY rowid LIMIT ?",
+				"SELECT rowid, doc_id, parent_channel_id FROM search_fts WHERE rowid > ? ORDER BY rowid LIMIT ?",
 				(last_rowid, batch_size),
 				read_only=True,
 			)
@@ -216,11 +220,20 @@ class RavenSearch(SQLiteSearch):
 				return removed
 			last_rowid = rows[-1]["rowid"]
 
-			names = {row["rowid"]: row["doc_id"].removeprefix("Raven Message:") for row in rows}
-			existing = set(
-				frappe.get_all("Raven Message", filters={"name": ["in", list(names.values())]}, pluck="name")
+			names = [row["doc_id"].removeprefix("Raven Message:") for row in rows]
+			parents = [row["parent_channel_id"] for row in rows]
+			existing = set(frappe.get_all("Raven Message", filters={"name": ["in", names]}, pluck="name"))
+			# A deleted channel's thread replies stay in MariaDB, so the message check alone keeps them.
+			live = set(
+				frappe.get_all(
+					"Raven Channel", filters={"name": ["in", list(set(filter(None, parents)))]}, pluck="name"
+				)
 			)
-			missing = [rowid for rowid, name in names.items() if name not in existing]
+			missing = [
+				row["rowid"]
+				for row, name, parent in zip(rows, names, parents, strict=True)
+				if name not in existing or (parent and parent not in live)
+			]
 			if missing:
 				self.sql(
 					f"DELETE FROM search_fts WHERE rowid IN ({','.join('?' for _ in missing)})",
@@ -416,10 +429,8 @@ def get_channel_files(
 ):
 	"""List a channel's File/Image messages straight from MariaDB.
 
-	The channel Files tab used the SQLite search index, which is updated by a
-	background queue every ~5 minutes — so a just-uploaded file did not appear
-	until the queue ran (even on refresh). This reads the source of truth, so
-	a new file shows up immediately.
+	Not from the search index: a background queue updates it every ~5 minutes,
+	so a just-uploaded file would be missing until then.
 
 	Keyset pagination on (creation, name) DESC: pass the last row's creation and
 	name to get the next page — stable when new messages arrive between pages.
@@ -428,6 +439,9 @@ def get_channel_files(
 	# Same single-channel access check the message stream uses.
 	if not frappe.has_permission(doctype="Raven Channel", doc=channel_id, ptype="read"):
 		frappe.throw(_("You do not have permission to access this channel"), frappe.PermissionError)
+	if bool(cursor_creation) != bool(cursor_id):
+		# Paging by creation alone skips rows that share a timestamp.
+		frappe.throw(_("Pass both cursor_creation and cursor_id"), frappe.ValidationError)
 
 	message = frappe.qb.DocType("Raven Message")
 
@@ -452,7 +466,7 @@ def get_channel_files(
 		.where(message.message_type.isin(["File", "Image"]))
 		.orderby(message.creation, order=Order.desc)
 		.orderby(message.name, order=Order.desc)
-		.limit(int(limit))
+		.limit(max(1, min(int(limit), MAX_PAGE_SIZE)))
 	)
 
 	if search_text:
@@ -464,13 +478,10 @@ def get_channel_files(
 	# Keyset cursor: rows strictly older than the cursor row. name breaks ties
 	# on identical creation timestamps so no row is skipped or repeated.
 	if cursor_creation:
-		if cursor_id:
-			query = query.where(
-				(message.creation < cursor_creation)
-				| ((message.creation == cursor_creation) & (message.name < cursor_id))
-			)
-		else:
-			query = query.where(message.creation < cursor_creation)
+		query = query.where(
+			(message.creation < cursor_creation)
+			| ((message.creation == cursor_creation) & (message.name < cursor_id))
+		)
 
 	return query.run(as_dict=True)
 

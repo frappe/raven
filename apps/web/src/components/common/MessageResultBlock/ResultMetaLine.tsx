@@ -31,7 +31,7 @@ const Place = ({ icon, name }: { icon: ReactNode; name: string }) => (
 /** Who, when and where for a result row: one line, and every name truncates instead of wrapping.
  *  The person keeps their name up to half the line; the workspace shrinks faster than the channel. */
 export const ResultMetaLine = ({ name, strong, date, workspace, channel, peerName }: ResultMetaLineProps) => (
-    <div className="flex min-w-0 items-baseline gap-1.5 text-content">
+    <span className="flex min-w-0 items-baseline gap-1.5 text-content">
         {name && <span className={cn("max-w-1/2 shrink-0 truncate text-ink-gray-8", strong ? "font-semibold" : "font-medium")}>{name}</span>}
         <span className="shrink-0 text-xs text-ink-gray-4">{date}</span>
         {/* A phone has room for the channel, not the workspace too: cut to a letter, it says nothing. */}
@@ -45,5 +45,5 @@ export const ResultMetaLine = ({ name, strong, date, workspace, channel, peerNam
             <Place icon={<ChannelIcon type={channel.type} className="size-3 shrink-0 self-center" />} name={channel.channel_name} />
         )}
         {peerName && <Place icon={<MessageSquareMore className="size-3 shrink-0 self-center" />} name={peerName} />}
-    </div>
+    </span>
 )

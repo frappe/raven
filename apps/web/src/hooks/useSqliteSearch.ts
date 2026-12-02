@@ -1,4 +1,4 @@
-import { expandFileTypeGroups } from "@components/common/filters/FileTypeFilter"
+import { expandFileTypeGroups } from "@components/common/filters/fileTypeOptions"
 import { SearchFilters } from "@components/features/search/types";
 import { useCursorPages } from "@hooks/useCursorPages"
 

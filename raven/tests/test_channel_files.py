@@ -15,7 +15,7 @@ class TestChannelFiles(IntegrationTestCase):
 		frappe.get_doc("User", "test3@example.com").add_roles("Raven User")
 
 		frappe.set_user("test@example.com")
-		workspace = frappe.get_doc(
+		workspace = self.workspace = frappe.get_doc(
 			{"doctype": "Raven Workspace", "workspace_name": "Files Workspace", "type": "Public"}
 		).insert()
 		frappe.get_doc(
@@ -52,6 +52,25 @@ class TestChannelFiles(IntegrationTestCase):
 		for channel in self.channels.values():
 			with self.assertRaises(frappe.PermissionError):
 				get_all_files_shared_in_channel(channel)
+			with self.assertRaises(frappe.PermissionError):
+				get_channel_files(channel)
+
+	def test_non_member_cannot_list_private_channel_files(self):
+		private = (
+			frappe.get_doc(
+				{
+					"doctype": "Raven Channel",
+					"channel_name": "files-private",
+					"type": "Private",
+					"workspace": self.workspace.name,
+				}
+			)
+			.insert()
+			.name
+		)
+		frappe.set_user("test1@example.com")
+		with self.assertRaises(frappe.PermissionError):
+			get_channel_files(private)
 
 
 class TestChannelFilesOwner(IntegrationTestCase):
@@ -101,3 +120,10 @@ class TestChannelFilesOwner(IntegrationTestCase):
 
 	def test_no_owner_lists_everyone(self):
 		self.assertEqual(len(get_channel_files(self.channel)), 3)
+
+	def test_page_size_is_clamped(self):
+		self.assertEqual(len(get_channel_files(self.channel, limit=0)), 1)
+
+	def test_cursor_needs_both_parts(self):
+		with self.assertRaises(frappe.ValidationError):
+			get_channel_files(self.channel, cursor_creation="2026-01-01 10:00:00.000000")

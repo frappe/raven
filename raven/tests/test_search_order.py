@@ -39,6 +39,15 @@ def _doc(name, content, creation, channel="ch-a"):
 	}
 
 
+def _build_vocabulary(search):
+	"""The spelling vocabulary from every indexed row, as a full index build makes it."""
+	if hasattr(search, "_build_vocabulary_incremental"):  # Frappe v16+
+		search._build_vocabulary_incremental()
+	else:
+		rows = search.sql("SELECT title, content FROM search_fts", read_only=True)
+		search._build_vocabulary([dict(row) for row in rows])
+
+
 def _names(rows):
 	return [row["name"] for row in rows]
 
@@ -200,7 +209,7 @@ class TestSpellingCorrection(IntegrationTestCase):
 			[_doc(f"p{i}", "ask priyanka", f"2026-01-0{i} 10:00:00.000000") for i in range(1, 6)]
 		)
 		# The vocabulary is built with the index; words from later messages are not in it.
-		self.search._build_vocabulary_incremental()
+		_build_vocabulary(self.search)
 		self.search._index_documents([_doc("new", "ask priya", "2026-01-09 10:00:00.000000")])
 
 	def tearDown(self):
@@ -218,12 +227,12 @@ class TestSpellingCorrection(IntegrationTestCase):
 		self.search._index_documents(
 			[_doc(f"g{i}", "ask gaurav", f"2026-02-0{i} 10:00:00.000000") for i in range(1, 6)]
 		)
-		self.search._build_vocabulary_incremental()
+		_build_vocabulary(self.search)
 		before = _names(self.search.get_page("gauravi"))
 		self.search._index_documents(
 			[_doc("secret", "ask gauravi", "2026-02-09 10:00:00.000000", channel="ch-c")]
 		)
 		# A full index build puts the hidden word into the vocabulary too.
-		self.search._build_vocabulary_incremental()
+		_build_vocabulary(self.search)
 		self.assertTrue(before)
 		self.assertEqual(_names(self.search.get_page("gauravi")), before)

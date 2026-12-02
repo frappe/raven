@@ -1,4 +1,5 @@
-import { memo } from 'react'
+import { memo, useMemo } from 'react'
+import { NextPageFooter } from './NextPageFooter'
 import { compactSnippet } from "@components/features/message/renderers/searchSnippet"
 import { ResultMetaLine } from "@components/common/MessageResultBlock/ResultMetaLine"
 import { Virtuoso } from 'react-virtuoso'
@@ -24,6 +25,8 @@ import { SearchFilters } from '../types'
 import { NoResults } from '@components/common/ResultsEmpty'
 import { SearchHighlightedText, stripSearchHighlights } from '@components/features/message/renderers/SearchTextRenderer'
 
+const LIST_COMPONENTS = { Footer: NextPageFooter }
+
 interface SearchFileResultsProps {
     searchValue?: string
     filters: SearchFilters
@@ -34,11 +37,13 @@ interface SearchFileResultsProps {
 }
 
 const SearchFileResults = ({ searchValue, filters, onSelect, selectedID }: SearchFileResultsProps) => {
-    const { results, isLoading, error, loadMore } = useSqliteSearch(
+    const { results, isLoading, isLoadingMore, error, loadMore } = useSqliteSearch(
         searchValue,
         { ...filters, message_type: filters.message_type || ['File', 'Image'] },
     )
     const { usersById, channelById, dmById, workspaceById } = useMessageRowLookups()
+    // Stable unless the flag flips: Virtuoso re-renders every row when context changes.
+    const footerContext = useMemo(() => ({ loadingMore: isLoadingMore }), [isLoadingMore])
 
     // A later page failing keeps the rows already shown; SWR retries that page.
     if (error && results.length === 0) return <div className="p-3"><ErrorBanner error={error} /></div>
@@ -52,6 +57,8 @@ const SearchFileResults = ({ searchValue, filters, onSelect, selectedID }: Searc
             data={results}
             style={{ height: '100%' }}
             endReached={loadMore}
+            components={LIST_COMPONENTS}
+            context={footerContext}
             initialItemCount={Math.min(results.length, 10)}
             computeItemKey={(idx, file) => file ? `${file.id}::${file.internal_link ?? ''}` : idx}
             itemContent={(_idx, file) => {

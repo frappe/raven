@@ -1,4 +1,6 @@
+import { useMemo } from 'react'
 import { Virtuoso } from 'react-virtuoso'
+import { NextPageFooter } from './NextPageFooter'
 import { useSqliteSearch } from '@hooks/useSqliteSearch'
 import { MessageListSkeleton } from '@components/features/dm-channel/DirectMessagePageSkeleton'
 import _ from '@lib/translate'
@@ -12,6 +14,8 @@ import type { SelectedNotification } from '@pages/notifications/NotificationChat
 import { SearchFilters } from '../types'
 import { NoResults } from '@components/common/ResultsEmpty'
 
+const LIST_COMPONENTS = { Footer: NextPageFooter }
+
 interface SearchMessageResultsProps {
     searchValue?: string
     filters: SearchFilters
@@ -22,12 +26,14 @@ interface SearchMessageResultsProps {
 }
 
 const SearchMessageResults = ({ searchValue, filters, onSelect, selectedID }: SearchMessageResultsProps) => {
-    const { results, isLoading, error, loadMore } = useSqliteSearch(
+    const { results, isLoading, isLoadingMore, error, loadMore } = useSqliteSearch(
         searchValue,
         { ...filters, message_type: filters.message_type || 'Text' },
     )
 
     const { usersById, channelById, dmById, workspaceById } = useMessageRowLookups()
+    // Stable unless the flag flips: Virtuoso re-renders every row when context changes.
+    const footerContext = useMemo(() => ({ loadingMore: isLoadingMore }), [isLoadingMore])
 
     // A later page failing keeps the rows already shown; SWR retries that page.
     if (error && results.length === 0) return <div className="p-3"><ErrorBanner error={error} /></div>
@@ -41,6 +47,8 @@ const SearchMessageResults = ({ searchValue, filters, onSelect, selectedID }: Se
             data={results}
             style={{ height: '100%' }}
             endReached={loadMore}
+            components={LIST_COMPONENTS}
+            context={footerContext}
             initialItemCount={Math.min(results.length, 10)}
             computeItemKey={(idx, r) => r?.id ?? idx}
             itemContent={(_idx, r) => {

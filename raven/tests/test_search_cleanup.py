@@ -18,7 +18,8 @@ def _insert_only(search, documents):
 		for doc in documents
 	]
 	sql = f"INSERT INTO search_fts ({', '.join(fields)}) VALUES ({', '.join('?' for _ in fields)})"
-	search._with_connection(lambda cursor: cursor.executemany(sql, rows))
+	for row in rows:
+		search.sql(sql, row, commit=True)
 
 
 class TestIndexCleanup(IntegrationTestCase):
@@ -64,6 +65,9 @@ class TestIndexCleanup(IntegrationTestCase):
 			).insert()
 
 	def test_deleting_a_channel_removes_its_messages_from_search(self):
+		# A thread reply's channel_id is its thread; the channel is its parent_channel_id.
+		reply = _doc("reply", "deploy notes", "2026-01-03 10:00:00.000000", channel=self.channel)
+		self.search._index_documents([{**reply, "channel_id": "thread-root"}])
 		# Deleting a thread's root message deletes its thread channel the same way.
 		with patch("raven.api.search.RavenSearch", OrderTestSearch):
 			frappe.delete_doc("Raven Channel", self.channel)
@@ -92,6 +96,20 @@ class TestIndexCleanup(IntegrationTestCase):
 
 		self.assertEqual(removed, 2)
 		self.assertEqual(_names(self.search.get_page("deploy")), [real.name])
+
+	def test_cleanup_removes_rows_of_deleted_channels(self):
+		# A deleted channel's thread replies outlive it in MariaDB, so their messages still exist.
+		real = self._message("<p>deploy live</p>")
+		orphan = self._message("<p>deploy orphan</p>")
+		self.search.index_doc("Raven Message", real.name)
+		self.search._index_documents(
+			[_doc(orphan.name, "deploy orphan", "2026-01-03 10:00:00.000000", channel="deleted-channel")]
+		)
+
+		self.search.remove_missing_messages()
+
+		rows = self.search.sql("SELECT doc_id FROM search_fts", read_only=True)
+		self.assertEqual([row["doc_id"] for row in rows], [f"Raven Message:{real.name}"])
 
 	def test_a_savepoint_rollback_keeps_the_channel_searchable(self):
 		# Bots without write access run functions inside a savepoint and roll it back.

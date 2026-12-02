@@ -10,6 +10,9 @@ import { isSearchSnippet } from "@components/features/message/renderers/searchSn
 import { formatRelativeDate } from "@lib/date"
 import { cn } from "@lib/utils"
 
+/** Controls inside the body that act on their own; a click on one doesn't also open the message. */
+const ROW_CONTROLS = "a, button, video, audio, [role='button'], .mention"
+
 /** Pass via `className` to mark the open/selected row in a split view (search, etc.). */
 export const RESULT_ROW_ACTIVE_CLASS = "bg-surface-elevation-3 hover:bg-surface-elevation-3 active:bg-surface-elevation-3 shadow-sm"
 
@@ -35,29 +38,31 @@ interface MessageResultBlockProps {
 
 const MessageResultBlockInner = ({ message, user, channel, dmChannel, peer, workspace, onClick, className, unread, footer }: MessageResultBlockProps) => {
 
-    const handleKeyDown = onClick
-        ? (e: React.KeyboardEvent) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault()
-                onClick()
-            }
-        }
-        : undefined
-
     const relativeDate = formatRelativeDate(message.creation)
     const peerName = peer?.full_name ?? dmChannel?.peer_user_id ?? ""
+    const meta = (
+        <ResultMetaLine
+            name={user?.full_name}
+            strong={unread}
+            date={relativeDate}
+            workspace={workspace?.workspace_name}
+            channel={channel}
+            peerName={dmChannel ? peerName : undefined}
+        />
+    )
 
     // Spacing wrapper + rounded shell, mirroring the notifications list rows.
     return (
         <div className="px-2 py-0.5">
+            {/* Not a button: the body holds links, players, reactions and mentions. A click
+                anywhere else opens the message; keyboards use the meta line's button. */}
             <div
-                role={onClick ? "button" : undefined}
-                tabIndex={onClick ? 0 : undefined}
-                onClick={onClick}
-                onKeyDown={handleKeyDown}
+                onClick={onClick && ((event) => {
+                    if (!(event.target as HTMLElement).closest(ROW_CONTROLS)) onClick()
+                })}
                 className={cn(
-                    "group flex gap-3 px-2 py-3 md:py-2 rounded transition-colors text-left select-none",
-                    onClick && "cursor-pointer hover:bg-surface-gray-3 active:bg-surface-gray-3 focus-visible:bg-surface-gray-3",
+                    "group flex gap-3 px-2 py-3 md:py-2 rounded transition-colors select-none",
+                    onClick && "cursor-pointer hover:bg-surface-gray-3 active:bg-surface-gray-3 has-[[data-row-open]:focus-visible]:bg-surface-gray-3",
                     className
                 )}
             >
@@ -68,18 +73,14 @@ const MessageResultBlockInner = ({ message, user, channel, dmChannel, peer, work
                     </div>
                 )}
                 <div className="flex-1 min-w-0">
-                    <ResultMetaLine
-                        name={user?.full_name}
-                        strong={unread}
-                        date={relativeDate}
-                        workspace={workspace?.workspace_name}
-                        channel={channel}
-                        peerName={dmChannel ? peerName : undefined}
-                    />
-                    {/* Mentions are INERT on mobile — a live mention double-fired (popover +
-                        row navigation), and the popover outlived the inerted layer. Same
-                        rule as BaseThreadMessage. Unread also bolds the body — the name
-                        alone was easy to miss. */}
+                    {onClick ? (
+                        <button type="button" data-row-open onClick={onClick} className="block w-full min-w-0 rounded-sm text-left">
+                            {meta}
+                        </button>
+                    ) : meta}
+                    {/* Mentions are inert on mobile, so a tap opens the message: the mention
+                        popover outlived the inerted layer. Same rule as BaseThreadMessage.
+                        Unread also bolds the body; the name alone was easy to miss. */}
                     <div className={cn("mt-1 [&_p]:my-0 max-md:[&_.mention]:pointer-events-none", unread && "font-semibold [&_p]:text-ink-gray-9")}>
                         {/* Polls: render the FTS snippet (question + options, with <mark>
                             highlights) instead of the live poll card — a votable card in a

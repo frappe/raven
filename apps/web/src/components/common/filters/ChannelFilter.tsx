@@ -98,7 +98,7 @@ export function ChannelFilterRows({
                     channel,
                     channel.workspace ? workspaceNames.get(channel.workspace) ?? channel.workspace : undefined,
                 ))}
-                {dmChannels?.map((dm) => item(dm, _("Direct message")))}
+                {dmChannels?.map((dm) => item(dm, _("Direct Message")))}
             </CommandGroup>
         )
     }
@@ -114,7 +114,7 @@ export function ChannelFilterRows({
                 </CommandGroup>
             ))}
             {dmChannels && dmChannels.length > 0 && (
-                <CommandGroup heading={_("Direct messages")}>
+                <CommandGroup heading={_("Direct Messages")}>
                     {dmChannels.map((dm) => item(dm))}
                 </CommandGroup>
             )}
