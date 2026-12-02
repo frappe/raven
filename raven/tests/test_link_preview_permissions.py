@@ -3,6 +3,7 @@ from unittest.mock import patch
 import frappe
 from frappe.tests import IntegrationTestCase
 
+from raven.api.notifications import get_notifications
 from raven.api.preview_links import get_preview_link, hide_link_preview
 from raven.links import normalize_url
 
@@ -105,3 +106,29 @@ class TestHideLinkPreview(IntegrationTestCase):
 		hide_link_preview(self.message.name)
 		hide_link_preview(self.message.name, hide=False)
 		self.assertEqual(frappe.db.get_value("Raven Message", self.message.name, "hide_link_preview"), 0)
+
+	def test_notifications_carry_the_removed_preview(self):
+		# Notification rows render the message's links; without the flag they keep hover cards.
+		hide_link_preview(self.message.name)
+		frappe.get_doc(
+			{
+				"doctype": "Raven Mention",
+				"parent": self.message.name,
+				"parenttype": "Raven Message",
+				"parentfield": "mentions",
+				"user": "test1@example.com",
+			}
+		).db_insert()
+		frappe.set_user("test1@example.com")
+		frappe.get_doc(
+			{
+				"doctype": "Raven Message Reaction",
+				"message": self.message.name,
+				"channel_id": self.channel,
+				"reaction": "👍",
+			}
+		).db_insert()
+		self.assertEqual(get_notifications("mention")[0]["hide_link_preview"], 1)
+
+		frappe.set_user("test@example.com")
+		self.assertEqual(get_notifications("reaction")[0]["hide_link_preview"], 1)

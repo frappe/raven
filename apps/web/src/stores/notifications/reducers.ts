@@ -21,6 +21,7 @@ export interface NotificationObject {
     text: string
     content: string
     message_type: RavenMessage["message_type"]
+    hide_link_preview: 0 | 1
     channel_type: RavenChannel["type"]
     channel_name: string
     workspace?: string
