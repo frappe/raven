@@ -1,15 +1,12 @@
-import type { ReactNode } from "react"
+import { useRef, type ReactNode } from "react"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@components/ui/dialog"
 import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from "@components/ui/drawer"
 import { useIsMobile } from "@hooks/use-mobile"
 import { useNoDragWhileScrolled } from "@hooks/useNoDragWhileScrolled"
 
 /**
- * Shell for the message-action dialogs (attach to document, run custom action):
- * a centred Dialog on desktop, a bottom sheet on mobile — the same split the
- * reactions and read-receipts dialogs make by hand, because a centred modal
- * reads wrong on a phone and fights the keyboard. Children render once and fit
- * either shell; pair with ResponsiveDialogHeader for the title.
+ * A centred Dialog on desktop and a bottom sheet on mobile, for the message-action,
+ * reminder and status end-time dialogs. Pair with ResponsiveDialogHeader for the title.
  */
 export const ResponsiveDialog = ({
     open,
@@ -22,6 +19,7 @@ export const ResponsiveDialog = ({
 }) => {
     const isMobile = useIsMobile()
     const noDragProps = useNoDragWhileScrolled()
+    const returnFocusTo = useRef<HTMLElement | null>(null)
 
     if (isMobile) {
         return (
@@ -42,7 +40,20 @@ export const ResponsiveDialog = ({
 
     return (
         <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
-            <DialogContent>{children}</DialogContent>
+            <DialogContent
+                // Radix returns focus to a DialogTrigger, which these dialogs don't have; without
+                // this it lands on <body>. Focus goes back to what had it when the dialog opened.
+                onOpenAutoFocus={() => {
+                    returnFocusTo.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+                }}
+                onCloseAutoFocus={(event) => {
+                    if (!returnFocusTo.current?.isConnected) return
+                    event.preventDefault()
+                    returnFocusTo.current.focus({ preventScroll: true })
+                }}
+            >
+                {children}
+            </DialogContent>
         </Dialog>
     )
 }

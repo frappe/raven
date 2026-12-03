@@ -105,7 +105,7 @@
    "default": "1",
    "fieldname": "show_if_a_user_is_on_leave",
    "fieldtype": "Check",
-   "label": "Show if a user is on leave"
+   "label": "Show if a user is on leave or working from home"
   },
   {
    "fieldname": "ai_section",
@@ -343,7 +343,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-10-28 12:00:00.000000",
+ "modified": "2026-11-27 00:11:35.640931",
  "modified_by": "Administrator",
  "module": "Raven",
  "name": "Raven Settings",

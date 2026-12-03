@@ -42,6 +42,7 @@ const selectVariants = cva(cn("flex w-fit items-center justify-between gap-2 min
       variant: {
         subtle: "bg-surface-gray-2 hover:bg-surface-gray-3 hover:border-outline-elevation-2 aria-invalid:bg-surface-red-1",
         outline: "bg-surface-base border-outline-gray-2 hover:border-outline-gray-3 hover:shadow-sm active:border-outline-gray-4 disabled:border-outline-gray-2",
+        ghost: "bg-transparent hover:bg-surface-gray-3 focus-visible:bg-surface-gray-3 focus-visible:border-transparent focus-visible:shadow-none",
       }
     },
     defaultVariants: {
