@@ -7,6 +7,7 @@ import _ from "@lib/translate"
 import { cn } from "@lib/utils"
 import { GroupedAvatars } from "@components/ui/grouped-avatars"
 import { useChannelTypers } from "@stores/typing/useChannelTypers"
+import { getUnknownUserName } from "@utils/userDisplay"
 
 type AIEventData = { channel_id: string; text?: string; bot?: string }
 
@@ -78,7 +79,7 @@ export const TypingIndicator = ({ channelID }: { channelID: string }) => {
     const second = useUser(shown[1])
     const third = useUser(shown[2])
 
-    const nameOf = (user: UserData | undefined, id: string) => user?.first_name || user?.full_name || id
+    const nameOf = (user: UserData | undefined, id: string) => user?.first_name || user?.full_name || getUnknownUserName(id)
     const a = nameOf(first, shown[0])
     const b = nameOf(second, shown[1])
     const text =

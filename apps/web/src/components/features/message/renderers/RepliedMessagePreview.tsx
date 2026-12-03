@@ -6,6 +6,7 @@ import { FileImage } from "@components/common/FileImage"
 import { getFileExtension, getFileName } from "@raven/lib/utils/operations"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@components/ui/hover-card"
 import _ from "@lib/translate"
+import { getUnknownUserName } from "@utils/userDisplay"
 
 /**
  * The snapshot of a replied-to message (matches the backend's replied_message_details
@@ -33,7 +34,7 @@ export const RepliedMessagePreview = ({ details }: { details: RepliedMessageDeta
     return (
         <div className="flex flex-col gap-1">
             <span className="text-sm-medium text-ink-gray-5 dark:text-ink-gray-7">
-                {_("Replying to {0}", [user?.full_name || user?.name || details.owner])}
+                {_("Replying to {0}", [user?.full_name || user?.name || getUnknownUserName(details.owner)])}
             </span>
             <div className="text-xs text-ink-gray-5 dark:text-ink-gray-7 flex gap-1 flex-col">
                 {details.message_type === "Poll" && (

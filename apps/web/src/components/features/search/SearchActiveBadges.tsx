@@ -13,6 +13,7 @@ import { ChannelListItem, DMChannelListItem } from '@raven/types/common/ChannelL
 import { useSearchParams } from 'react-router-dom'
 import { cn } from '@lib/utils'
 import _ from '@lib/translate'
+import { getUnknownUserName } from '@utils/userDisplay'
 
 /** Names shown on a multi-select badge before the tail becomes "and N more". */
 const MAX_NAMED_IN_BADGE = 3
@@ -117,7 +118,7 @@ export function SearchActiveBadges({ filters, channels, dmChannels, users }: { f
             label: (
                 <span className="flex items-center gap-1.5">
                     {owner && <UserAvatar user={owner} size="xs" showStatusIndicator={false} showBotIndicator={false} />}
-                    <span className="max-w-40 truncate">{owner?.full_name ?? filters.owner}</span>
+                    <span className="max-w-40 truncate">{owner?.full_name ?? getUnknownUserName(filters.owner)}</span>
                 </span>
             ),
             onRemove: removeParam('user'),
@@ -135,7 +136,7 @@ export function SearchActiveBadges({ filters, channels, dmChannels, users }: { f
                     {channel && <ChannelIcon type={channel.type} className="size-3.5 shrink-0 text-ink-gray-5" />}
                     {dmPeer && <UserAvatar user={dmPeer} size="xs" showStatusIndicator={false} showBotIndicator={false} />}
                     <span className="max-w-40 truncate">
-                        {channel?.channel_name ?? dmPeer?.full_name ?? dm?.peer_user_id ?? filters.channel_id}
+                        {channel?.channel_name ?? dmPeer?.full_name ?? (dm ? getUnknownUserName(dm.peer_user_id) : filters.channel_id)}
                     </span>
                 </span>
             ),

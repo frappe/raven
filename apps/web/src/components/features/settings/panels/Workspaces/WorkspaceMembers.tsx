@@ -27,6 +27,7 @@ import type { RavenWorkspaceMember } from "@raven/types/Raven/RavenWorkspaceMemb
 import type { UserData } from "@db"
 import type { FrappeError } from "frappe-react-sdk"
 import _ from "@lib/translate"
+import { getUnknownUserName } from "@utils/userDisplay"
 
 type WorkspaceMemberFields = Pick<RavenWorkspaceMember, "user" | "is_admin" | "creation" | "name">
 
@@ -79,7 +80,7 @@ const WorkspaceMembers = ({ workspaceID }: { workspaceID: string }) => {
                     gridWidth: "minmax(200px,2fr)",
                     getTooltipText: (row) => {
                         const member = row as WorkspaceMemberFields
-                        return usersMap.get(member.user)?.full_name ?? member.user
+                        return usersMap.get(member.user)?.full_name ?? getUnknownUserName(member.user)
                     },
                 } satisfies ListViewColumnMeta,
                 cell: ({ row }) => {
@@ -87,7 +88,7 @@ const WorkspaceMembers = ({ workspaceID }: { workspaceID: string }) => {
                     return (
                         <div className="flex items-center gap-2 min-w-0">
                             {user && <UserAvatar user={user} size="sm" showStatusIndicator={false} />}
-                            <span className="font-medium truncate">{user?.full_name ?? row.original.user}</span>
+                            <span className="font-medium truncate">{user?.full_name ?? getUnknownUserName(row.original.user)}</span>
                             {row.original.is_admin ? (
                                 <Badge variant="subtle" className="shrink-0">{_("Admin")}</Badge>
                             ) : null}

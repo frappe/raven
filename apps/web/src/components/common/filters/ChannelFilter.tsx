@@ -6,7 +6,7 @@ import { UserAvatar } from "@components/features/message/UserAvatar"
 import { cn } from "@lib/utils"
 import type { ChannelListItem, DMChannelListItem } from "@raven/types/common/ChannelListItem"
 import { UserData } from "@db"
-import { getUserDisplayName, isCurrentUser } from "@utils/userDisplay"
+import { getUserDisplayName, isCurrentUser, getUnknownUserName } from "@utils/userDisplay"
 import _ from "@lib/translate"
 import { useWorkspaces } from "@hooks/useWorkspaces"
 
@@ -200,7 +200,7 @@ function ChannelCommandItem({
 export function getChannelLabel(channel: ChannelFilterItem, users?: UserData[]): string {
     if (channel.is_direct_message === 1) {
         const dm = channel as DMChannelListItem
-        return users?.find((user) => user.name === dm.peer_user_id)?.full_name ?? dm.peer_user_id ?? channel.name
+        return users?.find((user) => user.name === dm.peer_user_id)?.full_name ?? getUnknownUserName(dm.peer_user_id)
     }
     return channel.channel_name ?? channel.name ?? ""
 }

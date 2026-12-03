@@ -62,7 +62,7 @@ const open_send_dialog = (frm) => {
 const channel_options = (channels) =>
   channels.map((channel) => ({
     value: channel.name,
-    label: channel.is_direct_message ? channel.full_name || channel.peer_user_id : channel.channel_name,
+    label: channel.is_direct_message ? channel.full_name || __("Unknown") : channel.channel_name,
     description: channel.is_direct_message ? __("Direct Message") : channel.workspace,
   }));
 

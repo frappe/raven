@@ -12,7 +12,7 @@ import { FrappeContext, type FrappeConfig } from 'frappe-react-sdk'
 import { prefetchChannel, type FrappeCallClient } from '@stores/messages/loaders'
 import { defaultFilter } from 'cmdk'
 import { useCreateDM } from '@hooks/useCreateDM'
-import { getUserDisplayName, isCurrentUser } from '@utils/userDisplay'
+import { getUserDisplayName, isCurrentUser, getUnknownUserName } from '@utils/userDisplay'
 import { useUsersById } from '@hooks/useMessageRowLookups'
 import { BotIcon, Loader2 } from 'lucide-react'
 import { useIsMobile } from '@hooks/use-mobile'
@@ -102,7 +102,7 @@ const DMChannelItem = ({ user, channel }: { user: UserData; channel: DMChannelLi
     // Close first, navigate after the drawer's exit animation (see the hook).
     // The prefetch runs during that wait, so the DM usually opens loaded.
     const navigateFromDrawer = useNavigateFromDrawer(() => setOpen(false))
-    const displayName = user?.full_name || channel.peer_user_id
+    const displayName = user?.full_name || getUnknownUserName(channel.peer_user_id)
     // Your own DM reads "<name> (You)", as it does in the DM sidebar. The plain name stays
     // in `keywords` below so a search for "you" can't match this row.
     const label = getUserDisplayName(displayName, isCurrentUser(channel.peer_user_id))

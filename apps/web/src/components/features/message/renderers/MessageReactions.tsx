@@ -14,6 +14,7 @@ import type { Message } from "@raven/types/common/Message"
 import { useToggleReaction } from "../actions/useToggleReaction"
 import { ReactionPicker } from "../actions/ReactionPicker"
 import _ from "@lib/translate"
+import { getUnknownUserName } from "@utils/userDisplay"
 
 /** Hold a pill this long (touch) to open the who-reacted view instead of toggling. */
 const LONG_PRESS_MS = 450
@@ -237,7 +238,7 @@ const ReactionTooltipLabel = ({ reaction }: { reaction: ReactionObject }) => {
 
     const names = orderedIds.map((userId, index) => {
         if (userId === currentUser) return _("You")
-        return users?.[index]?.full_name ?? userId
+        return users?.[index]?.full_name ?? getUnknownUserName(userId)
     })
 
     return <p className="max-w-96">{_("{0} reacted with {1}", [formatNameList(names), reaction.emoji_name])}</p>

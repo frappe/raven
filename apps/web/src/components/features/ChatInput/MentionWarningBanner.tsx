@@ -5,6 +5,7 @@ import { useUsersById } from "@hooks/useMessageRowLookups"
 import { leaveStore } from "@stores/leave/store"
 import { formatNameList } from "@lib/nameList"
 import _ from "@lib/translate"
+import { getUnknownUserName } from "@utils/userDisplay"
 
 /**
  * Heads-up shown above the composer when the drafted message @-mentions someone
@@ -50,9 +51,9 @@ export const MentionWarningBanner = ({ channelID, mentionedIds, isThread = false
         // (a "2 others" the user can't inspect helps nobody), and the list-after-
         // a-colon shape stays readable at any length.
         const names = (ids: string[]) =>
-            formatNameList(ids.map((id) => usersById.get(id)?.full_name || id))
+            formatNameList(ids.map((id) => usersById.get(id)?.full_name || getUnknownUserName(id)))
         const allNames = (ids: string[]) =>
-            ids.map((id) => usersById.get(id)?.full_name || id).join(", ")
+            ids.map((id) => usersById.get(id)?.full_name || getUnknownUserName(id)).join(", ")
 
         const result: { key: string; icon: LucideIcon; text: string }[] = []
         if (onLeaveAndOutside.length > 0) {

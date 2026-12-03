@@ -26,10 +26,11 @@ import { SearchIcon, SmilePlus } from 'lucide-react'
 import _ from '@lib/translate'
 import AddCustomEmojiDialog from './AddEmojiDialog'
 import DeleteEmojiDialog from './DeleteEmojiDialog'
+import { getUnknownUserName } from '@utils/userDisplay'
 
 const OwnerName = ({ owner }: { owner: string }) => {
     const user = useUser(owner)
-    return <span className='truncate'>{user?.full_name ?? owner}</span>
+    return <span className='truncate'>{user?.full_name ?? getUnknownUserName(owner)}</span>
 }
 
 const CustomEmojiEmptyState = ({ setOpen }: { setOpen: (open: boolean) => void }) => {

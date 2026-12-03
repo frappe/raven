@@ -29,6 +29,7 @@ import type { ScheduledMessageRow } from "./ScheduledMessagesList"
 import type { ChannelListItem, DMChannelListItem } from "@raven/types/common/ChannelListItem"
 import type { WorkspaceFields } from "@hooks/useWorkspaces"
 import type { UserData } from "@db"
+import { getUnknownUserName } from "@utils/userDisplay"
 
 type ScheduledMessageCardProps = {
     row: ScheduledMessageRow
@@ -68,7 +69,7 @@ export const ScheduledMessageCard = ({
     const { shortTime } = useMessageTimes(row.scheduled_time)
     const deliveryHour = fromServerDatetime(row.scheduled_time).hour()
     const DayNightIcon = deliveryHour >= 6 && deliveryHour < 18 ? SunIcon : MoonIcon
-    const peerName = peer?.full_name ?? dmChannel?.peer_user_id ?? ""
+    const peerName = peer?.full_name ?? (dmChannel ? getUnknownUserName(dmChannel.peer_user_id) : "")
     // Resolved destination label for the send-now confirmation (channel / DM peer).
     const channelLabel = channel ? channel.channel_name : peerName
 

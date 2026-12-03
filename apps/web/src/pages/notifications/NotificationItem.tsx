@@ -15,6 +15,7 @@ import _ from "@lib/translate"
 import RichTextRenderer from "@components/features/message/renderers/RichTextRenderer"
 import type { UserData } from "@db"
 import type { SelectedNotification } from "./NotificationChat"
+import { getUnknownUserName } from "@utils/userDisplay"
 
 const ChannelContext = ({
     notification,
@@ -418,7 +419,7 @@ export const MentionItem = memo(({
                     <AvatarBadge icon={AtSign} label={_("Mention")} />
                 </div>
             }
-            name={sender?.full_name ?? notification.owner}
+            name={sender?.full_name ?? getUnknownUserName(notification.owner)}
             relativeDate={formatRelativeDate(notification.creation)}
             channelContext={<ChannelContext notification={notification} />}
         >
@@ -457,7 +458,7 @@ export const ReactionItem = memo(({
     // Dexie `useLiveQuery` subscription (would be N observers for N rows).
     const reactorsData = reactors.slice(0, namesNeeded).map((id) => usersById.get(id))
 
-    const names = reactorsData.map((u, i) => u?.full_name ?? reactors[i])
+    const names = reactorsData.map((u, i) => u?.full_name ?? getUnknownUserName(reactors[i]))
     const reactorText = formatNameList(names, total)
     const displayReactions = (notification.reactions ?? []).slice(0, 5)
 

@@ -1054,8 +1054,9 @@ def build_reply_blockquote(replied_message_details=None, linked_message: str | N
 	if not details:
 		return ""
 
-	owner = details.get("owner")
-	author = (owner and frappe.get_cached_value("User", owner, "full_name")) or owner or ""
+	author = ""
+	if owner := details.get("owner"):
+		author = frappe.get_cached_value("User", owner, "full_name") or _("Unknown")
 
 	# Text replies keep their rich HTML body; for any other type (Image, File, Poll, ...)
 	# `content` holds the derived teaser (e.g. the file/image name).

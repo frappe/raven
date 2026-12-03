@@ -16,6 +16,7 @@ import type { ChannelListItem, DMChannelListItem } from "@raven/types/common/Cha
 import _ from "@lib/translate"
 import { useIsMobile } from "@hooks/use-mobile"
 import { cn } from "@lib/utils"
+import { getUnknownUserName } from "@utils/userDisplay"
 
 /**
  * Rich previews for links INTO Raven itself — message permalinks, channels,
@@ -163,7 +164,7 @@ const MessageLinkCard = ({ messageID, to, label }: { messageID: string; to: stri
 
     if (!message) return <span ref={ref} aria-hidden="true" />
 
-    const senderName = sender?.full_name ?? message.owner
+    const senderName = sender?.full_name ?? getUnknownUserName(message.owner)
 
     // For a batched message (files + caption sent together), the linked
     // member alone under-sells what's there: tease the CAPTION (the batch's

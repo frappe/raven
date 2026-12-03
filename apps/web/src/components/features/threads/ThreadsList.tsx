@@ -24,6 +24,7 @@ import { Bot, CheckCheck, MessagesSquare, Search } from "lucide-react"
 import type { ChannelListItem, DMChannelListItem } from "@raven/types/common/ChannelListItem"
 import _ from "@lib/translate"
 import { getMessageAuthorId } from "@utils/messageUtils"
+import { getUnknownUserName } from "@utils/userDisplay"
 
 interface ThreadsListProps {
     threadType?: "participating" | "other" | "ai"
@@ -119,7 +120,7 @@ const ThreadRow = memo(function ThreadRow({
     const channelDetails: ThreadChannelDetails = useMemo(() => {
         if (thread.is_dm_thread === 1) {
             return {
-                channelName: `DM with ${peer?.full_name ?? dmChannel?.peer_user_id ?? _("Unknown")}`,
+                channelName: `DM with ${peer?.full_name ?? (dmChannel ? getUnknownUserName(dmChannel.peer_user_id) : _("Unknown"))}`,
                 channelIcon: undefined,
                 isDirectMessage: true,
                 participants: peer ? [peer] : [],

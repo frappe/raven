@@ -21,6 +21,7 @@ import { cn } from '@lib/utils'
 import { SearchFilters } from '../types'
 import { SearchNoResults } from './SearchNoResults'
 import { LinkResultContent } from '@components/common/LinkResultBlock/LinkResultContent'
+import { getUnknownUserName } from '@utils/userDisplay'
 
 interface SearchLinkResultsProps {
     searchValue?: string
@@ -95,7 +96,7 @@ interface LinkResultRowProps {
 }
 
 const LinkResultRowInner = ({ link, user, channel, dmChannel, peer, workspace, onClick, className }: LinkResultRowProps) => {
-    const peerName = peer?.full_name ?? dmChannel?.peer_user_id ?? ''
+    const peerName = peer?.full_name ?? (dmChannel ? getUnknownUserName(dmChannel.peer_user_id) : '')
     const relativeDate = formatRelativeDate(link.creation)
 
     return (

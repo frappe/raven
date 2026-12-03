@@ -9,6 +9,7 @@ import { MessageContent, MessageBody } from "@components/features/message/render
 import { ChannelIcon } from "@components/common/ChannelIcon/ChannelIcon"
 import { formatRelativeDate } from "@lib/date"
 import { cn } from "@lib/utils"
+import { getUnknownUserName } from "@utils/userDisplay"
 
 /** Pass via `className` to mark the open/selected row in a split view (search, etc.). */
 export const RESULT_ROW_ACTIVE_CLASS = "bg-surface-elevation-3 hover:bg-surface-elevation-3 active:bg-surface-elevation-3 shadow-sm"
@@ -45,7 +46,7 @@ const MessageResultBlockInner = ({ message, user, channel, dmChannel, peer, work
         : undefined
 
     const relativeDate = formatRelativeDate(message.creation)
-    const peerName = peer?.full_name ?? dmChannel?.peer_user_id ?? ""
+    const peerName = peer?.full_name ?? (dmChannel ? getUnknownUserName(dmChannel.peer_user_id) : "")
 
     // Spacing wrapper + rounded shell, mirroring the notifications list rows.
     return (

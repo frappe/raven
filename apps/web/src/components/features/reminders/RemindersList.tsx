@@ -51,6 +51,7 @@ import { getMessageAuthorId } from "@utils/messageUtils"
 import { formatDateTimeLabel, fromServerDatetime, getReminderPresets, toServerDatetime } from "@lib/timeUtils"
 import { ReminderDialog } from "./ReminderDialog"
 import { UNREAD_REMINDER_COUNT_KEY, useRemindersList, type ReminderRow } from "./useReminders"
+import { getUnknownUserName } from "@utils/userDisplay"
 
 interface RemindersListProps {
     /** Page-level search (shared across tabs) — matches the note, the message body and its plain content. */
@@ -292,7 +293,7 @@ const RemindersList = ({ searchQuery, channel, mode, onSelect, selectedID, selec
     /** Channel context line: channel name, or the DM peer's name. */
     const channelLabel = (reminder: ReminderRow) => {
         const dm = dmById.get(reminder.channel_id)
-        if (dm) return usersById.get(dm.peer_user_id)?.full_name ?? dm.peer_user_id
+        if (dm) return usersById.get(dm.peer_user_id)?.full_name ?? getUnknownUserName(dm.peer_user_id)
         return channelById.get(reminder.channel_id)?.channel_name ?? _("thread")
     }
 

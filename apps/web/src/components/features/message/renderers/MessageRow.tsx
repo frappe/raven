@@ -8,6 +8,7 @@ import { UserAvatar } from "../UserAvatar"
 import { UserProfileHoverCard } from "./UserProfileHoverCard"
 import { timeFormatAtom } from "@utils/preferences"
 import { useAtomValue } from "jotai"
+import { getUnknownUserName } from "@utils/userDisplay"
 
 /**
  * Shared anatomy for everything rendered as a row in the chat stream
@@ -146,7 +147,7 @@ export const MessageSenderLayout = ({
     children: React.ReactNode
 }) => {
     const user = useUser(owner)
-    const displayName = user?.full_name || user?.name || owner || _("User")
+    const displayName = user?.full_name || user?.name || (owner ? getUnknownUserName(owner) : _("User"))
     const { shortTime, compactTime, longTime } = useMessageTimes(creation)
 
     if (isOwn) {
