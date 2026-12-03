@@ -32,6 +32,7 @@ import { Separator } from "@components/ui/separator"
 import { useAtomValue } from "jotai"
 import { timeFormatAtom } from "@utils/preferences"
 import { errorResponseToast } from "@components/ui/error-banner"
+import { getUnknownUserName } from "@utils/userDisplay"
 
 export interface PollDrawerProps {
     /**
@@ -205,7 +206,7 @@ export const PollDrawer: React.FC<PollDrawerProps> = ({ messageID, onClose }) =>
                                     showStatusIndicator={false}
                                 />
                             )}
-                            <span>{user?.full_name || poll.owner}</span>
+                            <span>{user?.full_name || getUnknownUserName(poll.owner)}</span>
                             <span className="text-ink-gray-5 text-xs">{getDateObject(poll.creation).format(timeFormat === "12-hour" ? "MMM D, h:mma" : "MMM D, HH:mm")}</span>
                         </div>
                         <div className="flex items-center gap-2">

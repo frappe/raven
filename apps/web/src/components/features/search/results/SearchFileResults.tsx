@@ -23,6 +23,7 @@ import { cn } from '@lib/utils'
 import { SearchFilters } from '../types'
 import { SearchNoResults } from './SearchNoResults'
 import { SearchHighlightedText, stripSearchHighlights } from '@components/features/message/renderers/SearchTextRenderer'
+import { getUnknownUserName } from '@utils/userDisplay'
 
 interface SearchFileResultsProps {
     searchValue?: string
@@ -99,7 +100,7 @@ interface FileResultRowProps {
 }
 
 const FileResultRowInner = ({ file, user, channel, dmChannel, peer, workspace, onClick, className }: FileResultRowProps) => {
-    const peerName = peer?.full_name ?? dmChannel?.peer_user_id ?? ''
+    const peerName = peer?.full_name ?? (dmChannel ? getUnknownUserName(dmChannel.peer_user_id) : '')
     const isImage = file.message_type === 'Image'
     // The title is an FTS snippet: the matched terms come wrapped in <mark>, so the plain
     // filename has to be recovered before anything parses or re-displays it. The extension

@@ -15,6 +15,7 @@ import type { UserData } from "@db"
 import _ from "@lib/translate"
 import { ChannelIcon } from "@components/common/ChannelIcon/ChannelIcon"
 import { escapeHtml } from "@utils/htmlUtils"
+import { getUnknownUserName } from "@utils/userDisplay"
 
 /**
  * Web Share Target landing page. The manifest's `share_target` sends OS share-
@@ -230,7 +231,7 @@ const DMRow = ({ dm, peer, onPick }: { dm: DMChannelListItem; peer?: UserData; o
             onClick={() => onPick(dm)}
         >
             {peer && <UserAvatar user={peer} size="sm" />}
-            <span className="truncate text-base text-ink-gray-8">{peer?.full_name ?? dm.peer_user_id}</span>
+            <span className="truncate text-base text-ink-gray-8">{peer?.full_name ?? getUnknownUserName(dm.peer_user_id)}</span>
         </button>
     )
 }

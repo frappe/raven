@@ -10,6 +10,7 @@ import { useIsMobile } from "@hooks/use-mobile";
 import _ from "@lib/translate";
 import { useAtomValue } from "jotai";
 import React, { useMemo } from "react";
+import { getUnknownUserName } from "@utils/userDisplay";
 
 interface SystemMessageProps {
     /** The server's plain-English text — the fallback when there's no payload. */
@@ -68,7 +69,7 @@ const OthersRoster = ({ ids }: { ids: string[] }) => {
                     return (
                         <div key={id} className="flex items-center gap-2">
                             {user && <UserAvatar user={user} size="xs" className="shrink-0" showStatusIndicator={false} />}
-                            <span className="truncate text-sm text-ink-gray-7">{user?.full_name || id}</span>
+                            <span className="truncate text-sm text-ink-gray-7">{user?.full_name || getUnknownUserName(id)}</span>
                         </div>
                     )
                 })}
@@ -84,7 +85,7 @@ const SystemMessage: React.FC<SystemMessageProps> = ({ message, time, data }) =>
 
     const text = useMemo((): React.ReactNode => {
         const structured = parseData(data)
-        const resolveName = (id?: string) => (id ? usersById.get(id)?.full_name || id : "")
+        const resolveName = (id?: string) => (id ? usersById.get(id)?.full_name || getUnknownUserName(id) : "")
         if (!structured) return message
 
         switch (structured.event) {

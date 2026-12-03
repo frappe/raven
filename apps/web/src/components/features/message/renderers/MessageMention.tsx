@@ -3,6 +3,7 @@ import { useUser } from "@hooks/useUser"
 import { useUserCookieData } from "@hooks/useUserCookieData"
 import { useChannel } from "@hooks/useChannel"
 import { UserProfileHoverCard } from "./UserProfileHoverCard"
+import { getUnknownUserName } from "@utils/userDisplay"
 
 /**
  * Interactive mention nodes. The backend stores mentions as plain
@@ -22,7 +23,7 @@ export const UserMention = ({ id, fallback }: { id: string; fallback?: string })
     const user = useUser(id)
     const { name: currentUser } = useUserCookieData()
 
-    const label = user?.full_name || user?.name || fallback || id
+    const label = user?.full_name || user?.name || fallback || getUnknownUserName(id)
     const isSelf = !!id && id === currentUser
 
     return (

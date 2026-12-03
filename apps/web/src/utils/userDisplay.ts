@@ -34,3 +34,10 @@ export const isCurrentUser = (userID?: string): boolean => !!userID && userID ==
  */
 export const getUserDisplayName = (name: string, isSelf: boolean): string =>
     isSelf ? _("{0} (You)", [name]) : name
+
+/**
+ * What to call a user who isn't in the users store, e.g. a deleted user. Their id if it's
+ * readable (an email, Administrator or Guest); a random id reads as "Unknown".
+ */
+export const getUnknownUserName = (userID: string): string =>
+    userID.includes("@") || userID === "Administrator" || userID === "Guest" ? userID : _("Unknown")

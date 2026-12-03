@@ -11,13 +11,20 @@ import { SettingsPanelContent, SettingsPanelDescription, SettingsPanelHeader, Se
 import { Spinner } from "@components/ui/spinner"
 import { TablePagination } from "@components/ui/table-pagination"
 import usePaginatedList from "@hooks/usePaginatedList"
+import { useUser } from "@hooks/useUser"
 import useCreateHotkey from "@hooks/useCreateHotkey"
 import type { RavenWebhook } from "@raven/types/RavenIntegrations/RavenWebhook"
 import { getDateObject } from "@lib/date"
 import { isRavenSettingsAdmin } from "../AdminSettingsForm"
 import _ from "@lib/translate"
+import { getUnknownUserName } from "@utils/userDisplay"
 
 export const WEBHOOKS_LIST_KEY = "raven-webhooks"
+
+const OwnerName = ({ owner }: { owner: string }) => {
+    const user = useUser(owner)
+    return <span className="text-ink-gray-6 truncate">{user?.full_name ?? getUnknownUserName(owner)}</span>
+}
 
 /** Integrations → Webhooks: list of webhooks. Non-admins only see the empty state. */
 const WebhookListView = ({ onOpen, onCreate }: { onOpen: (id: string) => void; onCreate: () => void }) => {
@@ -63,7 +70,7 @@ const WebhookListView = ({ onOpen, onCreate }: { onOpen: (id: string) => void; o
             accessorKey: "owner",
             header: _("Created By"),
             meta: { gridWidth: "minmax(0,1.5fr)" } satisfies ListViewColumnMeta,
-            cell: ({ row }) => <span className="text-ink-gray-6 truncate">{row.original.owner}</span>,
+            cell: ({ row }) => <OwnerName owner={row.original.owner} />,
         },
         {
             id: "creation",

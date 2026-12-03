@@ -180,7 +180,7 @@ const RecipientList = ({
                     row: {
                         kind: "recipient",
                         recipient: { kind: "user", user },
-                        secondary: ambiguousNames.has(name) ? user.name : undefined,
+                        secondary: ambiguousNames.has(name) ? (user.email ?? user.name) : undefined,
                     },
                 })
             }

@@ -10,6 +10,7 @@ import { useIsMobile } from "@hooks/use-mobile"
 import _ from "@lib/translate"
 import type { Message } from "@raven/types/common/Message"
 import type { UserData } from "@db"
+import { getUnknownUserName } from "@utils/userDisplay"
 
 /** A channel member who has read the message. Just the id — the server keeps the
  *  `last_visit` watermark to itself, since it says when the member last caught up
@@ -34,7 +35,7 @@ const EMPTY_HEIGHT = { mobile: 36, desktop: 28 }
  */
 const ReaderRow = ({ reader }: { reader: MessageReader }) => {
     const user = useUser(reader.user_id)
-    const display = user ?? ({ name: reader.user_id, full_name: reader.user_id } as UserData)
+    const display = user ?? ({ name: reader.user_id, full_name: getUnknownUserName(reader.user_id) } as UserData)
     return (
         // Row geometry matches whichever host it lands in, so readers sit on the same
         // grid as the actions they replaced: desktop = the menu primitives'

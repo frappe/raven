@@ -12,6 +12,7 @@ import type { Message } from "@raven/types/common/Message"
 import type { UserData } from "@db"
 import _ from "@lib/translate"
 import { Badge } from "@components/ui/badge"
+import { getUnknownUserName } from "@utils/userDisplay"
 
 /** A custom emoji's readable name, shortcode-style. */
 const customEmojiLabel = (reaction: ReactionObject) => `:${reaction.emoji_name}:`
@@ -38,7 +39,7 @@ const EmojiGlyph = ({ reaction }: { reaction: ReactionObject }) =>
  */
 const ReactorRow = ({ userID, trailing }: { userID: string; trailing?: React.ReactNode }) => {
     const user = useUser(userID)
-    const display = user ?? ({ name: userID, full_name: userID } as UserData)
+    const display = user ?? ({ name: userID, full_name: getUnknownUserName(userID) } as UserData)
     return (
         <div className="flex items-center gap-2 py-2 min-h-11">
             <UserAvatar user={display} size="sm" showStatusIndicator={false} />
