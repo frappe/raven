@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Raven VERSION\n"
 "Report-Msgid-Bugs-To: support@frappe.io\n"
-"POT-Creation-Date: 2026-11-01 14:35+0553\n"
+"POT-Creation-Date: 2026-12-04 01:27+0553\n"
 "PO-Revision-Date: 2026-10-31 19:17+0553\n"
 "Last-Translator: support@frappe.io\n"
 "Language: pt_BR\n"
@@ -38,7 +38,7 @@ msgstr "(Padrão: 1)"
 msgid "(required)"
 msgstr "(obrigatório)"
 
-#: raven/api/login.py:57
+#: raven/api/login.py:59
 msgid "/"
 msgstr "/"
 
@@ -91,7 +91,7 @@ msgid "1 vote"
 msgstr "1 voto"
 
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:160
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:423
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:427
 msgid "12 Hour (e.g. 2:00 PM)"
 msgstr "12 horas (ex.: 2:00 PM)"
 
@@ -105,7 +105,7 @@ msgid "128px × 128px PNG, SVG or GIF recommended."
 msgstr "Recomendado: PNG, SVG ou GIF de 128px × 128px."
 
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:161
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:424
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:428
 msgid "24 Hour (e.g. 14:00)"
 msgstr "24 horas (ex.: 14:00)"
 
@@ -159,11 +159,11 @@ msgstr "Um canal é criado para cada departamento e os funcionários são sincro
 msgid "A channel with this name already exists in the target workspace"
 msgstr "Já existe um canal com este nome no espaço de trabalho de destino"
 
-#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:275
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:277
 msgid "A channel with this name already exists in this workspace."
 msgstr "Já existe um canal com este nome neste espaço de trabalho."
 
-#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:289
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:291
 msgid "A direct message can only be between two users."
 msgstr "Uma mensagem direta só pode ser entre dois usuários."
 
@@ -294,7 +294,7 @@ msgid "Action completed"
 msgstr "Ação concluída"
 
 #: apps/web/src/components/features/message/actions/MessageActionMenu.tsx:751
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:312
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:315
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:91
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:95
 msgid "Actions"
@@ -671,7 +671,7 @@ msgstr "Alfabética"
 #. Option for the 'Sort channels by' (Select) field in DocType 'Raven User'
 #. Option for the 'Sort By' (Select) field in DocType 'Raven Channel Groups'
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:143
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:169
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:170
 #: raven/raven/doctype/raven_user/raven_user.json:208
 #: raven/raven_channel_management/doctype/raven_channel_groups/raven_channel_groups.json:25
 msgid "Alphabetical Order"
@@ -686,7 +686,7 @@ msgid "Already on this site"
 msgstr "Já está neste site"
 
 #: apps/web/src/components/features/ChatInput/QuietHoursBanner.tsx:166
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:198
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:199
 msgid "Always send silently"
 msgstr "Sempre enviar em silêncio"
 
@@ -754,7 +754,7 @@ msgstr "Qualquer pessoa da sua organização pode entrar neste canal e ver o his
 
 #: apps/web/src/components/features/cmdk/SettingsList.tsx:19
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:89
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:19
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:20
 #: apps/web/src/pages/profile/Profile.tsx:101
 msgid "Appearance"
 msgstr "Aparência"
@@ -924,7 +924,7 @@ msgstr "Preencher opções automaticamente"
 msgid "Auto Silent"
 msgstr "Silencioso automático"
 
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:61
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:65
 msgid "Automatic"
 msgstr ""
 
@@ -940,7 +940,7 @@ msgid "Automatically add system users to Raven"
 msgstr "Adicionar automaticamente os usuários do sistema ao Raven"
 
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:100
-#: apps/web/src/components/features/settings/panels/Profile.tsx:140
+#: apps/web/src/components/features/settings/panels/Profile.tsx:139
 msgid "Availability"
 msgstr "Disponibilidade"
 
@@ -950,14 +950,14 @@ msgid "Availability Status"
 msgstr "Status de disponibilidade"
 
 #. Option for the 'Availability Status' (Select) field in DocType 'Raven User'
-#: apps/web/src/components/features/settings/panels/Profile.tsx:29
+#: apps/web/src/components/features/settings/panels/Profile.tsx:28
 #: apps/web/src/hooks/useSetAvailability.ts:9
 #: raven/raven/doctype/raven_user/raven_user.json:129
 msgid "Available"
 msgstr "Disponível"
 
 #. Option for the 'Availability Status' (Select) field in DocType 'Raven User'
-#: apps/web/src/components/features/settings/panels/Profile.tsx:30
+#: apps/web/src/components/features/settings/panels/Profile.tsx:29
 #: apps/web/src/hooks/useSetAvailability.ts:10
 #: raven/raven/doctype/raven_user/raven_user.json:129
 msgid "Away"
@@ -1214,7 +1214,7 @@ msgstr "Cancelar resposta"
 msgid "Cannot select the same option multiple times."
 msgstr "Não é possível selecionar a mesma opção várias vezes."
 
-#: raven/api/raven_message.py:248
+#: raven/api/raven_message.py:253
 msgid "Cannot send an empty message"
 msgstr "Não é possível enviar uma mensagem vazia"
 
@@ -1222,7 +1222,7 @@ msgstr "Não é possível enviar uma mensagem vazia"
 msgid "Change double-tap reaction"
 msgstr "Alterar reação de toque duplo"
 
-#: apps/web/src/components/features/profile/LanguageSetting.tsx:82
+#: apps/web/src/components/features/profile/LanguageSetting.tsx:83
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:127
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:173
 msgid "Change language"
@@ -1485,7 +1485,7 @@ msgstr "Canais"
 msgid "Channels and lists"
 msgstr "Canais e listas"
 
-#: apps/web/src/components/channel-sidebar/ChannelSidebar.tsx:215
+#: apps/web/src/components/channel-sidebar/ChannelSidebar.tsx:217
 msgid "Channels are where your team talks."
 msgstr "Os canais são onde sua equipe conversa."
 
@@ -1493,7 +1493,7 @@ msgstr "Os canais são onde sua equipe conversa."
 msgid "Channels in this workspace will show up here."
 msgstr "Os canais deste espaço de trabalho aparecerão aqui."
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:119
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:120
 msgid "Channels with no activity in the last 30 days will be hidden from the sidebar automatically."
 msgstr "Canais sem atividade nos últimos 30 dias serão ocultados automaticamente da barra lateral."
 
@@ -1501,7 +1501,7 @@ msgstr "Canais sem atividade nos últimos 30 dias serão ocultados automaticamen
 msgid "Chaos is a ladder."
 msgstr "O caos é uma escada."
 
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:299
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:303
 msgid "Chat Layout"
 msgstr "Layout do chat"
 
@@ -1510,7 +1510,7 @@ msgstr "Layout do chat"
 msgid "Chat Style"
 msgstr "Estilo do chat"
 
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:284
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:288
 msgid "Chat style updated"
 msgstr "Estilo do chat atualizado"
 
@@ -1601,7 +1601,7 @@ msgstr "Escolha um site"
 msgid "Choose an existing document processor for this bot. Processors can be shared across multiple bots."
 msgstr "Escolha um processador de documentos existente para este bot. Os processadores podem ser compartilhados entre vários bots."
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:158
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:159
 msgid "Choose how to sort channels in the sidebar."
 msgstr "Escolha como ordenar os canais na barra lateral."
 
@@ -1609,7 +1609,7 @@ msgstr "Escolha como ordenar os canais na barra lateral."
 msgid "Choose how you appear to others"
 msgstr "Escolha como os outros veem você"
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:187
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:188
 #, python-brace-format
 msgid "Choose what Raven should do when you message someone outside working hours ({0}). Silent messages don't ping anyone - they'll see it when they're back."
 msgstr "Escolha o que o Raven deve fazer quando você enviar mensagem a alguém fora do horário de trabalho ({0}). Mensagens silenciosas não notificam ninguém - a pessoa verá quando voltar."
@@ -1618,11 +1618,11 @@ msgstr "Escolha o que o Raven deve fazer quando você enviar mensagem a alguém 
 msgid "Choose where to forward this message."
 msgstr "Escolha para onde encaminhar esta mensagem."
 
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:414
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:418
 msgid "Choose whether to display times in 12-hour or 24-hour format."
 msgstr "Escolha se os horários serão exibidos no formato de 12 ou 24 horas."
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:233
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:238
 msgid "Choose whether to send a message or start a new line when pressing the Enter key."
 msgstr "Escolha se a tecla Enter envia a mensagem ou começa uma nova linha."
 
@@ -1630,6 +1630,7 @@ msgstr "Escolha se a tecla Enter envia a mensagem ou começa uma nova linha."
 msgid "Choose workspaces based on companies"
 msgstr "Escolha espaços de trabalho com base nas empresas"
 
+#: apps/web/src/components/common/ChannelRowActions.tsx:104
 #: apps/web/src/components/common/ClearFieldButton.tsx:15
 #: apps/web/src/components/common/filters/FileTypeFilter.tsx:162
 #: apps/web/src/components/common/filters/ProviderFilter.tsx:226
@@ -1660,7 +1661,7 @@ msgstr "Limpar linha"
 msgid "Clear search"
 msgstr "Limpar pesquisa"
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:297
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:302
 msgid "Click to apply these emojis as your quick reactions"
 msgstr "Clique para usar estes emojis como suas reações rápidas"
 
@@ -1757,7 +1758,7 @@ msgstr "Recolher mensagem"
 
 #: apps/web/src/components/features/cmdk/CommandMenu.tsx:90
 #: apps/web/src/components/features/header/QuickSearch/SearchButton.tsx:41
-#: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:94
+#: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:91
 msgid "Command Menu"
 msgstr "Menu de comandos"
 
@@ -1851,12 +1852,12 @@ msgid "Configure alerts to be sent to users or channels when documents are updat
 msgstr "Configure alertas para serem enviados a usuários ou canais quando documentos forem atualizados no sistema."
 
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:100
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:73
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:74
 msgid "Configure behavior and preferences."
 msgstr "Configure comportamento e preferências."
 
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:92
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:20
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:21
 msgid "Configure how you want Raven to look."
 msgstr "Configure a aparência do Raven."
 
@@ -1925,7 +1926,7 @@ msgid "Copied meeting ID"
 msgstr "ID da reunião copiado"
 
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:93
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:268
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:271
 msgid "Copied to clipboard"
 msgstr "Copiado para a área de transferência"
 
@@ -1938,7 +1939,7 @@ msgstr "{0} copiado"
 msgid "Copied!"
 msgstr "Copiado!"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:254
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:257
 msgid "Copy"
 msgstr "Copiar"
 
@@ -1955,12 +1956,13 @@ msgstr "Copiar código"
 msgid "Copy file link"
 msgstr "Copiar link do arquivo"
 
+#: apps/web/src/components/common/ChannelRowActions.tsx:160
 #: apps/web/src/components/features/message/renderers/DocumentLinkRenderer.tsx:419
 #: apps/web/src/components/features/message/renderers/DocumentLinkRenderer.tsx:423
 msgid "Copy link"
 msgstr "Copiar link"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:280
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:283
 msgid "Copy message link"
 msgstr "Copiar link da mensagem"
 
@@ -1993,8 +1995,9 @@ msgstr "Não foi possível encerrar a enquete"
 msgid "Could not copy ID"
 msgstr "Não foi possível copiar o ID"
 
+#: apps/web/src/components/common/ChannelRowActions.tsx:116
 #: apps/web/src/components/features/message/actions/fileActions.ts:85
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:293
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:296
 #: apps/web/src/components/features/message/renderers/AttachmentPreviewModal.tsx:231
 #: apps/web/src/components/features/message/renderers/DocumentLinkRenderer.tsx:355
 #: apps/web/src/components/features/message/renderers/MessageFiles.tsx:50
@@ -2009,7 +2012,7 @@ msgstr "Não foi possível criar um canal de mensagem direta"
 msgid "Could not create poll"
 msgstr "Não foi possível criar a enquete"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:226
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:229
 msgid "Could not create thread"
 msgstr "Não foi possível criar o tópico"
 
@@ -2086,12 +2089,24 @@ msgstr "Não foi possível carregar as ações do fluxo de trabalho"
 msgid "Could not log out"
 msgstr "Não foi possível sair"
 
+#: apps/web/src/stores/unread/useMarkUnread.ts:44
+msgid "Could not mark as unread"
+msgstr "Não foi possível marcar como não lida"
+
+#: apps/web/src/components/common/ChannelRowActions.tsx:87
+msgid "Could not move channel"
+msgstr "Não foi possível mover o canal"
+
+#: apps/web/src/components/common/ChannelRowActions.tsx:129
+msgid "Could not mute"
+msgstr "Não foi possível silenciar"
+
 #: apps/web/src/components/channel-sidebar/TrialCard.tsx:128
 #: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:58
 msgid "Could not open Cloud Settings"
 msgstr "Não foi possível abrir as configurações da nuvem"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:356
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:359
 msgid "Could not pin message"
 msgstr "Não foi possível fixar a mensagem"
 
@@ -2111,7 +2126,7 @@ msgstr "Não foi possível remover o membro"
 msgid "Could not remove photo"
 msgstr "Não foi possível remover a foto"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:493
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:515
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:105
 msgid "Could not retract your vote"
 msgstr "Não foi possível retirar seu voto"
@@ -2120,7 +2135,7 @@ msgstr "Não foi possível retirar seu voto"
 msgid "Could not run this action"
 msgstr "Não foi possível executar esta ação"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:376
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:379
 msgid "Could not save message"
 msgstr "Não foi possível salvar a mensagem"
 
@@ -2132,11 +2147,11 @@ msgstr "Não foi possível agendar sua mensagem"
 msgid "Could not send message"
 msgstr "Não foi possível enviar a mensagem"
 
-#: apps/web/src/stores/messages/messageSender.ts:257
+#: apps/web/src/stores/messages/messageSender.ts:252
 msgid "Could not send your message"
 msgstr "Não foi possível enviar sua mensagem"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:395
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:417
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:99
 msgid "Could not set the reminder"
 msgstr "Não foi possível definir o lembrete"
@@ -2145,20 +2160,24 @@ msgstr "Não foi possível definir o lembrete"
 msgid "Could not snooze the reminder"
 msgstr "Não foi possível adiar o lembrete"
 
+#: apps/web/src/components/common/ChannelRowActions.tsx:129
+msgid "Could not unmute"
+msgstr "Não foi possível reativar o som"
+
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelPins.tsx:77
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:356
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:359
 msgid "Could not unpin message"
 msgstr "Não foi possível desafixar a mensagem"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:376
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:379
 msgid "Could not unsave message"
 msgstr "Não foi possível remover a mensagem dos salvos"
 
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:286
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:290
 msgid "Could not update chat style"
 msgstr "Não foi possível atualizar o estilo do chat"
 
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:356
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:360
 msgid "Could not update link preview style"
 msgstr "Não foi possível atualizar o estilo de pré-visualização de links"
 
@@ -2179,13 +2198,13 @@ msgid "Could not update photo"
 msgstr "Não foi possível atualizar a foto"
 
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:64
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:57
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:58
 #: apps/web/src/hooks/useQuietHours.ts:65
 msgid "Could not update preference"
 msgstr "Não foi possível atualizar a preferência"
 
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:66
-#: apps/web/src/components/features/settings/panels/Profile.tsx:90
+#: apps/web/src/components/features/settings/panels/Profile.tsx:89
 msgid "Could not update profile"
 msgstr "Não foi possível atualizar o perfil"
 
@@ -2194,6 +2213,7 @@ msgid "Could not update reaction"
 msgstr "Não foi possível atualizar a reação"
 
 #: apps/web/src/components/features/settings/panels/AdminSettingsForm.tsx:85
+#: apps/web/src/components/features/settings/panels/FileUploadsAdminSection.tsx:111
 #: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:128
 #: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:184
 msgid "Could not update settings"
@@ -2207,9 +2227,14 @@ msgstr "Não foi possível atualizar o status"
 msgid "Could not update the reminder"
 msgstr "Não foi possível atualizar o lembrete"
 
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:406
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:410
 msgid "Could not update time format"
 msgstr "Não foi possível atualizar o formato de hora"
+
+#: apps/web/src/components/features/ChatInput/useFileInput.ts:217
+#, python-brace-format
+msgid "Could not upload {0}"
+msgstr "Não foi possível carregar {0}"
 
 #: apps/web/src/native/SitePicker.tsx:222
 msgid "Couldn't add site"
@@ -2329,7 +2354,7 @@ msgstr "Criar uma mensagem agendada"
 msgid "Create a Webhook"
 msgstr "Criar um webhook"
 
-#: apps/web/src/components/channel-sidebar/ChannelSidebar.tsx:220
+#: apps/web/src/components/channel-sidebar/ChannelSidebar.tsx:222
 msgid "Create a channel"
 msgstr "Criar um canal"
 
@@ -2395,7 +2420,7 @@ msgstr "Crie funções no"
 msgid "Create support ticket"
 msgstr "Criar chamado de suporte"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:196
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:199
 msgid "Create thread"
 msgstr "Criar tópico"
 
@@ -2516,7 +2541,7 @@ msgstr "Caminho da função personalizada"
 msgid "Custom Status"
 msgstr "Status personalizado"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:409
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:431
 #: apps/web/src/components/features/schedule-send/ScheduleSendMenu.tsx:89
 #: apps/web/src/components/features/schedule-send/ScheduleSendSheet.tsx:138
 msgid "Custom date & time…"
@@ -2566,7 +2591,7 @@ msgstr "DMs"
 msgid "Daily"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:69
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:73
 #: apps/web/src/pages/profile/Profile.tsx:105
 #: apps/web/src/pages/profile/Profile.tsx:113
 msgid "Dark"
@@ -2617,7 +2642,7 @@ msgstr "Dias após o dia 28 são pulados nos meses mais curtos."
 msgid "Debug Mode"
 msgstr "Modo de depuração"
 
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:440
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:444
 msgid "Decide how a group of images should appear in the chat stream. 5 or more images always use the carousel."
 msgstr "Defina como um grupo de imagens deve aparecer no chat. 5 ou mais imagens sempre usam o carrossel."
 
@@ -2670,7 +2695,7 @@ msgstr "O valor padrão é obrigatório se a IA não for solicitada a preencher 
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/DeleteChannelButton.tsx:129
 #: apps/web/src/components/features/channel/CustomizeSidebar/PreviewGroupHeader.tsx:134
 #: apps/web/src/components/features/message/actions/dialogs/DeleteMessageDialog.tsx:128
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:452
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:474
 #: apps/web/src/components/features/reminders/RemindersList.tsx:329
 #: apps/web/src/components/features/reminders/RemindersList.tsx:610
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:117
@@ -2919,12 +2944,12 @@ msgid "Direct Message"
 msgstr "Mensagem direta"
 
 #: apps/web/src/components/common/filters/ChannelFilter.tsx:117
-#: apps/web/src/components/dm-sidebar/DMSidebar.tsx:145
+#: apps/web/src/components/dm-sidebar/DMSidebar.tsx:148
 #: apps/web/src/components/features/cmdk/CommandMenu.tsx:249
 #: apps/web/src/components/features/message/actions/dialogs/ForwardMessageDialog.tsx:148
 #: apps/web/src/components/features/setup/preview/PreviewDMSidebar.tsx:63
 #: apps/web/src/components/layout/DocumentTitle.tsx:55
-#: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:198
+#: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:195
 msgid "Direct Messages"
 msgstr "Mensagens diretas"
 
@@ -2940,7 +2965,7 @@ msgstr "Conversa por mensagem direta"
 msgid "Direct messages"
 msgstr "Mensagens diretas"
 
-#: raven/raven_messaging/doctype/raven_message/raven_message.py:272
+#: raven/raven_messaging/doctype/raven_message/raven_message.py:283
 msgid "Direct modification of message_reactions is not allowed. Use the Reactions API."
 msgstr "Não é permitido modificar message_reactions diretamente. Use a API de reações."
 
@@ -3018,14 +3043,14 @@ msgid "Do not attach document with message"
 msgstr "Não anexar documento à mensagem"
 
 #. Option for the 'Availability Status' (Select) field in DocType 'Raven User'
-#: apps/web/src/components/features/settings/panels/Profile.tsx:31
+#: apps/web/src/components/features/settings/panels/Profile.tsx:30
 #: apps/web/src/hooks/useSetAvailability.ts:11
 #: raven/raven/doctype/raven_user/raven_user.json:129
 msgid "Do not disturb"
 msgstr "Não perturbe"
 
 #: apps/web/src/components/features/ChatInput/QuietHoursBanner.tsx:167
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:199
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:200
 msgid "Do nothing"
 msgstr "Não fazer nada"
 
@@ -3174,8 +3199,8 @@ msgstr "Baixar tudo ({0})"
 msgid "Download {0}"
 msgstr "Baixar {0}"
 
-#: apps/web/src/components/channel-sidebar/ChannelSidebar.tsx:482
-#: apps/web/src/components/dm-sidebar/DMSidebar.tsx:389
+#: apps/web/src/components/channel-sidebar/ChannelSidebar.tsx:505
+#: apps/web/src/components/dm-sidebar/DMSidebar.tsx:459
 msgid "Draft"
 msgstr ""
 
@@ -3227,7 +3252,7 @@ msgid "Dynamic Instructions allow you to embed Jinja tags in your instruction to
 msgstr "As instruções dinâmicas permitem incorporar tags Jinja nas instruções para o bot. As instruções mudam conforme o usuário que chama o bot ou os dados do seu sistema, pois são calculadas toda vez que o bot é chamado."
 
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:243
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:468
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:490
 #: apps/web/src/components/features/reminders/RemindersList.tsx:318
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:116
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:254
@@ -3308,7 +3333,7 @@ msgstr "Editor"
 #: apps/web/src/components/features/settings/panels/Users/Users.tsx:159
 #: apps/web/src/components/features/setup/steps/InviteTable.tsx:46
 #: apps/web/src/components/features/setup/steps/InviteTable.tsx:70
-#: raven/api/login.py:50
+#: raven/api/login.py:52
 msgid "Email"
 msgstr ""
 
@@ -3477,7 +3502,11 @@ msgstr "Digite um endereço de e-mail válido"
 msgid "Enter a valid time."
 msgstr "Digite um horário válido."
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:231
+#: apps/web/src/components/features/settings/panels/FileUploadsAdminSection.tsx:93
+msgid "Enter a whole number of MB, or leave it empty for the site default."
+msgstr "Digite um número inteiro de MB ou deixe em branco para usar o padrão do site."
+
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:236
 msgid "Enter key behaviour"
 msgstr "Comportamento da tecla Enter"
 
@@ -3692,7 +3721,8 @@ msgstr "Falha ao atualizar o membro"
 msgid "Failed to update sidebar"
 msgstr "Falha ao atualizar a barra lateral"
 
-#: apps/web/src/components/channel-sidebar/ChannelSidebar.tsx:424
+#: apps/web/src/components/channel-sidebar/ChannelSidebar.tsx:426
+#: apps/web/src/components/common/ChannelRowActions.tsx:96
 #: apps/web/src/components/features/channel/CustomizeSidebar/ChannelGroupSelect.tsx:41
 msgid "Favorites"
 msgstr "Favoritos"
@@ -3860,6 +3890,10 @@ msgstr "O tamanho do arquivo não deve passar de {0}MB"
 msgid "File type"
 msgstr "Tipo de arquivo"
 
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:218
+msgid "File uploads"
+msgstr "Carregamento de arquivos"
+
 #: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:88
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:103
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:75
@@ -3889,7 +3923,7 @@ msgstr "Filtrar por origem"
 msgid "Filter members"
 msgstr "Filtrar membros"
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:114
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:115
 msgid "Filtering & sorting"
 msgstr "Filtros e ordenação"
 
@@ -3967,7 +4001,7 @@ msgid "Formatting"
 msgstr "Formatação"
 
 #: apps/web/src/components/features/message/actions/dialogs/ForwardMessageDialog.tsx:462
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:246
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:249
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:201
 msgid "Forward"
 msgstr ""
@@ -4056,7 +4090,7 @@ msgstr ""
 msgid "Full Name"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:132
+#: apps/web/src/components/features/settings/panels/Profile.tsx:131
 #: apps/web/src/components/features/setup/steps/ProfileStep.tsx:92
 msgid "Full name"
 msgstr "Nome completo"
@@ -4246,7 +4280,7 @@ msgid "Google Vision and Document AI"
 msgstr "Google Vision e Document AI"
 
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:179
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:450
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:454
 msgid "Grid"
 msgstr "Grade"
 
@@ -4490,7 +4524,7 @@ msgid "Image carousel"
 msgstr "Carrossel de imagens"
 
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:168
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:438
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:442
 msgid "Image group layout"
 msgstr "Layout de grupos de imagens"
 
@@ -4613,7 +4647,7 @@ msgid "Invalid search filter: {0}"
 msgstr "Filtro de pesquisa inválido: {0}"
 
 #. Option for the 'Availability Status' (Select) field in DocType 'Raven User'
-#: apps/web/src/components/features/settings/panels/Profile.tsx:32
+#: apps/web/src/components/features/settings/panels/Profile.tsx:31
 #: apps/web/src/hooks/useSetAvailability.ts:12
 #: raven/raven/doctype/raven_user/raven_user.json:129
 msgid "Invisible"
@@ -4825,6 +4859,14 @@ msgstr "Entrar no canal"
 msgid "Join one below, or ask an admin to add you."
 msgstr "Entre em um abaixo ou peça a um admin para adicionar você."
 
+#: raven/api/raven_channel_member.py:87
+msgid "Join this channel to mute it."
+msgstr "Entre neste canal para silenciá-lo."
+
+#: raven/permissions.py:338
+msgid "Join this thread before you send a message in it."
+msgstr "Entre neste tópico antes de enviar uma mensagem nele."
+
 #: apps/web/src/components/features/settings/panels/Channels/Channels.tsx:220
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceMembers.tsx:101
 msgid "Joined"
@@ -4907,9 +4949,13 @@ msgid "Label is required"
 msgstr "O rótulo é obrigatório"
 
 #: apps/web/src/components/features/message/renderers/DocumentPrintDialog.tsx:122
-#: apps/web/src/components/features/profile/LanguageSetting.tsx:78
+#: apps/web/src/components/features/profile/LanguageSetting.tsx:79
 msgid "Language"
 msgstr ""
+
+#: apps/web/src/components/features/settings/panels/FileUploadsAdminSection.tsx:39
+msgid "Largest file anyone can upload on this site, in MB. Leave it empty to use the site default."
+msgstr "O maior arquivo que qualquer pessoa pode carregar neste site, em MB. Deixe em branco para usar o padrão do site."
 
 #. Label of the last_mention_viewed_on (Datetime) field in DocType 'Raven User'
 #: raven/raven/doctype/raven_user/raven_user.json:159
@@ -4951,7 +4997,7 @@ msgstr "O sobrenome deve ter menos de 140 caracteres"
 
 #: apps/web/src/App.tsx:80 apps/web/src/components/layout/AppUpdateAlert.tsx:86
 #: apps/web/src/components/layout/DocumentTitle.tsx:47
-#: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:225
+#: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:222
 #: apps/web/src/pages/later/Later.tsx:108
 #: apps/web/src/pages/profile/Profile.tsx:139
 msgid "Later"
@@ -5004,7 +5050,7 @@ msgid "Leaving…"
 msgstr "Saindo…"
 
 #. Option for the 'Chat Style' (Select) field in DocType 'Raven User'
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:294
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:298
 #: raven/raven/doctype/raven_user/raven_user.json:150
 msgid "Left-Right"
 msgstr "Esquerda-Direita"
@@ -5017,7 +5063,7 @@ msgstr "Conecte os dois: o Raven pode mostrar quem está de licença, para ningu
 msgid "Letterhead"
 msgstr "Papel timbrado"
 
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:65
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:69
 #: apps/web/src/pages/profile/Profile.tsx:105
 #: apps/web/src/pages/profile/Profile.tsx:112
 msgid "Light"
@@ -5053,19 +5099,20 @@ msgstr "Passar o mouse sobre link"
 msgid "Link Previews"
 msgstr "Pré-visualizações de links"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:292
+#: apps/web/src/components/common/ChannelRowActions.tsx:115
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:295
 #: apps/web/src/components/features/message/renderers/AttachmentPreviewModal.tsx:230
 #: apps/web/src/components/features/message/renderers/DocumentLinkRenderer.tsx:354
 #: apps/web/src/components/features/message/renderers/MessageFiles.tsx:49
 msgid "Link copied"
 msgstr "Link copiado"
 
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:354
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:358
 msgid "Link preview style updated"
 msgstr "Estilo de pré-visualização de links atualizado"
 
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:365
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:213
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:369
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:214
 msgid "Link previews"
 msgstr "Pré-visualizações de links"
 
@@ -5092,7 +5139,7 @@ msgstr "DocType vinculado"
 msgid "Linked Document"
 msgstr "Documento vinculado"
 
-#: raven/raven_messaging/doctype/raven_message/raven_message.py:283
+#: raven/raven_messaging/doctype/raven_message/raven_message.py:294
 msgid "Linked message should be in the same channel"
 msgstr "A mensagem vinculada deve estar no mesmo canal"
 
@@ -5205,6 +5252,10 @@ msgstr "Player de vídeo do Loom"
 msgid "Low"
 msgstr ""
 
+#: apps/web/src/components/features/settings/panels/FileUploadsAdminSection.tsx:136
+msgid "MB"
+msgstr "MB"
+
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceMembers.tsx:222
 msgid "Make Admin"
 msgstr "Tornar admin"
@@ -5241,8 +5292,8 @@ msgstr ""
 msgid "Manage Channels"
 msgstr "Gerenciar canais"
 
-#: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:280
-#: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:285
+#: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:277
+#: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:282
 msgid "Manage Workspaces"
 msgstr "Gerenciar espaços de trabalho"
 
@@ -5261,7 +5312,7 @@ msgid "Manage users added to Raven."
 msgstr "Gerencie os usuários adicionados ao Raven."
 
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:84
-#: apps/web/src/components/features/settings/panels/Profile.tsx:116
+#: apps/web/src/components/features/settings/panels/Profile.tsx:115
 msgid "Manage your Raven profile"
 msgstr "Gerencie seu perfil do Raven"
 
@@ -5269,6 +5320,16 @@ msgstr "Gerencie seu perfil do Raven"
 #: apps/web/src/pages/notifications/Notifications.tsx:195
 msgid "Mark all as read"
 msgstr ""
+
+#: apps/web/src/components/common/ChannelRowActions.tsx:156
+#: apps/web/src/components/common/ChannelRowActions.tsx:165
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:398
+msgid "Mark as unread"
+msgstr "Marcar como não lida"
+
+#: apps/web/src/stores/unread/useMarkUnread.ts:38
+msgid "Marked as unread"
+msgstr "Marcada como não lida"
 
 #. Label of the match_exact (Check) field in DocType 'Raven Blocked Links'
 #: raven/raven/doctype/raven_blocked_links/raven_blocked_links.json:25
@@ -5279,6 +5340,10 @@ msgstr "Correspondência exata"
 #: raven/raven_messaging/doctype/raven_poll/raven_poll.json:97
 msgid "Max Choices"
 msgstr "Máximo de escolhas"
+
+#: apps/web/src/components/features/settings/panels/FileUploadsAdminSection.tsx:37
+msgid "Max file size"
+msgstr "Tamanho máximo do arquivo"
 
 #: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:291
 msgid "Maximum choices"
@@ -5389,7 +5454,7 @@ msgstr "Menções e reações às suas mensagens aparecerão aqui."
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/ChannelMembersList.tsx:187
 #: apps/web/src/components/features/message/ThreadRootMessage.tsx:60
 #: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:40
-#: apps/web/src/components/features/message/renderers/UserProfileHoverCard.tsx:137
+#: apps/web/src/components/features/message/renderers/UserProfileHoverCard.tsx:138
 #: apps/web/src/components/features/reminders/RemindersList.tsx:121
 #: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:51
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageForm.tsx:134
@@ -5490,7 +5555,7 @@ msgstr "Ações de mensagem"
 msgid "Message deleted"
 msgstr "Mensagem excluída"
 
-#: raven/utils.py:136
+#: raven/utils.py:139
 msgid "Message does not belong to this channel"
 msgstr "A mensagem não pertence a este canal"
 
@@ -5507,12 +5572,12 @@ msgid "Message is required."
 msgstr ""
 
 #: apps/web/src/pages/message/MessagePermalink.tsx:76
-#: raven/api/raven_message.py:348 raven/api/raven_message.py:636
-#: raven/api/raven_message.py:910
+#: raven/api/raven_message.py:353 raven/api/raven_message.py:642
+#: raven/api/raven_message.py:916
 msgid "Message not found"
 msgstr "Mensagem não encontrada"
 
-#: raven/api/reminders.py:33
+#: raven/api/reminders.py:34
 msgid "Message not found."
 msgstr "Mensagem não encontrada."
 
@@ -5540,12 +5605,12 @@ msgstr ""
 msgid "Messages you've scheduled to send later."
 msgstr "Mensagens que você agendou para enviar mais tarde."
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:82
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:83
 msgid "Messaging"
 msgstr "Mensagens"
 
 #: apps/web/src/components/features/ChatInput/QuietHoursBanner.tsx:155
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:185
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:186
 msgid "Messaging after hours"
 msgstr "Mensagens fora do expediente"
 
@@ -5563,7 +5628,7 @@ msgid "Miscellaneous"
 msgstr "Diversos"
 
 #. Option for the 'Environment' (Select) field in DocType 'Raven Push Token'
-#: raven/api/login.py:52
+#: raven/api/login.py:54
 #: raven/raven/doctype/raven_push_token/raven_push_token.json:31
 msgid "Mobile"
 msgstr ""
@@ -5623,6 +5688,12 @@ msgstr "Manhã"
 msgid "Most bots require the same kind of instructions to perform their tasks, like \"format dates as DD-MM-YYYY\" or \"the current user is"
 msgstr "A maioria dos bots precisa do mesmo tipo de instrução para realizar suas tarefas, como \"formatar datas como DD-MM-YYYY\" ou \"o usuário atual é"
 
+#: apps/web/src/components/common/ChannelRowActions.tsx:211
+#: apps/web/src/components/common/ChannelRowActions.tsx:231
+#: apps/web/src/components/common/ChannelRowActions.tsx:345
+msgid "Move to group"
+msgstr "Mover para um grupo"
+
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:75
 msgid "Move to the next channel, direct message, thread or notification."
 msgstr "Ir para o próximo canal, mensagem direta, tópico ou notificação."
@@ -5641,6 +5712,14 @@ msgstr "Múltipla escolha"
 #: apps/web/src/components/features/settings/panels/Channels/Channels.tsx:302
 msgid "Mute Channel"
 msgstr "Silenciar canal"
+
+#: apps/web/src/components/common/ChannelRowActions.tsx:162
+msgid "Mute channel"
+msgstr "Silenciar canal"
+
+#: apps/web/src/components/common/ChannelRowActions.tsx:153
+msgid "Mute conversation"
+msgstr "Silenciar conversa"
 
 #. Label of the muted (Check) field in DocType 'Raven Channel Member'
 #: raven/raven_channel_management/doctype/raven_channel_member/raven_channel_member.json:99
@@ -5678,7 +5757,7 @@ msgstr "Silenciado"
 msgid "Name"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:136
+#: apps/web/src/components/features/settings/panels/Profile.tsx:135
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageForm.tsx:48
 #: apps/web/src/components/features/setup/steps/ProfileStep.tsx:96
 msgid "Name cannot be more than 140 characters."
@@ -5694,7 +5773,7 @@ msgstr "O nome não pode conter espaços"
 #: apps/web/src/components/features/settings/panels/Functions/FunctionDetailsTab.tsx:85
 #: apps/web/src/components/features/settings/panels/Instructions/InstructionTemplateForm.tsx:15
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionForm.tsx:44
-#: apps/web/src/components/features/settings/panels/Profile.tsx:135
+#: apps/web/src/components/features/settings/panels/Profile.tsx:134
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookForm.tsx:56
 #: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:86
 #: apps/web/src/components/features/setup/steps/ProfileStep.tsx:95
@@ -5825,7 +5904,7 @@ msgstr "Nenhum canal ou DM encontrado."
 msgid "No channels or people found."
 msgstr "Nenhum canal ou pessoa encontrado."
 
-#: apps/web/src/components/channel-sidebar/ChannelSidebar.tsx:214
+#: apps/web/src/components/channel-sidebar/ChannelSidebar.tsx:216
 msgid "No channels yet"
 msgstr "Nenhum canal ainda"
 
@@ -5837,7 +5916,7 @@ msgstr "Nenhum lembrete concluído"
 msgid "No conversations found"
 msgstr "Nenhuma conversa encontrada"
 
-#: apps/web/src/components/dm-sidebar/DMSidebar.tsx:173
+#: apps/web/src/components/dm-sidebar/DMSidebar.tsx:176
 msgid "No conversations yet"
 msgstr "Nenhuma conversa ainda"
 
@@ -5866,7 +5945,7 @@ msgstr "Nenhum campo foi selecionado para a pré-visualização, então todos os
 msgid "No fields match your search."
 msgstr "Nenhum campo corresponde à sua pesquisa."
 
-#: raven/api/raven_message.py:1105
+#: raven/api/raven_message.py:1111
 msgid "No file found on this message"
 msgstr "Nenhum arquivo encontrado nesta mensagem"
 
@@ -5882,7 +5961,7 @@ msgstr "Nenhum arquivo encontrado"
 msgid "No files found matching your search."
 msgstr "Nenhum arquivo corresponde à sua pesquisa."
 
-#: raven/api/raven_message.py:1183
+#: raven/api/raven_message.py:1189
 msgid "No files found on these messages"
 msgstr "Nenhum arquivo encontrado nestas mensagens"
 
@@ -5930,6 +6009,10 @@ msgstr "Nenhum membro corresponde"
 #: apps/web/src/components/features/search/results/SearchMessageResults.tsx:35
 msgid "No messages found"
 msgstr "Nenhuma mensagem encontrada"
+
+#: apps/web/src/stores/unread/useMarkUnread.ts:35
+msgid "No messages from others to mark as unread"
+msgstr "Nenhuma mensagem de outras pessoas para marcar como não lida"
 
 #: apps/web/src/components/features/message/ChatStream.tsx:390
 msgid "No messages yet"
@@ -6078,6 +6161,10 @@ msgstr ""
 msgid "Not a member"
 msgstr "Não é membro"
 
+#: raven/permissions.py:340
+msgid "Not a thread member"
+msgstr "Não participa do tópico"
+
 #: apps/web/src/components/features/message/actions/ReadReceiptsList.tsx:152
 msgid "Not seen yet"
 msgstr "Ainda não visto"
@@ -6090,7 +6177,7 @@ msgstr ""
 msgid "Nothing in progress"
 msgstr "Nada em andamento"
 
-#: raven/api/raven_message.py:967
+#: raven/api/raven_message.py:973
 msgid "Nothing to forward"
 msgstr "Nada para encaminhar"
 
@@ -6129,7 +6216,7 @@ msgstr "Notificação para um evento em {0} não é permitida."
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:136
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:245
 #: apps/web/src/components/layout/DocumentTitle.tsx:45
-#: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:185
+#: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:182
 #: apps/web/src/pages/notifications/Notifications.tsx:175
 msgid "Notifications"
 msgstr ""
@@ -6209,7 +6296,7 @@ msgstr "De licença"
 msgid "On checking this option, URL will be treated like a jinja template string"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:377
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:381
 msgid "On hover"
 msgstr "Ao passar o mouse"
 
@@ -6273,18 +6360,18 @@ msgstr "Só são permitidos letras minúsculas, números e sublinhados"
 msgid "Only show channels I have joined"
 msgstr "Mostrar só os canais em que entrei"
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:136
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:137
 msgid "Only show channels that I have joined"
 msgstr "Mostrar só os canais em que eu entrei"
 
 #. Label of the filter_recent_activity (Check) field in DocType 'Raven User'
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:109
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:118
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:119
 #: raven/raven/doctype/raven_user/raven_user.json:188
 msgid "Only show channels with recent activity"
 msgstr "Mostrar só os canais com atividade recente"
 
-#: raven/api/raven_poll.py:260
+#: raven/api/raven_poll.py:261
 msgid "Only the poll owner can close the poll"
 msgstr "Só quem criou a enquete pode encerrá-la"
 
@@ -6476,6 +6563,11 @@ msgstr "As opções são obrigatórias"
 msgid "Options are required for select fields"
 msgstr "As opções são obrigatórias para campos de seleção"
 
+#: apps/web/src/components/common/ChannelRowActions.tsx:309
+#, python-brace-format
+msgid "Options for {0}"
+msgstr "Opções de {0}"
+
 #: apps/web/src/components/features/settings/panels/Functions/VariableBuilder.tsx:155
 msgid "Options:"
 msgstr "Opções:"
@@ -6595,7 +6687,7 @@ msgstr "Personalize suas conversas com emojis personalizados."
 
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:64
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:151
-#: apps/web/src/components/features/settings/panels/Profile.tsx:163
+#: apps/web/src/components/features/settings/panels/Profile.tsx:162
 msgid "Phone"
 msgstr ""
 
@@ -6651,7 +6743,7 @@ msgstr "Escolha pelo menos um dia."
 msgid "Pick when to be reminded about this message."
 msgstr "Escolha quando você quer ser lembrado desta mensagem."
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:341
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:344
 msgid "Pin"
 msgstr "Fixar"
 
@@ -6816,7 +6908,7 @@ msgstr "Enquete"
 msgid "Poll ID"
 msgstr "ID da enquete"
 
-#: raven/raven_messaging/doctype/raven_message/raven_message.py:290
+#: raven/raven_messaging/doctype/raven_message/raven_message.py:301
 msgid "Poll ID is mandatory for a poll message"
 msgstr "O ID da enquete é obrigatório para uma mensagem de enquete"
 
@@ -6872,7 +6964,7 @@ msgstr "Enquetes"
 #: apps/web/src/components/features/cmdk/SettingsList.tsx:20
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:104
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:97
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:72
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:73
 #: apps/web/src/pages/profile/Profile.tsx:132
 #: raven/raven/doctype/raven_user/raven_user.json:144
 msgid "Preferences"
@@ -6882,11 +6974,11 @@ msgstr "Preferências"
 msgid "Presentations"
 msgstr "Apresentações"
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:234
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:239
 msgid "Pressing Enter will add a new line. Use Ctrl / ⌘ + Enter to send your message."
 msgstr "Enter adiciona uma nova linha. Use Ctrl / ⌘ + Enter para enviar sua mensagem."
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:234
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:239
 msgid "Pressing Enter will immediately send your message. Use Shift+Enter to add a new line."
 msgstr "Enter envia sua mensagem na hora. Use Shift+Enter para adicionar uma nova linha."
 
@@ -6904,7 +6996,7 @@ msgstr ""
 msgid "Preview Card"
 msgstr "Cartão de pré-visualização"
 
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:376
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:380
 msgid "Preview card"
 msgstr "Cartão de pré-visualização"
 
@@ -7008,7 +7100,7 @@ msgstr "Processador excluído com sucesso"
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:41
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:314
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:81
-#: apps/web/src/components/features/settings/panels/Profile.tsx:115
+#: apps/web/src/components/features/settings/panels/Profile.tsx:114
 #: apps/web/src/pages/profile/Profile.tsx:69
 #: apps/web/src/pages/profile/ProfilePageSkeleton.tsx:19
 msgid "Profile"
@@ -7019,7 +7111,7 @@ msgid "Profile picture"
 msgstr "Foto do perfil"
 
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:63
-#: apps/web/src/components/features/settings/panels/Profile.tsx:79
+#: apps/web/src/components/features/settings/panels/Profile.tsx:78
 msgid "Profile updated"
 msgstr "Perfil atualizado"
 
@@ -7059,7 +7151,7 @@ msgstr ""
 msgid "Public channels that you have not joined will be hidden"
 msgstr "Canais públicos em que você não entrou serão ocultados"
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:138
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:139
 msgid "Public channels that you have not joined will be hidden from the sidebar."
 msgstr "Canais públicos em que você não entrou serão ocultados da barra lateral."
 
@@ -7135,7 +7227,7 @@ msgstr "Notificações push ativadas"
 msgid "Question"
 msgstr "Pergunta"
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:276
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:281
 msgid "Quick emojis"
 msgstr "Emojis rápidos"
 
@@ -7163,7 +7255,7 @@ msgstr "Horário de silêncio"
 msgid "Quiet Hours Nudge"
 msgstr "Aviso de horário de silêncio"
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:179
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:180
 #: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:195
 msgid "Quiet hours"
 msgstr "Horário de silêncio"
@@ -7189,6 +7281,7 @@ msgstr "Aumente o limite ou escolha um plano menor para encerrar seu período de
 #. Settings'
 #. Name of a Workspace
 #: apps/web/src/components/features/setup/steps/HRStep.tsx:54
+#: apps/web/src/components/layout/PrimarySidebar/AppSwitcher.tsx:9
 #: raven/raven/doctype/raven_settings/raven_settings.json:215
 #: raven/raven/workspace/raven/raven.json:14
 msgid "Raven"
@@ -7532,15 +7625,15 @@ msgstr ""
 
 #: apps/web/src/components/features/message/actions/dialogs/ReadReceiptsDialog.tsx:39
 #: apps/web/src/components/features/message/actions/dialogs/ReadReceiptsDialog.tsx:57
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:440
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:462
 msgid "Read by"
 msgstr "Lida por"
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:86
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:87
 msgid "Read receipts"
 msgstr "Confirmações de leitura"
 
-#: raven/api/raven_message.py:644
+#: raven/api/raven_message.py:650
 msgid "Read receipts are not available for anonymous polls."
 msgstr "As confirmações de leitura não estão disponíveis para enquetes anônimas."
 
@@ -7561,7 +7654,7 @@ msgstr "Recentes"
 #. Option for the 'Sort channels by' (Select) field in DocType 'Raven User'
 #. Option for the 'Sort By' (Select) field in DocType 'Raven Channel Groups'
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:142
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:167
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:168
 #: raven/raven/doctype/raven_user/raven_user.json:208
 #: raven/raven_channel_management/doctype/raven_channel_groups/raven_channel_groups.json:25
 msgid "Recent Activity"
@@ -7645,7 +7738,7 @@ msgstr "Recarregue para usar a versão mais recente - tudo continuará onde voc�
 msgid "Remind At"
 msgstr ""
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:399
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:421
 msgid "Remind me"
 msgstr "Lembrar-me"
 
@@ -7675,7 +7768,7 @@ msgstr "Não é possível definir um lembrete no passado."
 msgid "Reminder deleted"
 msgstr "Lembrete excluído"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:394
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:416
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:95
 #: apps/web/src/components/features/reminders/RemindersList.tsx:251
 #, python-brace-format
@@ -7815,7 +7908,7 @@ msgstr "ID da mensagem respondida"
 msgid "Replies"
 msgstr "Respostas"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:172
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:175
 msgid "Reply"
 msgstr ""
 
@@ -7886,7 +7979,7 @@ msgstr "Restaurar o canal e permitir novas mensagens de novo"
 msgid "Retract my vote"
 msgstr "Retirar meu voto"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:485
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:507
 msgid "Retract vote"
 msgstr "Retirar voto"
 
@@ -7928,7 +8021,7 @@ msgstr ""
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:217
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:271
 #: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:113
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:364
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:367
 #: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:138
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:140
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:162
@@ -7940,7 +8033,7 @@ msgstr ""
 #: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:208
 #: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:300
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:43
-#: apps/web/src/components/features/settings/panels/Profile.tsx:111
+#: apps/web/src/components/features/settings/panels/Profile.tsx:110
 #: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:245
 #: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:196
 #: apps/web/src/components/features/settings/panels/Users/ManageAccessDialog.tsx:116
@@ -7987,7 +8080,7 @@ msgstr ""
 msgid "Saved Prompts"
 msgstr "Prompts salvos"
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:108
+#: apps/web/src/components/features/settings/panels/Profile.tsx:107
 #: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:195
 #: apps/web/src/components/features/settings/panels/Users/ManageAccessDialog.tsx:115
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:103
@@ -8042,8 +8135,8 @@ msgstr ""
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:189
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageListView.tsx:107
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageListView.tsx:125
-#: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:122
-#: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:123
+#: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:119
+#: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:120
 #: apps/web/src/pages/scheduled-messages/ScheduledMessages.tsx:29
 msgid "Scheduled Messages"
 msgstr "Mensagens agendadas"
@@ -8101,7 +8194,7 @@ msgstr "ID do evento do agendador"
 #: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:281
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:53
 #: apps/web/src/components/layout/DocumentTitle.tsx:48
-#: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:101
+#: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:98
 #: apps/web/src/pages/search/Search.tsx:296
 msgid "Search"
 msgstr ""
@@ -8164,7 +8257,7 @@ msgstr "Pesquisar emojis"
 msgid "Search fields"
 msgstr ""
 
-#: apps/web/src/components/dm-sidebar/DMSidebar.tsx:174
+#: apps/web/src/components/dm-sidebar/DMSidebar.tsx:177
 msgid "Search for a user and start a conversation."
 msgstr "Pesquise um usuário e comece uma conversa."
 
@@ -8406,11 +8499,11 @@ msgid "Select files from the list below."
 msgstr "Selecione arquivos da lista abaixo."
 
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:175
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:446
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:450
 msgid "Select image group layout"
 msgstr "Selecionar layout de grupos de imagens"
 
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:373
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:377
 msgid "Select link preview style"
 msgstr "Selecionar estilo de pré-visualização de links"
 
@@ -8418,7 +8511,7 @@ msgstr "Selecionar estilo de pré-visualização de links"
 msgid "Select members to add"
 msgstr "Selecione membros para adicionar"
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:193
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:194
 msgid "Select quiet hours behavior"
 msgstr "Selecionar comportamento do horário de silêncio"
 
@@ -8427,7 +8520,7 @@ msgid "Select row"
 msgstr "Selecionar linha"
 
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:139
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:164
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:165
 msgid "Select sort order"
 msgstr "Selecionar ordenação"
 
@@ -8436,7 +8529,7 @@ msgid "Select the fields you want in the webhook payload."
 msgstr "Selecione os campos que você quer no payload do webhook."
 
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:157
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:420
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:424
 msgid "Select time format"
 msgstr "Selecionar formato de hora"
 
@@ -8507,7 +8600,7 @@ msgstr "Enviar convites"
 
 #: apps/web/src/components/features/ChatInput/SendButton.tsx:143
 #: apps/web/src/components/features/ChatInput/SendButton.tsx:171
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:243
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:248
 msgid "Send message"
 msgstr "Enviar mensagem"
 
@@ -8731,7 +8824,7 @@ msgstr "Configure seu espaço de trabalho"
 msgid "Set working hours for your organization, so Raven can nudge users to send messages silently during off-work hours."
 msgstr "Defina o horário de trabalho da sua organização para que o Raven possa sugerir aos usuários que enviem mensagens em silêncio fora do expediente."
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:278
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:283
 msgid "Set your favorite emojis for quick reactions."
 msgstr "Defina seus emojis favoritos para reações rápidas."
 
@@ -8746,8 +8839,9 @@ msgid "Settings"
 msgstr ""
 
 #: apps/web/src/components/features/settings/panels/AdminSettingsForm.tsx:80
+#: apps/web/src/components/features/settings/panels/FileUploadsAdminSection.tsx:106
 #: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:128
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:55
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:56
 #: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:184
 #: apps/web/src/hooks/useQuietHours.ts:62
 msgid "Settings updated"
@@ -8785,7 +8879,7 @@ msgstr "Compartilhar em"
 msgid "Share to…"
 msgstr "Compartilhar em…"
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:154
+#: apps/web/src/components/features/settings/panels/Profile.tsx:153
 msgid "Share what you are up to"
 msgstr "Conte o que você está fazendo"
 
@@ -8798,7 +8892,7 @@ msgstr "Compartilhou {0}"
 msgid "Shortcut"
 msgstr "Atalho"
 
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:367
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:371
 msgid "Show a preview card under messages with links, or keep the stream compact and preview links on hover. On mobile, previews only appear as cards."
 msgstr "Mostre um cartão de pré-visualização abaixo das mensagens com links ou mantenha o chat compacto e pré-visualize os links ao passar o mouse. No celular, as pré-visualizações só aparecem como cartões."
 
@@ -8851,7 +8945,7 @@ msgstr "Mostrado na caixa de diálogo"
 msgid "Shown on the message action dialog."
 msgstr "Mostrado na caixa de diálogo da ação de mensagem."
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:164
+#: apps/web/src/components/features/settings/panels/Profile.tsx:163
 msgid "Shown on your profile"
 msgstr "Mostrado no seu perfil"
 
@@ -8868,7 +8962,7 @@ msgid "Sign in to your team's site."
 msgstr "Entre no site da sua equipe."
 
 #. Option for the 'Chat Style' (Select) field in DocType 'Raven User'
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:293
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:297
 #: raven/raven/doctype/raven_user/raven_user.json:150
 msgid "Simple"
 msgstr "Simples"
@@ -8941,7 +9035,7 @@ msgstr "Ordenar por"
 #. Label of the sort_channels_by (Select) field in DocType 'Raven User'
 #: apps/web/src/components/features/channel/CustomizeSidebar/PreviewGroupHeader.tsx:102
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:132
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:156
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:157
 #: raven/raven/doctype/raven_user/raven_user.json:207
 msgid "Sort channels by"
 msgstr "Ordenar canais por"
@@ -8991,7 +9085,7 @@ msgid "Spreadsheets"
 msgstr "Planilhas"
 
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:178
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:449
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:453
 msgid "Stack"
 msgstr "Pilha"
 
@@ -9008,7 +9102,7 @@ msgstr ""
 msgid "Star"
 msgstr "Dar estrela"
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:244
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:249
 msgid "Start a new line"
 msgstr "Começar uma nova linha"
 
@@ -9051,7 +9145,7 @@ msgstr "Valor fixo, um campo da mensagem selecionada ou um modelo Jinja com a me
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:129
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationListView.tsx:66
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:59
-#: apps/web/src/components/features/settings/panels/Profile.tsx:153
+#: apps/web/src/components/features/settings/panels/Profile.tsx:152
 #: apps/web/src/components/features/settings/panels/Users/Users.tsx:166
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookListView.tsx:53
 #: raven/raven_messaging/doctype/raven_link_preview/raven_link_preview.json:76
@@ -9059,7 +9153,7 @@ msgstr "Valor fixo, um campo da mensagem selecionada ou um modelo Jinja com a me
 msgid "Status"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:157
+#: apps/web/src/components/features/settings/panels/Profile.tsx:156
 msgid "Status cannot be more than 140 characters."
 msgstr "O status não pode ter mais de 140 caracteres."
 
@@ -9123,7 +9217,7 @@ msgid "Success Message"
 msgstr "Mensagem de sucesso"
 
 #: apps/web/src/components/features/ChatInput/QuietHoursBanner.tsx:165
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:197
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:198
 msgid "Suggest sending silently"
 msgstr "Sugerir envio em silêncio"
 
@@ -9131,7 +9225,7 @@ msgstr "Sugerir envio em silêncio"
 msgid "Suggested"
 msgstr "Sugerido"
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:282
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:287
 msgid "Suggested based on your recent usage"
 msgstr "Sugeridos com base no seu uso recente"
 
@@ -9152,11 +9246,16 @@ msgstr ""
 msgid "Supported formats: {0}"
 msgstr "Formatos aceitos: {0}"
 
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:77
+#: apps/web/src/components/layout/PrimarySidebar/AppSwitcher.tsx:26
+#: apps/web/src/components/layout/PrimarySidebar/AppSwitcher.tsx:34
+msgid "Switch app"
+msgstr "Trocar de app"
+
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:81
 msgid "Switch between light, dark, or system theme"
 msgstr "Alternar entre tema claro, escuro ou do sistema"
 
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:301
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:305
 msgid "Switch between simple and left-right chat layout"
 msgstr "Alternar entre o layout de chat simples e esquerda-direita"
 
@@ -9467,7 +9566,7 @@ msgstr "O webhook será disparado se esta expressão for verdadeira."
 msgid "The webhook will trigger if the channel type equals the value selected here."
 msgstr "O webhook será disparado se o tipo de canal for igual ao valor selecionado aqui."
 
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:75
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:79
 msgid "Theme"
 msgstr ""
 
@@ -9492,11 +9591,6 @@ msgstr "Ocorreu um erro"
 #: raven/raven_integrations/doctype/raven_document_notification/raven_document_notification.py:60
 msgid "There was an error while evaluating the condition. Please fix your template."
 msgstr "Ocorreu um erro ao avaliar a condição. Corrija seu modelo."
-
-#: apps/web/src/components/features/ChatInput/useFileInput.ts:207
-#, python-brace-format
-msgid "There was an error while uploading the file {0}"
-msgstr "Ocorreu um erro ao carregar o arquivo {0}"
 
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:70
 msgid "These work in the channel list, direct messages, threads and notifications."
@@ -9611,7 +9705,7 @@ msgstr "Esta mensagem inicia um tópico"
 msgid "This message will be sent to {0} immediately."
 msgstr "Esta mensagem será enviada para {0} imediatamente."
 
-#: raven/www/raven.py:78
+#: raven/www/raven.py:80
 msgid "This method is only meant for developer mode"
 msgstr "Este método é destinado apenas ao modo de desenvolvedor"
 
@@ -9629,19 +9723,19 @@ msgstr "Precisa ser único e não pode conter espaços."
 msgid "This one leads to a better Raven - help us climb by reporting the error on {0}."
 msgstr "Esta leva a um Raven melhor - ajude-nos a subir relatando o erro no {0}."
 
-#: raven/api/raven_poll.py:264
+#: raven/api/raven_poll.py:265
 msgid "This poll is already closed"
 msgstr "Esta enquete já foi encerrada"
 
-#: raven/api/raven_poll.py:209
+#: raven/api/raven_poll.py:210
 msgid "This poll is anonymous. You do not have permission to access the votes."
 msgstr "Esta enquete é anônima. Você não tem permissão para acessar os votos."
 
-#: raven/api/raven_poll.py:149
+#: raven/api/raven_poll.py:150
 msgid "This poll is closed and no longer accepting votes"
 msgstr "Esta enquete está encerrada e não aceita mais votos"
 
-#: raven/api/raven_poll.py:183
+#: raven/api/raven_poll.py:184
 msgid "This poll is closed and you can no longer retract your vote"
 msgstr "Esta enquete está encerrada e você não pode mais retirar seu voto"
 
@@ -9649,7 +9743,7 @@ msgstr "Esta enquete está encerrada e você não pode mais retirar seu voto"
 msgid "This poll is closed."
 msgstr "Esta enquete está encerrada."
 
-#: raven/api/raven_poll.py:156
+#: raven/api/raven_poll.py:157
 #: raven/raven_messaging/doctype/raven_poll_vote/raven_poll_vote.py:47
 msgid "This poll only allows one selection."
 msgstr "Esta enquete permite só uma escolha."
@@ -9677,7 +9771,7 @@ msgstr "Esta enquete será encerrada amanhã às {0}."
 msgid "This processor will be used to process any documents, images, or PDFs uploaded to the thread and send its results to the agent for better context."
 msgstr "Este processador será usado para processar todos os documentos, imagens ou PDFs carregados no tópico e enviar os resultados ao agente para dar mais contexto."
 
-#: raven/api/reminders.py:101
+#: raven/api/reminders.py:102
 msgid "This reminder has already been delivered."
 msgstr "Este lembrete já foi entregue."
 
@@ -9769,7 +9863,7 @@ msgstr "Configurações do tópico"
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:31
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:147
 #: apps/web/src/components/layout/DocumentTitle.tsx:46
-#: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:211
+#: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:208
 #: apps/web/src/pages/threads/Threads.tsx:70
 msgid "Threads"
 msgstr "Tópicos"
@@ -9812,11 +9906,11 @@ msgid "Time Format"
 msgstr ""
 
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:150
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:412
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:416
 msgid "Time format"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Appearance.tsx:404
+#: apps/web/src/components/features/settings/panels/Appearance.tsx:408
 msgid "Time format updated"
 msgstr "Formato de hora atualizado"
 
@@ -10091,8 +10185,16 @@ msgstr "Evento de configuração desconhecido: {0}"
 msgid "Unmute Channel"
 msgstr "Reativar som do canal"
 
+#: apps/web/src/components/common/ChannelRowActions.tsx:162
+msgid "Unmute channel"
+msgstr "Reativar som do canal"
+
+#: apps/web/src/components/common/ChannelRowActions.tsx:153
+msgid "Unmute conversation"
+msgstr "Reativar som da conversa"
+
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelPins.tsx:136
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:341
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:344
 msgid "Unpin"
 msgstr "Desafixar"
 
@@ -10111,12 +10213,12 @@ msgid "Unread only"
 msgstr "Só não lidas"
 
 #. Option for the 'Sort channels by' (Select) field in DocType 'Raven User'
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:168
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:169
 #: raven/raven/doctype/raven_user/raven_user.json:208
 msgid "Unreads First"
 msgstr "Não lidas primeiro"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:364
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:367
 msgid "Unsave"
 msgstr "Remover dos salvos"
 
@@ -10263,7 +10365,7 @@ msgid "Use these to add custom actions - like creating an issue/task from a mess
 msgstr "Use isto para adicionar ações personalizadas - como criar uma issue/tarefa a partir de uma mensagem."
 
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:214
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:288
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:293
 msgid "Use your most-used emojis as quick reactions"
 msgstr "Use seus emojis mais usados como reações rápidas"
 
@@ -10352,7 +10454,7 @@ msgstr "O usuário já é membro do espaço de trabalho"
 msgid "User is mandatory"
 msgstr "O usuário é obrigatório"
 
-#: raven/api/raven_channel_member.py:21
+#: raven/api/raven_channel_member.py:22
 msgid "User is not a member of this channel"
 msgstr "O usuário não é membro deste canal"
 
@@ -10361,7 +10463,7 @@ msgstr "O usuário não é membro deste canal"
 msgid "User {0} does not exist in Raven."
 msgstr "O usuário {0} não existe no Raven."
 
-#: raven/api/login.py:55
+#: raven/api/login.py:57
 msgid "Username"
 msgstr ""
 
@@ -10468,7 +10570,7 @@ msgstr "Ver detalhes da enquete"
 msgid "View profile"
 msgstr "Ver perfil"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:418
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:440
 msgid "View reactions"
 msgstr "Ver reações"
 
@@ -10683,7 +10785,7 @@ msgstr "Quando imagens ou PDFs são carregados para o agente, o Raven chama auto
 msgid "When images or PDFs are uploaded to the agent, Raven will automatically call Google Cloud APIs to process the document and send its results to the agent for better context."
 msgstr "Quando imagens ou PDFs são carregados para o agente, o Raven chama automaticamente as APIs do Google Cloud para processar o documento e enviar os resultados ao agente para dar mais contexto."
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:88
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:89
 msgid "When off, others won't see when you've read messages - and you won't be able to view read receipts on messages either."
 msgstr "Quando desativado, os outros não verão quando você leu as mensagens - e você também não poderá ver as confirmações de leitura nas mensagens."
 
@@ -10974,7 +11076,7 @@ msgstr "Você pode limitar os valores que o bot pode preencher neste campo adici
 msgid "You can now invite members to {0}"
 msgstr "Agora você pode convidar membros para {0}"
 
-#: raven/api/raven_message.py:195
+#: raven/api/raven_message.py:200
 msgid "You can only send files that you uploaded."
 msgstr "Você só pode enviar arquivos que você carregou."
 
@@ -11026,7 +11128,7 @@ msgstr "Você pode usar variáveis Jinja aqui para personalizar a instrução pa
 msgid "You cannot access Raven."
 msgstr "Você não pode acessar o Raven."
 
-#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:227
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:229
 msgid "You cannot change the name of a direct message channel"
 msgstr "Você não pode alterar o nome de um canal de mensagem direta"
 
@@ -11052,7 +11154,7 @@ msgstr "Você não tem a função <b>Raven User</b>. Peça ao administrador para
 msgid "You do not have access to Raven."
 msgstr "Você não tem acesso ao Raven."
 
-#: raven/api/reminders.py:35
+#: raven/api/reminders.py:36
 #: raven/raven/doctype/raven_reminder/raven_reminder.py:73
 msgid "You do not have access to this channel."
 msgstr "Você não tem acesso a este canal."
@@ -11061,17 +11163,17 @@ msgstr "Você não tem acesso a este canal."
 msgid "You do not have access to this reminder."
 msgstr "Você não tem acesso a este lembrete."
 
-#: raven/api/chat_stream.py:158 raven/api/chat_stream.py:291
-#: raven/api/chat_stream.py:370 raven/api/raven_poll.py:45
+#: raven/api/chat_stream.py:159 raven/api/chat_stream.py:292
+#: raven/api/chat_stream.py:419 raven/api/raven_poll.py:45
 #: raven/api/search.py:333
 msgid "You do not have permission to access this channel"
 msgstr "Você não tem permissão para acessar este canal"
 
-#: raven/api/raven_poll.py:95 raven/api/raven_poll.py:141
+#: raven/api/raven_poll.py:95 raven/api/raven_poll.py:142
 msgid "You do not have permission to access this message"
 msgstr "Você não tem permissão para acessar esta mensagem"
 
-#: raven/api/raven_poll.py:203
+#: raven/api/raven_poll.py:204
 msgid "You do not have permission to access this poll"
 msgstr "Você não tem permissão para acessar esta enquete"
 
@@ -11091,11 +11193,11 @@ msgstr "Você não tem permissão para ler este tópico."
 msgid "You do not have the \"Raven User\" role. Please contact your system administrator."
 msgstr "Você não tem a função \"Raven User\". Fale com o administrador do sistema."
 
-#: raven/api/raven_message.py:1083 raven/api/raven_message.py:1162
+#: raven/api/raven_message.py:1089 raven/api/raven_message.py:1168
 msgid "You don't have permission to access this message"
 msgstr "Você não tem permissão para acessar esta mensagem"
 
-#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:250
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:252
 msgid "You don't have permission to archive/unarchive this channel"
 msgstr "Você não tem permissão para arquivar/desarquivar este canal"
 
@@ -11104,19 +11206,19 @@ msgstr "Você não tem permissão para arquivar/desarquivar este canal"
 msgid "You don't have permission to assign admins to this channel. Please ask another admin to do this."
 msgstr "Você não tem permissão para definir admins neste canal. Peça a outro admin para fazer isso."
 
-#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:267
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:269
 msgid "You don't have permission to modify this channel"
 msgstr "Você não tem permissão para modificar este canal"
 
-#: raven/api/raven_message.py:396
+#: raven/api/raven_message.py:401
 msgid "You don't have permission to save this message"
 msgstr "Você não tem permissão para salvar esta mensagem"
 
-#: raven/api/raven_message.py:374
+#: raven/api/raven_message.py:379
 msgid "You don't have permission to view this channel"
 msgstr "Você não tem permissão para ver este canal"
 
-#: raven/api/raven_message.py:353 raven/api/raven_message.py:913
+#: raven/api/raven_message.py:358 raven/api/raven_message.py:919
 msgid "You don't have permission to view this message"
 msgstr "Você não tem permissão para ver esta mensagem"
 
@@ -11124,7 +11226,7 @@ msgstr "Você não tem permissão para ver esta mensagem"
 msgid "You have already voted in this poll."
 msgstr "Você já votou nesta enquete."
 
-#: raven/api/raven_message.py:651
+#: raven/api/raven_message.py:657
 msgid "You have hidden your read receipts, so you can't view read receipts either."
 msgstr "Você ocultou suas confirmações de leitura, então também não pode ver as dos outros."
 
@@ -11142,7 +11244,7 @@ msgstr "Você saiu do canal"
 msgid "You have left {0}."
 msgstr "Você saiu de {0}."
 
-#: raven/api/raven_poll.py:190
+#: raven/api/raven_poll.py:191
 msgid "You have not voted for any option in this poll."
 msgstr "Você não votou em nenhuma opção desta enquete."
 
@@ -11192,7 +11294,7 @@ msgstr "Você precisa ser um Raven User para enviar DMs."
 msgid "You need to provide a default value for required parameters that are not asked by the AI."
 msgstr "Você precisa informar um valor padrão para os parâmetros obrigatórios que não são pedidos pela IA."
 
-#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:234
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:236
 msgid "You need to specify a workspace for this channel"
 msgstr "Você precisa definir um espaço de trabalho para este canal"
 
@@ -11362,7 +11464,7 @@ msgstr "ex.: Olá, este é um lembrete para pagar suas contas."
 msgid "e.g. My Workspace"
 msgstr "ex.: Meu espaço de trabalho"
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:155
+#: apps/web/src/components/features/settings/panels/Profile.tsx:154
 msgid "e.g. Out of office"
 msgstr "ex.: Fora do escritório"
 
@@ -11616,7 +11718,7 @@ msgstr "{0} não estão neste canal."
 msgid "{0} attachments"
 msgstr "{0} anexos"
 
-#: apps/web/src/components/features/ChatInput/useFileInput.ts:126
+#: apps/web/src/components/features/ChatInput/useFileInput.ts:127
 #, python-brace-format
 msgid "{0} can't be uploaded. Allowed file types: {1}."
 msgstr "{0} não pode ser carregado. Tipos de arquivo permitidos: {1}."
@@ -11696,7 +11798,7 @@ msgstr "{0} está de licença hoje."
 msgid "{0} is required"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/useFileInput.ts:122
+#: apps/web/src/components/features/ChatInput/useFileInput.ts:123
 #, python-brace-format
 msgid "{0} is too large. The maximum file size allowed is {1}."
 msgstr "{0} é grande demais. O tamanho máximo de arquivo permitido é {1}."
@@ -11876,7 +11978,7 @@ msgstr "{0}, {1} e mais {2} pessoas estão digitando"
 msgid "{0}, {1} reactions"
 msgstr "{0}, {1} reações"
 
-#: raven/notification.py:357
+#: raven/notification.py:368
 msgid "⏰ Reminder"
 msgstr "⏰ Lembrete"
 
