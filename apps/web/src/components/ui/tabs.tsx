@@ -50,7 +50,7 @@ const tabsListVariants = cva(
       {
         variant: "subtle",
         size: "md",
-        className: "rounded-md gap-1.5 font-medium"
+        className: "rounded-md gap-1.5"
       },
       {
         variant: "outline",
@@ -186,6 +186,9 @@ function TabsTrigger({
         "group-data-[variant=subtle]/tabs-list:group-data-[size=md]/tabs-list:py-1.5 group-data-[variant=subtle]/tabs-list:group-data-[size=md]/tabs-list:px-2.5 group-data-[variant=subtle]/tabs-list:group-data-[size=md]/tabs-list:rounded-[9px]",
         // Variant: subtle - active - background, text color and shadow applied
         "group-data-[variant=subtle]/tabs-list:data-[state=active]:bg-surface-elevation-3 group-data-[variant=subtle]/tabs-list:data-[state=active]:shadow",
+        // Variant: subtle - frappe-ui's label: 13px regular on desktop (phones keep 14px, the project's
+        // mobile type rule), the active one ink-gray-8
+        "md:group-data-[variant=subtle]/tabs-list:text-sm md:group-data-[variant=subtle]/tabs-list:leading-[16.1px] group-data-[variant=subtle]/tabs-list:data-[state=active]:text-ink-gray-8 group-data-[variant=subtle]/tabs-list:hover:text-ink-gray-8",
 
 
         // Variant: outline, size: sm

@@ -1,51 +1,12 @@
-import { FileText, Image, FileSpreadsheet, Presentation, ChevronDownIcon, XIcon } from 'lucide-react';
-import { Checkbox } from '@components/ui/checkbox';
+import { ChevronDownIcon, XIcon } from 'lucide-react';
+import { CheckboxMark } from '@components/ui/checkbox';
 import { Button } from '@components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover';
 import { FILTER_DROPDOWN_WIDTH, FILTER_ITEM_STYLES, FILTER_TRIGGER_STYLES, PAGE_GUTTER } from './FilterCombobox';
 import { useCallback, useState } from 'react';
 import { cn } from '@lib/utils';
 import _ from '@lib/translate';
-
-export const FILE_TYPE_GROUPS: Record<string, string[]> = {
-    pdf: ['PDF'],
-    doc: ['DOC', 'DOCX', 'ODT', 'OTT', 'RTF', 'TXT', 'DOT', 'DOTX', 'DOCM', 'DOTM', 'PAGES'],
-    ppt: ['PPT', 'PPTX', 'ODP', 'OTP', 'PPS', 'PPSX', 'POT', 'POTX', 'PPTM', 'PPSM', 'POTM', 'PPAM', 'PPA', 'KEY'],
-    xls: ['XLS', 'XLSX', 'CSV', 'ODS', 'OTS', 'XLSB', 'XLSM', 'XLT', 'XLTX', 'XLTM', 'XLAM', 'XLA', 'NUMBERS'],
-    image: ['PNG', 'JPG', 'JPEG', 'GIF', 'WEBP', 'SVG', 'BMP', 'TIFF', 'HEIC', 'HEIF', 'AVIF', 'ICO'],
-}
-
-export const expandFileTypeGroups = (groups: string[]): string[] => {
-    const out = new Set<string>()
-    for (const g of groups) FILE_TYPE_GROUPS[g]?.forEach((ext) => out.add(ext))
-    return [...out]
-}
-
-/** Shared with the mobile filter sheet, which renders these as chips. A function, so the
- *  labels are translated when used, not when the module loads. */
-export const fileTypeOptions = () => [
-    { id: "pdf", label: _("PDFs"), icon: FileText },
-    { id: "doc", label: _("Documents"), icon: FileText },
-    { id: "ppt", label: _("Presentations"), icon: Presentation },
-    { id: "xls", label: _("Spreadsheets"), icon: FileSpreadsheet },
-    { id: "image", label: _("Images"), icon: Image },
-]
-
-/**
- * Selected ids as "PDFs, Images". Listed in fileTypeOptions order rather than the order
- * boxes were ticked, so the wording is stable — the trigger and the active-filter badge
- * both read from here and can't word the same selection differently. `maxNamed` caps the
- * list: past it the tail becomes "and N more".
- */
-export const formatFileTypeNames = (ids: string[], maxNamed?: number): string => {
-    const names = fileTypeOptions()
-        .filter((option) => ids.includes(option.id))
-        .map((option) => option.label)
-    if (maxNamed && names.length > maxNamed) {
-        return _('{0} and {1} more', [names.slice(0, maxNamed).join(', '), String(names.length - maxNamed)])
-    }
-    return names.join(', ')
-}
+import { fileTypeOptions, formatFileTypeNames } from './fileTypeOptions';
 
 /**
  * Up to this many selections are named in the trigger; past it the label is a count.
@@ -84,14 +45,14 @@ export function FileTypeFilter({ value, onValueChange, placeholder, triggerClass
     }, [selected, onValueChange])
 
     // Name the selection while there are few enough to read, then switch to a count. The
-    // names are listed in fileTypeOptions order, not click order, so the label doesn't
+    // names are listed in fileTypeOptions() order, not click order, so the label doesn't
     // reshuffle as boxes are ticked; the span's `truncate` clips the last one when the
     // trigger is too narrow for all three.
     const triggerLabel = checkedCount === 0
-        ? placeholder ?? _('File Type')
+        ? placeholder ?? _('File type')
         : checkedCount <= MAX_NAMED_TYPES
             ? formatFileTypeNames(selected)
-            : _('{0} Types', [String(checkedCount)])
+            : _('{0} types', [String(checkedCount)])
 
     return (
         // flex for the same reason as FilterCombobox: a block wrapper around an inline-flex
@@ -102,8 +63,6 @@ export function FileTypeFilter({ value, onValueChange, placeholder, triggerClass
                     <Button
                         variant="subtle"
                         size="sm"
-                        role="combobox"
-                        aria-expanded={open}
                         className={cn(FILTER_TRIGGER_STYLES, triggerClassName)}
                     >
                         <span className={cn(
@@ -135,12 +94,13 @@ export function FileTypeFilter({ value, onValueChange, placeholder, triggerClass
                                 // Rows stay open on click — picking several types in one
                                 // visit is the point of a multi-select.
                                 onClick={() => toggleFileType(fileType.id)}
-                                // Checked rows sit at gray-2 and darken to gray-3 on hover —
-                                // the base hover would otherwise lighten them.
-                                className={cn(FILTER_ITEM_STYLES, "w-full", checked && "bg-surface-gray-2 hover:bg-surface-gray-3")}
+                                aria-pressed={checked}
+                                // Checked rows stay gray-3 on hover: the base hover (gray-2)
+                                // would otherwise lighten them.
+                                className={cn(FILTER_ITEM_STYLES, "w-full", checked && "bg-surface-gray-3 hover:bg-surface-gray-3 text-ink-gray-8")}
                             >
                                 {/* The row itself is the hit target; the box only reflects state. */}
-                                <Checkbox checked={checked} tabIndex={-1} className="pointer-events-none" />
+                                <CheckboxMark checked={checked} className="pointer-events-none" />
                                 <IconComponent className={cn("size-4 shrink-0", checked ? "text-ink-gray-8" : "text-ink-gray-4")} />
                                 <span className="min-w-0 flex-1 truncate text-start leading-snug">{fileType.label}</span>
                             </button>

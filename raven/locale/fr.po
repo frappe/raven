@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Raven VERSION\n"
 "Report-Msgid-Bugs-To: support@frappe.io\n"
-"POT-Creation-Date: 2026-12-04 02:20+0553\n"
+"POT-Creation-Date: 2026-12-04 02:53+0553\n"
 "PO-Revision-Date: 2026-10-31 19:17+0553\n"
 "Last-Translator: support@frappe.io\n"
 "Language: fr\n"
@@ -75,7 +75,7 @@ msgstr "1 membre sélectionné"
 msgid "1 person selected"
 msgstr "1 personne sélectionnée"
 
-#: apps/web/src/components/features/message/renderers/ThreadMessage.tsx:61
+#: apps/web/src/components/features/message/renderers/ThreadMessage.tsx:62
 msgid "1 reply"
 msgstr "1 réponse"
 
@@ -159,11 +159,11 @@ msgstr "Un canal est créé par département et les employés y sont synchronis�
 msgid "A channel with this name already exists in the target workspace"
 msgstr "Un canal portant ce nom existe déjà dans l'espace de travail cible"
 
-#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:277
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:286
 msgid "A channel with this name already exists in this workspace."
 msgstr "Un canal portant ce nom existe déjà dans cet espace de travail."
 
-#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:291
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:300
 msgid "A direct message can only be between two users."
 msgstr "Un message direct ne peut avoir lieu qu'entre deux utilisateurs."
 
@@ -256,7 +256,7 @@ msgstr ""
 msgid "API URL"
 msgstr "URL de l'API"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:46
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:61
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:261
 #: apps/web/src/components/features/settings/panels/About.tsx:40
 msgid "About"
@@ -294,7 +294,7 @@ msgid "Action completed"
 msgstr "Action terminée"
 
 #: apps/web/src/components/features/message/actions/MessageActionMenu.tsx:751
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:317
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:319
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:91
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:95
 msgid "Actions"
@@ -500,7 +500,7 @@ msgstr "Ajoutez d'abord le rôle Utilisateur Raven au profil de {0}."
 msgid "Add the headers you want to send with the request."
 msgstr "Ajoutez les en-têtes que vous voulez envoyer avec la requête."
 
-#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:91
+#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:92
 msgid "Add to Favorites"
 msgstr "Ajouter aux favoris"
 
@@ -598,7 +598,7 @@ msgid "All Channels"
 msgstr "Tous les canaux"
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:70
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:134
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:135
 #: apps/web/src/components/features/settings/panels/Channels/Channels.tsx:297
 msgid "All Notifications"
 msgstr "Toutes les notifications"
@@ -607,7 +607,7 @@ msgstr "Toutes les notifications"
 msgid "All Types"
 msgstr "Tous les types"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:167
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:166
 msgid "All activity"
 msgstr "Toute l'activité"
 
@@ -631,8 +631,8 @@ msgstr "Tous les membres"
 msgid "All members removed from selection"
 msgstr "Tous les membres ont été retirés de la sélection"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:136
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:145
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:135
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:144
 msgid "All messages"
 msgstr "Tous les messages"
 
@@ -718,29 +718,26 @@ msgid "Anonymous poll"
 msgstr "Sondage anonyme"
 
 #: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:302
-#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:291
+#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:306
 msgid "Any"
 msgstr "Tous"
 
 #: apps/web/src/components/common/filters/ChannelFilter.tsx:132
-msgid "Any Channel"
-msgstr "N'importe quel canal"
-
-#: apps/web/src/components/features/search/SearchFiltersBar.tsx:73
-#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:148
+#: apps/web/src/components/features/search/SearchFiltersBar.tsx:81
+#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:163
 msgid "Any channel"
 msgstr "N'importe quel canal"
 
-#: apps/web/src/components/features/search/SearchFiltersBar.tsx:98
+#: apps/web/src/components/features/search/SearchFiltersBar.tsx:106
 msgid "Any source"
 msgstr "Toutes les sources"
 
-#: apps/web/src/components/features/search/SearchFiltersBar.tsx:86
+#: apps/web/src/components/features/search/SearchFiltersBar.tsx:94
 msgid "Any type"
 msgstr "Tous les types"
 
-#: apps/web/src/components/features/search/SearchFiltersBar.tsx:61
-#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:132
+#: apps/web/src/components/features/search/SearchFiltersBar.tsx:69
+#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:147
 msgid "Anyone"
 msgstr "Tout le monde"
 
@@ -766,7 +763,7 @@ msgstr ""
 msgid "Apple Music"
 msgstr "Apple Music"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:295
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:328
 msgid "Apple Music player"
 msgstr "Lecteur Apple Music"
 
@@ -777,7 +774,7 @@ msgstr "Lecteur Apple Music"
 msgid "Apple Podcasts"
 msgstr "Apple Podcasts"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:296
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:329
 msgid "Apple Podcasts player"
 msgstr "Lecteur Apple Podcasts"
 
@@ -963,8 +960,8 @@ msgstr "Disponible"
 msgid "Away"
 msgstr "Absent"
 
-#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:73
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:78
+#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:74
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:79
 #: apps/web/src/components/features/message/ThreadHeader.tsx:54
 #: apps/web/src/components/features/message/actions/MessageActionMenu.tsx:746
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:194
@@ -1049,7 +1046,7 @@ msgstr "Booléen"
 #. Label of the bot (Link) field in DocType 'Raven Message'
 #: apps/web/src/components/features/cmdk/UserList.tsx:126
 #: apps/web/src/components/features/cmdk/UserList.tsx:170
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:152
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:153
 #: apps/web/src/components/features/message/renderers/UserProfileHoverCard.tsx:94
 #: raven/raven/doctype/raven_user/raven_user.json:94
 #: raven/raven/doctype/raven_user/raven_user.json:103
@@ -1276,11 +1273,11 @@ msgstr "Passer en {0}"
 #. Option for the 'Conditions On' (Select) field in DocType 'Raven Webhook'
 #. Label of the channel_id (Link) field in DocType 'Raven Webhook'
 #. Label of the channel_id (Link) field in DocType 'Raven Scheduled Message'
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:50
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:49
 #: apps/web/src/components/features/message/renderers/RavenLinkPreview.tsx:230
-#: apps/web/src/components/features/search/SearchFiltersBar.tsx:66
-#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:144
-#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:146
+#: apps/web/src/components/features/search/SearchFiltersBar.tsx:74
+#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:159
+#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:161
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationRecipientsTab.tsx:82
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookConditionForm.tsx:99
 #: raven/raven/doctype/raven_reminder/raven_reminder.json:38
@@ -1632,8 +1629,8 @@ msgstr "Choisir les espaces de travail selon les sociétés"
 
 #: apps/web/src/components/common/ChannelRowActions.tsx:104
 #: apps/web/src/components/common/ClearFieldButton.tsx:15
-#: apps/web/src/components/common/filters/FileTypeFilter.tsx:162
-#: apps/web/src/components/common/filters/ProviderFilter.tsx:226
+#: apps/web/src/components/common/filters/FileTypeFilter.tsx:122
+#: apps/web/src/components/common/filters/ProviderFilter.tsx:111
 #: apps/web/src/components/features/channel/CustomizeSidebar/ChannelGroupSelect.tsx:58
 msgid "Clear"
 msgstr ""
@@ -1643,11 +1640,11 @@ msgstr ""
 msgid "Clear all"
 msgstr "Tout effacer"
 
-#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:216
+#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:231
 msgid "Clear all filters"
 msgstr "Effacer tous les filtres"
 
-#: apps/web/src/components/common/filters/FilterCombobox.tsx:205
+#: apps/web/src/components/common/filters/FilterCombobox.tsx:212
 msgid "Clear filter"
 msgstr "Effacer le filtre"
 
@@ -1655,8 +1652,8 @@ msgstr "Effacer le filtre"
 msgid "Clear row"
 msgstr "Effacer la ligne"
 
+#: apps/web/src/components/common/SearchField.tsx:55
 #: apps/web/src/pages/later/Later.tsx:89
-#: apps/web/src/pages/search/Search.tsx:234
 #: apps/web/src/pages/threads/Threads.tsx:97
 msgid "Clear search"
 msgstr "Effacer la recherche"
@@ -1694,7 +1691,7 @@ msgid "Close"
 msgstr ""
 
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/ChannelMembersDrawer.tsx:54
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:52
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:67
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:185
 msgid "Close drawer"
 msgstr "Fermer le volet"
@@ -1921,12 +1918,12 @@ msgstr ""
 msgid "Conversation not found"
 msgstr "Conversation introuvable"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:592
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:625
 msgid "Copied meeting ID"
 msgstr "ID de réunion copié"
 
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:93
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:273
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:275
 msgid "Copied to clipboard"
 msgstr "Copié dans le presse-papiers"
 
@@ -1939,7 +1936,7 @@ msgstr "{0} copié"
 msgid "Copied!"
 msgstr "Copié !"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:259
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:261
 msgid "Copy"
 msgstr "Copier"
 
@@ -1962,7 +1959,7 @@ msgstr "Copier le lien du fichier"
 msgid "Copy link"
 msgstr "Copier le lien"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:285
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:287
 msgid "Copy message link"
 msgstr "Copier le lien du message"
 
@@ -1997,7 +1994,7 @@ msgstr "Impossible de copier l'ID"
 
 #: apps/web/src/components/common/ChannelRowActions.tsx:116
 #: apps/web/src/components/features/message/actions/fileActions.ts:85
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:298
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:300
 #: apps/web/src/components/features/message/renderers/AttachmentPreviewModal.tsx:231
 #: apps/web/src/components/features/message/renderers/DocumentLinkRenderer.tsx:355
 #: apps/web/src/components/features/message/renderers/MessageFiles.tsx:50
@@ -2012,7 +2009,7 @@ msgstr "Impossible de créer un canal de message direct"
 msgid "Could not create poll"
 msgstr "Impossible de créer le sondage"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:231
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:233
 msgid "Could not create thread"
 msgstr "Impossible de créer le fil de discussion"
 
@@ -2106,7 +2103,7 @@ msgstr "Impossible de mettre en sourdine"
 msgid "Could not open Cloud Settings"
 msgstr "Impossible d'ouvrir les paramètres Cloud"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:361
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:363
 msgid "Could not pin message"
 msgstr "Impossible d'épingler le message"
 
@@ -2126,11 +2123,11 @@ msgstr "Impossible de retirer le membre"
 msgid "Could not remove photo"
 msgstr "Impossible de supprimer la photo"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:508
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:512
 msgid "Could not remove the preview"
 msgstr "Impossible de retirer l'aperçu"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:533
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:537
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:105
 msgid "Could not retract your vote"
 msgstr "Impossible d'annuler votre vote"
@@ -2139,7 +2136,7 @@ msgstr "Impossible d'annuler votre vote"
 msgid "Could not run this action"
 msgstr "Impossible d'exécuter cette action"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:381
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:383
 msgid "Could not save message"
 msgstr "Impossible d'enregistrer le message"
 
@@ -2155,12 +2152,12 @@ msgstr "Impossible d'envoyer le message"
 msgid "Could not send your message"
 msgstr "Impossible d'envoyer votre message"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:419
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:421
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:99
 msgid "Could not set the reminder"
 msgstr "Impossible de créer le rappel"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:508
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:512
 msgid "Could not show the preview"
 msgstr "Impossible d'afficher l'aperçu"
 
@@ -2172,12 +2169,12 @@ msgstr "Impossible de reporter le rappel"
 msgid "Could not unmute"
 msgstr "Impossible de désactiver la sourdine"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelPins.tsx:77
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:361
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelPins.tsx:80
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:363
 msgid "Could not unpin message"
 msgstr "Impossible de désépingler le message"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:381
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:383
 msgid "Could not unsave message"
 msgstr "Impossible de retirer le message des éléments enregistrés"
 
@@ -2319,7 +2316,7 @@ msgstr "Créer un modèle de document"
 msgid "Create Multiple Documents"
 msgstr "Créer plusieurs documents"
 
-#: apps/web/src/components/common/LinkFieldComboBox/LinkFieldCombobox.tsx:403
+#: apps/web/src/components/common/LinkFieldComboBox/LinkFieldCombobox.tsx:400
 #, python-brace-format
 msgid "Create New {0}"
 msgstr "Créer un nouveau {0}"
@@ -2428,7 +2425,7 @@ msgstr "Créez des fonctions dans le"
 msgid "Create support ticket"
 msgstr "Créer un ticket d'assistance"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:201
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:203
 msgid "Create thread"
 msgstr "Créer un fil de discussion"
 
@@ -2549,7 +2546,7 @@ msgstr "Chemin de la fonction personnalisée"
 msgid "Custom Status"
 msgstr "Statut personnalisé"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:433
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:435
 #: apps/web/src/components/features/schedule-send/ScheduleSendMenu.tsx:89
 #: apps/web/src/components/features/schedule-send/ScheduleSendSheet.tsx:138
 msgid "Custom date & time…"
@@ -2703,7 +2700,7 @@ msgstr "Une valeur par défaut est obligatoire si l'IA n'est pas chargée de rem
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/DeleteChannelButton.tsx:129
 #: apps/web/src/components/features/channel/CustomizeSidebar/PreviewGroupHeader.tsx:134
 #: apps/web/src/components/features/message/actions/dialogs/DeleteMessageDialog.tsx:128
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:476
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:478
 #: apps/web/src/components/features/reminders/RemindersList.tsx:330
 #: apps/web/src/components/features/reminders/RemindersList.tsx:611
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:117
@@ -2994,7 +2991,7 @@ msgstr "Désactiver {0} ?"
 
 #. Label of the disabled (Check) field in DocType 'Raven Scheduler Event'
 #: apps/web/src/components/features/cmdk/UserList.tsx:130
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:158
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:159
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:45
 #: apps/web/src/components/features/message/renderers/UserProfileHoverCard.tsx:100
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationListView.tsx:70
@@ -3164,7 +3161,7 @@ msgstr "Le document est obligatoire"
 msgid "Documentation"
 msgstr ""
 
-#: apps/web/src/components/common/filters/FileTypeFilter.tsx:28
+#: apps/web/src/components/common/filters/fileTypeOptions.ts:22
 msgid "Documents"
 msgstr "Documents"
 
@@ -3202,7 +3199,7 @@ msgstr ""
 msgid "Download all ({0})"
 msgstr "Tout télécharger ({0})"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:332
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:317
 #, python-brace-format
 msgid "Download {0}"
 msgstr "Télécharger {0}"
@@ -3260,7 +3257,7 @@ msgid "Dynamic Instructions allow you to embed Jinja tags in your instruction to
 msgstr "Les instructions dynamiques vous permettent d'intégrer des balises Jinja dans vos instructions au bot. Elles varient selon l'utilisateur qui appelle le bot ou selon les données de votre système, car elles sont calculées à chaque appel du bot."
 
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:243
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:492
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:494
 #: apps/web/src/components/features/reminders/RemindersList.tsx:319
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:116
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:254
@@ -3872,7 +3869,6 @@ msgid "File Thumbnail"
 msgstr "Miniature du fichier"
 
 #. Label of the file_type (Data) field in DocType 'Raven AI File Source'
-#: apps/web/src/components/common/filters/FileTypeFilter.tsx:91
 #: raven/raven_ai/doctype/raven_ai_file_source/raven_ai_file_source.json:36
 msgid "File Type"
 msgstr ""
@@ -3894,7 +3890,9 @@ msgstr "Fichier introuvable"
 msgid "File size should not exceed {0}MB"
 msgstr "La taille du fichier ne doit pas dépasser {0} Mo"
 
-#: apps/web/src/components/features/search/SearchFiltersBar.tsx:82
+#: apps/web/src/components/common/filters/FileTypeFilter.tsx:52
+#: apps/web/src/components/features/search/SearchFiltersBar.tsx:90
+#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:179
 msgid "File type"
 msgstr "Type de fichier"
 
@@ -3904,8 +3902,8 @@ msgstr "Chargement de fichiers"
 
 #: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:88
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:103
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:75
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:116
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:89
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:117
 #: apps/web/src/components/features/search/SearchTabsBar.tsx:9
 #: apps/web/src/components/features/settings/panels/Agents/AgentForm.tsx:52
 msgid "Files"
@@ -3915,17 +3913,13 @@ msgstr ""
 msgid "Files like manuals, sheets etc can be added to the AI agent as instructions."
 msgstr "Des fichiers comme des manuels, des feuilles de calcul, etc. peuvent être ajoutés à l'agent IA comme instructions."
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:204
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:201
 msgid "Files view"
 msgstr "Vue des fichiers"
 
 #: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarButton.tsx:42
 msgid "Filter and Sort"
 msgstr "Filtrer et trier"
-
-#: apps/web/src/components/common/filters/ProviderFilter.tsx:152
-msgid "Filter by source"
-msgstr "Filtrer par source"
 
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceMembers.tsx:135
 msgid "Filter members"
@@ -3935,13 +3929,21 @@ msgstr "Filtrer les membres"
 msgid "Filtering & sorting"
 msgstr "Filtres et tri"
 
-#: apps/web/src/pages/search/Search.tsx:188
-#: apps/web/src/pages/search/Search.tsx:192
-#: apps/web/src/pages/search/Search.tsx:251
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/DrawerFilterButton.tsx:47
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/DrawerFilterButton.tsx:66
+#: apps/web/src/pages/search/Search.tsx:187
+#: apps/web/src/pages/search/Search.tsx:191
+#: apps/web/src/pages/search/Search.tsx:227
 msgid "Filters"
 msgstr ""
 
-#: apps/web/src/pages/search/Search.tsx:321
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/DrawerFilterButton.tsx:47
+#: apps/web/src/pages/search/Search.tsx:187
+#, python-brace-format
+msgid "Filters, {0} on"
+msgstr "Filtres, {0} actifs"
+
+#: apps/web/src/pages/search/Search.tsx:297
 msgid "Find messages, files, links and polls. Type a query or pick a filter to start."
 msgstr "Trouvez des messages, des fichiers, des liens et des sondages. Saisissez une recherche ou choisissez un filtre pour commencer."
 
@@ -4009,7 +4011,7 @@ msgid "Formatting"
 msgstr "Mise en forme"
 
 #: apps/web/src/components/features/message/actions/dialogs/ForwardMessageDialog.tsx:462
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:251
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:253
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:201
 msgid "Forward"
 msgstr ""
@@ -4023,7 +4025,7 @@ msgstr "Transférer le message"
 msgid "Forward to {0}"
 msgstr "Transférer à {0}"
 
-#: apps/web/src/components/features/message/renderers/MessageContent.tsx:140
+#: apps/web/src/components/features/message/renderers/MessageContent.tsx:144
 msgid "Forwarded"
 msgstr "Transféré"
 
@@ -4064,7 +4066,7 @@ msgstr "Intégrations Frappe"
 
 #. Option for the 'Provider' (Select) field in DocType 'Raven Link Preview'
 #. Option for the 'Provider' (Select) field in DocType 'Raven Message Links'
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:727
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:760
 #: raven/raven_messaging/doctype/raven_link_preview/raven_link_preview.json:68
 #: raven/raven_messaging/doctype/raven_message_links/raven_message_links.json:32
 msgid "Frappe Meet"
@@ -4258,7 +4260,7 @@ msgstr "ID du processeur Google Document"
 
 #. Option for the 'Provider' (Select) field in DocType 'Raven Link Preview'
 #. Option for the 'Provider' (Select) field in DocType 'Raven Message Links'
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:723
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:756
 #: raven/raven_messaging/doctype/raven_link_preview/raven_link_preview.json:68
 #: raven/raven_messaging/doctype/raven_message_links/raven_message_links.json:32
 msgid "Google Meet"
@@ -4292,7 +4294,7 @@ msgstr "Google Vision et Document AI"
 msgid "Grid"
 msgstr "Grille"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:205
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:202
 msgid "Grid view"
 msgstr "Vue en grille"
 
@@ -4536,7 +4538,7 @@ msgstr "Carrousel d'images"
 msgid "Image group layout"
 msgstr "Disposition des groupes d'images"
 
-#: apps/web/src/components/common/filters/FileTypeFilter.tsx:31
+#: apps/web/src/components/common/filters/fileTypeOptions.ts:25
 msgid "Images"
 msgstr "Images"
 
@@ -4574,7 +4576,7 @@ msgstr "Dans une liste de paramètres, créer un nouvel enregistrement."
 msgid "In the attachment viewer, or while hovering a gallery of images in a message."
 msgstr "Dans la visionneuse de pièces jointes, ou en survolant une galerie d'images dans un message."
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:176
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:175
 msgid "In-app notifications"
 msgstr "Notifications dans l'application"
 
@@ -4649,7 +4651,7 @@ msgstr "JSON non valide dans les paramètres"
 msgid "Invalid recipient variable type: {0}"
 msgstr "Type de variable de destinataire non valide : {0}"
 
-#: raven/api/search.py:268
+#: raven/api/search.py:400
 #, python-brace-format
 msgid "Invalid search filter: {0}"
 msgstr "Filtre de recherche non valide : {0}"
@@ -4843,7 +4845,7 @@ msgid "Jinja"
 msgstr "Jinja"
 
 #: apps/web/src/components/features/ChatInput/composerGate.tsx:162
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:607
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:640
 #: apps/web/src/components/features/workspaces/JoinWorkspaceButton.tsx:16
 #: apps/web/src/components/features/workspaces/WorkspaceJoinList.tsx:43
 msgid "Join"
@@ -4898,12 +4900,13 @@ msgstr "Vous rejoignez {0}…"
 msgid "Joining…"
 msgstr "Vous rejoignez…"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelLinks.tsx:151
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelLinks.tsx:142
+#: apps/web/src/components/features/search/results/SearchLinkResults.tsx:113
 #, python-brace-format
 msgid "Jump to message with link: {0}"
 msgstr "Aller au message avec le lien : {0}"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelPins.tsx:107
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelPins.tsx:95
 msgid "Jump to pinned message"
 msgstr "Aller au message épinglé"
 
@@ -5108,7 +5111,7 @@ msgid "Link Previews"
 msgstr "Aperçus de liens"
 
 #: apps/web/src/components/common/ChannelRowActions.tsx:115
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:297
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:299
 #: apps/web/src/components/features/message/renderers/AttachmentPreviewModal.tsx:230
 #: apps/web/src/components/features/message/renderers/DocumentLinkRenderer.tsx:354
 #: apps/web/src/components/features/message/renderers/MessageFiles.tsx:49
@@ -5158,8 +5161,8 @@ msgstr "Lié à la notification qui a déclenché ce message"
 
 #. Label of the links (Small Text) field in DocType 'Raven Message'
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:113
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:76
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:120
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:90
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:121
 #: apps/web/src/components/features/search/SearchTabsBar.tsx:10
 #: raven/raven_messaging/doctype/raven_message/raven_message.json:213
 msgid "Links"
@@ -5174,7 +5177,7 @@ msgstr "Table des liens"
 msgid "Links matching these never show previews. Applies to everyone."
 msgstr "Les liens correspondants n'affichent jamais d'aperçu. S'applique à tout le monde."
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:208
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:205
 msgid "List view"
 msgstr "Vue en liste"
 
@@ -5252,7 +5255,7 @@ msgstr "Il semble que vous vous soyez connecté avec un autre utilisateur dans u
 msgid "Loom"
 msgstr "Loom"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:677
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:710
 msgid "Loom video player"
 msgstr "Lecteur vidéo Loom"
 
@@ -5331,7 +5334,7 @@ msgstr ""
 
 #: apps/web/src/components/common/ChannelRowActions.tsx:156
 #: apps/web/src/components/common/ChannelRowActions.tsx:165
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:400
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:402
 msgid "Mark as unread"
 msgstr "Marquer comme non lu"
 
@@ -5367,7 +5370,7 @@ msgstr "Taille maximale du fichier : {0} Mo"
 msgid "Maximum options that a user can select in a multi-select poll"
 msgstr "Nombre maximum d'options qu'un utilisateur peut sélectionner dans un sondage à choix multiples"
 
-#: apps/web/src/components/common/filters/ProviderFilter.tsx:29
+#: apps/web/src/components/common/filters/providerOptions.ts:22
 msgid "Media"
 msgstr "Médias"
 
@@ -5383,7 +5386,7 @@ msgstr "Les liens de réunion de ces sites affichent une carte pour rejoindre la
 msgid "Meeting links from these sites show a join card in chat. Applies to everyone."
 msgstr "Les liens de réunion de ces sites affichent une carte pour rejoindre la réunion dans le chat. S'applique à tout le monde."
 
-#: apps/web/src/components/common/filters/ProviderFilter.tsx:60
+#: apps/web/src/components/common/filters/providerOptions.ts:53
 msgid "Meetings"
 msgstr "Réunions"
 
@@ -5438,17 +5441,17 @@ msgid "Mention someone"
 msgstr "Mentionner quelqu'un"
 
 #. Label of the mentions (Table) field in DocType 'Raven Message'
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:138
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:151
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:169
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:181
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:137
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:150
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:168
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:180
 #: apps/web/src/pages/notifications/Notifications.tsx:35
 #: raven/raven_messaging/doctype/raven_message/raven_message.json:169
 msgid "Mentions"
 msgstr "Mentions"
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:74
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:138
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:139
 msgid "Mentions Only"
 msgstr "Mentions uniquement"
 
@@ -5715,7 +5718,7 @@ msgid "Multiple choice"
 msgstr "Choix multiples"
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:78
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:142
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:143
 #: apps/web/src/components/features/settings/panels/Channels/Channels.tsx:291
 #: apps/web/src/components/features/settings/panels/Channels/Channels.tsx:302
 msgid "Mute Channel"
@@ -5806,9 +5809,13 @@ msgstr "Le nom ne doit pas dépasser 140 caractères"
 msgid "Naming Series"
 msgstr "Série de nommage"
 
-#: apps/web/src/pages/search/Search.tsx:253
+#: apps/web/src/pages/search/Search.tsx:229
 msgid "Narrow results by person, channel, type or source"
 msgstr "Affinez les résultats par personne, canal, type ou source"
+
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/DrawerFilterButton.tsx:68
+msgid "Narrow this channel's results by person or source"
+msgstr "Affinez les résultats de ce canal par personne ou par source"
 
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:44
 msgid "Navigation"
@@ -5904,7 +5911,7 @@ msgid "No channels match your search."
 msgstr "Aucun canal ne correspond à votre recherche."
 
 #: apps/web/src/components/common/filters/ChannelFilter.tsx:149
-#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:147
+#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:162
 msgid "No channels or DMs found."
 msgstr "Aucun canal ni message direct trouvé."
 
@@ -5961,33 +5968,27 @@ msgstr "Aucun fichier trouvé dans ce message"
 msgid "No files attached yet. Upload a file or select one from your file sources."
 msgstr "Aucun fichier joint pour l'instant. Chargez un fichier ou sélectionnez-en un dans vos sources de fichiers."
 
-#: apps/web/src/components/features/search/results/SearchFileResults.tsx:46
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:216
+#: apps/web/src/components/features/search/results/SearchFileResults.tsx:51
 msgid "No files found"
 msgstr "Aucun fichier trouvé"
-
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:219
-msgid "No files found matching your search."
-msgstr "Aucun fichier ne correspond à votre recherche."
 
 #: raven/api/raven_message.py:1190
 msgid "No files found on these messages"
 msgstr "Aucun fichier trouvé dans ces messages"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:219
-msgid "No files shared in this channel yet."
-msgstr "Aucun fichier partagé dans ce canal pour l'instant."
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:216
+msgid "No files shared in this channel yet"
+msgstr "Aucun fichier partagé dans ce canal pour l'instant"
 
-#: apps/web/src/components/features/search/results/SearchLinkResults.tsx:42
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelLinks.tsx:79
+#: apps/web/src/components/features/search/results/SearchLinkResults.tsx:43
 msgid "No links found"
 msgstr "Aucun lien trouvé"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelLinks.tsx:88
-msgid "No links found matching your search."
-msgstr "Aucun lien ne correspond à votre recherche."
-
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelLinks.tsx:88
-msgid "No links shared in this channel yet."
-msgstr "Aucun lien partagé dans ce canal pour l'instant."
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelLinks.tsx:79
+msgid "No links shared in this channel yet"
+msgstr "Aucun lien partagé dans ce canal pour l'instant"
 
 #: apps/web/src/components/features/channel/CreateChannel/AddMembersStep.tsx:279
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:154
@@ -6014,7 +6015,7 @@ msgstr "Aucun membre dans ce canal."
 msgid "No members match"
 msgstr "Aucun membre correspondant"
 
-#: apps/web/src/components/features/search/results/SearchMessageResults.tsx:35
+#: apps/web/src/components/features/search/results/SearchMessageResults.tsx:41
 msgid "No messages found"
 msgstr "Aucun message trouvé"
 
@@ -6067,11 +6068,11 @@ msgstr "Une fois le sondage clôturé, plus personne ne pourra voter, et c'est i
 msgid "No phone number"
 msgstr "Aucun numéro de téléphone"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelPins.tsx:86
-msgid "No pinned messages in this channel yet."
-msgstr "Aucun message épinglé dans ce canal pour l'instant."
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelPins.tsx:89
+msgid "No pinned messages in this channel yet"
+msgstr "Aucun message épinglé dans ce canal pour l'instant"
 
-#: apps/web/src/components/features/search/results/SearchPollResults.tsx:35
+#: apps/web/src/components/features/search/results/SearchPollResults.tsx:41
 msgid "No polls found"
 msgstr "Aucun sondage trouvé"
 
@@ -6083,7 +6084,7 @@ msgstr "Aucun aperçu disponible"
 msgid "No processors created yet. Select a type below to create your first processor."
 msgstr "Aucun processeur créé pour l'instant. Sélectionnez un type ci-dessous pour créer votre premier processeur."
 
-#: apps/web/src/components/common/LinkFieldComboBox/LinkFieldCombobox.tsx:378
+#: apps/web/src/components/common/LinkFieldComboBox/LinkFieldCombobox.tsx:375
 #: apps/web/src/components/features/cmdk/CommandMenu.tsx:281
 msgid "No results found."
 msgstr "Aucun résultat trouvé."
@@ -6100,13 +6101,14 @@ msgstr "Aucun message programmé"
 msgid "No templates found"
 msgstr "Aucun modèle trouvé"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelThreads.tsx:47
-msgid "No threads found matching your search."
-msgstr "Aucun fil de discussion ne correspond à votre recherche."
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelThreads.tsx:54
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelThreads.tsx:63
+msgid "No threads found"
+msgstr "Aucun fil de discussion trouvé"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelThreads.tsx:47
-msgid "No threads in this channel yet."
-msgstr "Aucun fil de discussion dans ce canal pour l'instant."
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelThreads.tsx:54
+msgid "No threads in this channel yet"
+msgstr "Aucun fil de discussion dans ce canal pour l'instant"
 
 #: apps/web/src/components/features/threads/ThreadsList.tsx:263
 msgid "No threads yet"
@@ -6130,7 +6132,7 @@ msgid "No users found matching your search."
 msgstr "Aucun utilisateur ne correspond à votre recherche."
 
 #: apps/web/src/components/common/filters/UserFilter.tsx:115
-#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:131
+#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:146
 msgid "No users found."
 msgstr "Aucun utilisateur trouvé."
 
@@ -6219,7 +6221,7 @@ msgstr "Notification supprimée"
 msgid "Notification for an event on {0} is not allowed."
 msgstr "Les notifications pour un événement sur {0} ne sont pas autorisées."
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:44
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:43
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:36
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:136
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:245
@@ -6274,7 +6276,7 @@ msgstr "OK"
 msgid "Object"
 msgstr "Objet"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:84
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:83
 msgid "Off"
 msgstr ""
 
@@ -6404,21 +6406,25 @@ msgstr ""
 msgid "Open Chat"
 msgstr "Ouvrir le chat"
 
-#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:127
-#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:131
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:191
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:195
+#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:128
+#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:132
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:192
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:196
 #: apps/web/src/components/features/message/ThreadHeader.tsx:69
 msgid "Open channel"
 msgstr "Ouvrir le canal"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:229
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:262
 msgid "Open in YouTube"
 msgstr "Ouvrir dans YouTube"
 
 #: apps/web/src/components/features/message/ThreadHeader.tsx:74
 msgid "Open in channel"
 msgstr "Ouvrir dans le canal"
+
+#: apps/web/src/components/common/LinkResultBlock/LinkResultContent.tsx:42
+msgid "Open link"
+msgstr "Ouvrir le lien"
 
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:143
 msgid "Open the link popover for the selected text."
@@ -6593,7 +6599,7 @@ msgstr ""
 msgid "Other Channels"
 msgstr "Autres canaux"
 
-#: apps/web/src/components/common/filters/ProviderFilter.tsx:56
+#: apps/web/src/components/common/filters/providerOptions.ts:49
 msgid "Other sites"
 msgstr "Autres sites"
 
@@ -6605,7 +6611,7 @@ msgstr ""
 msgid "PDF"
 msgstr "PDF"
 
-#: apps/web/src/components/common/filters/FileTypeFilter.tsx:27
+#: apps/web/src/components/common/filters/fileTypeOptions.ts:21
 msgid "PDFs"
 msgstr "PDF"
 
@@ -6633,6 +6639,10 @@ msgstr "Paramètres"
 #: apps/web/src/pages/threads/Threads.tsx:28
 msgid "Participating"
 msgstr "Je participe"
+
+#: raven/api/search.py:322 raven/api/search.py:465 raven/api/threads.py:48
+msgid "Pass both cursor_creation and cursor_id"
+msgstr "Transmettez à la fois cursor_creation et cursor_id"
 
 #. Label of the pass_parameters_as_json (Check) field in DocType 'Raven AI
 #. Function'
@@ -6683,9 +6693,9 @@ msgid "Permission denied for push notifications"
 msgstr "Autorisation refusée pour les notifications push"
 
 #: apps/web/src/components/common/filters/UserFilter.tsx:123
-#: apps/web/src/components/features/search/SearchFiltersBar.tsx:56
-#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:128
-#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:130
+#: apps/web/src/components/features/search/SearchFiltersBar.tsx:64
+#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:143
+#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:145
 msgid "Person"
 msgstr "Personne"
 
@@ -6751,12 +6761,12 @@ msgstr "Choisissez au moins un jour."
 msgid "Pick when to be reminded about this message."
 msgstr "Choisissez quand recevoir un rappel pour ce message."
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:346
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:348
 msgid "Pin"
 msgstr "Épingler"
 
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:174
-#: apps/web/src/components/features/message/renderers/MessageContent.tsx:139
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:175
+#: apps/web/src/components/features/message/renderers/MessageContent.tsx:143
 msgid "Pinned"
 msgstr ""
 
@@ -6766,8 +6776,8 @@ msgid "Pinned Channels"
 msgstr "Canaux épinglés"
 
 #. Label of the pinned_messages (Table) field in DocType 'Raven Channel'
-#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:116
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:179
+#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:117
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:180
 #: raven/raven_channel_management/doctype/raven_channel/raven_channel.json:191
 msgid "Pinned Messages"
 msgstr "Messages épinglés"
@@ -6783,7 +6793,7 @@ msgstr "Chaîne des messages épinglés"
 msgid "Pinned Workspaces"
 msgstr "Espaces de travail épinglés"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:78
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:92
 msgid "Pins"
 msgstr "Épinglés"
 
@@ -6792,7 +6802,7 @@ msgstr "Épinglés"
 msgid "Play"
 msgstr "Lire"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:229
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:262
 msgid "Play video"
 msgstr "Lire la vidéo"
 
@@ -6978,7 +6988,7 @@ msgstr "Sondages"
 msgid "Preferences"
 msgstr "Préférences"
 
-#: apps/web/src/components/common/filters/FileTypeFilter.tsx:29
+#: apps/web/src/components/common/filters/fileTypeOptions.ts:23
 msgid "Presentations"
 msgstr "Présentations"
 
@@ -7022,8 +7032,8 @@ msgstr "Prévisualisez ce {0} avec un format d'impression, un en-tête de lettre
 msgid "Preview this {0} with a print format, letterhead and language, then print it or download it as a PDF."
 msgstr "Prévisualisez ce {0} avec un format d'impression, un en-tête de lettre et une langue, puis imprimez-le ou téléchargez-le en PDF."
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:296
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:358
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:283
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:343
 #, python-brace-format
 msgid "Preview {0}"
 msgstr "Aperçu de {0}"
@@ -7103,7 +7113,7 @@ msgstr "Processeur créé"
 msgid "Processor deleted successfully"
 msgstr "Processeur supprimé"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:46
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:61
 #: apps/web/src/components/features/cmdk/SettingsList.tsx:18
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:41
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:314
@@ -7205,8 +7215,8 @@ msgid "Push notification service is not set to Raven Cloud."
 msgstr "Le service de notifications push n'est pas réglé sur Raven Cloud."
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:65
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:143
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:129
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:142
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:130
 #: apps/web/src/pages/profile/Profile.tsx:124
 msgid "Push notifications"
 msgstr "Notifications push"
@@ -7616,8 +7626,8 @@ msgstr "Réaction"
 msgid "Reaction Escaped"
 msgstr "Réaction échappée"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:171
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:187
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:170
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:186
 #: apps/web/src/components/features/message/actions/dialogs/ReactionsDialog.tsx:148
 #: apps/web/src/components/features/message/actions/dialogs/ReactionsDialog.tsx:161
 #: apps/web/src/pages/notifications/Notifications.tsx:36
@@ -7633,7 +7643,7 @@ msgstr ""
 
 #: apps/web/src/components/features/message/actions/dialogs/ReadReceiptsDialog.tsx:39
 #: apps/web/src/components/features/message/actions/dialogs/ReadReceiptsDialog.tsx:57
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:464
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:466
 msgid "Read by"
 msgstr "Lu par"
 
@@ -7655,7 +7665,7 @@ msgstr "Les événements en temps réel ne fonctionnent pas. Actualisez la page.
 msgid "Reasoning Effort"
 msgstr "Effort de raisonnement"
 
-#: apps/web/src/components/common/LinkFieldComboBox/LinkFieldCombobox.tsx:380
+#: apps/web/src/components/common/LinkFieldComboBox/LinkFieldCombobox.tsx:377
 msgid "Recent"
 msgstr "Récents"
 
@@ -7699,7 +7709,7 @@ msgstr "Recommandé"
 msgid "Reddit"
 msgstr "Reddit"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:466
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:499
 msgid "Reddit post"
 msgstr "Publication Reddit"
 
@@ -7746,7 +7756,7 @@ msgstr "Rechargez pour obtenir la dernière version : vous retrouverez tout là
 msgid "Remind At"
 msgstr ""
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:423
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:425
 msgid "Remind me"
 msgstr "Me le rappeler"
 
@@ -7776,7 +7786,7 @@ msgstr "Un rappel ne peut pas être créé dans le passé."
 msgid "Reminder deleted"
 msgstr "Rappel supprimé"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:418
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:420
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:95
 #: apps/web/src/components/features/reminders/RemindersList.tsx:252
 #, python-brace-format
@@ -7825,7 +7835,11 @@ msgstr ""
 msgid "Remove file"
 msgstr "Retirer le fichier"
 
-#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:91
+#: apps/web/src/components/features/search/SearchActiveBadges.tsx:90
+msgid "Remove filter:"
+msgstr "Retirer le filtre :"
+
+#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:92
 msgid "Remove from Favorites"
 msgstr "Retirer des favoris"
 
@@ -7854,7 +7868,7 @@ msgstr "Supprimer l'option {0}"
 msgid "Remove photo"
 msgstr "Supprimer la photo"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:502
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:506
 msgid "Remove preview"
 msgstr "Retirer l'aperçu"
 
@@ -7913,14 +7927,14 @@ msgstr "Détails du message auquel on répond"
 msgid "Replied Message ID"
 msgstr "ID du message auquel on répond"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:139
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:154
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:170
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:184
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:138
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:153
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:169
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:183
 msgid "Replies"
 msgstr "Réponses"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:177
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:179
 msgid "Reply"
 msgstr ""
 
@@ -7991,7 +8005,7 @@ msgstr "Restaurer le canal et autoriser à nouveau les nouveaux messages"
 msgid "Retract my vote"
 msgstr "Retirer mon vote"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:525
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:529
 msgid "Retract vote"
 msgstr "Retirer le vote"
 
@@ -8033,7 +8047,7 @@ msgstr ""
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:217
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:271
 #: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:113
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:369
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:371
 #: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:138
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:140
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:162
@@ -8193,33 +8207,33 @@ msgid "Scheduler Event ID"
 msgstr "ID de l'événement planifié"
 
 #: apps/web/src/App.tsx:79
-#: apps/web/src/components/common/LinkFieldComboBox/LinkFieldCombobox.tsx:371
-#: apps/web/src/components/common/filters/FilterCombobox.tsx:251
+#: apps/web/src/components/common/LinkFieldComboBox/LinkFieldCombobox.tsx:368
+#: apps/web/src/components/common/filters/FilterCombobox.tsx:258
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/ChannelMembersList.tsx:48
 #: apps/web/src/components/features/cmdk/CommandMenu.tsx:182
 #: apps/web/src/components/features/cmdk/CommandMenu.tsx:256
 #: apps/web/src/components/features/header/QuickSearch/SearchButton.tsx:21
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:138
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:139
-#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:329
+#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:344
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DoctypeVariables.tsx:58
 #: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:281
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:53
 #: apps/web/src/components/layout/DocumentTitle.tsx:48
 #: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:98
-#: apps/web/src/pages/search/Search.tsx:296
+#: apps/web/src/pages/search/Search.tsx:272
 msgid "Search"
 msgstr ""
 
-#: apps/web/src/pages/search/Search.tsx:320
+#: apps/web/src/pages/search/Search.tsx:296
 msgid "Search Raven"
 msgstr "Rechercher dans Raven"
 
-#: apps/web/src/components/common/LinkFieldComboBox/LinkFieldCombobox.tsx:436
+#: apps/web/src/components/common/LinkFieldComboBox/LinkFieldCombobox.tsx:433
 msgid "Search and pick a document"
 msgstr "Rechercher et choisir un document"
 
-#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:306
+#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:321
 msgid "Search and pick an option to filter results"
 msgstr "Recherchez et choisissez une option pour filtrer les résultats"
 
@@ -8348,9 +8362,7 @@ msgstr "Rechercher des fils de discussion..."
 msgid "Search users"
 msgstr "Rechercher des utilisateurs"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:200
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelLinks.tsx:69
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelThreads.tsx:39
+#: apps/web/src/components/common/SearchField.tsx:39
 msgid "Search..."
 msgstr ""
 
@@ -8445,7 +8457,7 @@ msgstr "Sélectionnez un fournisseur pour voir les instructions correspondantes.
 msgid "Select a reminder to view the conversation."
 msgstr "Sélectionnez un rappel pour voir la conversation."
 
-#: apps/web/src/pages/search/Search.tsx:362
+#: apps/web/src/pages/search/Search.tsx:338
 msgid "Select a result to view the message."
 msgstr "Sélectionnez un résultat pour voir le message."
 
@@ -8549,7 +8561,7 @@ msgstr "Sélectionnez le format de l'heure"
 msgid "Select what to delete. This can't be undone."
 msgstr "Sélectionnez ce qu'il faut supprimer. Cette action est irréversible."
 
-#: apps/web/src/components/common/LinkFieldComboBox/LinkFieldCombobox.tsx:169
+#: apps/web/src/components/common/LinkFieldComboBox/LinkFieldCombobox.tsx:166
 #, python-brace-format
 msgid "Select {0}"
 msgstr ""
@@ -8841,7 +8853,7 @@ msgid "Set your favorite emojis for quick reactions."
 msgstr "Choisissez vos emojis préférés pour les réactions rapides."
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:93
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:79
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:93
 #: apps/web/src/components/features/cmdk/SettingsList.tsx:65
 #: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:114
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:47
@@ -8895,7 +8907,7 @@ msgstr "Partager dans…"
 msgid "Share what you are up to"
 msgstr "Dites ce que vous faites"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:400
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:385
 #, python-brace-format
 msgid "Shared {0}"
 msgstr "{0} partagé"
@@ -8927,7 +8939,7 @@ msgstr "Indiquer si un utilisateur est en congé"
 msgid "Show more"
 msgstr "Afficher plus"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:502
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:506
 msgid "Show preview"
 msgstr "Afficher l'aperçu"
 
@@ -9009,7 +9021,7 @@ msgstr "Adresse du site"
 msgid "Site registered on Raven Cloud. You can now send push notifications."
 msgstr "Site enregistré sur Raven Cloud. Vous pouvez maintenant envoyer des notifications push."
 
-#: apps/web/src/components/common/filters/ProviderFilter.tsx:50
+#: apps/web/src/components/common/filters/providerOptions.ts:43
 msgid "Sites"
 msgstr "Sites"
 
@@ -9023,7 +9035,7 @@ msgstr "Ignorer pour l'instant"
 msgid "Small Text"
 msgstr ""
 
-#: apps/web/src/components/common/filters/ProviderFilter.tsx:42
+#: apps/web/src/components/common/filters/providerOptions.ts:35
 msgid "Social"
 msgstr "Réseaux sociaux"
 
@@ -9063,12 +9075,12 @@ msgstr "Trier les canaux par"
 msgid "SoundCloud"
 msgstr "SoundCloud"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:705
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:738
 msgid "SoundCloud player"
 msgstr "Lecteur SoundCloud"
 
-#: apps/web/src/components/common/filters/ProviderFilter.tsx:130
-#: apps/web/src/components/features/search/SearchFiltersBar.tsx:94
+#: apps/web/src/components/common/filters/ProviderFilter.tsx:41
+#: apps/web/src/components/features/search/SearchFiltersBar.tsx:102
 msgid "Source"
 msgstr "Source"
 
@@ -9081,7 +9093,7 @@ msgstr "Accélérez votre travail avec les raccourcis clavier."
 msgid "Spoiler"
 msgstr "Spoiler"
 
-#: apps/web/src/components/features/message/renderers/RichTextRenderer.tsx:56
+#: apps/web/src/components/features/message/renderers/RichTextRenderer.tsx:54
 msgid "Spoiler — click to reveal"
 msgstr "Spoiler : cliquez pour afficher"
 
@@ -9092,11 +9104,11 @@ msgstr "Spoiler : cliquez pour afficher"
 msgid "Spotify"
 msgstr "Spotify"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:652
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:685
 msgid "Spotify player"
 msgstr "Lecteur Spotify"
 
-#: apps/web/src/components/common/filters/FileTypeFilter.tsx:30
+#: apps/web/src/components/common/filters/fileTypeOptions.ts:24
 msgid "Spreadsheets"
 msgstr "Feuilles de calcul"
 
@@ -9114,7 +9126,7 @@ msgstr "Obsolète après"
 msgid "Standard"
 msgstr "Standard"
 
-#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:86
+#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:87
 msgid "Star"
 msgstr "Favori"
 
@@ -9131,8 +9143,8 @@ msgstr "Aller à la ligne sans envoyer."
 msgid "Start and end times cannot be the same"
 msgstr "L'heure de début et l'heure de fin ne peuvent pas être identiques"
 
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:201
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:205
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:202
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:206
 msgid "Start call"
 msgstr "Démarrer un appel"
 
@@ -9795,7 +9807,7 @@ msgstr "Ce rappel a déjà été envoyé."
 msgid "This scheduled message will be permanently deleted."
 msgstr "Ce message programmé sera définitivement supprimé."
 
-#: apps/web/src/components/common/filters/ProviderFilter.tsx:71
+#: apps/web/src/components/common/filters/providerOptions.ts:64
 msgid "This site"
 msgstr "Ce site"
 
@@ -9874,8 +9886,8 @@ msgid "Thread settings"
 msgstr "Paramètres du fil de discussion"
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:123
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:77
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:124
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:91
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:125
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:31
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:147
 #: apps/web/src/components/layout/DocumentTitle.tsx:46
@@ -10048,7 +10060,7 @@ msgstr "Le déclencheur est obligatoire"
 msgid "Trigger this webhook based on a condition"
 msgstr "Déclencher ce webhook selon une condition"
 
-#: apps/web/src/components/features/search/results/SearchNoResults.tsx:15
+#: apps/web/src/components/common/ResultsEmpty.tsx:16
 msgid "Try a different search or adjust your filters."
 msgstr "Essayez une autre recherche ou modifiez vos filtres."
 
@@ -10116,7 +10128,6 @@ msgstr "Si vous activez cette option, les canaux publics que vous n'avez pas rej
 #. Label of the type (Data) field in DocType 'Raven Bot Functions'
 #. Label of the type (Select) field in DocType 'Raven Channel'
 #. Label of the type (Select) field in DocType 'Raven Message Action Fields'
-#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:164
 #: apps/web/src/components/features/settings/panels/Agents/AgentFileSourcesTab.tsx:97
 #: apps/web/src/components/features/settings/panels/Agents/AgentFileSourcesTab.tsx:185
 #: apps/web/src/components/features/settings/panels/FileSources/FileSources.tsx:97
@@ -10149,10 +10160,6 @@ msgstr "Le type est obligatoire"
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:95
 msgid "Type of items in the array"
 msgstr "Type des éléments du tableau"
-
-#: apps/web/src/pages/search/Search.tsx:224
-msgid "Type to search"
-msgstr "Tapez pour rechercher"
 
 #. Label of the url (Data) field in DocType 'Raven Link Preview'
 #. Label of the url (Small Text) field in DocType 'Raven Message Links'
@@ -10209,8 +10216,8 @@ msgstr "Désactiver la sourdine du canal"
 msgid "Unmute conversation"
 msgstr "Désactiver la sourdine de la conversation"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelPins.tsx:136
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:346
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelPins.tsx:120
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:348
 msgid "Unpin"
 msgstr "Désépingler"
 
@@ -10234,7 +10241,7 @@ msgstr "Non lus uniquement"
 msgid "Unreads First"
 msgstr "Non lus en premier"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:369
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:371
 msgid "Unsave"
 msgstr "Retirer des éléments enregistrés"
 
@@ -10564,8 +10571,8 @@ msgstr "Voir la documentation OpenAI sur Code Interpreter"
 msgid "View OpenAI documentation about File Search"
 msgstr "Voir la documentation OpenAI sur File Search"
 
-#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:109
-#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:111
+#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:110
+#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:112
 msgid "View Pinned Messages"
 msgstr "Voir les messages épinglés"
 
@@ -10582,16 +10589,16 @@ msgstr "Voir le message"
 msgid "View poll details"
 msgstr "Voir les détails du sondage"
 
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:112
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:113
 msgid "View profile"
 msgstr "Voir le profil"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:442
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:444
 msgid "View reactions"
 msgstr "Voir les réactions"
 
 #: apps/web/src/components/features/message/renderers/RavenLinkPreview.tsx:184
-#: apps/web/src/components/features/message/renderers/ThreadMessage.tsx:108
+#: apps/web/src/components/features/message/renderers/ThreadMessage.tsx:87
 msgid "View thread"
 msgstr "Voir le fil de discussion"
 
@@ -10619,7 +10626,7 @@ msgstr "Affichage des images"
 msgid "Vimeo"
 msgstr "Vimeo"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:691
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:724
 msgid "Vimeo video player"
 msgstr "Lecteur vidéo Vimeo"
 
@@ -10775,7 +10782,7 @@ msgstr "À quoi sert cet espace de travail ?"
 msgid "What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic."
 msgstr "Température d'échantillonnage à utiliser, entre 0 et 2. Des valeurs élevées comme 0.8 rendent la sortie plus aléatoire, tandis que des valeurs basses comme 0.2 la rendent plus ciblée et déterministe."
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:177
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:176
 msgid "What shows up in your Notifications tab"
 msgstr "Ce qui apparaît dans votre onglet Notifications"
 
@@ -10892,7 +10899,7 @@ msgstr "Début des horaires de travail"
 #. Workspaces'
 #. Label of the workspace (Link) field in DocType 'Raven Workspace Member'
 #. Label of the workspace (Link) field in DocType 'Raven Channel'
-#: apps/web/src/components/common/filters/ProviderFilter.tsx:68
+#: apps/web/src/components/common/filters/providerOptions.ts:61
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:48
 #: apps/web/src/components/features/settings/panels/FrappeHR.tsx:99
 #: raven/raven/doctype/raven_user_pinned_workspaces/raven_user_pinned_workspaces.json:17
@@ -11144,7 +11151,7 @@ msgstr "Vous pouvez utiliser ici des variables Jinja pour personnaliser les inst
 msgid "You cannot access Raven."
 msgstr "Vous ne pouvez pas accéder à Raven."
 
-#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:229
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:238
 msgid "You cannot change the name of a direct message channel"
 msgstr "Vous ne pouvez pas modifier le nom d'un canal de message direct"
 
@@ -11181,7 +11188,7 @@ msgstr "Vous n'avez pas accès à ce rappel."
 
 #: raven/api/chat_stream.py:159 raven/api/chat_stream.py:292
 #: raven/api/chat_stream.py:419 raven/api/raven_poll.py:45
-#: raven/api/search.py:333
+#: raven/api/search.py:462 raven/api/threads.py:51
 msgid "You do not have permission to access this channel"
 msgstr "Vous n'avez pas l'autorisation d'accéder à ce canal"
 
@@ -11197,7 +11204,7 @@ msgstr "Vous n'avez pas l'autorisation d'accéder à ce sondage"
 msgid "You do not have permission to react to this message"
 msgstr "Vous n'avez pas l'autorisation de réagir à ce message"
 
-#: raven/api/threads.py:28
+#: raven/api/threads.py:29
 msgid "You do not have permission to read this thread."
 msgstr "Vous n'avez pas l'autorisation de lire ce fil de discussion."
 
@@ -11209,7 +11216,7 @@ msgstr "Vous n'avez pas le rôle « Utilisateur Raven ». Contactez votre admi
 msgid "You don't have permission to access this message"
 msgstr "Vous n'avez pas l'autorisation d'accéder à ce message"
 
-#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:252
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:261
 msgid "You don't have permission to archive/unarchive this channel"
 msgstr "Vous n'avez pas l'autorisation d'archiver ou de désarchiver ce canal"
 
@@ -11218,7 +11225,7 @@ msgstr "Vous n'avez pas l'autorisation d'archiver ou de désarchiver ce canal"
 msgid "You don't have permission to assign admins to this channel. Please ask another admin to do this."
 msgstr "Vous n'avez pas l'autorisation de nommer des admins dans ce canal. Demandez à un autre admin de le faire."
 
-#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:269
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:278
 msgid "You don't have permission to modify this channel"
 msgstr "Vous n'avez pas l'autorisation de modifier ce canal"
 
@@ -11306,7 +11313,7 @@ msgstr "Vous devez être un utilisateur Raven pour envoyer des messages directs.
 msgid "You need to provide a default value for required parameters that are not asked by the AI."
 msgstr "Vous devez fournir une valeur par défaut pour les paramètres obligatoires que l'IA ne remplit pas."
 
-#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:236
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:245
 msgid "You need to specify a workspace for this channel"
 msgstr "Vous devez indiquer un espace de travail pour ce canal"
 
@@ -11380,11 +11387,11 @@ msgstr "YouTube"
 msgid "YouTube Music"
 msgstr "YouTube Music"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:638
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:671
 msgid "YouTube playlist player"
 msgstr "Lecteur de playlist YouTube"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:221
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:254
 msgid "YouTube video player"
 msgstr "Lecteur vidéo YouTube"
 
@@ -11442,7 +11449,8 @@ msgstr "Zoom"
 msgid "Zoom in"
 msgstr ""
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:719
+#: apps/web/src/components/common/LinkResultBlock/LinkResultContent.tsx:30
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:752
 msgid "Zoom meeting"
 msgstr "Réunion Zoom"
 
@@ -11496,7 +11504,7 @@ msgstr "ex. fête, célébrer, danse"
 msgid "e.g. party_parrot"
 msgstr "ex. party_parrot"
 
-#: apps/web/src/components/features/message/renderers/MessageContent.tsx:114
+#: apps/web/src/components/features/message/renderers/MessageContent.tsx:118
 msgid "edited"
 msgstr "modifié"
 
@@ -11637,16 +11645,6 @@ msgstr "{0} options"
 msgid "{0} Replies"
 msgstr "{0} réponses"
 
-#: apps/web/src/components/common/filters/ProviderFilter.tsx:133
-#, python-brace-format
-msgid "{0} Sources"
-msgstr "{0} sources"
-
-#: apps/web/src/components/common/filters/FileTypeFilter.tsx:94
-#, python-brace-format
-msgid "{0} Types"
-msgstr "{0} types"
-
 #: apps/web/src/components/features/channel/CreateChannel/AddMembersStep.tsx:97
 #, python-brace-format
 msgid "{0} added to channel"
@@ -11694,8 +11692,8 @@ msgstr "{0} et {1} sont déjà sur ce site"
 msgid "{0} and {1} are typing"
 msgstr "{0} et {1} écrivent"
 
-#: apps/web/src/components/common/filters/FileTypeFilter.tsx:45
-#: apps/web/src/components/common/filters/ProviderFilter.tsx:89
+#: apps/web/src/components/common/filters/fileTypeOptions.ts:39
+#: apps/web/src/components/common/filters/providerOptions.ts:82
 #, python-brace-format
 msgid "{0} and {1} more"
 msgstr "{0} et {1} autres"
@@ -11926,7 +11924,7 @@ msgstr "{0} retiré de la sélection"
 msgid "{0} removed {1}."
 msgstr "{0} a retiré {1}."
 
-#: apps/web/src/components/features/message/renderers/ThreadMessage.tsx:61
+#: apps/web/src/components/features/message/renderers/ThreadMessage.tsx:62
 #, python-brace-format
 msgid "{0} replies"
 msgstr "{0} réponses"
@@ -11940,6 +11938,16 @@ msgstr "{0} messages programmés n'ont pas pu être envoyés."
 #, python-brace-format
 msgid "{0} sites"
 msgstr "{0} sites"
+
+#: apps/web/src/components/common/filters/ProviderFilter.tsx:44
+#, python-brace-format
+msgid "{0} sources"
+msgstr "{0} sources"
+
+#: apps/web/src/components/common/filters/FileTypeFilter.tsx:55
+#, python-brace-format
+msgid "{0} types"
+msgstr "{0} types"
 
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:213
 #: apps/web/src/components/features/message/renderers/PollMessageContent.tsx:157

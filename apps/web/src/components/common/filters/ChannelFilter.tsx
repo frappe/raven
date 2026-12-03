@@ -66,7 +66,7 @@ export function ChannelFilterRows({
         return Array.from(groups.entries())
     }, [channels])
 
-    // Headings used to render the raw workspace ID. The list is a shared SWR key already
+    // Headings show workspace names, not IDs. The list is a shared SWR key already
     // fetched app-wide, so resolving names here is a cache read, not a request.
     const { workspaces } = useWorkspaces()
     const workspaceNames = useMemo(
@@ -129,7 +129,7 @@ export function ChannelFilter({
     users,
     value,
     onValueChange,
-    allLabel = _("Any Channel"),
+    allLabel = _("Any channel"),
     triggerClassName,
     className,
     modal,

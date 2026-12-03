@@ -14,11 +14,11 @@ import { useFilterListScroll } from "./useFilterListScroll"
  * DropdownMenuItem's type scale and geometry, so a filter row reads like a menu row.
  * text-lg md:text-base (15/14) restates CommandItem's own scale — kept explicit so a
  * filter row can't drift if the base ever changes. Two deliberate departures: a fixed
- * h-7.5 instead of py-2/md:py-1.5, so every row lines up with the trigger and the
- * search field; and hover:, because these are cmdk rows and a plain button, neither
+ * h-7, frappe-ui's 28px row step (the trigger stays 30px to line up with the Threads
+ * tab track); and hover:, because these are cmdk rows and a plain button, neither
  * of which takes DropdownMenu's focus: highlight.
  */
-export const FILTER_ITEM_STYLES = "flex h-7.5 cursor-pointer items-center gap-2 rounded px-2 text-lg md:text-base text-ink-gray-7 hover:bg-surface-gray-2"
+export const FILTER_ITEM_STYLES = "flex h-7 cursor-pointer items-center gap-2 rounded px-2 text-lg md:text-base text-ink-gray-7 hover:bg-surface-gray-2"
 
 /**
  * The trigger's own geometry, exported for the filters that sit in the same row but
@@ -48,8 +48,16 @@ const NO_SELECTION = "__filter-combobox-no-selection__"
  *  filter popovers that aren't built on this shell, so they keep the same edge gap. */
 export const PAGE_GUTTER = 8
 
-/** FILTER_ITEM_STYLES' h-7.5, in px. */
-const ROW_HEIGHT = 30
+/**
+ * Group headings in frappe-ui's style (ComboboxResults: h-7 px-2 text-sm-medium ink-gray-4),
+ * for any ancestor of a cmdk list. Spelled through [cmdk-group] to outrank CommandGroup's own
+ * heading utilities, and as text-sm + font-medium because .text-sm-medium is a component class
+ * that compiles to nothing behind a [&_…] variant.
+ */
+export const FILTER_HEADING_STYLES = "[&_[cmdk-group]_[cmdk-group-heading]]:text-sm [&_[cmdk-group]_[cmdk-group-heading]]:font-medium [&_[cmdk-group]_[cmdk-group-heading]]:text-ink-gray-4 [&_[cmdk-group]_[cmdk-group-heading]]:flex [&_[cmdk-group]_[cmdk-group-heading]]:h-7 [&_[cmdk-group]_[cmdk-group-heading]]:items-center [&_[cmdk-group]_[cmdk-group-heading]]:py-0"
+
+/** FILTER_ITEM_STYLES' h-7, in px. */
+const ROW_HEIGHT = 28
 /** CommandGroup's p-1 gutter, in px — the list's own breathing room at both ends. */
 const LIST_PADDING = 4
 /** Slightly tighter than the top gutter — a full 4px under the last row read as a gap. */
@@ -97,12 +105,11 @@ export function FilterComboboxItem({
             className={cn(
                 FILTER_ITEM_STYLES,
                 "justify-between",
-                // The chosen row is painted rather than left to the check alone, and it
-                // darkens to gray-3 when pointed at. That second step keys off cmdk's
-                // data-selected, not hover: cmdk marks the row under the pointer selected,
-                // and CommandItem's own data-[selected=true]:bg-surface-gray-2 outranks a
-                // hover: class, so a hover-based rule here silently did nothing.
-                selected && "bg-surface-gray-2 data-[selected=true]:bg-surface-gray-3",
+                // The chosen row is painted rather than left to the check alone, in
+                // frappe-ui's selected colours (ItemListRow: the same as the active row).
+                // The data-[selected] repeat outranks CommandItem's own pointer highlight
+                // (gray-2), which would otherwise lighten the chosen row on hover.
+                selected && "bg-surface-gray-3 text-ink-gray-8 data-[selected=true]:bg-surface-gray-3",
                 className,
             )}
         >
@@ -190,9 +197,9 @@ export function FilterCombobox({
                         size="sm"
                         role="combobox"
                         aria-expanded={open}
-                        // h-7.5 (30px) matches the search page's TabsList, which the trigger
-                        // sits beside: subtle/md TabsTrigger is py-1.5 + text-base/1.15 = 28px,
-                        // plus the list's p-px = 30px. Matching the row it lives in beats
+                        // h-7.5 (30px) matches the Threads page's TabsList, which the trigger
+                        // sits beside: a subtle/md TabsTrigger is py-1.5 + 13px on a 16.1px line
+                        // = 28px, plus the list's p-px = 30px. Matching the row it lives in beats
                         // matching the popover's own h-8 search field, which is a separate
                         // surface. No `!` needed: cn() puts className after the variant classes.
                         // pe-7 while clearable: room for the clear button sitting on top.
@@ -264,28 +271,16 @@ export function FilterCombobox({
                             from its p-1, so no padding overrides are needed. The one override
                             left is the group label's type: DropdownMenuLabel is text-sm-medium,
                             and px-2/py-1.5/text-ink-gray-4 already match. */}
-                        {/* relative so a row's offsetTop is measured against this box — the
-                            scroll-to-chosen maths can't use getBoundingClientRect here, since
-                            the popover's open animation leaves a scale() on the subtree and
-                            every rect comes back 5% short. */}
+                        {/* relative so a row's offsetTop is measured against this box, for the
+                            scroll-to-chosen maths. */}
                         <div
                             ref={scrollRef}
                             style={{ maxHeight: LIST_HEIGHT }}
-                            // Headings are h-7.5 like the rows: cmdk's own px-2/py-1.5 gives
+                            // Headings are h-7 like the rows: cmdk's own px-2/py-1.5 gives
                             // 26.95px, which knocks every row below it off the row grid and
                             // leaves a different amount of slack at the bottom than a list
-                            // with no headings. flex/items-center keeps the label centred in
-                            // the taller box.
-                            // DropdownMenuLabel's type, pinned in full: CommandGroup's own
-                            // heading default is the command PALETTE's (text-base regular
-                            // ink-gray-5), so the menu-label look lives entirely here. The
-                            // selectors go through [cmdk-group] to outrank the base heading
-                            // utilities on specificity — at equal specificity the winner is
-                            // Tailwind's generated order, which is a coin toss per property.
-                            // Spelled as text-sm + font-medium, not .text-sm-medium — that
-                            // espresso class is @layer components, and a non-utility class
-                            // behind a [&_…] variant compiles to nothing.
-                            className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain overflow-x-hidden [&_[cmdk-group]_[cmdk-group-heading]]:text-sm [&_[cmdk-group]_[cmdk-group-heading]]:font-medium [&_[cmdk-group]_[cmdk-group-heading]]:text-ink-gray-4 [&_[cmdk-group]_[cmdk-group-heading]]:flex [&_[cmdk-group]_[cmdk-group-heading]]:h-7.5 [&_[cmdk-group]_[cmdk-group-heading]]:items-center [&_[cmdk-group]_[cmdk-group-heading]]:py-0"
+                            // with no headings.
+                            className={cn("relative min-h-0 flex-1 overflow-y-auto overscroll-contain overflow-x-hidden", FILTER_HEADING_STYLES)}
                         >
                             <CommandList className="max-h-none overflow-visible">
                                 <CommandEmpty>{emptyLabel}</CommandEmpty>

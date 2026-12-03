@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Raven VERSION\n"
 "Report-Msgid-Bugs-To: support@frappe.io\n"
-"POT-Creation-Date: 2026-12-04 02:20+0553\n"
+"POT-Creation-Date: 2026-12-04 02:53+0553\n"
 "PO-Revision-Date: 2026-10-31 19:17+0553\n"
 "Last-Translator: support@frappe.io\n"
 "Language: tr\n"
@@ -75,7 +75,7 @@ msgstr "1 üye seçildi"
 msgid "1 person selected"
 msgstr "1 kişi seçildi"
 
-#: apps/web/src/components/features/message/renderers/ThreadMessage.tsx:61
+#: apps/web/src/components/features/message/renderers/ThreadMessage.tsx:62
 msgid "1 reply"
 msgstr "1 yanıt"
 
@@ -159,11 +159,11 @@ msgstr "Her departman için bir kanal oluşturulur ve çalışanlar üye olarak 
 msgid "A channel with this name already exists in the target workspace"
 msgstr "Hedef çalışma alanında bu adda bir kanal zaten var"
 
-#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:277
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:286
 msgid "A channel with this name already exists in this workspace."
 msgstr "Bu çalışma alanında bu adda bir kanal zaten var."
 
-#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:291
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:300
 msgid "A direct message can only be between two users."
 msgstr "Doğrudan mesaj yalnızca iki kullanıcı arasında olabilir."
 
@@ -256,7 +256,7 @@ msgstr ""
 msgid "API URL"
 msgstr "API URL'si"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:46
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:61
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:261
 #: apps/web/src/components/features/settings/panels/About.tsx:40
 msgid "About"
@@ -294,7 +294,7 @@ msgid "Action completed"
 msgstr "Eylem tamamlandı"
 
 #: apps/web/src/components/features/message/actions/MessageActionMenu.tsx:751
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:317
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:319
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:91
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:95
 msgid "Actions"
@@ -500,7 +500,7 @@ msgstr "Önce {0} profiline Raven User rolünü ekleyin."
 msgid "Add the headers you want to send with the request."
 msgstr "İstekle birlikte göndermek istediğiniz başlıkları ekleyin."
 
-#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:91
+#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:92
 msgid "Add to Favorites"
 msgstr "Favorilere Ekle"
 
@@ -598,7 +598,7 @@ msgid "All Channels"
 msgstr "Tüm Kanallar"
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:70
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:134
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:135
 #: apps/web/src/components/features/settings/panels/Channels/Channels.tsx:297
 msgid "All Notifications"
 msgstr "Tüm Bildirimler"
@@ -607,7 +607,7 @@ msgstr "Tüm Bildirimler"
 msgid "All Types"
 msgstr "Tüm Türler"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:167
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:166
 msgid "All activity"
 msgstr "Tüm etkinlikler"
 
@@ -631,8 +631,8 @@ msgstr "Tüm üyeler"
 msgid "All members removed from selection"
 msgstr "Tüm üyeler seçimden çıkarıldı"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:136
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:145
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:135
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:144
 msgid "All messages"
 msgstr "Tüm mesajlar"
 
@@ -718,29 +718,26 @@ msgid "Anonymous poll"
 msgstr "Anonim anket"
 
 #: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:302
-#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:291
+#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:306
 msgid "Any"
 msgstr "Tümü"
 
 #: apps/web/src/components/common/filters/ChannelFilter.tsx:132
-msgid "Any Channel"
-msgstr "Herhangi Bir Kanal"
-
-#: apps/web/src/components/features/search/SearchFiltersBar.tsx:73
-#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:148
+#: apps/web/src/components/features/search/SearchFiltersBar.tsx:81
+#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:163
 msgid "Any channel"
 msgstr "Herhangi bir kanal"
 
-#: apps/web/src/components/features/search/SearchFiltersBar.tsx:98
+#: apps/web/src/components/features/search/SearchFiltersBar.tsx:106
 msgid "Any source"
 msgstr "Herhangi bir kaynak"
 
-#: apps/web/src/components/features/search/SearchFiltersBar.tsx:86
+#: apps/web/src/components/features/search/SearchFiltersBar.tsx:94
 msgid "Any type"
 msgstr "Herhangi bir tür"
 
-#: apps/web/src/components/features/search/SearchFiltersBar.tsx:61
-#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:132
+#: apps/web/src/components/features/search/SearchFiltersBar.tsx:69
+#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:147
 msgid "Anyone"
 msgstr "Herkes"
 
@@ -766,7 +763,7 @@ msgstr "Görünüm"
 msgid "Apple Music"
 msgstr "Apple Music"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:295
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:328
 msgid "Apple Music player"
 msgstr "Apple Music oynatıcısı"
 
@@ -777,7 +774,7 @@ msgstr "Apple Music oynatıcısı"
 msgid "Apple Podcasts"
 msgstr "Apple Podcasts"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:296
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:329
 msgid "Apple Podcasts player"
 msgstr "Apple Podcasts oynatıcısı"
 
@@ -963,8 +960,8 @@ msgstr "Müsait"
 msgid "Away"
 msgstr "Uzakta"
 
-#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:73
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:78
+#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:74
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:79
 #: apps/web/src/components/features/message/ThreadHeader.tsx:54
 #: apps/web/src/components/features/message/actions/MessageActionMenu.tsx:746
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:194
@@ -1049,7 +1046,7 @@ msgstr "Mantıksal"
 #. Label of the bot (Link) field in DocType 'Raven Message'
 #: apps/web/src/components/features/cmdk/UserList.tsx:126
 #: apps/web/src/components/features/cmdk/UserList.tsx:170
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:152
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:153
 #: apps/web/src/components/features/message/renderers/UserProfileHoverCard.tsx:94
 #: raven/raven/doctype/raven_user/raven_user.json:94
 #: raven/raven/doctype/raven_user/raven_user.json:103
@@ -1276,11 +1273,11 @@ msgstr "{0} olarak değiştir"
 #. Option for the 'Conditions On' (Select) field in DocType 'Raven Webhook'
 #. Label of the channel_id (Link) field in DocType 'Raven Webhook'
 #. Label of the channel_id (Link) field in DocType 'Raven Scheduled Message'
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:50
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:49
 #: apps/web/src/components/features/message/renderers/RavenLinkPreview.tsx:230
-#: apps/web/src/components/features/search/SearchFiltersBar.tsx:66
-#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:144
-#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:146
+#: apps/web/src/components/features/search/SearchFiltersBar.tsx:74
+#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:159
+#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:161
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationRecipientsTab.tsx:82
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookConditionForm.tsx:99
 #: raven/raven/doctype/raven_reminder/raven_reminder.json:38
@@ -1632,8 +1629,8 @@ msgstr "Çalışma alanlarını şirketlere göre seçin"
 
 #: apps/web/src/components/common/ChannelRowActions.tsx:104
 #: apps/web/src/components/common/ClearFieldButton.tsx:15
-#: apps/web/src/components/common/filters/FileTypeFilter.tsx:162
-#: apps/web/src/components/common/filters/ProviderFilter.tsx:226
+#: apps/web/src/components/common/filters/FileTypeFilter.tsx:122
+#: apps/web/src/components/common/filters/ProviderFilter.tsx:111
 #: apps/web/src/components/features/channel/CustomizeSidebar/ChannelGroupSelect.tsx:58
 msgid "Clear"
 msgstr ""
@@ -1643,11 +1640,11 @@ msgstr ""
 msgid "Clear all"
 msgstr "Tümünü temizle"
 
-#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:216
+#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:231
 msgid "Clear all filters"
 msgstr "Tüm filtreleri temizle"
 
-#: apps/web/src/components/common/filters/FilterCombobox.tsx:205
+#: apps/web/src/components/common/filters/FilterCombobox.tsx:212
 msgid "Clear filter"
 msgstr "Filtreyi temizle"
 
@@ -1655,8 +1652,8 @@ msgstr "Filtreyi temizle"
 msgid "Clear row"
 msgstr "Satırı temizle"
 
+#: apps/web/src/components/common/SearchField.tsx:55
 #: apps/web/src/pages/later/Later.tsx:89
-#: apps/web/src/pages/search/Search.tsx:234
 #: apps/web/src/pages/threads/Threads.tsx:97
 msgid "Clear search"
 msgstr "Aramayı temizle"
@@ -1694,7 +1691,7 @@ msgid "Close"
 msgstr ""
 
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/ChannelMembersDrawer.tsx:54
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:52
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:67
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:185
 msgid "Close drawer"
 msgstr "Paneli kapat"
@@ -1921,12 +1918,12 @@ msgstr ""
 msgid "Conversation not found"
 msgstr "Sohbet bulunamadı"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:592
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:625
 msgid "Copied meeting ID"
 msgstr "Toplantı kimliği kopyalandı"
 
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:93
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:273
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:275
 msgid "Copied to clipboard"
 msgstr "Panoya kopyalandı"
 
@@ -1939,7 +1936,7 @@ msgstr "Kopyalandı: {0}"
 msgid "Copied!"
 msgstr "Kopyalandı!"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:259
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:261
 msgid "Copy"
 msgstr "Kopyala"
 
@@ -1962,7 +1959,7 @@ msgstr "Dosya bağlantısını kopyala"
 msgid "Copy link"
 msgstr "Bağlantıyı kopyala"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:285
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:287
 msgid "Copy message link"
 msgstr "Mesaj bağlantısını kopyala"
 
@@ -1997,7 +1994,7 @@ msgstr "Kimlik kopyalanamadı"
 
 #: apps/web/src/components/common/ChannelRowActions.tsx:116
 #: apps/web/src/components/features/message/actions/fileActions.ts:85
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:298
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:300
 #: apps/web/src/components/features/message/renderers/AttachmentPreviewModal.tsx:231
 #: apps/web/src/components/features/message/renderers/DocumentLinkRenderer.tsx:355
 #: apps/web/src/components/features/message/renderers/MessageFiles.tsx:50
@@ -2012,7 +2009,7 @@ msgstr "Doğrudan mesaj kanalı oluşturulamadı"
 msgid "Could not create poll"
 msgstr "Anket oluşturulamadı"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:231
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:233
 msgid "Could not create thread"
 msgstr "İleti dizisi oluşturulamadı"
 
@@ -2106,7 +2103,7 @@ msgstr "Sessize alınamadı"
 msgid "Could not open Cloud Settings"
 msgstr "Cloud Ayarları açılamadı"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:361
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:363
 msgid "Could not pin message"
 msgstr "Mesaj sabitlenemedi"
 
@@ -2126,11 +2123,11 @@ msgstr "Üye kaldırılamadı"
 msgid "Could not remove photo"
 msgstr "Fotoğraf kaldırılamadı"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:508
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:512
 msgid "Could not remove the preview"
 msgstr "Önizleme kaldırılamadı"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:533
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:537
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:105
 msgid "Could not retract your vote"
 msgstr "Oyunuz geri çekilemedi"
@@ -2139,7 +2136,7 @@ msgstr "Oyunuz geri çekilemedi"
 msgid "Could not run this action"
 msgstr "Bu eylem çalıştırılamadı"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:381
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:383
 msgid "Could not save message"
 msgstr "Mesaj kaydedilemedi"
 
@@ -2155,12 +2152,12 @@ msgstr "Mesaj gönderilemedi"
 msgid "Could not send your message"
 msgstr "Mesajınız gönderilemedi"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:419
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:421
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:99
 msgid "Could not set the reminder"
 msgstr "Hatırlatıcı ayarlanamadı"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:508
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:512
 msgid "Could not show the preview"
 msgstr "Önizleme gösterilemedi"
 
@@ -2172,12 +2169,12 @@ msgstr "Hatırlatıcı ertelenemedi"
 msgid "Could not unmute"
 msgstr "Sesi açılamadı"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelPins.tsx:77
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:361
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelPins.tsx:80
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:363
 msgid "Could not unpin message"
 msgstr "Mesajın sabitlemesi kaldırılamadı"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:381
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:383
 msgid "Could not unsave message"
 msgstr "Mesaj kaydedilenlerden çıkarılamadı"
 
@@ -2319,7 +2316,7 @@ msgstr "Belge Şablonu Oluştur"
 msgid "Create Multiple Documents"
 msgstr "Birden Fazla Belge Oluştur"
 
-#: apps/web/src/components/common/LinkFieldComboBox/LinkFieldCombobox.tsx:403
+#: apps/web/src/components/common/LinkFieldComboBox/LinkFieldCombobox.tsx:400
 #, python-brace-format
 msgid "Create New {0}"
 msgstr "Yeni {0} Oluştur"
@@ -2428,7 +2425,7 @@ msgstr "Fonksiyonları"
 msgid "Create support ticket"
 msgstr "Destek talebi oluştur"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:201
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:203
 msgid "Create thread"
 msgstr "İleti dizisi oluştur"
 
@@ -2549,7 +2546,7 @@ msgstr "Özel Fonksiyon Yolu"
 msgid "Custom Status"
 msgstr "Özel Durum"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:433
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:435
 #: apps/web/src/components/features/schedule-send/ScheduleSendMenu.tsx:89
 #: apps/web/src/components/features/schedule-send/ScheduleSendSheet.tsx:138
 msgid "Custom date & time…"
@@ -2703,7 +2700,7 @@ msgstr "Yapay zekâdan bu alanı doldurması istenmiyorsa varsayılan değer zor
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/DeleteChannelButton.tsx:129
 #: apps/web/src/components/features/channel/CustomizeSidebar/PreviewGroupHeader.tsx:134
 #: apps/web/src/components/features/message/actions/dialogs/DeleteMessageDialog.tsx:128
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:476
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:478
 #: apps/web/src/components/features/reminders/RemindersList.tsx:330
 #: apps/web/src/components/features/reminders/RemindersList.tsx:611
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:117
@@ -2994,7 +2991,7 @@ msgstr "{0} devre dışı bırakılsın mı?"
 
 #. Label of the disabled (Check) field in DocType 'Raven Scheduler Event'
 #: apps/web/src/components/features/cmdk/UserList.tsx:130
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:158
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:159
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:45
 #: apps/web/src/components/features/message/renderers/UserProfileHoverCard.tsx:100
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationListView.tsx:70
@@ -3164,7 +3161,7 @@ msgstr "Belge zorunludur"
 msgid "Documentation"
 msgstr ""
 
-#: apps/web/src/components/common/filters/FileTypeFilter.tsx:28
+#: apps/web/src/components/common/filters/fileTypeOptions.ts:22
 msgid "Documents"
 msgstr ""
 
@@ -3202,7 +3199,7 @@ msgstr ""
 msgid "Download all ({0})"
 msgstr "Tümünü indir ({0})"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:332
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:317
 #, python-brace-format
 msgid "Download {0}"
 msgstr "İndir: {0}"
@@ -3260,7 +3257,7 @@ msgid "Dynamic Instructions allow you to embed Jinja tags in your instruction to
 msgstr "Dinamik Talimatlar, bota verdiğiniz talimata Jinja etiketleri yerleştirmenizi sağlar. Talimatlar bot her çağrıldığında hesaplandığı için botu çağıran kullanıcıya veya sisteminizdeki verilere göre değişir."
 
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:243
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:492
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:494
 #: apps/web/src/components/features/reminders/RemindersList.tsx:319
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:116
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:254
@@ -3872,7 +3869,6 @@ msgid "File Thumbnail"
 msgstr "Dosya Küçük Resmi"
 
 #. Label of the file_type (Data) field in DocType 'Raven AI File Source'
-#: apps/web/src/components/common/filters/FileTypeFilter.tsx:91
 #: raven/raven_ai/doctype/raven_ai_file_source/raven_ai_file_source.json:36
 msgid "File Type"
 msgstr ""
@@ -3894,7 +3890,9 @@ msgstr "Dosya bulunamadı"
 msgid "File size should not exceed {0}MB"
 msgstr "Dosya boyutu {0}MB'ı geçmemelidir"
 
-#: apps/web/src/components/features/search/SearchFiltersBar.tsx:82
+#: apps/web/src/components/common/filters/FileTypeFilter.tsx:52
+#: apps/web/src/components/features/search/SearchFiltersBar.tsx:90
+#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:179
 msgid "File type"
 msgstr "Dosya türü"
 
@@ -3904,8 +3902,8 @@ msgstr "Dosya yüklemeleri"
 
 #: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:88
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:103
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:75
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:116
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:89
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:117
 #: apps/web/src/components/features/search/SearchTabsBar.tsx:9
 #: apps/web/src/components/features/settings/panels/Agents/AgentForm.tsx:52
 msgid "Files"
@@ -3915,17 +3913,13 @@ msgstr ""
 msgid "Files like manuals, sheets etc can be added to the AI agent as instructions."
 msgstr "Kılavuzlar, tablolar gibi dosyalar yapay zekâ ajanına talimat olarak eklenebilir."
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:204
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:201
 msgid "Files view"
 msgstr "Dosya görünümü"
 
 #: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarButton.tsx:42
 msgid "Filter and Sort"
 msgstr "Filtrele ve Sırala"
-
-#: apps/web/src/components/common/filters/ProviderFilter.tsx:152
-msgid "Filter by source"
-msgstr "Kaynağa göre filtrele"
 
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceMembers.tsx:135
 msgid "Filter members"
@@ -3935,13 +3929,21 @@ msgstr "Üyeleri filtrele"
 msgid "Filtering & sorting"
 msgstr "Filtreleme ve sıralama"
 
-#: apps/web/src/pages/search/Search.tsx:188
-#: apps/web/src/pages/search/Search.tsx:192
-#: apps/web/src/pages/search/Search.tsx:251
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/DrawerFilterButton.tsx:47
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/DrawerFilterButton.tsx:66
+#: apps/web/src/pages/search/Search.tsx:187
+#: apps/web/src/pages/search/Search.tsx:191
+#: apps/web/src/pages/search/Search.tsx:227
 msgid "Filters"
 msgstr ""
 
-#: apps/web/src/pages/search/Search.tsx:321
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/DrawerFilterButton.tsx:47
+#: apps/web/src/pages/search/Search.tsx:187
+#, python-brace-format
+msgid "Filters, {0} on"
+msgstr "Filtreler, {0} etkin"
+
+#: apps/web/src/pages/search/Search.tsx:297
 msgid "Find messages, files, links and polls. Type a query or pick a filter to start."
 msgstr "Mesaj, dosya, bağlantı ve anket bulun. Başlamak için bir şey yazın veya bir filtre seçin."
 
@@ -4009,7 +4011,7 @@ msgid "Formatting"
 msgstr "Biçimlendirme"
 
 #: apps/web/src/components/features/message/actions/dialogs/ForwardMessageDialog.tsx:462
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:251
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:253
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:201
 msgid "Forward"
 msgstr ""
@@ -4023,7 +4025,7 @@ msgstr "Mesajı ilet"
 msgid "Forward to {0}"
 msgstr "İlet: {0}"
 
-#: apps/web/src/components/features/message/renderers/MessageContent.tsx:140
+#: apps/web/src/components/features/message/renderers/MessageContent.tsx:144
 msgid "Forwarded"
 msgstr "İletildi"
 
@@ -4064,7 +4066,7 @@ msgstr "Frappe Entegrasyonları"
 
 #. Option for the 'Provider' (Select) field in DocType 'Raven Link Preview'
 #. Option for the 'Provider' (Select) field in DocType 'Raven Message Links'
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:727
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:760
 #: raven/raven_messaging/doctype/raven_link_preview/raven_link_preview.json:68
 #: raven/raven_messaging/doctype/raven_message_links/raven_message_links.json:32
 msgid "Frappe Meet"
@@ -4258,7 +4260,7 @@ msgstr "Google Belge İşlemcisi Kimliği"
 
 #. Option for the 'Provider' (Select) field in DocType 'Raven Link Preview'
 #. Option for the 'Provider' (Select) field in DocType 'Raven Message Links'
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:723
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:756
 #: raven/raven_messaging/doctype/raven_link_preview/raven_link_preview.json:68
 #: raven/raven_messaging/doctype/raven_message_links/raven_message_links.json:32
 msgid "Google Meet"
@@ -4292,7 +4294,7 @@ msgstr "Google Vision ve Document AI"
 msgid "Grid"
 msgstr "Izgara"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:205
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:202
 msgid "Grid view"
 msgstr "Izgara görünümü"
 
@@ -4536,7 +4538,7 @@ msgstr "Resim galerisi"
 msgid "Image group layout"
 msgstr "Resim grubu düzeni"
 
-#: apps/web/src/components/common/filters/FileTypeFilter.tsx:31
+#: apps/web/src/components/common/filters/fileTypeOptions.ts:25
 msgid "Images"
 msgstr ""
 
@@ -4574,7 +4576,7 @@ msgstr "Bir ayarlar listesinde yeni kayıt oluşturur."
 msgid "In the attachment viewer, or while hovering a gallery of images in a message."
 msgstr "Ek görüntüleyicide veya bir mesajdaki resim galerisinin üzerindeyken."
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:176
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:175
 msgid "In-app notifications"
 msgstr "Uygulama içi bildirimler"
 
@@ -4649,7 +4651,7 @@ msgstr "Parametrelerde geçersiz JSON"
 msgid "Invalid recipient variable type: {0}"
 msgstr "Geçersiz alıcı değişkeni türü: {0}"
 
-#: raven/api/search.py:268
+#: raven/api/search.py:400
 #, python-brace-format
 msgid "Invalid search filter: {0}"
 msgstr "Geçersiz arama filtresi: {0}"
@@ -4843,7 +4845,7 @@ msgid "Jinja"
 msgstr ""
 
 #: apps/web/src/components/features/ChatInput/composerGate.tsx:162
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:607
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:640
 #: apps/web/src/components/features/workspaces/JoinWorkspaceButton.tsx:16
 #: apps/web/src/components/features/workspaces/WorkspaceJoinList.tsx:43
 msgid "Join"
@@ -4898,12 +4900,13 @@ msgstr "Katılınıyor: {0}…"
 msgid "Joining…"
 msgstr "Katılınıyor…"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelLinks.tsx:151
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelLinks.tsx:142
+#: apps/web/src/components/features/search/results/SearchLinkResults.tsx:113
 #, python-brace-format
 msgid "Jump to message with link: {0}"
 msgstr "Bağlantılı mesaja git: {0}"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelPins.tsx:107
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelPins.tsx:95
 msgid "Jump to pinned message"
 msgstr "Sabitlenmiş mesaja git"
 
@@ -5108,7 +5111,7 @@ msgid "Link Previews"
 msgstr "Bağlantı Önizlemeleri"
 
 #: apps/web/src/components/common/ChannelRowActions.tsx:115
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:297
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:299
 #: apps/web/src/components/features/message/renderers/AttachmentPreviewModal.tsx:230
 #: apps/web/src/components/features/message/renderers/DocumentLinkRenderer.tsx:354
 #: apps/web/src/components/features/message/renderers/MessageFiles.tsx:49
@@ -5158,8 +5161,8 @@ msgstr "Bu mesajı tetikleyen bildirime bağlıdır"
 
 #. Label of the links (Small Text) field in DocType 'Raven Message'
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:113
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:76
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:120
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:90
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:121
 #: apps/web/src/components/features/search/SearchTabsBar.tsx:10
 #: raven/raven_messaging/doctype/raven_message/raven_message.json:213
 msgid "Links"
@@ -5174,7 +5177,7 @@ msgstr "Bağlantılar Tablosu"
 msgid "Links matching these never show previews. Applies to everyone."
 msgstr "Bunlarla eşleşen bağlantılarda hiçbir zaman önizleme gösterilmez. Herkes için geçerlidir."
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:208
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:205
 msgid "List view"
 msgstr "Liste görünümü"
 
@@ -5252,7 +5255,7 @@ msgstr "Başka bir sekmeden farklı bir kullanıcıyla giriş yapmışsınız gi
 msgid "Loom"
 msgstr "Loom"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:677
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:710
 msgid "Loom video player"
 msgstr "Loom video oynatıcısı"
 
@@ -5331,7 +5334,7 @@ msgstr ""
 
 #: apps/web/src/components/common/ChannelRowActions.tsx:156
 #: apps/web/src/components/common/ChannelRowActions.tsx:165
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:400
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:402
 msgid "Mark as unread"
 msgstr "Okunmadı olarak işaretle"
 
@@ -5367,7 +5370,7 @@ msgstr "En büyük dosya boyutu: {0}MB"
 msgid "Maximum options that a user can select in a multi-select poll"
 msgstr "Çoklu seçimli bir ankette kullanıcının seçebileceği en fazla seçenek sayısı"
 
-#: apps/web/src/components/common/filters/ProviderFilter.tsx:29
+#: apps/web/src/components/common/filters/providerOptions.ts:22
 msgid "Media"
 msgstr "Medya"
 
@@ -5383,7 +5386,7 @@ msgstr "Bu sitelerden gelen toplantı bağlantıları sohbette bir katılma kart
 msgid "Meeting links from these sites show a join card in chat. Applies to everyone."
 msgstr "Bu sitelerden gelen toplantı bağlantıları sohbette bir katılma kartı gösterir. Herkes için geçerlidir."
 
-#: apps/web/src/components/common/filters/ProviderFilter.tsx:60
+#: apps/web/src/components/common/filters/providerOptions.ts:53
 msgid "Meetings"
 msgstr "Toplantılar"
 
@@ -5438,17 +5441,17 @@ msgid "Mention someone"
 msgstr "Birinden bahsedin"
 
 #. Label of the mentions (Table) field in DocType 'Raven Message'
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:138
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:151
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:169
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:181
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:137
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:150
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:168
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:180
 #: apps/web/src/pages/notifications/Notifications.tsx:35
 #: raven/raven_messaging/doctype/raven_message/raven_message.json:169
 msgid "Mentions"
 msgstr ""
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:74
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:138
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:139
 msgid "Mentions Only"
 msgstr "Yalnızca Bahsetmeler"
 
@@ -5715,7 +5718,7 @@ msgid "Multiple choice"
 msgstr "Çoktan seçmeli"
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:78
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:142
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:143
 #: apps/web/src/components/features/settings/panels/Channels/Channels.tsx:291
 #: apps/web/src/components/features/settings/panels/Channels/Channels.tsx:302
 msgid "Mute Channel"
@@ -5806,9 +5809,13 @@ msgstr "Ad 140 karakteri geçmemelidir"
 msgid "Naming Series"
 msgstr "Adlandırma Serisi"
 
-#: apps/web/src/pages/search/Search.tsx:253
+#: apps/web/src/pages/search/Search.tsx:229
 msgid "Narrow results by person, channel, type or source"
 msgstr "Sonuçları kişiye, kanala, türe veya kaynağa göre daraltın"
+
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/DrawerFilterButton.tsx:68
+msgid "Narrow this channel's results by person or source"
+msgstr "Bu kanalın sonuçlarını kişiye veya kaynağa göre daraltın"
 
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:44
 msgid "Navigation"
@@ -5904,7 +5911,7 @@ msgid "No channels match your search."
 msgstr "Aramanızla eşleşen kanal yok."
 
 #: apps/web/src/components/common/filters/ChannelFilter.tsx:149
-#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:147
+#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:162
 msgid "No channels or DMs found."
 msgstr "Kanal veya DM bulunamadı."
 
@@ -5961,33 +5968,27 @@ msgstr "Bu mesajda dosya bulunamadı"
 msgid "No files attached yet. Upload a file or select one from your file sources."
 msgstr "Henüz dosya eklenmedi. Bir dosya yükleyin veya dosya kaynaklarınızdan birini seçin."
 
-#: apps/web/src/components/features/search/results/SearchFileResults.tsx:46
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:216
+#: apps/web/src/components/features/search/results/SearchFileResults.tsx:51
 msgid "No files found"
 msgstr "Dosya bulunamadı"
-
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:219
-msgid "No files found matching your search."
-msgstr "Aramanızla eşleşen dosya bulunamadı."
 
 #: raven/api/raven_message.py:1190
 msgid "No files found on these messages"
 msgstr "Bu mesajlarda dosya bulunamadı"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:219
-msgid "No files shared in this channel yet."
-msgstr "Bu kanalda henüz dosya paylaşılmadı."
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:216
+msgid "No files shared in this channel yet"
+msgstr "Bu kanalda henüz dosya paylaşılmadı"
 
-#: apps/web/src/components/features/search/results/SearchLinkResults.tsx:42
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelLinks.tsx:79
+#: apps/web/src/components/features/search/results/SearchLinkResults.tsx:43
 msgid "No links found"
 msgstr "Bağlantı bulunamadı"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelLinks.tsx:88
-msgid "No links found matching your search."
-msgstr "Aramanızla eşleşen bağlantı bulunamadı."
-
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelLinks.tsx:88
-msgid "No links shared in this channel yet."
-msgstr "Bu kanalda henüz bağlantı paylaşılmadı."
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelLinks.tsx:79
+msgid "No links shared in this channel yet"
+msgstr "Bu kanalda henüz bağlantı paylaşılmadı"
 
 #: apps/web/src/components/features/channel/CreateChannel/AddMembersStep.tsx:279
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:154
@@ -6014,7 +6015,7 @@ msgstr "Bu kanalda üye yok."
 msgid "No members match"
 msgstr "Eşleşen üye yok"
 
-#: apps/web/src/components/features/search/results/SearchMessageResults.tsx:35
+#: apps/web/src/components/features/search/results/SearchMessageResults.tsx:41
 msgid "No messages found"
 msgstr "Mesaj bulunamadı"
 
@@ -6067,11 +6068,11 @@ msgstr "Anket kapatıldıktan sonra kimse oy veremez ve bu işlem geri alınamaz
 msgid "No phone number"
 msgstr "Telefon numarası yok"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelPins.tsx:86
-msgid "No pinned messages in this channel yet."
-msgstr "Bu kanalda henüz sabitlenmiş mesaj yok."
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelPins.tsx:89
+msgid "No pinned messages in this channel yet"
+msgstr "Bu kanalda henüz sabitlenmiş mesaj yok"
 
-#: apps/web/src/components/features/search/results/SearchPollResults.tsx:35
+#: apps/web/src/components/features/search/results/SearchPollResults.tsx:41
 msgid "No polls found"
 msgstr "Anket bulunamadı"
 
@@ -6083,7 +6084,7 @@ msgstr "Önizleme yok"
 msgid "No processors created yet. Select a type below to create your first processor."
 msgstr "Henüz işlemci oluşturulmadı. İlk işlemcinizi oluşturmak için aşağıdan bir tür seçin."
 
-#: apps/web/src/components/common/LinkFieldComboBox/LinkFieldCombobox.tsx:378
+#: apps/web/src/components/common/LinkFieldComboBox/LinkFieldCombobox.tsx:375
 #: apps/web/src/components/features/cmdk/CommandMenu.tsx:281
 msgid "No results found."
 msgstr "Sonuç bulunamadı."
@@ -6100,13 +6101,14 @@ msgstr "Zamanlanmış mesaj yok"
 msgid "No templates found"
 msgstr "Şablon bulunamadı"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelThreads.tsx:47
-msgid "No threads found matching your search."
-msgstr "Aramanızla eşleşen ileti dizisi bulunamadı."
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelThreads.tsx:54
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelThreads.tsx:63
+msgid "No threads found"
+msgstr "İleti dizisi bulunamadı"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelThreads.tsx:47
-msgid "No threads in this channel yet."
-msgstr "Bu kanalda henüz ileti dizisi yok."
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelThreads.tsx:54
+msgid "No threads in this channel yet"
+msgstr "Bu kanalda henüz ileti dizisi yok"
 
 #: apps/web/src/components/features/threads/ThreadsList.tsx:263
 msgid "No threads yet"
@@ -6130,7 +6132,7 @@ msgid "No users found matching your search."
 msgstr "Aramanızla eşleşen kullanıcı bulunamadı."
 
 #: apps/web/src/components/common/filters/UserFilter.tsx:115
-#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:131
+#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:146
 msgid "No users found."
 msgstr "Kullanıcı bulunamadı."
 
@@ -6219,7 +6221,7 @@ msgstr "Bildirim silindi"
 msgid "Notification for an event on {0} is not allowed."
 msgstr "{0} üzerindeki bir olay için bildirime izin verilmez."
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:44
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:43
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:36
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:136
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:245
@@ -6274,7 +6276,7 @@ msgstr "Tamam"
 msgid "Object"
 msgstr "Nesne"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:84
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:83
 msgid "Off"
 msgstr ""
 
@@ -6404,21 +6406,25 @@ msgstr ""
 msgid "Open Chat"
 msgstr "Sohbeti Aç"
 
-#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:127
-#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:131
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:191
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:195
+#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:128
+#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:132
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:192
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:196
 #: apps/web/src/components/features/message/ThreadHeader.tsx:69
 msgid "Open channel"
 msgstr "Kanalı aç"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:229
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:262
 msgid "Open in YouTube"
 msgstr "YouTube'da aç"
 
 #: apps/web/src/components/features/message/ThreadHeader.tsx:74
 msgid "Open in channel"
 msgstr "Kanalda aç"
+
+#: apps/web/src/components/common/LinkResultBlock/LinkResultContent.tsx:42
+msgid "Open link"
+msgstr "Bağlantıyı aç"
 
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:143
 msgid "Open the link popover for the selected text."
@@ -6593,7 +6599,7 @@ msgstr ""
 msgid "Other Channels"
 msgstr "Diğer Kanallar"
 
-#: apps/web/src/components/common/filters/ProviderFilter.tsx:56
+#: apps/web/src/components/common/filters/providerOptions.ts:49
 msgid "Other sites"
 msgstr "Diğer siteler"
 
@@ -6605,7 +6611,7 @@ msgstr ""
 msgid "PDF"
 msgstr ""
 
-#: apps/web/src/components/common/filters/FileTypeFilter.tsx:27
+#: apps/web/src/components/common/filters/fileTypeOptions.ts:21
 msgid "PDFs"
 msgstr "PDF'ler"
 
@@ -6633,6 +6639,10 @@ msgstr "Parametreler"
 #: apps/web/src/pages/threads/Threads.tsx:28
 msgid "Participating"
 msgstr "Katıldıklarım"
+
+#: raven/api/search.py:322 raven/api/search.py:465 raven/api/threads.py:48
+msgid "Pass both cursor_creation and cursor_id"
+msgstr "cursor_creation ve cursor_id değerlerini birlikte gönderin"
 
 #. Label of the pass_parameters_as_json (Check) field in DocType 'Raven AI
 #. Function'
@@ -6683,9 +6693,9 @@ msgid "Permission denied for push notifications"
 msgstr "Anlık bildirim izni reddedildi"
 
 #: apps/web/src/components/common/filters/UserFilter.tsx:123
-#: apps/web/src/components/features/search/SearchFiltersBar.tsx:56
-#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:128
-#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:130
+#: apps/web/src/components/features/search/SearchFiltersBar.tsx:64
+#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:143
+#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:145
 msgid "Person"
 msgstr "Kişi"
 
@@ -6751,12 +6761,12 @@ msgstr "En az bir gün seçin."
 msgid "Pick when to be reminded about this message."
 msgstr "Bu mesajla ilgili ne zaman hatırlatılacağınızı seçin."
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:346
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:348
 msgid "Pin"
 msgstr "Sabitle"
 
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:174
-#: apps/web/src/components/features/message/renderers/MessageContent.tsx:139
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:175
+#: apps/web/src/components/features/message/renderers/MessageContent.tsx:143
 msgid "Pinned"
 msgstr "Sabitlendi"
 
@@ -6766,8 +6776,8 @@ msgid "Pinned Channels"
 msgstr "Sabitlenmiş Kanallar"
 
 #. Label of the pinned_messages (Table) field in DocType 'Raven Channel'
-#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:116
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:179
+#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:117
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:180
 #: raven/raven_channel_management/doctype/raven_channel/raven_channel.json:191
 msgid "Pinned Messages"
 msgstr "Sabitlenmiş Mesajlar"
@@ -6783,7 +6793,7 @@ msgstr "Sabitlenmiş Mesajlar Metni"
 msgid "Pinned Workspaces"
 msgstr "Sabitlenmiş Çalışma Alanları"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:78
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:92
 msgid "Pins"
 msgstr "Sabitlenenler"
 
@@ -6792,7 +6802,7 @@ msgstr "Sabitlenenler"
 msgid "Play"
 msgstr "Oynat"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:229
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:262
 msgid "Play video"
 msgstr "Videoyu oynat"
 
@@ -6978,7 +6988,7 @@ msgstr "Anketler"
 msgid "Preferences"
 msgstr "Tercihler"
 
-#: apps/web/src/components/common/filters/FileTypeFilter.tsx:29
+#: apps/web/src/components/common/filters/fileTypeOptions.ts:23
 msgid "Presentations"
 msgstr "Sunumlar"
 
@@ -7022,8 +7032,8 @@ msgstr "Bu {0} belgesini bir yazdırma biçimi, antetli kâğıt ve dille önizl
 msgid "Preview this {0} with a print format, letterhead and language, then print it or download it as a PDF."
 msgstr "Bu {0} belgesini bir yazdırma biçimi, antetli kâğıt ve dille önizleyin, ardından yazdırın veya PDF olarak indirin."
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:296
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:358
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:283
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:343
 #, python-brace-format
 msgid "Preview {0}"
 msgstr "Önizle: {0}"
@@ -7103,7 +7113,7 @@ msgstr "İşlemci başarıyla oluşturuldu"
 msgid "Processor deleted successfully"
 msgstr "İşlemci başarıyla silindi"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:46
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:61
 #: apps/web/src/components/features/cmdk/SettingsList.tsx:18
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:41
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:314
@@ -7205,8 +7215,8 @@ msgid "Push notification service is not set to Raven Cloud."
 msgstr "Anlık bildirim hizmeti Raven Cloud olarak ayarlanmamış."
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:65
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:143
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:129
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:142
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:130
 #: apps/web/src/pages/profile/Profile.tsx:124
 msgid "Push notifications"
 msgstr "Anlık bildirimler"
@@ -7616,8 +7626,8 @@ msgstr "Tepki"
 msgid "Reaction Escaped"
 msgstr "Kaçışlı Tepki"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:171
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:187
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:170
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:186
 #: apps/web/src/components/features/message/actions/dialogs/ReactionsDialog.tsx:148
 #: apps/web/src/components/features/message/actions/dialogs/ReactionsDialog.tsx:161
 #: apps/web/src/pages/notifications/Notifications.tsx:36
@@ -7633,7 +7643,7 @@ msgstr ""
 
 #: apps/web/src/components/features/message/actions/dialogs/ReadReceiptsDialog.tsx:39
 #: apps/web/src/components/features/message/actions/dialogs/ReadReceiptsDialog.tsx:57
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:464
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:466
 msgid "Read by"
 msgstr "Okuyanlar"
 
@@ -7655,7 +7665,7 @@ msgstr "Gerçek zamanlı olaylar çalışmıyor. Lütfen sayfayı yenileyin."
 msgid "Reasoning Effort"
 msgstr "Akıl Yürütme Düzeyi"
 
-#: apps/web/src/components/common/LinkFieldComboBox/LinkFieldCombobox.tsx:380
+#: apps/web/src/components/common/LinkFieldComboBox/LinkFieldCombobox.tsx:377
 msgid "Recent"
 msgstr "Son Kullanılanlar"
 
@@ -7699,7 +7709,7 @@ msgstr "Önerilen"
 msgid "Reddit"
 msgstr "Reddit"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:466
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:499
 msgid "Reddit post"
 msgstr "Reddit gönderisi"
 
@@ -7746,7 +7756,7 @@ msgstr "En son sürümü almak için yeniden yükleyin; her şey bıraktığın�
 msgid "Remind At"
 msgstr ""
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:423
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:425
 msgid "Remind me"
 msgstr "Bana hatırlat"
 
@@ -7776,7 +7786,7 @@ msgstr "Hatırlatıcı geçmiş bir zamana ayarlanamaz."
 msgid "Reminder deleted"
 msgstr "Hatırlatıcı silindi"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:418
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:420
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:95
 #: apps/web/src/components/features/reminders/RemindersList.tsx:252
 #, python-brace-format
@@ -7825,7 +7835,11 @@ msgstr ""
 msgid "Remove file"
 msgstr "Dosyayı kaldır"
 
-#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:91
+#: apps/web/src/components/features/search/SearchActiveBadges.tsx:90
+msgid "Remove filter:"
+msgstr "Filtreyi kaldır:"
+
+#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:92
 msgid "Remove from Favorites"
 msgstr "Favorilerden Kaldır"
 
@@ -7854,7 +7868,7 @@ msgstr "Seçeneği kaldır: {0}"
 msgid "Remove photo"
 msgstr "Fotoğrafı kaldır"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:502
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:506
 msgid "Remove preview"
 msgstr "Önizlemeyi kaldır"
 
@@ -7913,14 +7927,14 @@ msgstr "Yanıtlanan Mesaj Ayrıntıları"
 msgid "Replied Message ID"
 msgstr "Yanıtlanan Mesaj Kimliği"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:139
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:154
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:170
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:184
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:138
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:153
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:169
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:183
 msgid "Replies"
 msgstr "Yanıtlar"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:177
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:179
 msgid "Reply"
 msgstr ""
 
@@ -7991,7 +8005,7 @@ msgstr "Kanalı geri yükleyin ve yeni mesajlara yeniden izin verin"
 msgid "Retract my vote"
 msgstr "Oyumu geri çek"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:525
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:529
 msgid "Retract vote"
 msgstr "Oyu geri çek"
 
@@ -8033,7 +8047,7 @@ msgstr ""
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:217
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:271
 #: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:113
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:369
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:371
 #: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:138
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:140
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:162
@@ -8193,33 +8207,33 @@ msgid "Scheduler Event ID"
 msgstr "Zamanlayıcı Olayı Kimliği"
 
 #: apps/web/src/App.tsx:79
-#: apps/web/src/components/common/LinkFieldComboBox/LinkFieldCombobox.tsx:371
-#: apps/web/src/components/common/filters/FilterCombobox.tsx:251
+#: apps/web/src/components/common/LinkFieldComboBox/LinkFieldCombobox.tsx:368
+#: apps/web/src/components/common/filters/FilterCombobox.tsx:258
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/ChannelMembersList.tsx:48
 #: apps/web/src/components/features/cmdk/CommandMenu.tsx:182
 #: apps/web/src/components/features/cmdk/CommandMenu.tsx:256
 #: apps/web/src/components/features/header/QuickSearch/SearchButton.tsx:21
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:138
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:139
-#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:329
+#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:344
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DoctypeVariables.tsx:58
 #: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:281
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:53
 #: apps/web/src/components/layout/DocumentTitle.tsx:48
 #: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:98
-#: apps/web/src/pages/search/Search.tsx:296
+#: apps/web/src/pages/search/Search.tsx:272
 msgid "Search"
 msgstr ""
 
-#: apps/web/src/pages/search/Search.tsx:320
+#: apps/web/src/pages/search/Search.tsx:296
 msgid "Search Raven"
 msgstr "Raven'da ara"
 
-#: apps/web/src/components/common/LinkFieldComboBox/LinkFieldCombobox.tsx:436
+#: apps/web/src/components/common/LinkFieldComboBox/LinkFieldCombobox.tsx:433
 msgid "Search and pick a document"
 msgstr "Bir belge arayıp seçin"
 
-#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:306
+#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:321
 msgid "Search and pick an option to filter results"
 msgstr "Sonuçları filtrelemek için bir seçenek arayıp seçin"
 
@@ -8348,9 +8362,7 @@ msgstr "İleti dizilerinde ara..."
 msgid "Search users"
 msgstr "Kullanıcılarda ara"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:200
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelLinks.tsx:69
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelThreads.tsx:39
+#: apps/web/src/components/common/SearchField.tsx:39
 msgid "Search..."
 msgstr ""
 
@@ -8445,7 +8457,7 @@ msgstr "Ayrıntılı talimatları görmek için bir sağlayıcı seçin."
 msgid "Select a reminder to view the conversation."
 msgstr "Sohbeti görmek için bir hatırlatıcı seçin."
 
-#: apps/web/src/pages/search/Search.tsx:362
+#: apps/web/src/pages/search/Search.tsx:338
 msgid "Select a result to view the message."
 msgstr "Mesajı görmek için bir sonuç seçin."
 
@@ -8549,7 +8561,7 @@ msgstr "Saat biçimini seçin"
 msgid "Select what to delete. This can't be undone."
 msgstr "Silinecekleri seçin. Bu işlem geri alınamaz."
 
-#: apps/web/src/components/common/LinkFieldComboBox/LinkFieldCombobox.tsx:169
+#: apps/web/src/components/common/LinkFieldComboBox/LinkFieldCombobox.tsx:166
 #, python-brace-format
 msgid "Select {0}"
 msgstr ""
@@ -8841,7 +8853,7 @@ msgid "Set your favorite emojis for quick reactions."
 msgstr "Hızlı tepkiler için favori emojilerinizi ayarlayın."
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:93
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:79
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:93
 #: apps/web/src/components/features/cmdk/SettingsList.tsx:65
 #: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:114
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:47
@@ -8895,7 +8907,7 @@ msgstr "Şurada paylaş…"
 msgid "Share what you are up to"
 msgstr "Neler yaptığınızı paylaşın"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:400
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:385
 #, python-brace-format
 msgid "Shared {0}"
 msgstr "Paylaşıldı: {0}"
@@ -8927,7 +8939,7 @@ msgstr "Kullanıcının izinli olup olmadığını göster"
 msgid "Show more"
 msgstr "Daha fazla göster"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:502
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:506
 msgid "Show preview"
 msgstr "Önizlemeyi göster"
 
@@ -9009,7 +9021,7 @@ msgstr "Site adresi"
 msgid "Site registered on Raven Cloud. You can now send push notifications."
 msgstr "Site Raven Cloud'a kaydedildi. Artık anlık bildirim gönderebilirsiniz."
 
-#: apps/web/src/components/common/filters/ProviderFilter.tsx:50
+#: apps/web/src/components/common/filters/providerOptions.ts:43
 msgid "Sites"
 msgstr "Siteler"
 
@@ -9023,7 +9035,7 @@ msgstr "Şimdilik atla"
 msgid "Small Text"
 msgstr ""
 
-#: apps/web/src/components/common/filters/ProviderFilter.tsx:42
+#: apps/web/src/components/common/filters/providerOptions.ts:35
 msgid "Social"
 msgstr "Sosyal"
 
@@ -9063,12 +9075,12 @@ msgstr "Kanalları sırala"
 msgid "SoundCloud"
 msgstr "SoundCloud"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:705
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:738
 msgid "SoundCloud player"
 msgstr "SoundCloud oynatıcısı"
 
-#: apps/web/src/components/common/filters/ProviderFilter.tsx:130
-#: apps/web/src/components/features/search/SearchFiltersBar.tsx:94
+#: apps/web/src/components/common/filters/ProviderFilter.tsx:41
+#: apps/web/src/components/features/search/SearchFiltersBar.tsx:102
 msgid "Source"
 msgstr ""
 
@@ -9081,7 +9093,7 @@ msgstr "Klavye kısayollarıyla işlerinizi hızlandırın."
 msgid "Spoiler"
 msgstr "Spoiler"
 
-#: apps/web/src/components/features/message/renderers/RichTextRenderer.tsx:56
+#: apps/web/src/components/features/message/renderers/RichTextRenderer.tsx:54
 msgid "Spoiler — click to reveal"
 msgstr "Spoiler — görmek için tıklayın"
 
@@ -9092,11 +9104,11 @@ msgstr "Spoiler — görmek için tıklayın"
 msgid "Spotify"
 msgstr "Spotify"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:652
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:685
 msgid "Spotify player"
 msgstr "Spotify oynatıcısı"
 
-#: apps/web/src/components/common/filters/FileTypeFilter.tsx:30
+#: apps/web/src/components/common/filters/fileTypeOptions.ts:24
 msgid "Spreadsheets"
 msgstr "Tablolar"
 
@@ -9114,7 +9126,7 @@ msgstr "Eskime Süresi"
 msgid "Standard"
 msgstr ""
 
-#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:86
+#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:87
 msgid "Star"
 msgstr "Yıldız"
 
@@ -9131,8 +9143,8 @@ msgstr "Göndermeden yeni satıra geçer."
 msgid "Start and end times cannot be the same"
 msgstr "Başlangıç ve bitiş saatleri aynı olamaz"
 
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:201
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:205
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:202
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:206
 msgid "Start call"
 msgstr "Arama başlat"
 
@@ -9795,7 +9807,7 @@ msgstr "Bu hatırlatıcı zaten iletildi."
 msgid "This scheduled message will be permanently deleted."
 msgstr "Bu zamanlanmış mesaj kalıcı olarak silinecek."
 
-#: apps/web/src/components/common/filters/ProviderFilter.tsx:71
+#: apps/web/src/components/common/filters/providerOptions.ts:64
 msgid "This site"
 msgstr "Bu site"
 
@@ -9874,8 +9886,8 @@ msgid "Thread settings"
 msgstr "İleti dizisi ayarları"
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:123
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:77
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:124
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:91
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:125
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:31
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:147
 #: apps/web/src/components/layout/DocumentTitle.tsx:46
@@ -10048,7 +10060,7 @@ msgstr "Tetikleyici zorunludur"
 msgid "Trigger this webhook based on a condition"
 msgstr "Bu webhook'u bir koşula göre tetikle"
 
-#: apps/web/src/components/features/search/results/SearchNoResults.tsx:15
+#: apps/web/src/components/common/ResultsEmpty.tsx:16
 msgid "Try a different search or adjust your filters."
 msgstr "Farklı bir arama yapın veya filtrelerinizi değiştirin."
 
@@ -10116,7 +10128,6 @@ msgstr "Bunu açtığınızda katılmadığınız herkese açık kanallar kenar 
 #. Label of the type (Data) field in DocType 'Raven Bot Functions'
 #. Label of the type (Select) field in DocType 'Raven Channel'
 #. Label of the type (Select) field in DocType 'Raven Message Action Fields'
-#: apps/web/src/components/features/search/SearchFiltersSheet.tsx:164
 #: apps/web/src/components/features/settings/panels/Agents/AgentFileSourcesTab.tsx:97
 #: apps/web/src/components/features/settings/panels/Agents/AgentFileSourcesTab.tsx:185
 #: apps/web/src/components/features/settings/panels/FileSources/FileSources.tsx:97
@@ -10149,10 +10160,6 @@ msgstr "Tür zorunludur"
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:95
 msgid "Type of items in the array"
 msgstr "Dizideki öğelerin türü"
-
-#: apps/web/src/pages/search/Search.tsx:224
-msgid "Type to search"
-msgstr "Aramak için yazın"
 
 #. Label of the url (Data) field in DocType 'Raven Link Preview'
 #. Label of the url (Small Text) field in DocType 'Raven Message Links'
@@ -10209,8 +10216,8 @@ msgstr "Kanalın sesini aç"
 msgid "Unmute conversation"
 msgstr "Sohbetin sesini aç"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelPins.tsx:136
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:346
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelPins.tsx:120
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:348
 msgid "Unpin"
 msgstr "Sabitlemeyi kaldır"
 
@@ -10234,7 +10241,7 @@ msgstr "Yalnızca okunmamışlar"
 msgid "Unreads First"
 msgstr "Önce Okunmamışlar"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:369
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:371
 msgid "Unsave"
 msgstr "Kaydedilenlerden çıkar"
 
@@ -10564,8 +10571,8 @@ msgstr "Code Interpreter hakkında OpenAI belgelerini görüntüle"
 msgid "View OpenAI documentation about File Search"
 msgstr "File Search hakkında OpenAI belgelerini görüntüle"
 
-#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:109
-#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:111
+#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:110
+#: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:112
 msgid "View Pinned Messages"
 msgstr "Sabitlenmiş Mesajları Görüntüle"
 
@@ -10582,16 +10589,16 @@ msgstr "Mesajı görüntüle"
 msgid "View poll details"
 msgstr "Anket ayrıntılarını görüntüle"
 
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:112
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:113
 msgid "View profile"
 msgstr "Profili görüntüle"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:442
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:444
 msgid "View reactions"
 msgstr "Tepkileri görüntüle"
 
 #: apps/web/src/components/features/message/renderers/RavenLinkPreview.tsx:184
-#: apps/web/src/components/features/message/renderers/ThreadMessage.tsx:108
+#: apps/web/src/components/features/message/renderers/ThreadMessage.tsx:87
 msgid "View thread"
 msgstr "İleti dizisini görüntüle"
 
@@ -10619,7 +10626,7 @@ msgstr "Resimleri görüntüleme"
 msgid "Vimeo"
 msgstr "Vimeo"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:691
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:724
 msgid "Vimeo video player"
 msgstr "Vimeo video oynatıcısı"
 
@@ -10775,7 +10782,7 @@ msgstr "Bu çalışma alanı ne için?"
 msgid "What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic."
 msgstr "0 ile 2 arasında kullanılacak örnekleme sıcaklığı. 0.8 gibi yüksek değerler çıktıyı daha rastgele, 0.2 gibi düşük değerler ise daha odaklı ve belirleyici yapar."
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:177
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:176
 msgid "What shows up in your Notifications tab"
 msgstr "Bildirimler sekmenizde neler görüneceği"
 
@@ -10892,7 +10899,7 @@ msgstr "Mesai başlangıcı"
 #. Workspaces'
 #. Label of the workspace (Link) field in DocType 'Raven Workspace Member'
 #. Label of the workspace (Link) field in DocType 'Raven Channel'
-#: apps/web/src/components/common/filters/ProviderFilter.tsx:68
+#: apps/web/src/components/common/filters/providerOptions.ts:61
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:48
 #: apps/web/src/components/features/settings/panels/FrappeHR.tsx:99
 #: raven/raven/doctype/raven_user_pinned_workspaces/raven_user_pinned_workspaces.json:17
@@ -11144,7 +11151,7 @@ msgstr "Dinamik talimatlar etkinse, çalışma anında bota verilen talimatı ö
 msgid "You cannot access Raven."
 msgstr "Raven'a erişemezsiniz."
 
-#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:229
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:238
 msgid "You cannot change the name of a direct message channel"
 msgstr "Doğrudan mesaj kanalının adını değiştiremezsiniz"
 
@@ -11181,7 +11188,7 @@ msgstr "Bu hatırlatıcıya erişiminiz yok."
 
 #: raven/api/chat_stream.py:159 raven/api/chat_stream.py:292
 #: raven/api/chat_stream.py:419 raven/api/raven_poll.py:45
-#: raven/api/search.py:333
+#: raven/api/search.py:462 raven/api/threads.py:51
 msgid "You do not have permission to access this channel"
 msgstr "Bu kanala erişim izniniz yok"
 
@@ -11197,7 +11204,7 @@ msgstr "Bu ankete erişim izniniz yok"
 msgid "You do not have permission to react to this message"
 msgstr "Bu mesaja tepki verme izniniz yok"
 
-#: raven/api/threads.py:28
+#: raven/api/threads.py:29
 msgid "You do not have permission to read this thread."
 msgstr "Bu ileti dizisini okuma izniniz yok."
 
@@ -11209,7 +11216,7 @@ msgstr "\"Raven User\" rolünüz yok. Lütfen sistem yöneticinize başvurun."
 msgid "You don't have permission to access this message"
 msgstr "Bu mesaja erişim izniniz yok"
 
-#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:252
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:261
 msgid "You don't have permission to archive/unarchive this channel"
 msgstr "Bu kanalı arşivleme/arşivden çıkarma izniniz yok"
 
@@ -11218,7 +11225,7 @@ msgstr "Bu kanalı arşivleme/arşivden çıkarma izniniz yok"
 msgid "You don't have permission to assign admins to this channel. Please ask another admin to do this."
 msgstr "Bu kanala yönetici atama izniniz yok. Lütfen bunu başka bir yöneticiden isteyin."
 
-#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:269
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:278
 msgid "You don't have permission to modify this channel"
 msgstr "Bu kanalı değiştirme izniniz yok"
 
@@ -11306,7 +11313,7 @@ msgstr "DM göndermek için Raven Kullanıcısı olmanız gerekir."
 msgid "You need to provide a default value for required parameters that are not asked by the AI."
 msgstr "Yapay zekâya sorulmayan zorunlu parametreler için varsayılan bir değer girmeniz gerekir."
 
-#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:236
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:245
 msgid "You need to specify a workspace for this channel"
 msgstr "Bu kanal için bir çalışma alanı belirtmeniz gerekir"
 
@@ -11380,11 +11387,11 @@ msgstr "YouTube"
 msgid "YouTube Music"
 msgstr "YouTube Music"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:638
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:671
 msgid "YouTube playlist player"
 msgstr "YouTube oynatma listesi oynatıcısı"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:221
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:254
 msgid "YouTube video player"
 msgstr "YouTube video oynatıcısı"
 
@@ -11442,7 +11449,8 @@ msgstr "Zoom"
 msgid "Zoom in"
 msgstr "Yakınlaştır"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:719
+#: apps/web/src/components/common/LinkResultBlock/LinkResultContent.tsx:30
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:752
 msgid "Zoom meeting"
 msgstr "Zoom toplantısı"
 
@@ -11496,7 +11504,7 @@ msgstr "ör. parti, kutlama, dans"
 msgid "e.g. party_parrot"
 msgstr "ör. party_parrot"
 
-#: apps/web/src/components/features/message/renderers/MessageContent.tsx:114
+#: apps/web/src/components/features/message/renderers/MessageContent.tsx:118
 msgid "edited"
 msgstr "düzenlendi"
 
@@ -11637,16 +11645,6 @@ msgstr "{0} Seçenek"
 msgid "{0} Replies"
 msgstr "{0} Yanıt"
 
-#: apps/web/src/components/common/filters/ProviderFilter.tsx:133
-#, python-brace-format
-msgid "{0} Sources"
-msgstr "{0} Kaynak"
-
-#: apps/web/src/components/common/filters/FileTypeFilter.tsx:94
-#, python-brace-format
-msgid "{0} Types"
-msgstr "{0} Tür"
-
 #: apps/web/src/components/features/channel/CreateChannel/AddMembersStep.tsx:97
 #, python-brace-format
 msgid "{0} added to channel"
@@ -11694,8 +11692,8 @@ msgstr "{0} ve {1} zaten bu sitede"
 msgid "{0} and {1} are typing"
 msgstr "{0} ve {1} yazıyor"
 
-#: apps/web/src/components/common/filters/FileTypeFilter.tsx:45
-#: apps/web/src/components/common/filters/ProviderFilter.tsx:89
+#: apps/web/src/components/common/filters/fileTypeOptions.ts:39
+#: apps/web/src/components/common/filters/providerOptions.ts:82
 #, python-brace-format
 msgid "{0} and {1} more"
 msgstr "{0} ve {1} tane daha"
@@ -11926,7 +11924,7 @@ msgstr "{0} seçimden çıkarıldı"
 msgid "{0} removed {1}."
 msgstr "{0} kanaldan çıkardı: {1}."
 
-#: apps/web/src/components/features/message/renderers/ThreadMessage.tsx:61
+#: apps/web/src/components/features/message/renderers/ThreadMessage.tsx:62
 #, python-brace-format
 msgid "{0} replies"
 msgstr "{0} yanıt"
@@ -11940,6 +11938,16 @@ msgstr "{0} zamanlanmış mesaj gönderilemedi."
 #, python-brace-format
 msgid "{0} sites"
 msgstr "{0} site"
+
+#: apps/web/src/components/common/filters/ProviderFilter.tsx:44
+#, python-brace-format
+msgid "{0} sources"
+msgstr "{0} kaynak"
+
+#: apps/web/src/components/common/filters/FileTypeFilter.tsx:55
+#, python-brace-format
+msgid "{0} types"
+msgstr "{0} tür"
 
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:213
 #: apps/web/src/components/features/message/renderers/PollMessageContent.tsx:157

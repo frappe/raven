@@ -30,7 +30,7 @@ export interface ArchiveChannelButtonProps {
 export function ArchiveChannelButton({ channel }: ArchiveChannelButtonProps) {
   const { mutate } = useSWRConfig();
   const { updateDoc, loading, error } = useFrappeUpdateDoc();
-  // Controlled so success can CLOSE the dialog: nothing navigates anymore
+  // Controlled so success can CLOSE the dialog: archiving doesn't navigate
   // (the page flips archived/live in place), and an uncontrolled dialog
   // would stay open — re-rendered against the flipped is_archived, i.e. as
   // the opposite prompt. Errors keep it open for the banner.

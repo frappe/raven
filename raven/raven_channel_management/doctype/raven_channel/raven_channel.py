@@ -56,6 +56,11 @@ class RavenChannel(Document):
 		frappe.db.delete("Raven Channel Member", {"channel_id": self.name})
 
 		# delete all messages when channel is deleted
+		# frappe.db.delete skips each message's hooks, including the one that removes it from search.
+		# After commit: the link check runs after on_trash and can still fail the delete.
+		from raven.api.search import remove_channel_from_search
+
+		frappe.db.after_commit.add(lambda: remove_channel_from_search(self.name))
 		frappe.db.delete("Raven Message", {"channel_id": self.name})
 
 		# delete all scheduled messages when channel is deleted
@@ -90,6 +95,10 @@ class RavenChannel(Document):
 		if self.is_thread and frappe.db.exists("Raven Message", {"name": self.name}):
 			message_channel_id = frappe.get_cached_value("Raven Message", self.name, "channel_id")
 			frappe.db.set_value("Raven Message", self.name, "is_thread", 0)
+			# set_value skips the message's hooks, so search would still list it as a thread.
+			from raven.api.search import reindex_message_in_search
+
+			frappe.db.after_commit.add(lambda: reindex_message_in_search(self.name))
 			# Update the message which used to be a thread
 			frappe.publish_realtime(
 				"message_edited",

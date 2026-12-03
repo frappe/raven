@@ -16,6 +16,11 @@ import type { UserData } from '@db';
 import _ from '@lib/translate'
 import ChannelSettingsTab from './ChannelSettingsTab';
 import { TAB_PANEL } from './tabPanel';
+import { useState } from 'react';
+import { onLeaveTab, type DrawerFilters } from './drawerFilters';
+
+/** 36px tabs on phones, and tighter padding so five fit a 320px screen; the tabs' own padding wins without "!". */
+const TAB_TRIGGER = "w-full min-h-9 md:min-h-0 max-sm:px-1.5!"
 
 interface ChannelSettingsDrawerProps {
     peerUser?: UserData
@@ -28,6 +33,16 @@ const ChannelSettingsDrawer = ({ peerUser }: ChannelSettingsDrawerProps) => {
     const [drawerType, setDrawerType] = useAtom(channelDrawerAtom(channelID))
 
     const isDM = !!peerUser
+
+    // Shared by the search tabs so a picked person carries across them.
+    const [filters, setFilters] = useState<DrawerFilters>({})
+    // On drawerType, not onTabChange: the channel header and menu switch tabs too.
+    // Adjusted while rendering, so the new tab never paints the old tab's filters.
+    const [filtersTab, setFiltersTab] = useState(drawerType)
+    if (filtersTab !== drawerType) {
+        setFiltersTab(drawerType)
+        setFilters(onLeaveTab(filters, drawerType))
+    }
 
     // useHotkeys keeps the callback fresh, so this always closes the drawer for the *current* channelID
     useEscHotkey(() => handleClose(), { enableOnFormTags: true })
@@ -65,18 +80,17 @@ const ChannelSettingsDrawer = ({ peerUser }: ChannelSettingsDrawerProps) => {
                 )}
             </div>
 
-            {/* min-h-0 chain: Tabs fills the leftover height, and the div below the
-                trigger row is the ONE scroll container — without min-h-0 at each flex
-                level the panels size to their content and the whole drawer overflows
-                instead of the panel scrolling. */}
+            {/* min-h-0 chain: Tabs fills the leftover height and each tab's TAB_SCROLLER
+                scrolls; without min-h-0 at every flex level the panels size to their
+                content and the whole drawer overflows. */}
             <Tabs value={drawerType} onValueChange={onTabChange} className="flex-1 min-h-0 px-3">
 
                 <TabsList variant="subtle" className="w-full shrink-0">
-                    <TabsTrigger value="files" className="w-full">{_('Files')}</TabsTrigger>
-                    <TabsTrigger value="links" className="w-full">{_('Links')}</TabsTrigger>
-                    <TabsTrigger value="threads" className="w-full">{_('Threads')}</TabsTrigger>
-                    <TabsTrigger value="pins" className="w-full">{_('Pins')}</TabsTrigger>
-                    {!isDM && <TabsTrigger value="settings" className="w-full">{_('Settings')}</TabsTrigger>}
+                    <TabsTrigger value="files" className={TAB_TRIGGER}>{_('Files')}</TabsTrigger>
+                    <TabsTrigger value="links" className={TAB_TRIGGER}>{_('Links')}</TabsTrigger>
+                    <TabsTrigger value="threads" className={TAB_TRIGGER}>{_('Threads')}</TabsTrigger>
+                    <TabsTrigger value="pins" className={TAB_TRIGGER}>{_('Pins')}</TabsTrigger>
+                    {!isDM && <TabsTrigger value="settings" className={TAB_TRIGGER}>{_('Settings')}</TabsTrigger>}
                 </TabsList>
 
                 {/* NOT a scroller: each tab pins its filter row and scrolls only its
@@ -95,15 +109,15 @@ const ChannelSettingsDrawer = ({ peerUser }: ChannelSettingsDrawerProps) => {
                     )}
 
                     <TabsContent value="threads" className={TAB_PANEL}>
-                        <ChannelThreads channelID={channelID} />
+                        <ChannelThreads channelID={channelID} filters={filters} onFiltersChange={setFilters} />
                     </TabsContent>
 
                     <TabsContent value="files" className={TAB_PANEL}>
-                        <ChannelFiles channelID={channelID} />
+                        <ChannelFiles channelID={channelID} filters={filters} onFiltersChange={setFilters} />
                     </TabsContent>
 
                     <TabsContent value="links" className={TAB_PANEL}>
-                        <ChannelLinks channelID={channelID} />
+                        <ChannelLinks channelID={channelID} filters={filters} onFiltersChange={setFilters} />
                     </TabsContent>
 
                     <TabsContent value="pins" className={TAB_PANEL}>

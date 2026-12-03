@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ChevronRightIcon, SearchIcon, XIcon } from 'lucide-react'
 import { Command as CommandPrimitive } from 'cmdk'
 import { Command, CommandEmpty, CommandList } from '@components/ui/command'
@@ -7,8 +7,8 @@ import { InputGroup, InputGroupAddon } from '@components/ui/input-group'
 import { DrawerClose, DrawerContent, DrawerDescription, DrawerNested, DrawerTitle, DrawerTrigger } from '@components/ui/drawer'
 import { ChannelFilterRows } from '@components/common/filters/ChannelFilter'
 import { UserFilterRows } from '@components/common/filters/UserFilter'
-import { fileTypeOptions } from '@components/common/filters/FileTypeFilter'
-import { providerCategories } from '@components/common/filters/ProviderFilter'
+import { fileTypeOptions } from '@components/common/filters/fileTypeOptions'
+import { providerCategories } from '@components/common/filters/providerOptions'
 import { scoreFilterRow } from '@components/common/filters/filterScore'
 import { BrandIcon } from '@components/features/message/renderers/BrandIcons'
 import { ChannelIcon } from '@components/common/ChannelIcon/ChannelIcon'
@@ -46,6 +46,12 @@ interface SearchFiltersSheetProps {
     onProviderChange: (value: string[]) => void
     showFileTypeFilter?: boolean
     showProviderFilter?: boolean
+    /** For a caller whose channel is fixed (the channel drawer). */
+    hideChannelFilter?: boolean
+    /** Leave bots out of the people list: their messages are stored under whoever triggered them. */
+    excludeBots?: boolean
+    /** Clears the caller's own filter state; without it, Clear all resets the search page's URL. */
+    onClearAll?: () => void
 }
 
 export function SearchFiltersSheet({
@@ -58,10 +64,17 @@ export function SearchFiltersSheet({
     onProviderChange,
     showFileTypeFilter,
     showProviderFilter,
+    hideChannelFilter,
+    excludeBots,
+    onClearAll,
 }: SearchFiltersSheetProps) {
     const users = useUsers()
     const { members, isLoading: isMembersLoading } = useChannelMembers(filters.channel_id || '')
-    const userOptions = filters.channel_id && members.length > 0 ? members : users
+    const people = filters.channel_id && members.length > 0 ? members : users
+    const userOptions = useMemo(
+        () => (excludeBots ? people.filter((user) => user.type !== 'Bot') : people),
+        [people, excludeBots],
+    )
 
     // Same rule as the desktop popover: with a channel picked, the person
     // filter must be one of its members, else it clears.
@@ -118,9 +131,11 @@ export function SearchFiltersSheet({
     const toggle = (list: string[], id: string, onChange: (next: string[]) => void) =>
         onChange(list.includes(id) ? list.filter((item) => item !== id) : [...list, id])
 
-    const clearAll = useClearSearchFilters()
+    const clearSearchPage = useClearSearchFilters()
+    const clearAll = onClearAll ?? clearSearchPage
+    // A hidden channel is the caller's fixed scope, not a filter to clear.
     const anyActive =
-        !!filters.channel_id || !!filters.owner || fileTypes.length > 0 || providers.length > 0
+        (!hideChannelFilter && !!filters.channel_id) || !!filters.owner || fileTypes.length > 0 || providers.length > 0
 
     return (
         <div className="flex min-h-0 flex-col overflow-y-auto overscroll-contain pb-8">
@@ -140,7 +155,7 @@ export function SearchFiltersSheet({
                     />
                 )}
             </DrillIn>
-            <DrillIn
+            {!hideChannelFilter && <DrillIn
                 label={_('Channel')}
                 valueLabel={channelValue}
                 title={_('Channel')}
@@ -158,10 +173,10 @@ export function SearchFiltersSheet({
                         onSelect={(name) => { onChannelChange(name); close() }}
                     />
                 )}
-            </DrillIn>
+            </DrillIn>}
 
             {showFileTypeFilter && (
-                <ChipSection title={_('Type')}>
+                <ChipSection title={_('File type')}>
                     {fileTypeOptions().map((option) => {
                         const Icon = option.icon
                         const selected = fileTypes.includes(option.id)

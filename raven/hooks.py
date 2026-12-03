@@ -206,7 +206,7 @@ default_log_clearing_doctypes = {
 # Testing
 # -------
 
-# before_tests = "raven.install.before_tests"
+before_tests = "raven.tests.before_tests"
 
 # Overriding Methods
 # ------------------------------

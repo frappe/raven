@@ -3,8 +3,8 @@ import { FileIcon, GlobeIcon, X } from 'lucide-react'
 import { Badge } from '@components/ui/badge'
 import { SearchFilters } from './types'
 import { useClearSearchFilters } from './useClearSearchFilters'
-import { formatFileTypeNames } from '@components/common/filters/FileTypeFilter'
-import { allProviderOptions } from '@components/common/filters/ProviderFilter'
+import { formatFileTypeNames } from '@components/common/filters/fileTypeOptions'
+import { allProviderOptions } from '@components/common/filters/providerOptions'
 import { BrandIcon } from '@components/features/message/renderers/BrandIcons'
 import { UserAvatar } from '@components/features/message/UserAvatar'
 import { ChannelIcon } from '@components/common/ChannelIcon/ChannelIcon'
@@ -34,8 +34,10 @@ const ProviderGlyphGroup = ({ ids }: { ids: string[] }) => {
 
     return (
         <span className="flex items-center gap-1.5">
-            <GlobeIcon className="size-4 shrink-0 text-ink-gray-6" />
-            <span className="flex gap-1">
+            {/* Glyphs show the sources; screen readers get their names, overflow included. */}
+            <span className="sr-only">{options.map((option) => option.label).join(", ")}</span>
+            <GlobeIcon className="size-4 shrink-0 text-ink-gray-6" aria-hidden="true" />
+            <span className="flex gap-1" aria-hidden="true">
                 {shown.map((option) => {
                     const Icon = option.icon
                     return (
@@ -74,6 +76,7 @@ interface FilterBadgeProps {
 function FilterBadge({ label, onRemove, className }: FilterBadgeProps) {
     return (
         <Badge
+            asChild
             variant="subtle"
             size="lg"
             theme="gray"
@@ -81,10 +84,13 @@ function FilterBadge({ label, onRemove, className }: FilterBadgeProps) {
             // circles are 24px, avatars less, plain text least), so without
             // the min-h each pill would size to its own content and the row
             // would sit at three different heights. 32px fits the tallest.
-            className={cn("cursor-pointer mb-2 h-auto min-h-8 py-1", className)}
-            onClick={onRemove}>
-            {label}
-            <X />
+            className={cn("cursor-pointer mb-2 h-auto min-h-8 py-1", className)}>
+            {/* A real button, so the keyboard reaches it; its name reads "Remove filter: <label>". */}
+            <button type="button" onClick={onRemove}>
+                <span className="sr-only">{_("Remove filter:")}</span>
+                {label}
+                <X aria-hidden="true" />
+            </button>
         </Badge>
     )
 }
