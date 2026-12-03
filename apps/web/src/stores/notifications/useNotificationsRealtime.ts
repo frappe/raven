@@ -1,8 +1,8 @@
-import { useContext } from "react"
+import { useContext, useEffect } from "react"
 import { FrappeConfig, FrappeContext, useFrappeEventListener, useSWRConfig } from "frappe-react-sdk"
 import { UNREAD_NOTIFICATION_IDS_KEY } from "@hooks/useNotifications"
+import { subscribeToMessageEvents } from "@stores/messages/messageEvents"
 import { notificationListStore } from "./store"
-import type { NotificationMessageEdit } from "./reducers"
 import { isMessageOnScreen, markNotificationsReadOnView, unreadNotificationsStore } from "./unreadStore"
 import { reconcileFirstPage, type NotificationCall } from "./loaders"
 
@@ -77,13 +77,15 @@ export const useNotificationsRealtime = () => {
     })
 
     // Rows show the message's text and its links, so an edit or a removed preview reaches them too.
-    useFrappeEventListener(
-        "message_edited",
-        (event: { message_id?: string; message_details?: NotificationMessageEdit }) => {
-            if (!event?.message_id || !event.message_details) return
-            notificationListStore.messageEdited(event.message_id, event.message_details)
-        },
-    )
+    // Edits come from the message events bus. A second socket listener for the event here
+    // could remove the message store's one (see messageEvents).
+    useEffect(() => {
+        return subscribeToMessageEvents((event) => {
+            if (event.kind !== "edited") return
+            const { text, hide_link_preview } = event.details
+            notificationListStore.messageEdited(event.messageID, { text, hide_link_preview })
+        })
+    }, [])
 
     useFrappeEventListener("all_notifications_read", () => {
         notificationListStore.markAllRead()
