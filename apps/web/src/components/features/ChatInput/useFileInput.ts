@@ -124,7 +124,7 @@ const filterAllowedFiles = (files: File[]): File[] => {
             return false
         }
         if (allowed.length && !allowed.includes(getFileExtension(file.name))) {
-            toast.error(_('{0} can\'t be uploaded. Allowed file types: {1}.', [file.name, allowed.join(', ')]))
+            toast.error(_("{0} can't be uploaded. Allowed file types: {1}.", [file.name, allowed.join(', ')]))
             return false
         }
         return true
