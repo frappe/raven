@@ -8,7 +8,6 @@ from frappe.tests import IntegrationTestCase, UnitTestCase
 from jinja2.exceptions import UndefinedError
 
 from raven.raven_integrations.doctype.raven_document_notification.notification_sandbox import (
-	get_condition_context,
 	get_context,
 )
 from raven.raven_integrations.doctype.raven_document_notification.raven_document_notification import (
@@ -133,7 +132,7 @@ class IntegrationTestRavenDocumentNotification(IntegrationTestCase):
 		return frappe.get_doc({"doctype": "ToDo", "status": "Open", "description": "500"}).insert()
 
 	def evaluate(self, condition, doc=None):
-		context = get_condition_context(doc or self.todo())
+		context = get_context(doc or self.todo())
 		with patch("frappe.log_error"):
 			return evaluate_condition(context, condition, "test-notification")
 
@@ -164,6 +163,19 @@ class IntegrationTestRavenDocumentNotification(IntegrationTestCase):
 		)
 		with self.assertRaises(UndefinedError):
 			frappe.render_template("{{ frappe.db.sql('select 1') }}", context)
+
+	def test_template_cannot_run_document_methods(self):
+		todo = self.todo()
+		with self.assertRaises(TypeError):
+			frappe.render_template(
+				"{{ doc.run_method('db_set', 'description', 'Changed') }}", get_context(todo)
+			)
+		self.assertEqual(frappe.db.get_value("ToDo", todo.name, "description"), "500")
+
+	def test_child_rows_keep_read_only_methods(self):
+		context = get_context(self.notification_on("ToDo"))
+		template = "{{ doc.recipients[0].get_formatted('channel_type') }}"
+		self.assertEqual(frappe.render_template(template, context), "Channel")
 
 	def test_failing_condition_does_not_block_the_save(self):
 		todo = self.todo()

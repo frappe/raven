@@ -3,40 +3,33 @@
 """The names a notification's condition and templates can use.
 
 Raven Admins write these, and they are not System Managers.
-So neither can write data, read the database or make network calls.
+So neither can write data, run database queries of their own or make network calls.
 """
 
 import frappe
 from frappe.utils import nowdate
-from frappe.utils.safe_exec import render_safe_globals
 
 try:
 	from frappe.utils.safe_exec import expression_safe_globals
 except ImportError:
-	# Utils that write records or read files. Frappe leaves them out of expressions too.
-	EXCLUDED_UTILS = frozenset(
-		{"map_trackers", "parse_and_map_trackers_from_url", "get_image_thumbnail_uri"}
-	)
+	from frappe.utils.safe_exec import SAFE_DATA_UTILS
+
+	# Leaves out the utils that write records or read files, as Frappe does for expressions.
+	EXPRESSION_UTILS = {
+		name: util
+		for name, util in SAFE_DATA_UTILS.items()
+		if name not in {"map_trackers", "parse_and_map_trackers_from_url", "get_image_thumbnail_uri"}
+	}
 
 	def expression_safe_globals():
-		"""frappe.utils without the excluded utils, as newer Frappe gives expressions."""
-		utils = render_safe_globals().get("frappe").get("utils")
-		safe_utils = {name: util for name, util in utils.items() if name not in EXCLUDED_UTILS}
-		return frappe._dict(frappe=frappe._dict(utils=frappe._dict(safe_utils)))
-
-
-def get_condition_context(doc):
-	"""The names a condition can use."""
-	return {**get_context(doc), "doc": ReadOnlyDocument(doc)}
+		"""Frappe's data utils for expressions, copied so a template cannot change them for the next."""
+		return frappe._dict(frappe=frappe._dict(utils=frappe._dict(EXPRESSION_UTILS)))
 
 
 def get_context(doc):
-	"""The names a message or recipient template can use.
-
-	Jinja's sandbox stops document writes, so the document is passed as is.
-	"""
+	"""The names a condition, message or recipient template can use."""
 	return {
-		"doc": doc,
+		"doc": ReadOnlyDocument(doc),
 		"nowdate": nowdate,
 		# Hides the frappe Jinja gives every template, with its database and network helpers.
 		"frappe": expression_safe_globals().get("frappe"),
@@ -47,8 +40,10 @@ class ReadOnlyDocument(frappe._dict):
 	"""A document's values and its read-only methods."""
 
 	def __init__(self, document):
-		super().__init__(document.as_dict())
-		# Conditions cannot read names that start with "_", so this stays out of reach.
+		super().__init__(document.get_valid_dict(), doctype=document.doctype)
+		for field in document.meta.get_table_fields():
+			self[field.fieldname] = [ReadOnlyDocument(row) for row in document.get(field.fieldname) or []]
+		# Conditions and templates cannot read names that start with "_", so this stays out of reach.
 		object.__setattr__(self, "_document", document)
 
 	def is_new(self):

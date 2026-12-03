@@ -9,7 +9,6 @@ from frappe.model.document import Document
 from frappe.utils.jinja import validate_template
 
 from raven.raven_integrations.doctype.raven_document_notification.notification_sandbox import (
-	get_condition_context,
 	get_context,
 )
 
@@ -58,7 +57,7 @@ class RavenDocumentNotification(Document):
 		if self.condition:
 			temp_doc = frappe.new_doc(self.document_type)
 			try:
-				frappe.safe_eval(self.condition, None, get_condition_context(temp_doc))
+				frappe.safe_eval(self.condition, None, get_context(temp_doc))
 			except Exception:
 				frappe.throw(
 					_("There was an error while evaluating the condition. Please fix your template.").format(
@@ -257,6 +256,7 @@ def run_document_notification(doc, method):
 	# 	event_map["on_change"] = "Value Change"
 
 	notifications_to_send = []
+	condition_context = None
 
 	for row in raven_notifications:
 		# Rows that come out of the cache can be plain dicts.
@@ -265,8 +265,9 @@ def run_document_notification(doc, method):
 		if event and event == notification.send_alert_on:
 			# If the alert has a condition, evaluate it
 			if notification.condition:
-				context = get_condition_context(doc)
-				if not evaluate_condition(context, notification.condition, notification.name):
+				# Built once per document: copying a document with many child rows takes milliseconds.
+				condition_context = condition_context or get_context(doc)
+				if not evaluate_condition(condition_context, notification.condition, notification.name):
 					continue
 
 			notifications_to_send.append(notification)
