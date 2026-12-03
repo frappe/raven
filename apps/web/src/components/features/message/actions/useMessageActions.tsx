@@ -44,6 +44,7 @@ import { useUserCookieData } from "@hooks/useUserCookieData"
 import { hideReadReceiptsAtom, timeFormatAtom } from "@utils/preferences"
 import { errorResponseToast } from "@components/ui/error-banner"
 import type { PollData } from "../renderers/PollMessageContent"
+import { useHasLinkPreview } from "../renderers/LinkPreview"
 import { useEnabledMessageActions } from "@hooks/useEnabledMessageActions"
 import { formatDateTimeLabel, getReminderPresets, toServerDatetime } from "@lib/timeUtils"
 import { canManageChannel } from "@lib/permissions"
@@ -159,6 +160,7 @@ export const useMessageActions = (
     const hideReadReceipts = useAtomValue(hideReadReceiptsAtom)
     // Reminder preset labels and the confirmation toast follow the user's clock format.
     const timeFormat = useAtomValue(timeFormatAtom)
+    const hasLinkPreview = useHasLinkPreview(message?.links)
 
     return useMemo(() => {
         if (!message) return { groups: [], isOwner: false }
@@ -495,8 +497,10 @@ export const useMessageActions = (
                 })
             }
             // Hides or restores the message's previews, card and hover, for every reader: so sender only.
-            if (message.links?.trim()) {
-                const hidden = Boolean(message.hide_link_preview)
+            // "Remove preview" needs a preview to remove. "Show preview" always shows for a
+            // removed one: its preview is no longer loaded, so we cannot check for it.
+            const hidden = Boolean(message.hide_link_preview)
+            if (message.links?.trim() && (hidden || hasLinkPreview)) {
                 owner.push({
                     id: "toggle-link-preview",
                     label: hidden ? _("Show preview") : _("Remove preview"),
@@ -536,5 +540,5 @@ export const useMessageActions = (
         }
 
         return { groups: [respond, pollActions, clipboard, fileActions, customActions, organize, owner].filter((group) => group.length > 0), isOwner }
-    }, [message, currentUser, setDialog, navigateFromDrawer, call, pinnedString, canInteract, isPoll, pollData, mutatePoll, includeFileActions, enabledActions, hideReadReceipts, timeFormat, markUnread])
+    }, [message, currentUser, setDialog, navigateFromDrawer, call, pinnedString, canInteract, isPoll, pollData, mutatePoll, includeFileActions, enabledActions, hideReadReceipts, timeFormat, markUnread, hasLinkPreview])
 }
