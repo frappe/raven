@@ -77,6 +77,8 @@ export const buildOptimisticMessages = (
             channel_id: channelID,
             message_batch_id: batchId,
             _status: "sending",
+            // A message being sent still has its previews. Without the field, links get no hover preview.
+            hide_link_preview: 0,
             ...extra,
         }) as unknown as OptimisticMessage
 

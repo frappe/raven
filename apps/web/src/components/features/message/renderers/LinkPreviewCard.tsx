@@ -7,6 +7,7 @@ import useCurrentRavenUser from "@raven/lib/hooks/useCurrentRavenUser"
 import { getDateObject } from "@lib/date"
 import { BRAND, BrandIcon, PROVIDER_BRAND } from "./BrandIcons"
 import { fitImageBox } from "./ReservedImage"
+import { LinkPreviewsOff } from "./linkPreviewsOff"
 import _ from "@lib/translate"
 import { textDirection } from "@lib/locale"
 
@@ -328,13 +329,16 @@ const HoverPreviewContent = ({ href }: { href: string }) => {
 
 /**
  * Every anchor in a rendered message body (see RichTextRenderer). Always
- * a plain link; in "Link Hover" mode it also carries the floating preview.
+ * a plain link; in "Link Hover" mode it also carries the floating preview,
+ * unless the message's sender removed its preview (LinkPreviewsOff).
  * Radix's HoverCard only opens for pointer hover, so touch devices never
  * see it — taps just follow the link.
  */
 export const MessageLink = ({ href, children }: { href?: string; children: ReactNode }) => {
     const mode = usePreviewMode()
+    const previewsOff = useContext(LinkPreviewsOff)
     const { call } = useContext(FrappeContext) as FrappeConfig
+    const hoverHref = mode === "Link Hover" && !previewsOff ? href : undefined
 
     const anchor = (
         <a
@@ -344,10 +348,10 @@ export const MessageLink = ({ href, children }: { href?: string; children: React
             // Prefetch on approach: by the time the open delay elapses the
             // batched fetch has usually answered, so the card opens filled.
             onPointerEnter={
-                mode === "Link Hover" && href
+                hoverHref
                     ? () => {
                         linkPreviewStore.setClient(call)
-                        linkPreviewStore.register(href)
+                        linkPreviewStore.register(hoverHref)
                     }
                     : undefined
             }
@@ -356,12 +360,12 @@ export const MessageLink = ({ href, children }: { href?: string; children: React
         </a>
     )
 
-    if (mode !== "Link Hover" || !href) return anchor
+    if (!hoverHref) return anchor
 
     return (
         <HoverCard openDelay={400} closeDelay={100}>
             <HoverCardTrigger asChild>{anchor}</HoverCardTrigger>
-            <HoverPreviewContent href={href} />
+            <HoverPreviewContent href={hoverHref} />
         </HoverCard>
     )
 }

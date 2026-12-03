@@ -129,7 +129,7 @@ const ChannelFiles = ({ channelID }: { channelID: string }) => {
             if (event.kind === 'created') {
                 if (event.messageType !== 'File' && event.messageType !== 'Image') return
                 scheduleRefresh()
-            } else {
+            } else if (event.kind === 'deleted') {
                 // Only refetch when the deleted message is a file we're showing
                 // — index ids carry the doctype prefix, the event id doesn't.
                 if (!idToIndexRef.current.has(`Raven Message:${event.messageID}`)) return

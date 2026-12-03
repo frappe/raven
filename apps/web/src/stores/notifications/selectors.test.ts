@@ -18,6 +18,7 @@ const n = (
     text: "t",
     content: "c",
     message_type: "Text",
+    hide_link_preview: 0,
     channel_type: "Public",
     channel_name: "general",
     is_thread: 0,

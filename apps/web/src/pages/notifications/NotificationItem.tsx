@@ -15,6 +15,7 @@ import _, { withElements } from "@lib/translate"
 import { lineSign } from "@lib/locale"
 import { useDirection } from "@components/ui/direction"
 import RichTextRenderer from "@components/features/message/renderers/RichTextRenderer"
+import { LinkPreviewsOff } from "@components/features/message/renderers/linkPreviewsOff"
 import type { UserData } from "@db"
 import type { SelectedNotification } from "./NotificationChat"
 
@@ -339,7 +340,12 @@ export const hasRenderableContent = (html: string) =>
  * name, 📊 poll question — built from `message_type` + plain `content`. */
 const NotificationBody = ({ notification }: { notification: NotificationObject }) => {
     if (notification.text && hasRenderableContent(notification.text)) {
-        return <RichTextRenderer html={notification.text} />
+        return (
+            // Links in a message whose sender removed its preview get no hover cards, as in the chat.
+            <LinkPreviewsOff value={Boolean(notification.hide_link_preview)}>
+                <RichTextRenderer html={notification.text} />
+            </LinkPreviewsOff>
+        )
     }
     const teaser = getMessageTeaser({ message_type: notification.message_type, content: notification.content })
     // Same reading tier as .tiptap: the rich branch overrides the quote

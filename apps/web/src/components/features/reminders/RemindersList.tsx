@@ -93,6 +93,7 @@ function reminderRowToMessage(r: ReminderRow): Message {
         is_forwarded: 0,
         is_thread: 0,
         is_pinned: 0,
+        hide_link_preview: r.message_hide_link_preview ?? undefined,
     }
     // A poll renders as a static question + options block (see pollPreviewHtml).
     if (messageType === "Poll") {

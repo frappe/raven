@@ -40,8 +40,13 @@ export const useMessagesRealtime = () => {
     })
 
     useFrappeEventListener("message_edited", (event: EditedEvent) => {
-        if (!event?.message_id || !channelMessagesStore.isHydrated(event.channel_id)) return
-        channelMessagesStore.messageEdited(event.channel_id, event.message_id, event.message_details ?? {})
+        if (!event?.message_id) return
+        const details = event.message_details ?? {}
+        // Rebroadcast before the hydration guard, like the other events. Notification
+        // rows follow edits in channels the store isn't holding.
+        broadcastMessageEvent({ kind: "edited", channelID: event.channel_id, messageID: event.message_id, details })
+        if (!channelMessagesStore.isHydrated(event.channel_id)) return
+        channelMessagesStore.messageEdited(event.channel_id, event.message_id, details)
     })
 
     useFrappeEventListener("message_deleted", (event: DeletedEvent) => {

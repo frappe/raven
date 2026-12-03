@@ -515,6 +515,7 @@ def get_saved_messages(
 			raven_message.thumbnail_height,
 			raven_message.is_bot_message,
 			raven_message.bot,
+			raven_message.hide_link_preview,
 			parent_channel.as_("parent_channel_id"),
 		)
 		# _liked_by is a JSON array of quoted user ids — quoting the pattern stops

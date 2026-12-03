@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Raven VERSION\n"
 "Report-Msgid-Bugs-To: support@frappe.io\n"
-"POT-Creation-Date: 2026-12-04 01:27+0553\n"
+"POT-Creation-Date: 2026-12-04 02:20+0553\n"
 "PO-Revision-Date: 2026-10-31 19:17+0553\n"
 "Last-Translator: support@frappe.io\n"
 "Language: hi\n"
@@ -294,7 +294,7 @@ msgid "Action completed"
 msgstr "एक्शन पूरा हुआ"
 
 #: apps/web/src/components/features/message/actions/MessageActionMenu.tsx:751
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:315
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:317
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:91
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:95
 msgid "Actions"
@@ -304,7 +304,7 @@ msgstr ""
 msgid "Actions for this message"
 msgstr "इस संदेश के लिए एक्शन"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:516
+#: apps/web/src/components/features/reminders/RemindersList.tsx:517
 msgid "Actions for this reminder"
 msgstr "इस रिमाइंडर के लिए एक्शन"
 
@@ -901,7 +901,7 @@ msgstr "दस्तावेज़ में अटैच करें"
 msgid "Attached to {0}"
 msgstr "{0} में अटैच किया गया"
 
-#: apps/web/src/components/features/message/ThreadRootMessage.tsx:59
+#: apps/web/src/components/features/message/ThreadRootMessage.tsx:60
 msgid "Attachment"
 msgstr ""
 
@@ -1171,7 +1171,7 @@ msgstr "सिर्फ़ आमंत्रण से जुड़ सकत�
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:139
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:163
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:152
-#: apps/web/src/components/features/reminders/RemindersList.tsx:600
+#: apps/web/src/components/features/reminders/RemindersList.tsx:601
 #: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:110
 #: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:81
 #: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:83
@@ -1752,7 +1752,7 @@ msgstr "कोड ब्लॉक"
 msgid "Collapse"
 msgstr ""
 
-#: apps/web/src/components/features/message/ThreadRootMessage.tsx:116
+#: apps/web/src/components/features/message/ThreadRootMessage.tsx:117
 msgid "Collapse message"
 msgstr "संदेश छोटा करें"
 
@@ -1926,7 +1926,7 @@ msgid "Copied meeting ID"
 msgstr "मीटिंग ID कॉपी की गई"
 
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:93
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:271
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:273
 msgid "Copied to clipboard"
 msgstr "क्लिपबोर्ड पर कॉपी किया गया"
 
@@ -1939,7 +1939,7 @@ msgstr "{0} कॉपी किया गया"
 msgid "Copied!"
 msgstr "कॉपी हो गया!"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:257
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:259
 msgid "Copy"
 msgstr "कॉपी करें"
 
@@ -1962,7 +1962,7 @@ msgstr "फ़ाइल लिंक कॉपी करें"
 msgid "Copy link"
 msgstr "लिंक कॉपी करें"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:283
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:285
 msgid "Copy message link"
 msgstr "संदेश लिंक कॉपी करें"
 
@@ -1997,7 +1997,7 @@ msgstr "ID कॉपी नहीं की जा सकी"
 
 #: apps/web/src/components/common/ChannelRowActions.tsx:116
 #: apps/web/src/components/features/message/actions/fileActions.ts:85
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:296
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:298
 #: apps/web/src/components/features/message/renderers/AttachmentPreviewModal.tsx:231
 #: apps/web/src/components/features/message/renderers/DocumentLinkRenderer.tsx:355
 #: apps/web/src/components/features/message/renderers/MessageFiles.tsx:50
@@ -2012,7 +2012,7 @@ msgstr "DM चैनल नहीं बनाया जा सका"
 msgid "Could not create poll"
 msgstr "पोल नहीं बनाया जा सका"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:229
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:231
 msgid "Could not create thread"
 msgstr "थ्रेड नहीं बनाया जा सका"
 
@@ -2022,7 +2022,7 @@ msgstr "थ्रेड नहीं बनाया जा सका"
 msgid "Could not delete message"
 msgstr "संदेश नहीं हटाया जा सका"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:241
+#: apps/web/src/components/features/reminders/RemindersList.tsx:242
 msgid "Could not delete the reminder"
 msgstr "रिमाइंडर नहीं हटाया जा सका"
 
@@ -2106,7 +2106,7 @@ msgstr "म्यूट नहीं हो सका"
 msgid "Could not open Cloud Settings"
 msgstr "Cloud सेटिंग्स नहीं खुल सकीं"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:359
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:361
 msgid "Could not pin message"
 msgstr "संदेश पिन नहीं किया जा सका"
 
@@ -2126,7 +2126,11 @@ msgstr "सदस्य को हटाया नहीं जा सका"
 msgid "Could not remove photo"
 msgstr "फ़ोटो हटाई नहीं जा सकी"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:515
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:508
+msgid "Could not remove the preview"
+msgstr "प्रीव्यू नहीं हटाया जा सका"
+
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:533
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:105
 msgid "Could not retract your vote"
 msgstr "आपका वोट वापस नहीं लिया जा सका"
@@ -2135,7 +2139,7 @@ msgstr "आपका वोट वापस नहीं लिया जा स
 msgid "Could not run this action"
 msgstr "यह एक्शन नहीं चल सका"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:379
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:381
 msgid "Could not save message"
 msgstr "संदेश सेव नहीं हो सका"
 
@@ -2147,16 +2151,20 @@ msgstr "आपका संदेश शेड्यूल नहीं हो �
 msgid "Could not send message"
 msgstr "संदेश नहीं भेजा जा सका"
 
-#: apps/web/src/stores/messages/messageSender.ts:252
+#: apps/web/src/stores/messages/messageSender.ts:254
 msgid "Could not send your message"
 msgstr "आपका संदेश नहीं भेजा जा सका"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:417
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:419
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:99
 msgid "Could not set the reminder"
 msgstr "रिमाइंडर सेट नहीं हो सका"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:255
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:508
+msgid "Could not show the preview"
+msgstr "प्रीव्यू नहीं दिखाया जा सका"
+
+#: apps/web/src/components/features/reminders/RemindersList.tsx:256
 msgid "Could not snooze the reminder"
 msgstr "रिमाइंडर स्नूज़ नहीं हो सका"
 
@@ -2165,11 +2173,11 @@ msgid "Could not unmute"
 msgstr "अनम्यूट नहीं हो सका"
 
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelPins.tsx:77
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:359
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:361
 msgid "Could not unpin message"
 msgstr "संदेश अनपिन नहीं किया जा सका"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:379
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:381
 msgid "Could not unsave message"
 msgstr "संदेश को सेव की गई सूची से नहीं हटाया जा सका"
 
@@ -2420,7 +2428,7 @@ msgstr "पहले"
 msgid "Create support ticket"
 msgstr "सपोर्ट टिकट बनाएँ"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:199
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:201
 msgid "Create thread"
 msgstr "थ्रेड बनाएँ"
 
@@ -2541,7 +2549,7 @@ msgstr "कस्टम फ़ंक्शन पाथ"
 msgid "Custom Status"
 msgstr "कस्टम स्थिति"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:431
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:433
 #: apps/web/src/components/features/schedule-send/ScheduleSendMenu.tsx:89
 #: apps/web/src/components/features/schedule-send/ScheduleSendSheet.tsx:138
 msgid "Custom date & time…"
@@ -2695,9 +2703,9 @@ msgstr "अगर AI से यह फ़ील्ड भरने को नह
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/DeleteChannelButton.tsx:129
 #: apps/web/src/components/features/channel/CustomizeSidebar/PreviewGroupHeader.tsx:134
 #: apps/web/src/components/features/message/actions/dialogs/DeleteMessageDialog.tsx:128
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:474
-#: apps/web/src/components/features/reminders/RemindersList.tsx:329
-#: apps/web/src/components/features/reminders/RemindersList.tsx:610
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:476
+#: apps/web/src/components/features/reminders/RemindersList.tsx:330
+#: apps/web/src/components/features/reminders/RemindersList.tsx:611
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:117
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:268
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:302
@@ -2790,7 +2798,7 @@ msgstr "इमोजी हटाएँ"
 msgid "Delete message?"
 msgstr "संदेश हटाएँ?"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:573
+#: apps/web/src/components/features/reminders/RemindersList.tsx:574
 msgid "Delete reminder?"
 msgstr "रिमाइंडर हटाएँ?"
 
@@ -3220,7 +3228,7 @@ msgstr "अपलोड करने के लिए फ़ाइलें य�
 msgid "Drop some files here, or click to select files"
 msgstr "यहाँ कुछ फ़ाइलें छोड़ें, या फ़ाइलें चुनने के लिए क्लिक करें"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:163
+#: apps/web/src/components/features/reminders/RemindersList.tsx:164
 msgid "Due"
 msgstr "नियत समय"
 
@@ -3252,8 +3260,8 @@ msgid "Dynamic Instructions allow you to embed Jinja tags in your instruction to
 msgstr "डायनामिक निर्देशों से आप बॉट को दिए जाने वाले निर्देश में Jinja टैग जोड़ सकते हैं। निर्देश बॉट को बुलाने वाले उपयोगकर्ता या आपके सिस्टम के डेटा के हिसाब से बदलते हैं, क्योंकि हर बार बॉट बुलाए जाने पर ये दोबारा तैयार होते हैं।"
 
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:243
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:490
-#: apps/web/src/components/features/reminders/RemindersList.tsx:318
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:492
+#: apps/web/src/components/features/reminders/RemindersList.tsx:319
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:116
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:254
 #: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableBuilder.tsx:178
@@ -3644,8 +3652,8 @@ msgstr "उदाहरण"
 msgid "Expand"
 msgstr ""
 
-#: apps/web/src/components/features/message/ThreadRootMessage.tsx:116
-#: apps/web/src/components/features/message/ThreadRootMessage.tsx:153
+#: apps/web/src/components/features/message/ThreadRootMessage.tsx:117
+#: apps/web/src/components/features/message/ThreadRootMessage.tsx:154
 msgid "Expand message"
 msgstr "संदेश बड़ा करें"
 
@@ -4001,7 +4009,7 @@ msgid "Formatting"
 msgstr "फ़ॉर्मैटिंग"
 
 #: apps/web/src/components/features/message/actions/dialogs/ForwardMessageDialog.tsx:462
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:249
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:251
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:201
 msgid "Forward"
 msgstr ""
@@ -4015,7 +4023,7 @@ msgstr "संदेश फ़ॉरवर्ड करें"
 msgid "Forward to {0}"
 msgstr "{0} को फ़ॉरवर्ड करें"
 
-#: apps/web/src/components/features/message/renderers/MessageContent.tsx:134
+#: apps/web/src/components/features/message/renderers/MessageContent.tsx:140
 msgid "Forwarded"
 msgstr "फ़ॉरवर्ड किया गया"
 
@@ -5100,7 +5108,7 @@ msgid "Link Previews"
 msgstr "लिंक प्रीव्यू"
 
 #: apps/web/src/components/common/ChannelRowActions.tsx:115
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:295
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:297
 #: apps/web/src/components/features/message/renderers/AttachmentPreviewModal.tsx:230
 #: apps/web/src/components/features/message/renderers/DocumentLinkRenderer.tsx:354
 #: apps/web/src/components/features/message/renderers/MessageFiles.tsx:49
@@ -5323,7 +5331,7 @@ msgstr ""
 
 #: apps/web/src/components/common/ChannelRowActions.tsx:156
 #: apps/web/src/components/common/ChannelRowActions.tsx:165
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:398
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:400
 msgid "Mark as unread"
 msgstr "बिना पढ़ा मार्क करें"
 
@@ -5421,7 +5429,7 @@ msgid "Membership"
 msgstr "सदस्यता"
 
 #: apps/web/src/components/features/ChatInput/MentionButton.tsx:22
-#: apps/web/src/pages/notifications/NotificationItem.tsx:427
+#: apps/web/src/pages/notifications/NotificationItem.tsx:433
 msgid "Mention"
 msgstr "मेंशन"
 
@@ -5452,13 +5460,13 @@ msgstr "आपके संदेशों पर मेंशन और रि�
 #. Label of the message (Code) field in DocType 'Raven Document Notification'
 #. Label of the message (Link) field in DocType 'Raven Message Reaction'
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/ChannelMembersList.tsx:187
-#: apps/web/src/components/features/message/ThreadRootMessage.tsx:60
+#: apps/web/src/components/features/message/ThreadRootMessage.tsx:61
 #: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:40
 #: apps/web/src/components/features/message/renderers/UserProfileHoverCard.tsx:138
-#: apps/web/src/components/features/reminders/RemindersList.tsx:121
+#: apps/web/src/components/features/reminders/RemindersList.tsx:122
 #: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:51
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageForm.tsx:134
-#: apps/web/src/pages/notifications/NotificationItem.tsx:348
+#: apps/web/src/pages/notifications/NotificationItem.tsx:354
 #: apps/web/src/utils/messageUtils.ts:119 raven/public/js/timeline_button.js:80
 #: raven/raven/doctype/raven_reminder/raven_reminder.json:31
 #: raven/raven_integrations/doctype/raven_document_notification/raven_document_notification.json:101
@@ -5572,8 +5580,8 @@ msgid "Message is required."
 msgstr "संदेश ज़रूरी है।"
 
 #: apps/web/src/pages/message/MessagePermalink.tsx:76
-#: raven/api/raven_message.py:353 raven/api/raven_message.py:642
-#: raven/api/raven_message.py:916
+#: raven/api/raven_message.py:353 raven/api/raven_message.py:643
+#: raven/api/raven_message.py:917
 msgid "Message not found"
 msgstr "संदेश नहीं मिला"
 
@@ -5672,7 +5680,7 @@ msgstr ""
 #: apps/web/src/components/features/message/actions/MessageHoverToolbar.tsx:199
 #: apps/web/src/components/features/message/actions/MessageHoverToolbar.tsx:206
 #: apps/web/src/components/features/message/actions/MessageHoverToolbar.tsx:211
-#: apps/web/src/components/features/reminders/RemindersList.tsx:444
+#: apps/web/src/components/features/reminders/RemindersList.tsx:445
 msgid "More actions"
 msgstr "और एक्शन"
 
@@ -5908,7 +5916,7 @@ msgstr "कोई चैनल या व्यक्ति नहीं मि�
 msgid "No channels yet"
 msgstr "अभी कोई चैनल नहीं है"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:349
+#: apps/web/src/components/features/reminders/RemindersList.tsx:350
 msgid "No completed reminders"
 msgstr "कोई पूरा हुआ रिमाइंडर नहीं"
 
@@ -5945,7 +5953,7 @@ msgstr "प्रीव्यू के लिए कोई फ़ील्ड �
 msgid "No fields match your search."
 msgstr "आपकी खोज से कोई फ़ील्ड मेल नहीं खाता।"
 
-#: raven/api/raven_message.py:1111
+#: raven/api/raven_message.py:1112
 msgid "No file found on this message"
 msgstr "इस संदेश में कोई फ़ाइल नहीं मिली"
 
@@ -5961,7 +5969,7 @@ msgstr "कोई फ़ाइल नहीं मिली"
 msgid "No files found matching your search."
 msgstr "आपकी खोज से मेल खाती कोई फ़ाइल नहीं मिली।"
 
-#: raven/api/raven_message.py:1189
+#: raven/api/raven_message.py:1190
 msgid "No files found on these messages"
 msgstr "इन संदेशों में कोई फ़ाइल नहीं मिली"
 
@@ -6080,7 +6088,7 @@ msgstr "अभी तक कोई प्रोसेसर नहीं बन�
 msgid "No results found."
 msgstr "कोई परिणाम नहीं मिला।"
 
-#: apps/web/src/components/features/saved-messages/SavedMessagesList.tsx:149
+#: apps/web/src/components/features/saved-messages/SavedMessagesList.tsx:152
 msgid "No saved messages"
 msgstr "कोई सेव किया गया संदेश नहीं"
 
@@ -6173,11 +6181,11 @@ msgstr "अभी तक नहीं देखा"
 msgid "Note"
 msgstr ""
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:349
+#: apps/web/src/components/features/reminders/RemindersList.tsx:350
 msgid "Nothing in progress"
 msgstr "अभी कुछ नहीं चल रहा"
 
-#: raven/api/raven_message.py:973
+#: raven/api/raven_message.py:974
 msgid "Nothing to forward"
 msgstr "फ़ॉरवर्ड करने के लिए कुछ नहीं"
 
@@ -6743,12 +6751,12 @@ msgstr "कम से कम एक दिन चुनें।"
 msgid "Pick when to be reminded about this message."
 msgstr "चुनें कि इस संदेश के बारे में आपको कब याद दिलाया जाए।"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:344
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:346
 msgid "Pin"
 msgstr "पिन करें"
 
 #: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:174
-#: apps/web/src/components/features/message/renderers/MessageContent.tsx:133
+#: apps/web/src/components/features/message/renderers/MessageContent.tsx:139
 msgid "Pinned"
 msgstr "पिन किया गया"
 
@@ -6896,7 +6904,7 @@ msgstr "कृपया ध्यान दें कि {0} को ओपन �
 #: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:89
 #: apps/web/src/components/features/message/ChatContentView.tsx:184
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:141
-#: apps/web/src/components/features/reminders/RemindersList.tsx:118
+#: apps/web/src/components/features/reminders/RemindersList.tsx:119
 #: apps/web/src/utils/messageUtils.ts:114
 #: raven/raven_messaging/doctype/raven_message/raven_message.json:74
 #: raven/raven_messaging/doctype/raven_poll_vote/raven_poll_vote.json:32
@@ -7587,17 +7595,17 @@ msgstr "Raven Cloud पर साइट फिर से रजिस्टर �
 msgid "React with {0}"
 msgstr "{0} से रिएक्ट करें"
 
-#: apps/web/src/pages/notifications/NotificationItem.tsx:359
+#: apps/web/src/pages/notifications/NotificationItem.tsx:365
 msgid "Reacted to your message."
 msgstr "आपके संदेश पर रिएक्ट किया।"
 
-#: apps/web/src/pages/notifications/NotificationItem.tsx:358
+#: apps/web/src/pages/notifications/NotificationItem.tsx:364
 #, python-brace-format
 msgid "Reacted {0} to your message."
 msgstr "आपके संदेश पर {0} से रिएक्ट किया।"
 
 #. Label of the reaction (Data) field in DocType 'Raven Message Reaction'
-#: apps/web/src/pages/notifications/NotificationItem.tsx:503
+#: apps/web/src/pages/notifications/NotificationItem.tsx:509
 #: raven/raven_messaging/doctype/raven_message_reaction/raven_message_reaction.json:22
 msgid "Reaction"
 msgstr "रिएक्शन"
@@ -7625,7 +7633,7 @@ msgstr ""
 
 #: apps/web/src/components/features/message/actions/dialogs/ReadReceiptsDialog.tsx:39
 #: apps/web/src/components/features/message/actions/dialogs/ReadReceiptsDialog.tsx:57
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:462
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:464
 msgid "Read by"
 msgstr "इन्होंने पढ़ा"
 
@@ -7633,7 +7641,7 @@ msgstr "इन्होंने पढ़ा"
 msgid "Read receipts"
 msgstr "पढ़ने की रसीद"
 
-#: raven/api/raven_message.py:650
+#: raven/api/raven_message.py:651
 msgid "Read receipts are not available for anonymous polls."
 msgstr "गुमनाम पोल के लिए पढ़ने की रसीद उपलब्ध नहीं है।"
 
@@ -7738,13 +7746,13 @@ msgstr "नया वर्शन लेने के लिए फिर से
 msgid "Remind At"
 msgstr "याद दिलाने का समय"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:421
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:423
 msgid "Remind me"
 msgstr "मुझे याद दिलाएँ"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:453
-#: apps/web/src/components/features/reminders/RemindersList.tsx:485
-#: apps/web/src/components/features/reminders/RemindersList.tsx:525
+#: apps/web/src/components/features/reminders/RemindersList.tsx:454
+#: apps/web/src/components/features/reminders/RemindersList.tsx:486
+#: apps/web/src/components/features/reminders/RemindersList.tsx:526
 msgid "Remind me again"
 msgstr "मुझे फिर से याद दिलाएँ"
 
@@ -7756,7 +7764,7 @@ msgstr "मुझे याद दिलाएँ…"
 msgid "Reminder"
 msgstr "रिमाइंडर"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:515
+#: apps/web/src/components/features/reminders/RemindersList.tsx:516
 msgid "Reminder actions"
 msgstr "रिमाइंडर एक्शन"
 
@@ -7764,18 +7772,18 @@ msgstr "रिमाइंडर एक्शन"
 msgid "Reminder cannot be set in the past."
 msgstr "रिमाइंडर बीते समय के लिए सेट नहीं किया जा सकता।"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:236
+#: apps/web/src/components/features/reminders/RemindersList.tsx:237
 msgid "Reminder deleted"
 msgstr "रिमाइंडर हटाया गया"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:416
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:418
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:95
-#: apps/web/src/components/features/reminders/RemindersList.tsx:251
+#: apps/web/src/components/features/reminders/RemindersList.tsx:252
 #, python-brace-format
 msgid "Reminder set for {0}"
 msgstr "{0} के लिए रिमाइंडर सेट किया गया"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:352
+#: apps/web/src/components/features/reminders/RemindersList.tsx:353
 msgid "Reminders you've opened or checked off show here."
 msgstr "जो रिमाइंडर आपने खोले या पूरे किए हैं, वे यहाँ दिखते हैं।"
 
@@ -7846,6 +7854,10 @@ msgstr "विकल्प {0} हटाएँ"
 msgid "Remove photo"
 msgstr "फ़ोटो हटाएँ"
 
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:502
+msgid "Remove preview"
+msgstr "प्रीव्यू हटाएँ"
+
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationRecipientsTab.tsx:121
 msgid "Remove recipient"
 msgstr "प्राप्तकर्ता हटाएँ"
@@ -7908,7 +7920,7 @@ msgstr "जवाब दिए गए संदेश की ID"
 msgid "Replies"
 msgstr "जवाब"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:175
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:177
 msgid "Reply"
 msgstr ""
 
@@ -7979,7 +7991,7 @@ msgstr "चैनल वापस लाएँ और फिर से नए �
 msgid "Retract my vote"
 msgstr "मेरा वोट वापस लें"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:507
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:525
 msgid "Retract vote"
 msgstr "वोट वापस लें"
 
@@ -8021,7 +8033,7 @@ msgstr ""
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:217
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:271
 #: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:113
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:367
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:369
 #: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:138
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:140
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:162
@@ -8042,7 +8054,7 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: apps/web/src/components/features/saved-messages/SavedMessagesList.tsx:150
+#: apps/web/src/components/features/saved-messages/SavedMessagesList.tsx:153
 msgid "Save a message to find it here, or adjust your search."
 msgstr "संदेश को यहाँ ढूँढने के लिए उसे सेव करें, या अपनी खोज बदलें।"
 
@@ -8708,13 +8720,13 @@ msgstr ""
 msgid "Sent Message"
 msgstr "भेजा गया संदेश"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:108
-#: apps/web/src/components/features/reminders/RemindersList.tsx:116
+#: apps/web/src/components/features/reminders/RemindersList.tsx:109
+#: apps/web/src/components/features/reminders/RemindersList.tsx:117
 msgid "Sent a file"
 msgstr "एक फ़ाइल भेजी"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:104
-#: apps/web/src/components/features/reminders/RemindersList.tsx:115
+#: apps/web/src/components/features/reminders/RemindersList.tsx:105
+#: apps/web/src/components/features/reminders/RemindersList.tsx:116
 msgid "Sent a photo"
 msgstr "एक फ़ोटो भेजी"
 
@@ -8779,7 +8791,7 @@ msgstr "इस साइट पर Server Script चालू नहीं ह�
 msgid "Set Value"
 msgstr ""
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:353
+#: apps/web/src/components/features/reminders/RemindersList.tsx:354
 msgid "Set a reminder from a message's actions — Remind me — or adjust your search."
 msgstr "किसी संदेश के एक्शन से रिमाइंडर सेट करें — मुझे याद दिलाएँ — या अपनी खोज बदलें।"
 
@@ -8914,6 +8926,10 @@ msgstr "दिखाएँ कि कोई उपयोगकर्ता छ�
 #: apps/web/src/components/features/message/renderers/MessageCodeBlock.tsx:141
 msgid "Show more"
 msgstr "और दिखाएँ"
+
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:502
+msgid "Show preview"
+msgstr "प्रीव्यू दिखाएँ"
 
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:168
 msgid "Show the next image."
@@ -9771,7 +9787,7 @@ msgstr "यह पोल कल {0} बजे खत्म होगा।"
 msgid "This processor will be used to process any documents, images, or PDFs uploaded to the thread and send its results to the agent for better context."
 msgstr "थ्रेड में अपलोड किए गए दस्तावेज़, इमेज या PDF इसी प्रोसेसर से प्रोसेस होंगे, और बेहतर समझ के लिए इसके नतीजे एजेंट को भेजे जाएँगे।"
 
-#: raven/api/reminders.py:102
+#: raven/api/reminders.py:103
 msgid "This reminder has already been delivered."
 msgstr "यह रिमाइंडर पहले ही भेजा जा चुका है।"
 
@@ -10194,7 +10210,7 @@ msgid "Unmute conversation"
 msgstr "बातचीत अनम्यूट करें"
 
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelPins.tsx:136
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:344
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:346
 msgid "Unpin"
 msgstr "अनपिन करें"
 
@@ -10218,7 +10234,7 @@ msgstr "सिर्फ़ बिना पढ़े"
 msgid "Unreads First"
 msgstr "बिना पढ़े पहले"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:367
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:369
 msgid "Unsave"
 msgstr "सेव से हटाएँ"
 
@@ -10226,7 +10242,7 @@ msgstr "सेव से हटाएँ"
 msgid "Untitled"
 msgstr "बिना शीर्षक"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:164
+#: apps/web/src/components/features/reminders/RemindersList.tsx:165
 msgid "Upcoming"
 msgstr "आने वाले"
 
@@ -10396,7 +10412,7 @@ msgstr "एजेंट को भेजने से पहले दस्त�
 #. Vote'
 #. Label of the user_id (Link) field in DocType 'Raven Poll Vote'
 #: apps/web/src/components/common/BaseThreadMessage.tsx:41
-#: apps/web/src/components/features/message/ThreadRootMessage.tsx:89
+#: apps/web/src/components/features/message/ThreadRootMessage.tsx:90
 #: apps/web/src/components/features/message/renderers/MessageRow.tsx:149
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookConditionForm.tsx:108
 #: raven/raven/doctype/raven_push_token/raven_push_token.json:20
@@ -10570,7 +10586,7 @@ msgstr "पोल की जानकारी देखें"
 msgid "View profile"
 msgstr "प्रोफ़ाइल देखें"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:440
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:442
 msgid "View reactions"
 msgstr "रिएक्शन देखें"
 
@@ -11177,10 +11193,6 @@ msgstr "आपको इस संदेश को देखने की अन
 msgid "You do not have permission to access this poll"
 msgstr "आपको इस पोल को देखने की अनुमति नहीं है"
 
-#: raven/api/preview_links.py:157
-msgid "You do not have permission to hide link previews on this message."
-msgstr "आपको इस संदेश पर लिंक प्रीव्यू छिपाने की अनुमति नहीं है।"
-
 #: raven/api/reactions.py:19
 msgid "You do not have permission to react to this message"
 msgstr "आपको इस संदेश पर रिएक्ट करने की अनुमति नहीं है"
@@ -11193,7 +11205,7 @@ msgstr "आपको यह थ्रेड पढ़ने की अनुम�
 msgid "You do not have the \"Raven User\" role. Please contact your system administrator."
 msgstr "आपके पास \"Raven उपयोगकर्ता\" रोल नहीं है। कृपया अपने सिस्टम एडमिनिस्ट्रेटर से संपर्क करें।"
 
-#: raven/api/raven_message.py:1089 raven/api/raven_message.py:1168
+#: raven/api/raven_message.py:1090 raven/api/raven_message.py:1169
 msgid "You don't have permission to access this message"
 msgstr "आपको इस संदेश को देखने की अनुमति नहीं है"
 
@@ -11218,7 +11230,7 @@ msgstr "आपको यह संदेश सेव करने की अन
 msgid "You don't have permission to view this channel"
 msgstr "आपको यह चैनल देखने की अनुमति नहीं है"
 
-#: raven/api/raven_message.py:358 raven/api/raven_message.py:919
+#: raven/api/raven_message.py:358 raven/api/raven_message.py:920
 msgid "You don't have permission to view this message"
 msgstr "आपको यह संदेश देखने की अनुमति नहीं है"
 
@@ -11226,7 +11238,7 @@ msgstr "आपको यह संदेश देखने की अनुम�
 msgid "You have already voted in this poll."
 msgstr "आप इस पोल में पहले ही वोट कर चुके हैं।"
 
-#: raven/api/raven_message.py:657
+#: raven/api/raven_message.py:658
 msgid "You have hidden your read receipts, so you can't view read receipts either."
 msgstr "आपने अपनी पढ़ने की रसीद छिपाई हुई है, इसलिए आप भी पढ़ने की रसीद नहीं देख सकते।"
 
@@ -11306,7 +11318,7 @@ msgstr "आप इन कीवर्ड से यह इमोजी खोज
 msgid "You will still be able to find the channel’s contents via search. And you can always unarchive the channel in the future, if you want."
 msgstr "आप तब भी खोज से चैनल का कंटेंट ढूँढ सकेंगे। और अगर चाहें, तो आप भविष्य में कभी भी चैनल को अनआर्काइव कर सकते हैं।"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:575
+#: apps/web/src/components/features/reminders/RemindersList.tsx:576
 msgid "You won't be reminded about this message. This can't be undone."
 msgstr "आपको इस संदेश के बारे में याद नहीं दिलाया जाएगा। इसे वापस नहीं किया जा सकता।"
 
@@ -11484,7 +11496,7 @@ msgstr "जैसे पार्टी, जश्न, डांस"
 msgid "e.g. party_parrot"
 msgstr "जैसे party_parrot"
 
-#: apps/web/src/components/features/message/renderers/MessageContent.tsx:108
+#: apps/web/src/components/features/message/renderers/MessageContent.tsx:114
 msgid "edited"
 msgstr "एडिट किया गया"
 
@@ -11517,11 +11529,11 @@ msgstr "image_preview"
 msgid "in a direct message"
 msgstr "डायरेक्ट संदेश में"
 
-#: apps/web/src/pages/notifications/NotificationItem.tsx:28
+#: apps/web/src/pages/notifications/NotificationItem.tsx:29
 msgid "in thread"
 msgstr "थ्रेड में"
 
-#: apps/web/src/pages/notifications/NotificationItem.tsx:34
+#: apps/web/src/pages/notifications/NotificationItem.tsx:35
 #, python-brace-format
 msgid "in {0}"
 msgstr "{0} में"
@@ -11575,7 +11587,7 @@ msgstr "संदेश भेजें।"
 msgid "string"
 msgstr "string"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:296
+#: apps/web/src/components/features/reminders/RemindersList.tsx:297
 msgid "thread"
 msgstr "थ्रेड"
 
@@ -11733,7 +11745,7 @@ msgstr "{0} चैनल"
 msgid "{0} characters remaining"
 msgstr "{0} अक्षर बाकी हैं"
 
-#: apps/web/src/components/features/message/renderers/LinkPreviewCard.tsx:47
+#: apps/web/src/components/features/message/renderers/LinkPreviewCard.tsx:48
 #, python-brace-format
 msgid "{0} comments"
 msgstr "{0} कमेंट"
@@ -11894,7 +11906,7 @@ msgstr "{0} लोग"
 msgid "{0} people selected"
 msgstr "{0} लोग चुने गए"
 
-#: apps/web/src/components/features/message/renderers/LinkPreviewCard.tsx:46
+#: apps/web/src/components/features/message/renderers/LinkPreviewCard.tsx:47
 #, python-brace-format
 msgid "{0} points"
 msgstr "{0} पॉइंट"
