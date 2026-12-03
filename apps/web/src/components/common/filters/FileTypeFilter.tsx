@@ -66,7 +66,7 @@ export function FileTypeFilter({ value, onValueChange, placeholder, triggerClass
                         className={cn(FILTER_TRIGGER_STYLES, triggerClassName)}
                     >
                         <span className={cn(
-                            "min-w-0 flex-1 truncate text-left leading-snug",
+                            "min-w-0 flex-1 truncate text-start leading-snug",
                             checkedCount === 0 && "text-ink-gray-4",
                         )}>
                             {triggerLabel}
@@ -102,7 +102,7 @@ export function FileTypeFilter({ value, onValueChange, placeholder, triggerClass
                                 {/* The row itself is the hit target; the box only reflects state. */}
                                 <CheckboxMark checked={checked} className="pointer-events-none" />
                                 <IconComponent className={cn("size-4 shrink-0", checked ? "text-ink-gray-8" : "text-ink-gray-4")} />
-                                <span className="min-w-0 flex-1 truncate text-left leading-snug">{fileType.label}</span>
+                                <span className="min-w-0 flex-1 truncate text-start leading-snug">{fileType.label}</span>
                             </button>
                         )
                     })}

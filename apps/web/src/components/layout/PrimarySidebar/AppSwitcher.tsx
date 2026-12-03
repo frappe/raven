@@ -6,7 +6,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@components/ui/tooltip"
 import { useInstalledApps, type InstalledApp } from "@hooks/useInstalledApps"
 
 const RavenLogo = () => {
-    return <img src={siteUrl("/assets/raven/raven_logo.svg")} alt="Raven Logo" className="w-8 h-8" />
+    return <img src={siteUrl("/assets/raven/raven_logo.svg")} alt={_("Raven")} className="w-8 h-8" />
 }
 
 /** The Raven logo; pressing it lists the site's other apps. */

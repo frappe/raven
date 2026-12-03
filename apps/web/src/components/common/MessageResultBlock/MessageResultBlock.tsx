@@ -69,12 +69,12 @@ const MessageResultBlockInner = ({ message, user, channel, dmChannel, peer, work
                 {user && (
                     <div className="relative shrink-0 self-start">
                         <UserAvatar user={user} size="md" showStatusIndicator={false} />
-                        {unread && <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-surface-blue-5" />}
+                        {unread && <span className="absolute -top-0.5 -end-0.5 w-2 h-2 rounded-full bg-surface-blue-5" />}
                     </div>
                 )}
                 <div className="flex-1 min-w-0">
                     {onClick ? (
-                        <button type="button" data-row-open onClick={onClick} className="block w-full min-w-0 rounded-sm text-left">
+                        <button type="button" data-row-open onClick={onClick} className="block w-full min-w-0 rounded-sm text-start">
                             {meta}
                         </button>
                     ) : meta}

@@ -128,7 +128,7 @@ const FileResultRowInner = ({ file, user, channel, dmChannel, peer, workspace, o
                 onClick={onClick}
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick() } }}
                 className={cn(
-                    "group flex gap-3 px-2 py-3 md:py-2 rounded transition-colors text-left select-none cursor-pointer hover:bg-surface-gray-3 active:bg-surface-gray-3 focus-visible:bg-surface-gray-3",
+                    "group flex gap-3 px-2 py-3 md:py-2 rounded transition-colors text-start select-none cursor-pointer hover:bg-surface-gray-3 active:bg-surface-gray-3 focus-visible:bg-surface-gray-3",
                     className
                 )}
             >

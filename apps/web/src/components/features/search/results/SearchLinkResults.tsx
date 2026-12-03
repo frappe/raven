@@ -1,8 +1,8 @@
-import { memo } from 'react'
+import { memo, useEffect } from 'react'
 import { RowButton } from '@components/common/RowButton'
 import { ResultMetaLine } from "@components/common/MessageResultBlock/ResultMetaLine"
 import { Virtuoso } from 'react-virtuoso'
-import { useFrappeEventListener } from 'frappe-react-sdk'
+import { subscribeToLinkPreviewsUpdated } from '@stores/linkPreviews/linkPreviewEvents'
 import _ from '@lib/translate'
 import { getMessageAuthorId } from '@utils/messageUtils'
 import { formatRelativeDate } from '@lib/date'
@@ -35,7 +35,8 @@ const SearchLinkResults = ({ searchValue, filters, onSelect, selectedID }: Searc
     const { results, isLoading, error, mutate } = useLinkSearch(searchValue, filters, 100)
     const { usersById, channelById, dmById, workspaceById } = useMessageRowLookups()
 
-    useFrappeEventListener('link_previews_updated', () => mutate())
+    // Through the in-app bus, not a socket listener of its own (see linkPreviewEvents).
+    useEffect(() => subscribeToLinkPreviewsUpdated(() => mutate()), [mutate])
 
     if (error) return <div className="p-3"><ErrorBanner error={error} /></div>
     if (isLoading) return <LinkPreviewSkeletonList />

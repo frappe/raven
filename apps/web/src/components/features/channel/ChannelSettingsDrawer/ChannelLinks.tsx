@@ -1,5 +1,5 @@
 import { useSetAtom } from 'jotai'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Virtuoso } from 'react-virtuoso'
 import { RowButton } from '@components/common/RowButton'
 import { cn } from '@lib/utils'
@@ -10,7 +10,7 @@ import { LinkResultContent } from '@components/common/LinkResultBlock/LinkResult
 import { channelDrawerAtom, makeMessageTarget, messageTargetAtom } from '@utils/channelAtoms'
 import { useIsMobile } from '@hooks/use-mobile'
 import { useDebounceValue } from 'usehooks-ts'
-import { useFrappeEventListener } from 'frappe-react-sdk'
+import { subscribeToLinkPreviewsUpdated } from '@stores/linkPreviews/linkPreviewEvents'
 import _ from '@lib/translate'
 import { Skeleton } from '@components/ui/skeleton'
 import { ChannelMemberData, useChannelMembers } from '@hooks/useChannelMembers'
@@ -56,11 +56,12 @@ const ChannelLinks = ({ channelID, filters, onFiltersChange }: DrawerTabProps) =
         is_bot_message: owner ? 0 : undefined,
     }, 100)
 
-    useFrappeEventListener("link_previews_updated", (data: { channel_id: string }) => {
-        if (data.channel_id === channelID) {
-            mutate()
-        }
-    })
+    // Through the in-app bus, not a socket listener of its own (see linkPreviewEvents).
+    useEffect(() => {
+        return subscribeToLinkPreviewsUpdated((updatedChannelID) => {
+            if (updatedChannelID === channelID) mutate()
+        })
+    }, [channelID, mutate])
 
     return (
         // Flex column: the filter row stays pinned; only the list below scrolls.

@@ -14,6 +14,7 @@ import RichTextRenderer, { isJumbomojiHtml, parseBodySegments } from "./RichText
 import { messageBubbleClass } from "./MessageRow"
 import { cn } from "@lib/utils"
 import { MessageLinkPreview } from "./LinkPreview"
+import { LinkPreviewsOff } from "./linkPreviewsOff"
 import { PollMessageContent } from "./PollMessageContent"
 import SearchTextRenderer from "./SearchTextRenderer"
 import { compactSnippet, isSearchSnippet } from "./searchSnippet"
@@ -95,8 +96,13 @@ export const EditableMessageBody = ({ message, bubble = false }: { message: Mess
     )
     // The editor is never bubbled — it takes the full width while editing.
     if (isEditing) return <EditMessageComposer message={message} />
-    if (message.is_edited === 1 && message.text?.trim()) return <EditedMessageBody text={message.text} bubble={bubble} />
-    return <MessageBody content={message.text} bubble={bubble} snippet={isSearchSnippet(message)} />
+    const body = message.is_edited === 1 && message.text?.trim()
+        ? <EditedMessageBody text={message.text} bubble={bubble} />
+        : <MessageBody content={message.text} bubble={bubble} snippet={isSearchSnippet(message)} />
+    // A removed preview is removed for every reader, hover mode included.
+    // Some lists load messages without this field (search results). Those get no
+    // hover previews, because we cannot tell whether the sender removed them.
+    return <LinkPreviewsOff value={message.hide_link_preview !== 0}>{body}</LinkPreviewsOff>
 }
 
 /**

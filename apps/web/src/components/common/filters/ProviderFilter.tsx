@@ -54,7 +54,7 @@ export function ProviderFilter({ value, onValueChange, placeholder, triggerClass
                         className={cn(FILTER_TRIGGER_STYLES, triggerClassName)}
                     >
                         <span className={cn(
-                            "min-w-0 flex-1 truncate text-left leading-snug",
+                            "min-w-0 flex-1 truncate text-start leading-snug",
                             checkedCount === 0 && "text-ink-gray-4",
                         )}>
                             {triggerLabel}
@@ -93,7 +93,7 @@ export function ProviderFilter({ value, onValueChange, placeholder, triggerClass
                                         ) : Icon ? (
                                             <Icon className={cn("size-4 shrink-0", checked ? "text-ink-gray-8" : "text-ink-gray-4")} />
                                         ) : null}
-                                        <span className="min-w-0 flex-1 truncate text-left leading-snug">{option.label}</span>
+                                        <span className="min-w-0 flex-1 truncate text-start leading-snug">{option.label}</span>
                                     </button>
                                 )
                             })}

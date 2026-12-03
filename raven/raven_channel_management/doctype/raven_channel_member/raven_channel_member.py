@@ -255,15 +255,25 @@ class RavenChannelMember(Document):
 		"""
 		Check if the notification preference is changed and update the subscription
 		"""
-		if self.has_value_changed("allow_notifications"):
+		if self.has_value_changed("allow_notifications") or self.has_value_changed("muted"):
 
 			is_direct_message = self.get_channel_details().is_direct_message
 
 			if not is_direct_message:
-				if self.allow_notifications:
+				# A muted channel sends no push, whatever the notification setting says.
+				if self.allow_notifications and not self.muted:
 					subscribe_user_to_topic(self.channel_id, self.user_id)
 				else:
 					unsubscribe_user_to_topic(self.channel_id, self.user_id)
+
+		if self.has_value_changed("muted") and not self.flags.in_insert:
+			# The user's other devices reload their channel list and pick up the change.
+			frappe.publish_realtime(
+				"channel_list_updated",
+				{"channel_id": self.channel_id},
+				user=self.user_id,
+				after_commit=True,
+			)
 
 		if self.has_value_changed("is_admin") and not self.flags.in_insert and not self.is_thread():
 			# Send a system message to the channel mentioning the member who became admin

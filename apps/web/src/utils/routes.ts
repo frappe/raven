@@ -1,17 +1,5 @@
 import type { ChannelListItem } from "@raven/types/common/ChannelListItem"
 
-/**
- * Routes that don't show the sidebar
- */
-export const SIDEBAR_LESS_ROUTES = new Set<string>([
-    "/threads",
-    "/notifications",
-    "/search",
-    "/dm-channel",
-    "/later",
-    "/scheduled-messages",
-])
-
 /** The channel part of a path, without an open thread: `/:workspace/:channel/thread/:id` drops its last two segments. */
 export const channelPathOf = (pathname: string) => {
     const parts = pathname.split("/")

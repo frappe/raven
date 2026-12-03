@@ -28,7 +28,7 @@ export const SearchField = ({ value, onChange, autoFocus }: SearchFieldProps) =>
     }
 
     return (
-        <InputGroup className="h-9 pr-0.5 md:h-8">
+        <InputGroup className="h-9 pe-0.5 md:h-8">
             <InputGroupAddon>
                 <SearchIcon className="pointer-events-none size-4 text-ink-gray-4" />
             </InputGroupAddon>
