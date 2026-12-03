@@ -36,15 +36,33 @@ def get_context(doc):
 	}
 
 
-class ReadOnlyDocument(frappe._dict):
-	"""A document's values and its read-only methods."""
+class ReadOnlyDocument:
+	"""A document's values and its read-only methods.
+
+	This is not a dict on purpose. On a dict, `doc.items` is the dict's own method.
+	Many documents have a child table called "items", and templates read it as `doc.items`.
+	"""
 
 	def __init__(self, document):
-		super().__init__(document.get_valid_dict(), doctype=document.doctype)
+		values = document.get_valid_dict()
+		values["doctype"] = document.doctype
 		for field in document.meta.get_table_fields():
-			self[field.fieldname] = [ReadOnlyDocument(row) for row in document.get(field.fieldname) or []]
-		# Conditions and templates cannot read names that start with "_", so this stays out of reach.
-		object.__setattr__(self, "_document", document)
+			values[field.fieldname] = [ReadOnlyDocument(row) for row in document.get(field.fieldname) or []]
+		# Conditions and templates cannot read names that start with "_", so these stay out of reach.
+		self._values = values
+		self._document = document
+
+	def __getattr__(self, fieldname):
+		"""The value of a field. Python calls this only for names that are not methods of this class."""
+		if fieldname.startswith("_"):
+			raise AttributeError(fieldname)
+		return self._values.get(fieldname)
+
+	def __getitem__(self, fieldname):
+		return self._values[fieldname]
+
+	def get(self, fieldname, default=None):
+		return self._values.get(fieldname, default)
 
 	def is_new(self):
 		return self._document.is_new()

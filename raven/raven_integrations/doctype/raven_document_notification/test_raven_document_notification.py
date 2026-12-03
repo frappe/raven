@@ -177,6 +177,18 @@ class IntegrationTestRavenDocumentNotification(IntegrationTestCase):
 		template = "{{ doc.recipients[0].get_formatted('channel_type') }}"
 		self.assertEqual(frappe.render_template(template, context), "Channel")
 
+	def test_child_table_called_items_can_be_read(self):
+		# "items" is also the name of a dict method. Dock is a core doctype with such a table.
+		dock = frappe.new_doc("Dock")
+		dock.append("items", {})
+		dock.append("items", {})
+
+		rendered = frappe.render_template(
+			"{% for row in doc.items %}{{ row.idx }}{% endfor %}", get_context(dock)
+		)
+		self.assertEqual(rendered, "12")
+		self.assertTrue(self.evaluate("doc.items[1].idx == 2", dock))
+
 	def test_failing_condition_does_not_block_the_save(self):
 		todo = self.todo()
 		frappe.cache().hset(
