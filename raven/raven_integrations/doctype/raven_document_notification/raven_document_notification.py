@@ -6,8 +6,12 @@ import re
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import nowdate
 from frappe.utils.jinja import validate_template
+
+from raven.raven_integrations.doctype.raven_document_notification.notification_sandbox import (
+	get_condition_context,
+	get_context,
+)
 
 # Doctypes a notification may not be configured on. A notification sends a
 # Raven Message, so one on Raven Message would trigger itself without end.
@@ -54,7 +58,7 @@ class RavenDocumentNotification(Document):
 		if self.condition:
 			temp_doc = frappe.new_doc(self.document_type)
 			try:
-				frappe.safe_eval(self.condition, None, get_context(temp_doc.as_dict()))
+				frappe.safe_eval(self.condition, None, get_condition_context(temp_doc))
 			except Exception:
 				frappe.throw(
 					_("There was an error while evaluating the condition. Please fix your template.").format(
@@ -259,9 +263,9 @@ def run_document_notification(doc, method):
 		notification = frappe._dict(row)
 		event = event_map.get(method, None)
 		if event and event == notification.send_alert_on:
-			context = get_context(doc)
 			# If the alert has a condition, evaluate it
 			if notification.condition:
+				context = get_condition_context(doc)
 				if not evaluate_condition(context, notification.condition, notification.name):
 					continue
 
@@ -281,28 +285,29 @@ def run_document_notification(doc, method):
 
 
 def evaluate_condition(context, condition, notification_name):
-	from jinja2 import TemplateError
+	"""Whether the condition holds.
 
+	A failing condition is logged and its notification skipped, so the document still saves.
+	"""
 	try:
 		return frappe.safe_eval(condition, None, context)
-	except TemplateError:
-		message = _("Error while evaluating Raven Notification {0}. Please fix your template.").format(
-			frappe.utils.get_link_to_form("Raven Document Notification", notification_name)
-		)
-		frappe.throw(message, title=_("Error in Raven Notification"))
-	except Exception as e:
-		title = str(e)
-		message = frappe.get_traceback(with_context=True)
-		# The throw below ends the request, so the flag needs no reset.
-		frappe.flags.raven_sending_notification = True
+	except Exception:
+		log_condition_error(notification_name)
+		return False
+
+
+def log_condition_error(notification_name):
+	# An error logged here must not fire a notification on Error Log.
+	sending_notification = frappe.flags.raven_sending_notification
+	frappe.flags.raven_sending_notification = True
+	try:
 		frappe.log_error(
-			title=title,
-			message=message,
+			title=f"Raven Document Notification {notification_name} condition failed",
 			reference_doctype="Raven Document Notification",
 			reference_name=notification_name,
 		)
-		msg = f"<details><summary>{title}</summary>{message}</details>"
-		frappe.throw(msg, title=_("Error in Raven Notification"))
+	finally:
+		frappe.flags.raven_sending_notification = sending_notification
 
 
 def send_raven_notifications(doc, notifications_to_send, link_doctype, link_document):
@@ -325,32 +330,3 @@ def send_raven_notifications(doc, notifications_to_send, link_doctype, link_docu
 				reference_doctype="Raven Document Notification",
 				reference_name=notification.name,
 			)
-
-
-def get_context(doc):
-	"""The names a condition, message or recipient template can use.
-
-	Raven Admins can edit these, and they are not System Managers.
-	So only the read-only helpers Frappe gives Jinja templates are passed in.
-	Nothing here can write data or make network calls.
-	"""
-	return {
-		"doc": doc,
-		"nowdate": nowdate,
-		"frappe": get_read_only_frappe(),
-	}
-
-
-def get_read_only_frappe():
-	"""Frappe's read-only template helpers, or just its utils on older versions.
-
-	render_safe_globals arrived in Frappe v15.111 and v16.21.
-	"""
-	try:
-		from frappe.utils.safe_exec import render_safe_globals
-	except ImportError:
-		from frappe.utils.safe_exec import get_safe_globals
-
-		return frappe._dict(utils=get_safe_globals().get("frappe").get("utils"))
-
-	return render_safe_globals().get("frappe")
