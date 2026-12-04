@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Raven VERSION\n"
 "Report-Msgid-Bugs-To: support@frappe.io\n"
-"POT-Creation-Date: 2026-12-04 02:53+0553\n"
-"PO-Revision-Date: 2026-12-04 02:53+0553\n"
+"POT-Creation-Date: 2026-12-04 12:49+0553\n"
+"PO-Revision-Date: 2026-12-04 12:49+0553\n"
 "Last-Translator: support@frappe.io\n"
 "Language-Team: support@frappe.io\n"
 "MIME-Version: 1.0\n"
@@ -53,12 +53,12 @@ msgstr ""
 msgid "1 channel"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:103
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:104
 msgid "1 link blocked"
 msgstr ""
 
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/AddChannelMembers.tsx:87
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:174
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:175
 msgid "1 member added"
 msgstr ""
 
@@ -74,7 +74,7 @@ msgstr ""
 msgid "1 reply"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:74
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:75
 msgid "1 site"
 msgstr ""
 
@@ -135,7 +135,7 @@ msgstr ""
 msgid "A System Manager can add them."
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/HRStep.tsx:61
+#: apps/web/src/components/features/setup/steps/HRStep.tsx:62
 msgid "A badge on their profile, and a heads-up when you mention them."
 msgstr ""
 
@@ -180,7 +180,7 @@ msgstr ""
 msgid "A piece of craft by Frappe."
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:251
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:252
 msgid "A row blocks its whole domain. Tick Exact to block just that one URL - like \"frappe.io\" can be blocked without losing previews on \"frappe.io/blog\"."
 msgstr ""
 
@@ -281,7 +281,7 @@ msgstr ""
 msgid "Action Type is required"
 msgstr ""
 
-#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:123
+#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:124
 msgid "Action completed"
 msgstr ""
 
@@ -316,10 +316,10 @@ msgstr ""
 #: apps/web/src/components/features/settings/panels/Agents/AgentFunctionsTab.tsx:78
 #: apps/web/src/components/features/settings/panels/FrappeHR.tsx:91
 #: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableBuilder.tsx:152
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:51
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:52
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:146
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:43
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:232
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:44
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:233
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookDataTable.tsx:71
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookHeaders.tsx:22
 #: apps/web/src/components/features/settings/panels/ai/InstructionField.tsx:281
@@ -327,12 +327,12 @@ msgid "Add"
 msgstr ""
 
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/AddChannelMembers.tsx:105
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:185
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:186
 msgid "Add 1 member"
 msgstr ""
 
 #: apps/web/src/components/features/setup/steps/SiteUsersDialog.tsx:85
-#: apps/web/src/components/features/setup/steps/TeamStep.tsx:51
+#: apps/web/src/components/features/setup/steps/TeamStep.tsx:52
 msgid "Add 1 person"
 msgstr ""
 
@@ -344,7 +344,7 @@ msgstr ""
 msgid "Add Emoji"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:36
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:37
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldsBuilder.tsx:34
 msgid "Add Field"
 msgstr ""
@@ -353,7 +353,7 @@ msgstr ""
 msgid "Add Function"
 msgstr ""
 
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:199
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:200
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceMembers.tsx:263
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceMembers.tsx:268
 msgid "Add Members"
@@ -363,8 +363,8 @@ msgstr ""
 msgid "Add Recipient"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:57
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:64
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:58
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:65
 msgid "Add User"
 msgstr ""
 
@@ -383,7 +383,7 @@ msgid "Add a custom emoji to use in your chats and reactions."
 msgstr ""
 
 #: apps/web/src/components/features/channel/CreateChannel/ChannelDescriptionInput.tsx:15
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:262
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:263
 msgid "Add a description to help others understand what this channel is for..."
 msgstr ""
 
@@ -403,7 +403,7 @@ msgstr ""
 msgid "Add actions that allow you to create documents or make API calls from the contents of a message - like creating a support ticket or project issue from a message sent in a channel."
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/TeamStep.tsx:50
+#: apps/web/src/components/features/setup/steps/TeamStep.tsx:51
 msgid "Add and invite"
 msgstr ""
 
@@ -422,14 +422,14 @@ msgid "Add functions that the bot can use to create or update documents in the s
 msgstr ""
 
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:142
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:293
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:294
 msgid "Add link"
 msgstr ""
 
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/AddChannelMembers.tsx:143
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/AddChannelMembers.tsx:181
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/AddChannelMembers.tsx:208
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:282
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:283
 msgid "Add members"
 msgstr ""
 
@@ -437,24 +437,24 @@ msgstr ""
 msgid "Add members to your workspace."
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:252
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:253
 msgid "Add option"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:164
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:165
 msgid "Add options on new lines"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:193
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:194
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:132
 msgid "Add options separated by a new line."
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/TeamStep.tsx:58
+#: apps/web/src/components/features/setup/steps/TeamStep.tsx:59
 msgid "Add people already on this site, and invite others by email."
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/TeamStep.tsx:59
+#: apps/web/src/components/features/setup/steps/TeamStep.tsx:60
 msgid "Add people already on this site."
 msgstr ""
 
@@ -473,7 +473,7 @@ msgstr ""
 msgid "Add row"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:201
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:202
 #: apps/web/src/native/SitePicker.tsx:217
 msgid "Add site"
 msgstr ""
@@ -501,14 +501,14 @@ msgid "Add your team"
 msgstr ""
 
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/AddChannelMembers.tsx:106
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:186
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:187
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceMembers.tsx:288
 #, python-brace-format
 msgid "Add {0} members"
 msgstr ""
 
 #: apps/web/src/components/features/setup/steps/SiteUsersDialog.tsx:85
-#: apps/web/src/components/features/setup/steps/TeamStep.tsx:51
+#: apps/web/src/components/features/setup/steps/TeamStep.tsx:52
 #, python-brace-format
 msgid "Add {0} people"
 msgstr ""
@@ -532,7 +532,7 @@ msgid "Adding members..."
 msgstr ""
 
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/AddChannelMembers.tsx:206
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:321
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:322
 msgid "Adding..."
 msgstr ""
 
@@ -646,7 +646,7 @@ msgstr ""
 msgid "Allow Bot to Write Documents"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:271
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:272
 msgid "Allow multiple choices"
 msgstr ""
 
@@ -694,7 +694,7 @@ msgstr ""
 msgid "An alternative to sampling with temperature, called nucleus sampling, where the model considers the results of the tokens with top_p probability mass. So 0.1 means only the tokens comprising the top 10% probability mass are considered.\\n\\nWe generally recommend altering this or temperature but not both."
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:222
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:223
 msgid "An invite will be sent on their email."
 msgstr ""
 
@@ -702,11 +702,11 @@ msgstr ""
 msgid "Anonymous"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:321
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:322
 msgid "Anonymous poll"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:302
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:303
 #: apps/web/src/components/features/search/SearchFiltersSheet.tsx:306
 msgid "Any"
 msgstr ""
@@ -832,7 +832,7 @@ msgstr ""
 msgid "Ask an admin to add you to a workspace."
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:145
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:146
 msgid "At least 2 options are required"
 msgstr ""
 
@@ -840,12 +840,12 @@ msgstr ""
 msgid "At what time?"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:143
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:214
+#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:144
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:215
 msgid "Attach"
 msgstr ""
 
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:214
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:215
 #, python-brace-format
 msgid "Attach ({0})"
 msgstr ""
@@ -855,9 +855,9 @@ msgstr ""
 msgid "Attach File to Document"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:86
-#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:93
-#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:111
+#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:87
+#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:94
+#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:112
 msgid "Attach document from other apps"
 msgstr ""
 
@@ -866,11 +866,11 @@ msgstr ""
 msgid "Attach file"
 msgstr ""
 
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:153
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:154
 msgid "Attach file to document"
 msgstr ""
 
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:153
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:154
 msgid "Attach files to document"
 msgstr ""
 
@@ -882,7 +882,7 @@ msgstr ""
 msgid "Attach to document"
 msgstr ""
 
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:131
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:132
 #, python-brace-format
 msgid "Attached to {0}"
 msgstr ""
@@ -901,7 +901,7 @@ msgstr ""
 msgid "Audio"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:248
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:249
 msgid "Auto Fill Options"
 msgstr ""
 
@@ -926,7 +926,7 @@ msgid "Automatically add system users to Raven"
 msgstr ""
 
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:100
-#: apps/web/src/components/features/settings/panels/Profile.tsx:139
+#: apps/web/src/components/features/settings/panels/Profile.tsx:142
 msgid "Availability"
 msgstr ""
 
@@ -936,14 +936,14 @@ msgid "Availability Status"
 msgstr ""
 
 #. Option for the 'Availability Status' (Select) field in DocType 'Raven User'
-#: apps/web/src/components/features/settings/panels/Profile.tsx:28
+#: apps/web/src/components/features/settings/panels/Profile.tsx:31
 #: apps/web/src/hooks/useSetAvailability.ts:9
 #: raven/raven/doctype/raven_user/raven_user.json:129
 msgid "Available"
 msgstr ""
 
 #. Option for the 'Availability Status' (Select) field in DocType 'Raven User'
-#: apps/web/src/components/features/settings/panels/Profile.tsx:29
+#: apps/web/src/components/features/settings/panels/Profile.tsx:32
 #: apps/web/src/hooks/useSetAvailability.ts:10
 #: raven/raven/doctype/raven_user/raven_user.json:129
 msgid "Away"
@@ -990,11 +990,11 @@ msgstr ""
 msgid "Back to webhooks"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:113
+#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:114
 msgid "Back to workspaces"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:264
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:265
 msgid "Block only this exact URL instead of the whole domain"
 msgstr ""
 
@@ -1008,8 +1008,8 @@ msgstr ""
 msgid "Blocked Links"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:89
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:249
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:90
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:250
 msgid "Blocked link previews"
 msgstr ""
 
@@ -1023,7 +1023,7 @@ msgstr ""
 msgid "Bold"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:153
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:154
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:62
 msgid "Boolean"
 msgstr ""
@@ -1134,9 +1134,9 @@ msgstr ""
 #. Option for the 'Send Alert On' (Select) field in DocType 'Raven Document
 #. Notification'
 #: apps/web/src/components/common/DownloadToast.tsx:20
-#: apps/web/src/components/common/UploadDocDialog.tsx:142
-#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:140
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:376
+#: apps/web/src/components/common/UploadDocDialog.tsx:143
+#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:141
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:377
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/AddChannelMembers.tsx:147
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/AddChannelMembers.tsx:198
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ArchiveChannelButton.tsx:135
@@ -1145,15 +1145,16 @@ msgstr ""
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:204
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:262
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/LeaveChannelButton.tsx:87
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:300
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:301
 #: apps/web/src/components/features/channel/CustomizeSidebar/GroupNameDialog.tsx:80
 #: apps/web/src/components/features/message/ThreadDrawer.tsx:224
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:211
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:212
 #: apps/web/src/components/features/message/actions/dialogs/DeleteMessageDialog.tsx:120
 #: apps/web/src/components/features/message/actions/dialogs/ForwardMessageDialog.tsx:444
-#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:149
+#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:150
 #: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:135
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:345
+#: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:86
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:139
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:163
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:152
@@ -1167,15 +1168,15 @@ msgstr ""
 #: apps/web/src/components/features/settings/panels/DocumentProcessors/DocumentProcessors.tsx:258
 #: apps/web/src/components/features/settings/panels/Emojis/DeleteEmojiDialog.tsx:60
 #: apps/web/src/components/features/settings/panels/FileSources/FileSources.tsx:220
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:205
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:297
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:223
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:206
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:298
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:224
 #: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:242
 #: apps/web/src/components/features/settings/panels/RecordActionsMenu.tsx:74
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:228
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:229
 #: apps/web/src/components/features/settings/panels/Users/DisableUserDialog.tsx:46
 #: apps/web/src/components/features/settings/panels/Users/ManageAccessDialog.tsx:113
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:129
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:130
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceActionMenu.tsx:162
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceMembers.tsx:285
 #: apps/web/src/components/features/setup/steps/SiteUsersDialog.tsx:58
@@ -1208,6 +1209,10 @@ msgstr ""
 msgid "Change double-tap reaction"
 msgstr ""
 
+#: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:139
+msgid "Change in System Settings"
+msgstr ""
+
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:83
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:127
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:173
@@ -1227,6 +1232,12 @@ msgstr ""
 msgid "Change organization's working hours"
 msgstr ""
 
+#: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:78
+#: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:90
+#: apps/web/src/components/features/settings/panels/Profile.tsx:192
+msgid "Change password"
+msgstr ""
+
 #: apps/web/src/components/features/profile/ProfileImageMenu.tsx:77
 msgid "Change photo"
 msgstr ""
@@ -1234,6 +1245,10 @@ msgstr ""
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:197
 #, python-brace-format
 msgid "Change quick emoji {0}"
+msgstr ""
+
+#: apps/web/src/components/features/settings/panels/Profile.tsx:190
+msgid "Change the password you sign in with"
 msgstr ""
 
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelTypeSelect.tsx:118
@@ -1251,6 +1266,10 @@ msgstr ""
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelTypeSelect.tsx:199
 #, python-brace-format
 msgid "Change to {0}"
+msgstr ""
+
+#: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:88
+msgid "Changing"
 msgstr ""
 
 #. Label of the channel_id (Link) field in DocType 'Raven Reminder'
@@ -1297,7 +1316,7 @@ msgstr ""
 msgid "Channel Description"
 msgstr ""
 
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:198
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:199
 msgid "Channel Details"
 msgstr ""
 
@@ -1316,7 +1335,7 @@ msgstr ""
 #. Label of the channel_id (Link) field in DocType 'Raven Incoming Webhook'
 #. Label of the channel_id (Link) field in DocType 'Raven Message'
 #. Label of the channel_id (Link) field in DocType 'Raven Message Reaction'
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:200
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:201
 #: raven/raven/doctype/raven_grouped_channels/raven_grouped_channels.json:19
 #: raven/raven/doctype/raven_pinned_channels/raven_pinned_channels.json:16
 #: raven/raven_integrations/doctype/raven_incoming_webhook/raven_incoming_webhook.json:39
@@ -1372,7 +1391,7 @@ msgstr ""
 msgid "Channel changed to {0}"
 msgstr ""
 
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:154
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:155
 msgid "Channel created"
 msgstr ""
 
@@ -1380,7 +1399,7 @@ msgstr ""
 msgid "Channel description"
 msgstr ""
 
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:231
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:232
 #: apps/web/src/components/features/message/ChatContentView.tsx:201
 msgid "Channel details"
 msgstr ""
@@ -1557,7 +1576,7 @@ msgstr ""
 msgid "Choose a direct message from the sidebar to start chatting."
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:112
+#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:113
 msgid "Choose a document from the system to send with your message."
 msgstr ""
 
@@ -1670,7 +1689,7 @@ msgstr ""
 #: apps/web/src/components/features/message/renderers/MediaPreviewHeader.tsx:121
 #: apps/web/src/components/features/message/renderers/MediaPreviewHeader.tsx:122
 #: apps/web/src/components/features/settings/panels/Agents/AgentFileSourcesTab.tsx:216
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:50
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:51
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:144
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:63
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceActionMenu.tsx:111
@@ -1698,7 +1717,7 @@ msgstr ""
 msgid "Close the open thread, drawer or panel. In the message box, cancel the reply."
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:337
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:338
 msgid "Close this poll automatically"
 msgstr ""
 
@@ -1821,8 +1840,8 @@ msgid "Config"
 msgstr ""
 
 #: apps/web/src/components/features/settings/panels/DocumentPreviews.tsx:53
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:72
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:101
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:73
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:102
 #: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:75
 msgid "Configure"
 msgstr ""
@@ -1892,14 +1911,14 @@ msgstr ""
 msgid "Content"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:193
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:194
 msgid "Content (plain text)"
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:60
-#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:112
-#: apps/web/src/components/features/setup/steps/TeamStep.tsx:53
-#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:108
+#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:61
+#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:113
+#: apps/web/src/components/features/setup/steps/TeamStep.tsx:54
+#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:109
 msgid "Continue"
 msgstr ""
 
@@ -1969,7 +1988,7 @@ msgstr ""
 msgid "Could not apply workflow action"
 msgstr ""
 
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:136
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:137
 msgid "Could not attach file"
 msgstr ""
 
@@ -1994,7 +2013,7 @@ msgstr ""
 msgid "Could not create a DM channel"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:172
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:173
 msgid "Could not create poll"
 msgstr ""
 
@@ -2063,7 +2082,7 @@ msgstr ""
 msgid "Could not load messages"
 msgstr ""
 
-#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:76
+#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:77
 msgid "Could not load this action."
 msgstr ""
 
@@ -2073,6 +2092,10 @@ msgstr ""
 
 #: apps/web/src/hooks/useLogout.ts:132
 msgid "Could not log out"
+msgstr ""
+
+#: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:52
+msgid "Could not log out the Raven app on other devices"
 msgstr ""
 
 #: apps/web/src/stores/unread/useMarkUnread.ts:44
@@ -2121,7 +2144,7 @@ msgstr ""
 msgid "Could not retract your vote"
 msgstr ""
 
-#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:130
+#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:131
 msgid "Could not run this action"
 msgstr ""
 
@@ -2135,6 +2158,10 @@ msgstr ""
 
 #: apps/web/src/components/features/schedule-send/ScheduledMessagesList.tsx:106
 msgid "Could not send message"
+msgstr ""
+
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:66
+msgid "Could not send reset email"
 msgstr ""
 
 #: apps/web/src/stores/messages/messageSender.ts:254
@@ -2198,7 +2225,7 @@ msgid "Could not update preference"
 msgstr ""
 
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:66
-#: apps/web/src/components/features/settings/panels/Profile.tsx:89
+#: apps/web/src/components/features/settings/panels/Profile.tsx:92
 msgid "Could not update profile"
 msgstr ""
 
@@ -2208,7 +2235,7 @@ msgstr ""
 
 #: apps/web/src/components/features/settings/panels/AdminSettingsForm.tsx:85
 #: apps/web/src/components/features/settings/panels/FileUploadsAdminSection.tsx:111
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:128
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:129
 #: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:184
 msgid "Could not update settings"
 msgstr ""
@@ -2251,7 +2278,7 @@ msgstr ""
 msgid "Couldn't open site"
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/TeamStep.tsx:96
+#: apps/web/src/components/features/setup/steps/TeamStep.tsx:97
 msgid "Couldn't send this invite"
 msgstr ""
 
@@ -2270,15 +2297,15 @@ msgstr ""
 #: apps/web/src/components/features/settings/panels/Instructions/InstructionListView.tsx:70
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:73
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageListView.tsx:106
-#: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:101
+#: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:102
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookListView.tsx:81
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:38
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:39
 msgid "Create"
 msgstr ""
 
 #: apps/web/src/components/features/channel/CreateChannel/CreateChannelButton.tsx:60
 #: apps/web/src/components/features/channel/CreateChannel/CreateChannelButton.tsx:77
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:303
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:304
 #: apps/web/src/components/features/settings/panels/Channels/Channels.tsx:318
 msgid "Create Channel"
 msgstr ""
@@ -2312,7 +2339,7 @@ msgstr ""
 
 #: apps/web/src/components/features/ChatInput/CreatePollDialog.tsx:50
 #: apps/web/src/components/features/ChatInput/CreatePollDialog.tsx:85
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:379
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:380
 msgid "Create Poll"
 msgstr ""
 
@@ -2320,7 +2347,7 @@ msgstr ""
 msgid "Create Processor"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:43
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:44
 msgid "Create Workspace"
 msgstr ""
 
@@ -2393,7 +2420,7 @@ msgstr ""
 msgid "Create an Instruction Template"
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:62
+#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:63
 msgid "Create and finish"
 msgstr ""
 
@@ -2401,7 +2428,7 @@ msgstr ""
 msgid "Create and manage document processors for your bots."
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:62
+#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:63
 msgid "Create channel"
 msgstr ""
 
@@ -2418,7 +2445,7 @@ msgstr ""
 msgid "Create thread"
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:108
+#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:109
 msgid "Create workspace"
 msgstr ""
 
@@ -2465,16 +2492,16 @@ msgid "Created by {0} on {1}"
 msgstr ""
 
 #: apps/web/src/components/features/settings/panels/DocumentProcessors/DocumentProcessors.tsx:132
-#: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:100
+#: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:101
 msgid "Creating"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:378
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:302
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:379
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:303
 msgid "Creating..."
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:196
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:197
 msgid "Creation"
 msgstr ""
 
@@ -2547,12 +2574,12 @@ msgid "Customise how document links are displayed in the chat. You can add/remov
 msgstr ""
 
 #: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarButton.tsx:47
-#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:116
+#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:117
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:108
 msgid "Customize Sidebar"
 msgstr ""
 
-#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:118
+#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:119
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:109
 msgid "Customize your sidebar channels and groups"
 msgstr ""
@@ -2653,10 +2680,10 @@ msgstr ""
 #. Params'
 #. Label of the default_value (Small Text) field in DocType 'Raven Message
 #. Action Fields'
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:160
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:191
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:207
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:211
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:161
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:192
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:208
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:212
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldsBuilder.tsx:47
 #: raven/raven_ai/doctype/raven_ai_function_params/raven_ai_function_params.json:38
 #: raven/raven_integrations/doctype/raven_message_action_fields/raven_message_action_fields.json:44
@@ -2665,7 +2692,7 @@ msgstr ""
 
 #. Label of the default_value_type (Select) field in DocType 'Raven Message
 #. Action Fields'
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:182
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:183
 #: raven/raven_integrations/doctype/raven_message_action_fields/raven_message_action_fields.json:77
 msgid "Default Value Type"
 msgstr ""
@@ -2680,7 +2707,7 @@ msgstr ""
 msgid "Default Values"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:163
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:164
 msgid "Default value is required if AI is not asked to fill this field"
 msgstr ""
 
@@ -2870,21 +2897,21 @@ msgstr ""
 #. Label of the description (Small Text) field in DocType 'Raven Message
 #. Action'
 #. Label of the description (Small Text) field in DocType 'Raven Link Preview'
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:259
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:260
 #: apps/web/src/components/features/channel/CustomizeSidebar/ChannelTable.tsx:104
 #: apps/web/src/components/features/settings/panels/Agents/AgentGeneralTab.tsx:29
 #: apps/web/src/components/features/settings/panels/Agents/AgentListView.tsx:57
 #: apps/web/src/components/features/settings/panels/Channels/Channels.tsx:106
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DoctypeVariables.tsx:64
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:170
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:171
 #: apps/web/src/components/features/settings/panels/Functions/FunctionDetailsTab.tsx:94
 #: apps/web/src/components/features/settings/panels/Functions/FunctionListView.tsx:58
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:112
 #: apps/web/src/components/features/settings/panels/Instructions/InstructionListView.tsx:58
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:224
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:216
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:217
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionForm.tsx:136
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:91
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:92
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceEditForm.tsx:20
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceListView.tsx:51
 #: apps/web/src/components/features/settings/panels/ai/InstructionField.tsx:88
@@ -2899,7 +2926,7 @@ msgstr ""
 msgid "Description"
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:103
+#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:104
 msgid "Description (optional)"
 msgstr ""
 
@@ -2914,7 +2941,7 @@ msgstr ""
 
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationForm.tsx:12
 #: apps/web/src/components/features/settings/panels/Functions/FunctionForm.tsx:48
-#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:128
+#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:129
 msgid "Details"
 msgstr ""
 
@@ -2965,7 +2992,7 @@ msgstr ""
 
 #: apps/web/src/components/features/settings/panels/EnabledRecord.tsx:28
 #: apps/web/src/components/features/settings/panels/Users/DisableUserDialog.tsx:48
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:200
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:210
 msgid "Disable"
 msgstr ""
 
@@ -2988,7 +3015,7 @@ msgstr ""
 #: apps/web/src/components/features/settings/panels/EnabledRecord.tsx:38
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:63
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageListView.tsx:79
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:152
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:161
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookListView.tsx:57
 #: raven/raven_integrations/doctype/raven_scheduler_event/raven_scheduler_event.json:35
 msgid "Disabled"
@@ -3003,7 +3030,7 @@ msgstr ""
 msgid "Discard"
 msgstr ""
 
-#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:105
+#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:106
 msgid "Discard changes"
 msgstr ""
 
@@ -3020,7 +3047,7 @@ msgstr ""
 msgid "Do not ask AI"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:156
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:157
 msgid "Do not ask AI to fill this field?"
 msgstr ""
 
@@ -3037,7 +3064,7 @@ msgid "Do not attach document with message"
 msgstr ""
 
 #. Option for the 'Availability Status' (Select) field in DocType 'Raven User'
-#: apps/web/src/components/features/settings/panels/Profile.tsx:30
+#: apps/web/src/components/features/settings/panels/Profile.tsx:33
 #: apps/web/src/hooks/useSetAvailability.ts:11
 #: raven/raven/doctype/raven_user/raven_user.json:129
 msgid "Do not disturb"
@@ -3048,7 +3075,7 @@ msgstr ""
 msgid "Do nothing"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:244
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:245
 msgid "Do you want to autofill these as options?"
 msgstr ""
 
@@ -3063,7 +3090,7 @@ msgstr ""
 msgid "DocField"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:79
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:80
 msgid "DocType"
 msgstr ""
 
@@ -3072,9 +3099,9 @@ msgstr ""
 msgid "DocTypes"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:131
+#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:132
 #: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:90
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:197
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:198
 msgid "Document"
 msgstr ""
 
@@ -3117,21 +3144,21 @@ msgstr ""
 #. Label of the document_type (Link) field in DocType 'Raven Document
 #. Notification'
 #. Label of the document_type (Link) field in DocType 'Raven Message Action'
-#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:117
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:183
+#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:118
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:184
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationDetailsTab.tsx:42
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationListView.tsx:52
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:172
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:173
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionForm.tsx:73
 #: raven/raven_integrations/doctype/raven_document_notification/raven_document_notification.json:64
 #: raven/raven_integrations/doctype/raven_message_action/raven_message_action.json:52
 msgid "Document Type"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:125
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:191
+#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:126
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:192
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationDetailsTab.tsx:46
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:176
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:177
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionForm.tsx:77
 msgid "Document Type is required"
 msgstr ""
@@ -3140,8 +3167,8 @@ msgstr ""
 msgid "Document Type is required."
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:134
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:201
+#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:135
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:202
 msgid "Document is required"
 msgstr ""
 
@@ -3256,7 +3283,7 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:36
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:37
 msgid "Edit Field"
 msgstr ""
 
@@ -3323,16 +3350,16 @@ msgstr ""
 
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:57
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:60
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:150
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:150
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:159
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:151
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:151
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:168
 #: apps/web/src/components/features/setup/steps/InviteTable.tsx:46
 #: apps/web/src/components/features/setup/steps/InviteTable.tsx:70
 #: raven/api/login.py:52
 msgid "Email"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:146
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:147
 #: apps/web/src/components/features/setup/steps/InviteTable.tsx:20
 msgid "Email is required"
 msgstr ""
@@ -3360,7 +3387,7 @@ msgid "Emojis"
 msgstr ""
 
 #: apps/web/src/components/features/settings/panels/EnabledRecord.tsx:28
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:205
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:215
 msgid "Enable"
 msgstr ""
 
@@ -3459,6 +3486,10 @@ msgstr ""
 msgid "Enabled"
 msgstr ""
 
+#: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:136
+msgid "Enabled site-wide."
+msgstr ""
+
 #: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:71
 #: apps/web/src/pages/profile/Profile.tsx:54
 msgid "Enabling…"
@@ -3469,15 +3500,15 @@ msgstr ""
 msgid "End Date"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:351
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:352
 msgid "End date"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:363
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:364
 msgid "End time"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:173
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:174
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:121
 msgid "Enter a description for this variable"
 msgstr ""
@@ -3618,7 +3649,7 @@ msgstr ""
 msgid "Everyone on this site who isn't in a workspace yet."
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:270
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:271
 msgid "Exact"
 msgstr ""
 
@@ -3709,7 +3740,7 @@ msgstr ""
 msgid "Failed to update member"
 msgstr ""
 
-#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:84
+#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:85
 msgid "Failed to update sidebar"
 msgstr ""
 
@@ -3739,12 +3770,12 @@ msgstr ""
 msgid "Fetched On"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:114
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:247
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:115
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:248
 msgid "Field"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:108
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:109
 msgid "Field Name"
 msgstr ""
 
@@ -3752,9 +3783,9 @@ msgstr ""
 msgid "Field info"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:120
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:111
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:251
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:121
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:112
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:252
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookConditionForm.tsx:57
 msgid "Field is required"
 msgstr ""
@@ -3818,7 +3849,7 @@ msgstr ""
 #. Label of the file (Attach) field in DocType 'Raven Message'
 #. Option for the 'Message Type' (Select) field in DocType 'Raven Message'
 #: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:25
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:194
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:195
 #: apps/web/src/utils/messageUtils.ts:108
 #: raven/raven_ai/doctype/raven_ai_bot_files/raven_ai_bot_files.json:16
 #: raven/raven_ai/doctype/raven_ai_file_source/raven_ai_file_source.json:30
@@ -3872,7 +3903,7 @@ msgstr ""
 msgid "File not found"
 msgstr ""
 
-#: apps/web/src/components/common/UploadDocDialog.tsx:87
+#: apps/web/src/components/common/UploadDocDialog.tsx:88
 #, python-brace-format
 msgid "File size should not exceed {0}MB"
 msgstr ""
@@ -3934,10 +3965,10 @@ msgstr ""
 msgid "Find messages, files, links and polls. Type a query or pick a filter to start."
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:60
-#: apps/web/src/components/features/setup/steps/HRStep.tsx:65
-#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:112
-#: apps/web/src/components/features/setup/steps/TeamStep.tsx:53
+#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:61
+#: apps/web/src/components/features/setup/steps/HRStep.tsx:66
+#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:113
+#: apps/web/src/components/features/setup/steps/TeamStep.tsx:54
 msgid "Finish"
 msgstr ""
 
@@ -3951,12 +3982,12 @@ msgid "First Frappe HR, now Raven. You're on a roll."
 msgstr ""
 
 #. Label of the first_name (Data) field in DocType 'Raven User'
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:181
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:182
 #: raven/raven/doctype/raven_user/raven_user.json:68
 msgid "First Name"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:184
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:185
 msgid "First Name is required"
 msgstr ""
 
@@ -3970,7 +4001,7 @@ msgstr ""
 msgid "First name is required"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:185
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:186
 msgid "First name must be less than 140 characters"
 msgstr ""
 
@@ -4036,7 +4067,7 @@ msgstr ""
 #. Label of the frappe_hr_tab (Tab Break) field in DocType 'Raven Settings'
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:159
 #: apps/web/src/components/features/settings/panels/FrappeHR.tsx:159
-#: apps/web/src/components/features/setup/steps/HRStep.tsx:52
+#: apps/web/src/components/features/setup/steps/HRStep.tsx:53
 #: raven/raven/doctype/raven_settings/raven_settings.json:82
 msgid "Frappe HR"
 msgstr ""
@@ -4065,8 +4096,8 @@ msgstr ""
 msgid "Frappe Meet Hosted URLs"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:60
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:172
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:61
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:173
 msgid "Frappe Meet sites"
 msgstr ""
 
@@ -4087,8 +4118,8 @@ msgstr ""
 msgid "Full Name"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:131
-#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:92
+#: apps/web/src/components/features/settings/panels/Profile.tsx:134
+#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:93
 msgid "Full name"
 msgstr ""
 
@@ -4379,7 +4410,11 @@ msgstr ""
 msgid "Hide link preview"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:322
+#: apps/web/src/components/ui/password-field.tsx:24
+msgid "Hide password"
+msgstr ""
+
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:323
 msgid "Hide voter identities from other participants"
 msgstr ""
 
@@ -4397,7 +4432,7 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:292
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:293
 msgid "How many options each person can select"
 msgstr ""
 
@@ -4613,7 +4648,7 @@ msgstr ""
 msgid "Insufficient permissions. Please contact your administrator."
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:151
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:152
 msgid "Integer"
 msgstr ""
 
@@ -4644,25 +4679,25 @@ msgid "Invalid search filter: {0}"
 msgstr ""
 
 #. Option for the 'Availability Status' (Select) field in DocType 'Raven User'
-#: apps/web/src/components/features/settings/panels/Profile.tsx:31
+#: apps/web/src/components/features/settings/panels/Profile.tsx:34
 #: apps/web/src/hooks/useSetAvailability.ts:12
 #: raven/raven/doctype/raven_user/raven_user.json:129
 msgid "Invisible"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:65
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:66
 msgid "Invite a new user to Raven."
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/TeamStep.tsx:127
+#: apps/web/src/components/features/setup/steps/TeamStep.tsx:128
 msgid "Invite by email"
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/TeamStep.tsx:127
+#: apps/web/src/components/features/setup/steps/TeamStep.tsx:128
 msgid "Invite others by email"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:132
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:133
 msgid "Invite sent"
 msgstr ""
 
@@ -4825,7 +4860,7 @@ msgstr ""
 #. Option for the 'Default Value Type' (Select) field in DocType 'Raven Message
 #. Action Fields'
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationRecipientsTab.tsx:99
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:187
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:188
 #: raven/raven_integrations/doctype/raven_document_notification_recipients/raven_document_notification_recipients.json:27
 #: raven/raven_integrations/doctype/raven_message_action_fields/raven_message_action_fields.json:78
 msgid "Jinja"
@@ -4936,13 +4971,13 @@ msgid "LM Studio"
 msgstr ""
 
 #. Label of the label (Data) field in DocType 'Raven Message Action Fields'
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:120
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:121
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldsBuilder.tsx:43
 #: raven/raven_integrations/doctype/raven_message_action_fields/raven_message_action_fields.json:32
 msgid "Label"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:122
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:123
 msgid "Label is required"
 msgstr ""
 
@@ -4976,11 +5011,11 @@ msgstr ""
 msgid "Last Message Timestamp"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:190
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:191
 msgid "Last Name"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:193
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:194
 msgid "Last Name is required"
 msgstr ""
 
@@ -4989,7 +5024,7 @@ msgstr ""
 msgid "Last Visit"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:194
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:195
 msgid "Last name must be less than 140 characters"
 msgstr ""
 
@@ -5053,7 +5088,7 @@ msgstr ""
 msgid "Left-Right"
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/HRStep.tsx:56
+#: apps/web/src/components/features/setup/steps/HRStep.tsx:57
 msgid "Let the two talk: Raven can show who's on leave, so no one chases a teammate who's away."
 msgstr ""
 
@@ -5122,7 +5157,7 @@ msgstr ""
 
 #. Label of the linked_doctype (Link) field in DocType 'Raven Channel'
 #. Label of the linked_doctype (Link) field in DocType 'Raven Channel Member'
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:198
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:199
 #: raven/raven_channel_management/doctype/raven_channel/raven_channel.json:133
 #: raven/raven_channel_management/doctype/raven_channel_member/raven_channel_member.json:76
 msgid "Linked DocType"
@@ -5131,7 +5166,7 @@ msgstr ""
 #. Label of the linked_document (Dynamic Link) field in DocType 'Raven Channel'
 #. Label of the linked_document (Dynamic Link) field in DocType 'Raven Channel
 #. Member'
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:199
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:200
 #: raven/raven_channel_management/doctype/raven_channel/raven_channel.json:140
 #: raven/raven_channel_management/doctype/raven_channel_member/raven_channel_member.json:83
 msgid "Linked Document"
@@ -5160,7 +5195,7 @@ msgstr ""
 msgid "Links Table"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:93
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:94
 msgid "Links matching these never show previews. Applies to everyone."
 msgstr ""
 
@@ -5172,7 +5207,7 @@ msgstr ""
 msgid "Loading"
 msgstr ""
 
-#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:87
+#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:88
 msgid "Loading action details"
 msgstr ""
 
@@ -5215,6 +5250,10 @@ msgstr ""
 #: apps/web/src/pages/profile/Profile.tsx:183
 #: apps/web/src/pages/profile/Profile.tsx:210
 msgid "Log out"
+msgstr ""
+
+#: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:132
+msgid "Log out of other devices"
 msgstr ""
 
 #: apps/web/src/pages/profile/Profile.tsx:199
@@ -5296,7 +5335,7 @@ msgid "Manage Workspaces"
 msgstr ""
 
 #: apps/web/src/components/features/settings/panels/Users/ManageAccessDialog.tsx:25
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:227
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:237
 msgid "Manage access"
 msgstr ""
 
@@ -5305,12 +5344,12 @@ msgid "Manage billing"
 msgstr ""
 
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:118
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:96
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:105
 msgid "Manage users added to Raven."
 msgstr ""
 
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:84
-#: apps/web/src/components/features/settings/panels/Profile.tsx:115
+#: apps/web/src/components/features/settings/panels/Profile.tsx:118
 msgid "Manage your Raven profile"
 msgstr ""
 
@@ -5343,11 +5382,11 @@ msgstr ""
 msgid "Max file size"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:291
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:292
 msgid "Maximum choices"
 msgstr ""
 
-#: apps/web/src/components/common/UploadDocDialog.tsx:137
+#: apps/web/src/components/common/UploadDocDialog.tsx:138
 #, python-brace-format
 msgid "Maximum file size: {0}MB"
 msgstr ""
@@ -5365,11 +5404,11 @@ msgstr ""
 msgid "Medium"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:175
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:176
 msgid "Meeting links from these sites show a join card in chat."
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:64
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:65
 msgid "Meeting links from these sites show a join card in chat. Applies to everyone."
 msgstr ""
 
@@ -5401,7 +5440,7 @@ msgstr ""
 #. Label of a Link in the Raven Workspace
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:133
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/ChannelMembersDrawer.tsx:45
-#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:131
+#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:132
 #: raven/raven/workspace/raven/raven.json:117
 msgid "Members"
 msgstr ""
@@ -5500,7 +5539,7 @@ msgstr ""
 
 #. Option for the 'Default Value Type' (Select) field in DocType 'Raven Message
 #. Action Fields'
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:186
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:187
 #: raven/raven_integrations/doctype/raven_message_action_fields/raven_message_action_fields.json:78
 msgid "Message Field"
 msgstr ""
@@ -5532,12 +5571,12 @@ msgid "Message Sent"
 msgstr ""
 
 #. Label of the message_type (Select) field in DocType 'Raven Message'
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:197
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:198
 #: raven/raven_messaging/doctype/raven_message/raven_message.json:73
 msgid "Message Type"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:202
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:203
 msgid "Message URL"
 msgstr ""
 
@@ -5725,7 +5764,7 @@ msgid "Muted"
 msgstr ""
 
 #. Label of the event_name (Data) field in DocType 'Raven Scheduler Event'
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:240
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:241
 #: apps/web/src/components/features/channel/CustomizeSidebar/ChannelTable.tsx:73
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:85
 #: apps/web/src/components/features/settings/panels/Agents/AgentFileSourcesTab.tsx:96
@@ -5745,19 +5784,19 @@ msgstr ""
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:45
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageForm.tsx:43
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageListView.tsx:71
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:146
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:155
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookForm.tsx:52
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookListView.tsx:46
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceListView.tsx:30
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceMembers.tsx:77
-#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:115
+#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:116
 #: raven/raven_integrations/doctype/raven_scheduler_event/raven_scheduler_event.json:27
 msgid "Name"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:135
+#: apps/web/src/components/features/settings/panels/Profile.tsx:138
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageForm.tsx:48
-#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:96
+#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:97
 msgid "Name cannot be more than 140 characters."
 msgstr ""
 
@@ -5771,11 +5810,11 @@ msgstr ""
 #: apps/web/src/components/features/settings/panels/Functions/FunctionDetailsTab.tsx:85
 #: apps/web/src/components/features/settings/panels/Instructions/InstructionTemplateForm.tsx:15
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionForm.tsx:44
-#: apps/web/src/components/features/settings/panels/Profile.tsx:134
+#: apps/web/src/components/features/settings/panels/Profile.tsx:137
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookForm.tsx:56
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:86
-#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:95
-#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:98
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:87
+#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:96
+#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:99
 msgid "Name is required"
 msgstr ""
 
@@ -5837,6 +5876,14 @@ msgstr ""
 #: apps/web/src/components/features/message/ChatStream.tsx:373
 #: apps/web/src/components/features/message/renderers/UnreadSeparator.tsx:20
 msgid "New messages"
+msgstr ""
+
+#: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:125
+msgid "New password"
+msgstr ""
+
+#: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:127
+msgid "New password is required"
 msgstr ""
 
 #: apps/web/src/components/features/message/ChatStream.tsx:347
@@ -6110,7 +6157,7 @@ msgstr ""
 msgid "No unread notifications at the moment."
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:125
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:134
 msgid "No users found"
 msgstr ""
 
@@ -6123,7 +6170,7 @@ msgstr ""
 msgid "No users found."
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:128
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:137
 msgid "No users match your search."
 msgstr ""
 
@@ -6135,7 +6182,7 @@ msgstr ""
 msgid "No workspaces found"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:147
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:148
 msgid "None"
 msgstr ""
 
@@ -6149,8 +6196,8 @@ msgstr ""
 msgid "Normalized URL"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:204
-#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:118
+#: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:205
+#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:119
 msgid "Not Saved"
 msgstr ""
 
@@ -6238,7 +6285,7 @@ msgstr ""
 
 #. Option for the 'Type' (Select) field in DocType 'Raven Message Action
 #. Fields'
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:152
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:153
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:61
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:104
 #: raven/raven_integrations/doctype/raven_message_action_fields/raven_message_action_fields.json:55
@@ -6328,7 +6375,7 @@ msgstr ""
 msgid "Only a System Manager can change these settings."
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:116
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:117
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceEditForm.tsx:45
 msgid "Only admins can create channels"
 msgstr ""
@@ -6506,8 +6553,8 @@ msgstr ""
 msgid "Option"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:215
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:221
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:216
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:222
 #, python-brace-format
 msgid "Option {0}"
 msgstr ""
@@ -6517,7 +6564,7 @@ msgstr ""
 msgid "Option {0} is not valid for field {1} in {2}"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:217
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:218
 msgid "Optional"
 msgstr ""
 
@@ -6525,7 +6572,7 @@ msgstr ""
 msgid "Optional — only if your provider requires it."
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:148
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:149
 msgid "Optional. Checks the value is a valid email, phone number or URL."
 msgstr ""
 
@@ -6544,10 +6591,10 @@ msgstr ""
 #. Label of the options (Small Text) field in DocType 'Raven Message Action
 #. Fields'
 #. Label of the options (Table) field in DocType 'Raven Poll'
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:201
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:192
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:202
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:193
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:128
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:163
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:164
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldsBuilder.tsx:46
 #: apps/web/src/components/features/settings/panels/RecordActionsMenu.tsx:52
 #: raven/raven_ai/doctype/raven_ai_function_params/raven_ai_function_params.json:45
@@ -6556,7 +6603,7 @@ msgstr ""
 msgid "Options"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:165
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:166
 msgid "Options are required"
 msgstr ""
 
@@ -6590,7 +6637,7 @@ msgstr ""
 msgid "Other sites"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:195
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:196
 msgid "Owner"
 msgstr ""
 
@@ -6638,12 +6685,22 @@ msgstr ""
 msgid "Pass parameters as JSON"
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:103
+#: apps/web/src/components/features/settings/panels/Profile.tsx:189
+#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:104
 msgid "Password"
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:106
+#: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:111
+msgid "Password changed"
+msgstr ""
+
+#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:107
 msgid "Password is required"
+msgstr ""
+
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:65
+#, python-brace-format
+msgid "Password reset email sent to {0}"
 msgstr ""
 
 #: apps/web/src/components/features/editor/EditorFormattingToolbar.tsx:241
@@ -6691,8 +6748,8 @@ msgid "Personalize your chats with custom emojis."
 msgstr ""
 
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:64
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:151
-#: apps/web/src/components/features/settings/panels/Profile.tsx:162
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:152
+#: apps/web/src/components/features/settings/panels/Profile.tsx:165
 msgid "Phone"
 msgstr ""
 
@@ -6720,7 +6777,7 @@ msgstr ""
 msgid "Pick a Create/Update document type or Custom Function on the Details tab to define variables."
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:356
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:357
 msgid "Pick a date to close the poll on"
 msgstr ""
 
@@ -6937,7 +6994,7 @@ msgstr ""
 
 #. Label of the section_break_poll_settings (Section Break) field in DocType
 #. 'Raven Poll'
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:263
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:264
 #: raven/raven_messaging/doctype/raven_poll/raven_poll.json:51
 msgid "Poll Settings"
 msgstr ""
@@ -6952,7 +7009,7 @@ msgstr ""
 msgid "Poll details and votes"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:193
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:194
 msgid "Poll question is required"
 msgstr ""
 
@@ -6987,7 +7044,7 @@ msgstr ""
 msgid "Pressing Enter will immediately send your message. Use Shift+Enter to add a new line."
 msgstr ""
 
-#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:141
+#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:142
 #: apps/web/src/components/features/message/renderers/AttachmentPreviewModal.tsx:261
 #: apps/web/src/components/features/settings/panels/DocumentPreviews.tsx:65
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookDataTable.tsx:228
@@ -7078,7 +7135,7 @@ msgstr ""
 #: apps/web/src/components/features/settings/panels/Channels/ChannelFilters.tsx:73
 #: apps/web/src/components/features/settings/panels/FrappeHR.tsx:66
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookConditionForm.tsx:123
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:105
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:106
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceEditForm.tsx:34
 #: raven/raven/doctype/raven_settings/raven_settings.json:97
 #: raven/raven/doctype/raven_workspace/raven_workspace.json:24
@@ -7087,7 +7144,7 @@ msgstr ""
 msgid "Private"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:111
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:112
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceEditForm.tsx:40
 msgid "Private workspaces can only be viewed or joined by invitation. Public workspaces are open to everyone."
 msgstr ""
@@ -7105,18 +7162,18 @@ msgstr ""
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:41
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:314
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:81
-#: apps/web/src/components/features/settings/panels/Profile.tsx:114
+#: apps/web/src/components/features/settings/panels/Profile.tsx:117
 #: apps/web/src/pages/profile/Profile.tsx:69
 #: apps/web/src/pages/profile/ProfilePageSkeleton.tsx:19
 msgid "Profile"
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:85
+#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:86
 msgid "Profile picture"
 msgstr ""
 
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:63
-#: apps/web/src/components/features/settings/panels/Profile.tsx:78
+#: apps/web/src/components/features/settings/panels/Profile.tsx:81
 msgid "Profile updated"
 msgstr ""
 
@@ -7143,7 +7200,7 @@ msgstr ""
 #: apps/web/src/components/features/settings/panels/Channels/ChannelFilters.tsx:72
 #: apps/web/src/components/features/settings/panels/FrappeHR.tsx:65
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookConditionForm.tsx:122
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:102
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:103
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceEditForm.tsx:31
 #: raven/raven/doctype/raven_settings/raven_settings.json:97
 #: raven/raven/doctype/raven_workspace/raven_workspace.json:24
@@ -7227,7 +7284,7 @@ msgid "Push notifications enabled"
 msgstr ""
 
 #. Label of the question (Small Text) field in DocType 'Raven Poll'
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:191
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:192
 #: raven/raven_messaging/doctype/raven_poll/raven_poll.json:33
 msgid "Question"
 msgstr ""
@@ -7244,7 +7301,7 @@ msgstr ""
 msgid "Quick reactions and composer preferences"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:231
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:232
 #, python-brace-format
 msgid "Quickly import {0}s?"
 msgstr ""
@@ -7285,7 +7342,7 @@ msgstr ""
 #. Option for the 'Push Notification Service' (Select) field in DocType 'Raven
 #. Settings'
 #. Name of a Workspace
-#: apps/web/src/components/features/setup/steps/HRStep.tsx:54
+#: apps/web/src/components/features/setup/steps/HRStep.tsx:55
 #: apps/web/src/components/layout/PrimarySidebar/AppSwitcher.tsx:9
 #: raven/raven/doctype/raven_settings/raven_settings.json:215
 #: raven/raven/workspace/raven/raven.json:14
@@ -7806,11 +7863,11 @@ msgstr ""
 msgid "Remove admin"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:279
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:280
 msgid "Remove blocked link"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:211
+#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:212
 msgid "Remove document"
 msgstr ""
 
@@ -7847,7 +7904,7 @@ msgstr ""
 msgid "Remove mapping"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:242
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:243
 #, python-brace-format
 msgid "Remove option {0}"
 msgstr ""
@@ -7868,7 +7925,7 @@ msgstr ""
 msgid "Remove row"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:187
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:188
 #: apps/web/src/native/SitePicker.tsx:94
 msgid "Remove site"
 msgstr ""
@@ -7953,10 +8010,10 @@ msgstr ""
 
 #. Label of the required (Check) field in DocType 'Raven AI Function Params'
 #: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableBuilder.tsx:102
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:155
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:156
 #: apps/web/src/components/features/settings/panels/Functions/VariableBuilder.tsx:151
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:72
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:158
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:159
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldsBuilder.tsx:45
 #: raven/raven_ai/doctype/raven_ai_function_params/raven_ai_function_params.json:32
 msgid "Required"
@@ -7998,7 +8055,7 @@ msgid "Retract vote"
 msgstr ""
 
 #: apps/web/src/components/features/message/renderers/OptimisticStatus.tsx:64
-#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:38
+#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:39
 #: apps/web/src/components/features/threads/ThreadsList.tsx:238
 #: apps/web/src/components/layout/ProtectedRoute.tsx:74
 #: apps/web/src/native/BootErrorScreen.tsx:41
@@ -8015,8 +8072,8 @@ msgstr ""
 msgid "Rows per page"
 msgstr ""
 
-#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:76
-#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:87
+#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:77
+#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:88
 msgid "Run action"
 msgstr ""
 
@@ -8034,7 +8091,7 @@ msgstr ""
 
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:217
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:271
-#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:113
+#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:114
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:371
 #: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:138
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:140
@@ -8044,15 +8101,15 @@ msgstr ""
 #: apps/web/src/components/features/settings/panels/AdminSettingsForm.tsx:97
 #: apps/web/src/components/features/settings/panels/Emojis/AddEmojiDialog.tsx:48
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:181
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:208
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:300
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:43
-#: apps/web/src/components/features/settings/panels/Profile.tsx:110
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:209
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:301
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:44
+#: apps/web/src/components/features/settings/panels/Profile.tsx:113
 #: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:245
-#: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:196
+#: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:197
 #: apps/web/src/components/features/settings/panels/Users/ManageAccessDialog.tsx:116
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:132
-#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:104
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:133
+#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:105
 msgid "Save"
 msgstr ""
 
@@ -8060,13 +8117,13 @@ msgstr ""
 msgid "Save a message to find it here, or adjust your search."
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:63
-#: apps/web/src/components/features/setup/steps/HRStep.tsx:65
-#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:108
+#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:64
+#: apps/web/src/components/features/setup/steps/HRStep.tsx:66
+#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:109
 msgid "Save and continue"
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:63
+#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:64
 msgid "Save and finish"
 msgstr ""
 
@@ -8083,8 +8140,8 @@ msgstr ""
 msgid "Save the open settings form."
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:156
-#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:77
+#: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:157
+#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:78
 #: apps/web/src/pages/later/Later.tsx:25
 msgid "Saved"
 msgstr ""
@@ -8094,10 +8151,10 @@ msgstr ""
 msgid "Saved Prompts"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:107
-#: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:195
+#: apps/web/src/components/features/settings/panels/Profile.tsx:110
+#: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:196
 #: apps/web/src/components/features/settings/panels/Users/ManageAccessDialog.tsx:115
-#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:103
+#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:104
 msgid "Saving"
 msgstr ""
 
@@ -8105,12 +8162,12 @@ msgstr ""
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:269
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:171
 #: apps/web/src/components/features/settings/panels/Emojis/AddEmojiDialog.tsx:49
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:131
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:132
 msgid "Saving..."
 msgstr ""
 
 #: apps/web/src/components/features/settings/panels/AdminSettingsForm.tsx:75
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:128
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:129
 #: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:184
 msgid "Saving…"
 msgstr ""
@@ -8205,7 +8262,7 @@ msgstr ""
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:139
 #: apps/web/src/components/features/search/SearchFiltersSheet.tsx:344
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DoctypeVariables.tsx:58
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:281
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:282
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:53
 #: apps/web/src/components/layout/DocumentTitle.tsx:48
 #: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:98
@@ -8229,7 +8286,7 @@ msgstr ""
 msgid "Search anywhere"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:105
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:114
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceMembers.tsx:128
 msgid "Search by name or email"
 msgstr ""
@@ -8346,7 +8403,7 @@ msgstr ""
 msgid "Search threads..."
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:106
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:115
 msgid "Search users"
 msgstr ""
 
@@ -8373,8 +8430,8 @@ msgstr ""
 msgid "Select Attachments"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:116
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:249
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:117
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:250
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookConditionForm.tsx:60
 msgid "Select Field"
 msgstr ""
@@ -8411,7 +8468,7 @@ msgstr ""
 msgid "Select a conversation"
 msgstr ""
 
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:200
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:201
 #: apps/web/src/components/features/settings/panels/DocumentPreviews.tsx:215
 msgid "Select a document"
 msgstr ""
@@ -8467,7 +8524,7 @@ msgstr ""
 msgid "Select a user"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:147
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:148
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:56
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:100
 msgid "Select a variable type"
@@ -8498,7 +8555,7 @@ msgid "Select channels"
 msgstr ""
 
 #: apps/web/src/components/features/reminders/DatePickerPopover.tsx:61
-#: apps/web/src/components/ui/form-elements.tsx:166
+#: apps/web/src/components/ui/form-elements.tsx:169
 msgid "Select date"
 msgstr ""
 
@@ -8554,7 +8611,7 @@ msgstr ""
 msgid "Select {0}"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:270
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:271
 #, python-brace-format
 msgid "Select {0}s"
 msgstr ""
@@ -8592,7 +8649,7 @@ msgstr ""
 msgid "Send Alert On"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:232
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:233
 msgid "Send Invite"
 msgstr ""
 
@@ -8606,7 +8663,7 @@ msgstr ""
 msgid "Send a Raven"
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/TeamStep.tsx:52
+#: apps/web/src/components/features/setup/steps/TeamStep.tsx:53
 msgid "Send invites"
 msgstr ""
 
@@ -8642,6 +8699,10 @@ msgstr ""
 #: apps/web/src/components/features/ChatInput/SendButton.tsx:192
 #: apps/web/src/components/features/schedule-send/ScheduleSendSheet.tsx:57
 msgid "Send options"
+msgstr ""
+
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:243
+msgid "Send password reset email"
 msgstr ""
 
 #: apps/web/src/components/features/settings/panels/Agents/AgentListView.tsx:96
@@ -8686,7 +8747,7 @@ msgstr ""
 msgid "Sender is required"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:231
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:232
 msgid "Sending Invite..."
 msgstr ""
 
@@ -8852,7 +8913,7 @@ msgstr ""
 
 #: apps/web/src/components/features/settings/panels/AdminSettingsForm.tsx:80
 #: apps/web/src/components/features/settings/panels/FileUploadsAdminSection.tsx:106
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:128
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:129
 #: apps/web/src/components/features/settings/panels/Preferences.tsx:56
 #: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:184
 #: apps/web/src/hooks/useQuietHours.ts:62
@@ -8891,7 +8952,7 @@ msgstr ""
 msgid "Share to…"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:153
+#: apps/web/src/components/features/settings/panels/Profile.tsx:156
 msgid "Share what you are up to"
 msgstr ""
 
@@ -8927,6 +8988,10 @@ msgstr ""
 msgid "Show more"
 msgstr ""
 
+#: apps/web/src/components/ui/password-field.tsx:24
+msgid "Show password"
+msgstr ""
+
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:506
 msgid "Show preview"
 msgstr ""
@@ -8939,7 +9004,7 @@ msgstr ""
 msgid "Show the previous image."
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/HRStep.tsx:60
+#: apps/web/src/components/features/setup/steps/HRStep.tsx:61
 msgid "Show who's on leave"
 msgstr ""
 
@@ -8961,7 +9026,7 @@ msgstr ""
 msgid "Shown on the message action dialog."
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:163
+#: apps/web/src/components/features/settings/panels/Profile.tsx:166
 msgid "Shown on your profile"
 msgstr ""
 
@@ -8969,7 +9034,7 @@ msgstr ""
 msgid "Sidebar"
 msgstr ""
 
-#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:81
+#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:82
 msgid "Sidebar updated"
 msgstr ""
 
@@ -9013,7 +9078,7 @@ msgstr ""
 msgid "Sites"
 msgstr ""
 
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:315
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:316
 msgid "Skip for now"
 msgstr ""
 
@@ -9145,13 +9210,13 @@ msgstr ""
 #. Option for the 'Default Value Type' (Select) field in DocType 'Raven Message
 #. Action Fields'
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationRecipientsTab.tsx:97
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:185
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:186
 #: raven/raven_integrations/doctype/raven_document_notification_recipients/raven_document_notification_recipients.json:27
 #: raven/raven_integrations/doctype/raven_message_action_fields/raven_message_action_fields.json:78
 msgid "Static"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:183
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:184
 msgid "Static value, a field from the selected message, or a Jinja template with the message as context."
 msgstr ""
 
@@ -9161,15 +9226,15 @@ msgstr ""
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:129
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationListView.tsx:66
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:59
-#: apps/web/src/components/features/settings/panels/Profile.tsx:152
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:166
+#: apps/web/src/components/features/settings/panels/Profile.tsx:155
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:175
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookListView.tsx:53
 #: raven/raven_messaging/doctype/raven_link_preview/raven_link_preview.json:76
 #: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:45
 msgid "Status"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:156
+#: apps/web/src/components/features/settings/panels/Profile.tsx:159
 msgid "Status cannot be more than 140 characters."
 msgstr ""
 
@@ -9182,7 +9247,7 @@ msgstr ""
 msgid "Stay in the Loop"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:338
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:339
 msgid "Stop accepting votes at a chosen date and time"
 msgstr ""
 
@@ -9201,7 +9266,7 @@ msgstr ""
 msgid "Strikethrough"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:150
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:151
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:59
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:103
 msgid "String"
@@ -9209,7 +9274,7 @@ msgstr ""
 
 #. Option for the 'Send Alert On' (Select) field in DocType 'Raven Document
 #. Notification'
-#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:152
+#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:153
 #: apps/web/src/components/features/message/renderers/MultiChoicePollVoting.tsx:118
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationDetailsTab.tsx:36
 #: raven/raven_integrations/doctype/raven_document_notification/raven_document_notification.json:53
@@ -9221,7 +9286,7 @@ msgstr ""
 msgid "Submit Document"
 msgstr ""
 
-#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:152
+#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:153
 msgid "Submitting..."
 msgstr ""
 
@@ -9257,7 +9322,7 @@ msgstr ""
 msgid "Sunday"
 msgstr ""
 
-#: apps/web/src/components/common/UploadDocDialog.tsx:136
+#: apps/web/src/components/common/UploadDocDialog.tsx:137
 #, python-brace-format
 msgid "Supported formats: {0}"
 msgstr ""
@@ -9384,11 +9449,11 @@ msgstr ""
 msgid "Text"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:192
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:193
 msgid "Text (with HTML)"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:172
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:173
 msgid "That is you! No invite needed, you are already in."
 msgstr ""
 
@@ -9449,7 +9514,7 @@ msgstr ""
 msgid "The email of the user"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:357
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:358
 msgid "The end date must be in the future"
 msgstr ""
 
@@ -9458,7 +9523,7 @@ msgstr ""
 msgid "The file search tool is not available for the model {0}, hence it has been disabled."
 msgstr ""
 
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:154
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:155
 msgid "The file stays on this message and is also attached to the document you pick."
 msgstr ""
 
@@ -9590,7 +9655,7 @@ msgstr ""
 msgid "There are no unread threads to show. Clear the filter to see all threads."
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:242
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:243
 #, python-brace-format
 msgid "There are only {0} options in {1}."
 msgstr ""
@@ -9617,7 +9682,7 @@ msgstr ""
 msgid "They'll be added to {0}."
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/TeamStep.tsx:56
+#: apps/web/src/components/features/setup/steps/TeamStep.tsx:57
 #, python-brace-format
 msgid "They'll get an email to sign in, and are added to {0}."
 msgstr ""
@@ -9671,11 +9736,11 @@ msgstr ""
 msgid "This does not look like a Raven site."
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:112
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:113
 msgid "This field is already added"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:198
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:199
 msgid "This helps the bot to make less mistakes."
 msgstr ""
 
@@ -9683,7 +9748,7 @@ msgstr ""
 msgid "This is how people will know what this channel is about."
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:81
+#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:82
 msgid "This is how you’ll appear to your team."
 msgstr ""
 
@@ -9695,7 +9760,7 @@ msgstr ""
 msgid "This is used to describe what this function does to the AI Agent."
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:174
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:175
 msgid "This is used to describe what this variable is used for. A better description will help the AI Bot perform better."
 msgstr ""
 
@@ -9820,7 +9885,7 @@ msgstr ""
 msgid "This thread is archived. You can't send new messages."
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:221
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:222
 msgid "This user already exists in Frappe. Add them to Raven?"
 msgstr ""
 
@@ -9828,7 +9893,7 @@ msgstr ""
 msgid "This user has been deactivated. You can't send them messages."
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:167
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:168
 msgid "This user is already on Raven."
 msgstr ""
 
@@ -10122,7 +10187,7 @@ msgstr ""
 #: apps/web/src/components/features/settings/panels/Functions/FunctionDetailsTab.tsx:138
 #: apps/web/src/components/features/settings/panels/Functions/FunctionListView.tsx:65
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:51
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:131
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:132
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:52
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceListView.tsx:37
 #: raven/raven/doctype/raven_user/raven_user.json:93
@@ -10139,9 +10204,9 @@ msgstr ""
 msgid "Type a message..."
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:148
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:149
 #: apps/web/src/components/features/settings/panels/Functions/FunctionDetailsTab.tsx:143
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:133
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:134
 msgid "Type is required"
 msgstr ""
 
@@ -10151,7 +10216,7 @@ msgstr ""
 
 #. Label of the url (Data) field in DocType 'Raven Link Preview'
 #. Label of the url (Small Text) field in DocType 'Raven Message Links'
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:152
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:153
 #: raven/raven_messaging/doctype/raven_link_preview/raven_link_preview.json:54
 #: raven/raven_messaging/doctype/raven_message_links/raven_message_links.json:19
 msgid "URL"
@@ -10276,7 +10341,7 @@ msgstr ""
 msgid "Upgrade to a better experience"
 msgstr ""
 
-#: apps/web/src/components/common/UploadDocDialog.tsx:145
+#: apps/web/src/components/common/UploadDocDialog.tsx:146
 #: apps/web/src/components/features/settings/panels/Agents/AgentFileSourcesTab.tsx:67
 #: apps/web/src/components/features/settings/panels/Emojis/Emojis.tsx:48
 #: apps/web/src/components/features/settings/panels/Emojis/Emojis.tsx:174
@@ -10329,7 +10394,7 @@ msgstr ""
 msgid "Uploaded By"
 msgstr ""
 
-#: apps/web/src/components/common/UploadDocDialog.tsx:144
+#: apps/web/src/components/common/UploadDocDialog.tsx:145
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceLogoField.tsx:143
 msgid "Uploading"
 msgstr ""
@@ -10445,11 +10510,11 @@ msgstr ""
 msgid "User Status"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:220
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:230
 msgid "User actions"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:132
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:133
 msgid "User added to Raven"
 msgstr ""
 
@@ -10480,11 +10545,11 @@ msgstr ""
 
 #: apps/web/src/components/features/cmdk/UserList.tsx:96
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:115
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:95
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:104
 msgid "Users"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:129
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:138
 msgid "Users added to Raven will show up here."
 msgstr ""
 
@@ -10493,7 +10558,7 @@ msgstr ""
 msgid "VAPID Public Key"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:145
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:146
 msgid "Validation"
 msgstr ""
 
@@ -10518,7 +10583,7 @@ msgstr ""
 #. Label of the variable_type (Select) field in DocType 'Raven Document
 #. Notification Recipients'
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationRecipientsTab.tsx:47
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:145
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:146
 #: raven/raven_integrations/doctype/raven_document_notification_recipients/raven_document_notification_recipients.json:26
 msgid "Variable Type"
 msgstr ""
@@ -10540,9 +10605,9 @@ msgstr ""
 msgid "Video"
 msgstr ""
 
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:132
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:133
 #: apps/web/src/components/features/message/actions/dialogs/ForwardMessageDialog.tsx:401
-#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:125
+#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:126
 #: apps/web/src/components/features/schedule-send/ScheduledMessagesBanner.tsx:53
 msgid "View"
 msgstr ""
@@ -10623,7 +10688,7 @@ msgstr ""
 msgid "Vote Selection"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:272
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:273
 msgid "Voters can select more than one option"
 msgstr ""
 
@@ -10751,15 +10816,15 @@ msgstr ""
 msgid "What Enter does can be changed in Preferences."
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:104
+#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:105
 msgid "What does your team do?"
 msgstr ""
 
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:260
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:261
 msgid "What is this channel about?"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:92
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:93
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceEditForm.tsx:21
 msgid "What is this workspace for?"
 msgstr ""
@@ -10774,7 +10839,7 @@ msgstr ""
 msgid "What shows up in your Notifications tab"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:194
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:195
 msgid "What would you like to ask?"
 msgstr ""
 
@@ -10816,11 +10881,11 @@ msgstr ""
 msgid "Where do you want to send this?"
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:96
+#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:97
 msgid "Where your team talks in your workspace. Add more anytime from the sidebar."
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:95
+#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:96
 #, python-brace-format
 msgid "Where your team talks in {0}. Add more anytime from the sidebar."
 msgstr ""
@@ -10896,11 +10961,11 @@ msgstr ""
 msgid "Workspace"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:201
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:202
 msgid "Workspace ID"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:119
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:120
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceLogoField.tsx:42
 msgid "Workspace Logo"
 msgstr ""
@@ -10911,17 +10976,17 @@ msgid "Workspace Members"
 msgstr ""
 
 #. Label of the workspace_name (Data) field in DocType 'Raven Workspace'
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:84
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:85
 #: raven/raven/doctype/raven_workspace/raven_workspace.json:46
 msgid "Workspace Name"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:95
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:96
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceEditForm.tsx:24
 msgid "Workspace Type"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:69
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:70
 msgid "Workspace created"
 msgstr ""
 
@@ -10933,11 +10998,11 @@ msgstr ""
 msgid "Workspace is required"
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:89
+#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:90
 msgid "Workspace logo"
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:96
+#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:97
 msgid "Workspace name"
 msgstr ""
 
@@ -10954,19 +11019,19 @@ msgstr ""
 #: apps/web/src/components/features/cmdk/SettingsList.tsx:21
 #: apps/web/src/components/features/header/HomeWorkspacesDrawer.tsx:76
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:123
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:205
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:206
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceListView.tsx:70
 #: raven/raven/workspace/raven/raven.json:87
 msgid "Workspaces"
 msgstr ""
 
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:126
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:45
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:46
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceListView.tsx:72
 msgid "Workspaces allow you to organize your channels and teams."
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:85
+#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:86
 msgid "Workspaces group channels and people. Start with one for your company. You can add more later."
 msgstr ""
 
@@ -11078,11 +11143,11 @@ msgstr ""
 msgid "You can keep this as \"{0}\" if you are using the default Raven Cloud instance."
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:196
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:197
 msgid "You can limit the values that the bot can fill in this field by adding options."
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:70
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:71
 #, python-brace-format
 msgid "You can now invite members to {0}"
 msgstr ""
@@ -11115,7 +11180,7 @@ msgstr ""
 msgid "You can send markdown formatted text to a channel by setting the"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:165
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:166
 msgid "You can specify a default value for this variable. If the AI does not fill this field, then the default value will be used."
 msgstr ""
 
@@ -11329,8 +11394,12 @@ msgstr ""
 msgid "You'll need an invite to rejoin this channel"
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:105
+#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:106
 msgid "You'll need it to sign in to this site."
+msgstr ""
+
+#: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:79
+msgid "You'll stay logged in on this device."
 msgstr ""
 
 #: apps/web/src/components/features/threads/ThreadsList.tsx:263
@@ -11460,7 +11529,7 @@ msgstr ""
 msgid "boolean"
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:99
+#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:100
 msgid "e.g. Acme"
 msgstr ""
 
@@ -11468,11 +11537,11 @@ msgstr ""
 msgid "e.g. Hello, this is a reminder to pay your dues."
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:87
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:88
 msgid "e.g. My Workspace"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:154
+#: apps/web/src/components/features/settings/panels/Profile.tsx:157
 msgid "e.g. Out of office"
 msgstr ""
 
@@ -11649,12 +11718,12 @@ msgstr ""
 msgid "{0} added {1}."
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:146
+#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:147
 #, python-brace-format
 msgid "{0} already has #general, so setup uses it."
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/TeamStep.tsx:34
+#: apps/web/src/components/features/setup/steps/TeamStep.tsx:35
 #, python-brace-format
 msgid "{0} and #{1}"
 msgstr ""
@@ -11841,13 +11910,13 @@ msgstr ""
 msgid "{0} left."
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:104
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:105
 #, python-brace-format
 msgid "{0} links blocked"
 msgstr ""
 
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/AddChannelMembers.tsx:88
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:175
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:176
 #, python-brace-format
 msgid "{0} members added"
 msgstr ""
@@ -11922,7 +11991,7 @@ msgstr ""
 msgid "{0} scheduled messages failed to send."
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:75
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:76
 #, python-brace-format
 msgid "{0} sites"
 msgstr ""
