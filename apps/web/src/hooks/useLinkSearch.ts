@@ -37,6 +37,7 @@ const buildParams = (query: string | undefined, filters: SearchFilters | undefin
         'channel_id',
         'owner',
         'is_thread',
+        'is_bot_message',
     ]
     for (const k of passthrough) {
         const v = filters[k]

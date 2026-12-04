@@ -2,6 +2,7 @@ import { useState } from "react"
 import { useForm } from "@lib/form"
 import { SAVE_TOAST_ID } from "@lib/toast"
 import useSaveHotkey from "@hooks/useSaveHotkey"
+import { useIsMobile } from "@hooks/use-mobile"
 import { FrappeError, useFrappeUpdateDoc } from "frappe-react-sdk"
 import { toast } from "sonner"
 import useCurrentRavenUser from "@raven/lib/hooks/useCurrentRavenUser"
@@ -177,8 +178,10 @@ const ProfileForm = ({ myProfile }: { myProfile: RavenUser }) => {
 
 const PasswordRow = () => {
     const [open, setOpen] = useState(false)
+    const isMobile = useIsMobile()
     const passwordLogin = window.frappe?.boot?.raven_password_login !== 0
-    if (!passwordLogin) return null
+    // Not on phones or in the mobile app: there the password is changed from a browser.
+    if (!passwordLogin || isMobile || import.meta.env.VITE_NATIVE) return null
 
     return (
         <div className="flex items-center justify-between gap-4">

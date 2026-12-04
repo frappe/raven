@@ -13,6 +13,7 @@ import { ArrowUpRight, Bot, ChevronDown, ChevronLeft, Files, Link, MessageSquare
 import { useLocation } from "react-router-dom"
 import { PANE_HOSTS, useMobileBack } from "@hooks/useMobileBack"
 import { type DrawerType } from "@utils/channelAtoms"
+import { isThreadOpen } from "@utils/routes"
 import { useOpenChannelDrawer } from "@hooks/useChannelDrawer"
 import { UserData } from "@db"
 import _ from "@lib/translate"
@@ -44,7 +45,7 @@ export function DMChannelHeader({ peer, channelID, showActions = true, onOpenCha
     const paneHost = PANE_HOSTS.find((p) => pathname.startsWith(p + "/"))
     // With a thread open ON TOP (mobile layer), the thread header owns the cold-start
     // stack repair (its parent is the threads page) — this covered header stands down.
-    const threadOnTop = pathname.includes("/thread/")
+    const threadOnTop = isThreadOpen(pathname)
     const goBack = useMobileBack(paneHost ?? "/dm-channel", { repairStack: !threadOnTop })
     const displayName = peer.full_name || peer.name
     const setDrawerType = useOpenChannelDrawer(channelID)
@@ -185,7 +186,7 @@ export function DMChannelHeader({ peer, channelID, showActions = true, onOpenCha
             </div>
 
             {/* Right: Open channel (panes) + command menu (mobile) + Call */}
-            {onOpenChannel && !isMobile && <div className="items-center gap-1 ml-auto flex">
+            {onOpenChannel && !isMobile && <div className="items-center gap-1 ms-auto flex">
                 <Tooltip>
                     <TooltipTrigger asChild>
                         <Button variant="ghost" size="sm" isIconButton onClick={onOpenChannel} aria-label={_("Open channel")}>

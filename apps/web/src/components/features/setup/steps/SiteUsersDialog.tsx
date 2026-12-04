@@ -50,7 +50,7 @@ export const SiteUsersDialog = ({ users, selected, onSelectedChange, trigger }: 
             <Drawer open={open} onOpenChange={onOpenChange}>
                 <DrawerTrigger asChild>{trigger}</DrawerTrigger>
                 <DrawerContent className="h-[85dvh]">
-                    {/* Actions in a top bar, next to the search: a footer would sit below the long list. */}
+                    {/* Actions in a top bar: the search keyboard would cover a footer. */}
                     <DrawerActionBar
                         title={title}
                         leading={
@@ -172,7 +172,7 @@ const SiteUserRow = ({ user, selected, onToggle }: { user: SiteUser; selected: b
                 aria-pressed={selected}
                 disabled={disabled}
                 className={cn(
-                    "flex w-full items-center gap-2.5 rounded py-1.5 pl-1.5 pr-3 text-left transition-colors",
+                    "flex w-full items-center gap-2.5 rounded py-1.5 ps-1.5 pe-3 text-start transition-colors",
                     disabled ? "cursor-default opacity-60" : "cursor-pointer hover:bg-surface-gray-2",
                     selected && "bg-surface-gray-1",
                 )}

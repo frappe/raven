@@ -31,6 +31,7 @@ type FilePageKey = {
     api: "raven.api.search.get_channel_files"
     channel_id: string
     search_text: string
+    owner?: string
     limit: number
     cursor_creation?: string
     cursor_id?: string
@@ -53,6 +54,7 @@ export const useChannelFilesInfinite = (
     channelID: string,
     search?: string,
     pageSize: number = 20,
+    owner?: string,
 ) => {
     const { call } = useContext(FrappeContext) as FrappeConfig
     const searchText = search ?? ""
@@ -66,12 +68,13 @@ export const useChannelFilesInfinite = (
                 api: "raven.api.search.get_channel_files",
                 channel_id: channelID,
                 search_text: searchText,
+                owner,
                 limit: pageSize,
                 cursor_creation: last?.creation,
                 cursor_id: last?.id,
             }
         },
-        [channelID, searchText, pageSize],
+        [channelID, searchText, owner, pageSize],
     )
 
     const { data, error, isLoading, size, setSize, mutate } = useSWRInfinite<ChannelFileRow[]>(
@@ -81,6 +84,7 @@ export const useChannelFilesInfinite = (
                 .get<{ message: ChannelFileRow[] }>(key.api, {
                     channel_id: key.channel_id,
                     search_text: key.search_text,
+                    owner: key.owner,
                     limit: key.limit,
                     cursor_creation: key.cursor_creation,
                     cursor_id: key.cursor_id,

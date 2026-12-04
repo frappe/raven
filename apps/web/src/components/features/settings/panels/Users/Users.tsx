@@ -58,7 +58,8 @@ export const Users = () => {
             .catch((error) => errorResponseToast(_("Could not enable user"), error))
     }, [enableUser])
 
-    const { call: sendResetLink } = useFrappePostCall("raven.api.account.send_password_reset_link")
+    // Frappe's own endpoint, as Desk's User form uses. It limits how many emails go out per hour.
+    const { call: sendResetLink } = useFrappePostCall("frappe.core.doctype.user.user.reset_password")
     const sendReset = useCallback((user: UserData) => {
         sendResetLink({ user: user.name })
             .then(() => toast.success(_("Password reset email sent to {0}", [user.name])))
@@ -105,11 +106,11 @@ export const Users = () => {
             </SettingsPanelHeader>
             <SettingsPanelContent className="min-h-0 gap-2">
                 <div className="relative">
-                    <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-gray-4" aria-hidden="true" />
+                    <SearchIcon className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-gray-4" aria-hidden="true" />
                     <Input
                         inputSize="sm"
                         type="search"
-                        className="pl-9"
+                        className="ps-9"
                         placeholder={_("Search by name or email")}
                         aria-label={_("Search users")}
                         value={search}
