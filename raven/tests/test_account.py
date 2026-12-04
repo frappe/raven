@@ -82,7 +82,9 @@ class TestLogOutOtherDevices(IntegrationTestCase):
 	def setUp(self):
 		super().setUp()
 		frappe.set_user("Administrator")
-		frappe.get_doc("User", USER).add_roles("Raven User")
+		# Both users register push tokens below, which needs the Raven User role.
+		for user in (USER, OTHER_USER):
+			frappe.get_doc("User", user).add_roles("Raven User")
 
 		self.previous_client = frappe.db.get_single_value("Raven Settings", "oauth_client")
 		self.raven_client = make_client("Raven Account Test")
