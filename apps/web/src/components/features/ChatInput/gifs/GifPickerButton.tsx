@@ -4,13 +4,14 @@ import { Button } from "@components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@components/ui/popover"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@components/ui/tooltip"
 import { getKlipyConfig, preconnectKlipy, type KlipyGif } from "@lib/klipy"
+import { hasRole } from "@lib/permissions"
 import _ from "@lib/translate"
 import { GifPicker } from "./GifPicker"
 import { GifSetupNotice } from "./GifSetupNotice"
 
 /**
  * Desktop composer toolbar: the GIF picker in a popover. A pick sends and closes it.
- * Shown even without a KLIPY key, so admins find where to turn GIFs on.
+ * Without a KLIPY key only System Managers see the button. It opens the form that adds the key.
  */
 export const GifPickerButton = ({ onPick }: { onPick: (gif: KlipyGif, query: string) => void }) => {
     const [open, setOpen] = useState(false)
@@ -18,6 +19,8 @@ export const GifPickerButton = ({ onPick }: { onPick: (gif: KlipyGif, query: str
     // Read on open as well: an admin can add the key from another composer's popover.
     const [enabled, setEnabled] = useState(() => !!getKlipyConfig())
     const preconnect = enabled ? preconnectKlipy : undefined
+
+    if (!enabled && !hasRole("System Manager")) return null
 
     return (
         <Popover

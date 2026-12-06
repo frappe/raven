@@ -2,7 +2,8 @@ import type { ReactNode } from "react"
 import { SAVE_TOAST_ID } from "@lib/toast"
 import { hasDirtyFields } from "@lib/formState"
 import { useFrappeCreateDoc, useFrappeGetDoc, useFrappeUpdateDoc, useSWRConfig, type FrappeDoc, type SWRResponse } from "frappe-react-sdk"
-import { useForm, type DefaultValues, type FieldValues } from "react-hook-form"
+import { type DefaultValues, type FieldValues } from "react-hook-form"
+import { useForm } from "@lib/form"
 import { toast } from "sonner"
 import { ArrowLeftIcon } from "lucide-react"
 import { Badge } from "@components/ui/badge"
@@ -102,7 +103,7 @@ const Create = <T extends FieldValues>({
                         </Button>
                     }
                 >
-                    <SettingsPanelTitle className="items-center h-auto -ml-2">
+                    <SettingsPanelTitle className="items-center h-auto -ms-2">
                         <BackButton onBack={onBack} label={backLabel} />
                         {createTitle}
                     </SettingsPanelTitle>
@@ -198,7 +199,7 @@ const DetailContent = <T extends FieldValues>({
                         </div>
                     }
                 >
-                    <SettingsPanelTitle className="items-center h-auto -ml-2">
+                    <SettingsPanelTitle className="items-center h-auto -ms-2">
                         <BackButton onBack={onBack} label={backLabel} />
                         {title(data)}
                         {hasChanges ? <Badge variant="subtle">{_("Not Saved")}</Badge> : badge?.(data)}

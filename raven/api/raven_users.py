@@ -72,7 +72,9 @@ def get_users():
 			"enabled",
 			"type",
 			"availability_status",
+			"availability_expires_at",
 			"custom_status",
+			"custom_status_expires_at",
 			"contact_number",
 		],
 		order_by="full_name",
@@ -80,13 +82,15 @@ def get_users():
 	return users
 
 
+HR_DAY_STATUS_KEYS = {"On Leave": "on_leave", "Work From Home": "work_from_home"}
+
+
 @frappe.whitelist(methods=["GET"])
-def get_all_users_on_leave():
+def get_users_hr_day_status():
+	"""User ids on leave and working from home today. One Raven Setting shows or hides both."""
+	if "hrms" not in frappe.get_installed_apps():
+		return {"on_leave": [], "work_from_home": []}
 
-	if not "hrms" in frappe.get_installed_apps():
-		return []
-
-	# Check if user has Raven User role
 	if not frappe.has_permission("Raven User"):
 		frappe.throw(
 			_(
@@ -95,29 +99,33 @@ def get_all_users_on_leave():
 			title=_("Insufficient permissions. Please contact your administrator."),
 		)
 
-	show_if_a_user_is_on_leave = frappe.get_single_value(
-		"Raven Settings", "show_if_a_user_is_on_leave"
-	)
+	if not frappe.get_single_value("Raven Settings", "show_if_a_user_is_on_leave"):
+		return {"on_leave": [], "work_from_home": []}
 
-	if not show_if_a_user_is_on_leave:
-		return []
-
-	# Join attendance table with user table on user_id
 	attendance = frappe.qb.DocType("Attendance")
 	employee = frappe.qb.DocType("Employee")
-
-	query = (
+	# Submitted Attendance today; one query for both lists.
+	rows = (
 		frappe.qb.from_(attendance)
 		.join(employee)
 		.on(attendance.employee == employee.name)
-		.select(employee.user_id)
-		.where(attendance.status == "On Leave")
+		.select(employee.user_id, attendance.status)
+		.where(attendance.status.isin(list(HR_DAY_STATUS_KEYS)))
+		.where(employee.user_id.isnotnull())
 		.where(attendance.attendance_date == frappe.utils.today())
 		.where(attendance.docstatus == 1)
-	)
+	).run()
 
-	# Return an array of user IDs
-	return query.run(pluck=True)
+	users = {"on_leave": [], "work_from_home": []}
+	for user_id, status in rows:
+		users[HR_DAY_STATUS_KEYS[status]].append(user_id)
+	return users
+
+
+@frappe.whitelist(methods=["GET"])
+def get_all_users_on_leave():
+	"""User ids on leave today. Older apps still call this."""
+	return get_users_hr_day_status()["on_leave"]
 
 
 @frappe.whitelist(methods=["POST"])

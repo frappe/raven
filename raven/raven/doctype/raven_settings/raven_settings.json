@@ -70,7 +70,8 @@
    "fieldname": "klipy_api_key",
    "fieldtype": "Data",
    "label": "KLIPY API Key",
-   "length": 320
+   "length": 320,
+   "permlevel": 1
   },
   {
    "fieldname": "integrations_section",
@@ -105,7 +106,7 @@
    "default": "1",
    "fieldname": "show_if_a_user_is_on_leave",
    "fieldtype": "Check",
-   "label": "Show if a user is on leave"
+   "label": "Show if a user is on leave or working from home"
   },
   {
    "fieldname": "ai_section",
@@ -343,7 +344,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-11-04 12:00:00.000000",
+ "modified": "2026-12-06 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Raven",
  "name": "Raven Settings",

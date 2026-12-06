@@ -6,10 +6,10 @@ import { Input } from "@components/ui/input"
 import { Button } from "@components/ui/button"
 import { useRavenSettings } from "@hooks/fetchers/useRavenSettings"
 import { KlipyError, verifyKlipyKey } from "@lib/klipy"
-import { isRavenSettingsAdmin } from "@lib/permissions"
-import _ from "@lib/translate"
+import _, { withElements } from "@lib/translate"
 import type { RavenSettings } from "@raven/types/Raven/RavenSettings"
 import { GifGridSkeleton } from "./GifPicker"
+import { KlipyPartnerPanelLink } from "./KlipyPartnerPanelLink"
 
 const keyError = (error: unknown) => {
     const status = error instanceof KlipyError ? error.status : -1
@@ -24,7 +24,7 @@ const keyError = (error: unknown) => {
  * boot carries it for everyone else on their next load.
  */
 const KlipyKeyField = ({ onEnabled }: { onEnabled: () => void }) => {
-    const { ravenSettings, mutate } = useRavenSettings()
+    const { mutate } = useRavenSettings()
     const { updateDoc } = useFrappeUpdateDoc<RavenSettings>()
     const [apiKey, setApiKey] = useState("")
     const [saving, setSaving] = useState(false)
@@ -33,14 +33,16 @@ const KlipyKeyField = ({ onEnabled }: { onEnabled: () => void }) => {
 
     const submit = async (e: React.FormEvent) => {
         e.preventDefault()
+        // The popover sits inside the composer's form in React's tree. Without this the draft is sent too.
+        e.stopPropagation()
         const key = apiKey.trim()
-        if (!key) return setError(_("Enter your KLIPY API key"))
-        if (!ravenSettings || saving) return
+        if (!key) return setError(_("Enter a KLIPY API key"))
+        if (saving) return
         setSaving(true)
         try {
             await verifyKlipyKey(key)
-            // Merge over the current doc so untouched settings survive.
-            mutate(await updateDoc("Raven Settings", ravenSettings.name, { ...ravenSettings, klipy_api_key: key }), { revalidate: false })
+            // Only the key is sent. The server keeps every other setting as it is.
+            mutate(await updateDoc("Raven Settings", "Raven Settings", { klipy_api_key: key }), { revalidate: false })
         } catch (error) {
             setError(keyError(error))
             return
@@ -64,7 +66,7 @@ const KlipyKeyField = ({ onEnabled }: { onEnabled: () => void }) => {
                         setError("")
                     }}
                     placeholder={_("Enter a KLIPY API key")}
-                    aria-label={_("KLIPY API key")}
+                    aria-label={_("KLIPY API Key")}
                     aria-invalid={!!error}
                     aria-describedby={error ? errorId : undefined}
                     autoFocus
@@ -72,7 +74,7 @@ const KlipyKeyField = ({ onEnabled }: { onEnabled: () => void }) => {
                     spellCheck={false}
                 />
             </div>
-            <Button type="submit" size="md" loading={saving} disabled={!ravenSettings}>
+            <Button type="submit" size="md" loading={saving}>
                 {_("Enable")}
             </Button>
             {/* Over the grid's top edge, so the grid doesn't shift while the error comes and goes. */}
@@ -81,13 +83,11 @@ const KlipyKeyField = ({ onEnabled }: { onEnabled: () => void }) => {
     )
 }
 
-/** The GIF popover on a site without a KLIPY key, laid out like the picker. Admins add the key here; others learn who can. */
+/** The GIF popover on a site without a KLIPY key, laid out like the picker. Shown to System Managers, who add the key here. */
 export const GifSetupNotice = ({ onEnabled }: { onEnabled: () => void }) => {
-    const isAdmin = isRavenSettingsAdmin()
-
     return (
         <div className="flex h-full min-h-0 flex-col gap-2">
-            {isAdmin && <KlipyKeyField onEnabled={onEnabled} />}
+            <KlipyKeyField onEnabled={onEnabled} />
             {/* -mx cancels the tiles' side padding, so their edges line up with the field, as in the picker. */}
             <div className="relative -mx-0.75 min-h-0 flex-1 overflow-hidden">
                 {/* The picker's grid, still and faded out behind the text. */}
@@ -101,15 +101,7 @@ export const GifSetupNotice = ({ onEnabled }: { onEnabled: () => void }) => {
                     <EmptyHeader>
                         <EmptyTitle className="text-base-medium">{_("GIFs aren't set up")}</EmptyTitle>
                         <EmptyDescription>
-                            {isAdmin ? (
-                                <>
-                                    {_("Get a key from the")}{" "}
-                                    <a href="https://partner.klipy.com" target="_blank" rel="noreferrer" className="text-ink-blue-link">
-                                        {_("KLIPY Partner Panel")}
-                                    </a>
-                                    {" "}{_("to let people search and send GIFs.")}
-                                </>
-                            ) : _("Ask a Raven admin to add a KLIPY API key.")}
+                            {withElements(_("Get a key from the {0} to let people search and send GIFs."), [<KlipyPartnerPanelLink />])}
                         </EmptyDescription>
                     </EmptyHeader>
                 </Empty>
