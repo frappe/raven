@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Raven VERSION\n"
 "Report-Msgid-Bugs-To: support@frappe.io\n"
-"POT-Creation-Date: 2026-12-04 12:49+0553\n"
+"POT-Creation-Date: 2026-12-06 19:43+0553\n"
 "PO-Revision-Date: 2026-10-31 19:17+0553\n"
 "Last-Translator: support@frappe.io\n"
 "Language: hi\n"
@@ -58,6 +58,10 @@ msgstr "1 अटैचमेंट"
 msgid "1 channel"
 msgstr "1 चैनल"
 
+#: apps/web/src/lib/statusExpiry.ts:15
+msgid "1 hour"
+msgstr ""
+
 #: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:104
 msgid "1 link blocked"
 msgstr "1 लिंक ब्लॉक किया गया"
@@ -96,7 +100,7 @@ msgid "12 Hour (e.g. 2:00 PM)"
 msgstr "12 घंटे (जैसे 2:00 PM)"
 
 #. Option for the 'Time Format' (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:202
+#: raven/raven/doctype/raven_user/raven_user.json:214
 msgid "12-hour"
 msgstr "12-घंटे"
 
@@ -110,9 +114,17 @@ msgid "24 Hour (e.g. 14:00)"
 msgstr "24 घंटे (जैसे 14:00)"
 
 #. Option for the 'Time Format' (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:202
+#: raven/raven/doctype/raven_user/raven_user.json:214
 msgid "24-hour"
 msgstr "24-घंटे"
+
+#: apps/web/src/lib/statusExpiry.ts:14
+msgid "30 minutes"
+msgstr ""
+
+#: apps/web/src/lib/statusExpiry.ts:16
+msgid "4 hours"
+msgstr ""
 
 #. Content of the 'html_condition' (HTML) field in DocType 'Raven Webhook'
 #: raven/raven_integrations/doctype/raven_webhook/raven_webhook.json:63
@@ -126,7 +138,7 @@ msgstr ""
 "</pre>"
 
 #. Content of the 'html_xuuw' (HTML) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:86
+#: raven/raven/doctype/raven_user/raven_user.json:88
 msgid "<p>To disable the user from accessing Raven, go to \"Users\" and remove the \"Raven User\" role.</p>"
 msgstr "<p>किसी उपयोगकर्ता की Raven तक पहुँच बंद करने के लिए \"उपयोगकर्ता\" में जाएँ और \"Raven उपयोगकर्ता\" रोल हटा दें।</p>"
 
@@ -144,8 +156,8 @@ msgid "A System Manager can add them."
 msgstr "कोई सिस्टम प्रबंधक उन्हें जोड़ सकता है।"
 
 #: apps/web/src/components/features/setup/steps/HRStep.tsx:62
-msgid "A badge on their profile, and a heads-up when you mention them."
-msgstr "उनकी प्रोफ़ाइल पर एक बैज, और जब आप उन्हें मेंशन करें तो एक सूचना।"
+msgid "A badge on their profile, and a heads-up when you mention someone on leave."
+msgstr "उनकी प्रोफ़ाइल पर एक बैज, और जब आप छुट्टी पर गए किसी व्यक्ति को मेंशन करें तो एक सूचना।"
 
 #: apps/web/src/components/features/settings/panels/Agents/AgentGeneralTab.tsx:35
 msgid "A bot to handle accounts"
@@ -598,7 +610,7 @@ msgid "All Channels"
 msgstr "सभी चैनल"
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:70
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:135
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:140
 #: apps/web/src/components/features/settings/panels/Channels/Channels.tsx:297
 msgid "All Notifications"
 msgstr "सभी सूचनाएँ"
@@ -672,7 +684,7 @@ msgstr "वर्णक्रम से"
 #. Option for the 'Sort By' (Select) field in DocType 'Raven Channel Groups'
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:143
 #: apps/web/src/components/features/settings/panels/Preferences.tsx:170
-#: raven/raven/doctype/raven_user/raven_user.json:208
+#: raven/raven/doctype/raven_user/raven_user.json:220
 #: raven/raven_channel_management/doctype/raven_channel_groups/raven_channel_groups.json:25
 msgid "Alphabetical Order"
 msgstr "वर्णक्रम"
@@ -752,7 +764,7 @@ msgstr "आपके संगठन का कोई भी व्यक्त�
 #: apps/web/src/components/features/cmdk/SettingsList.tsx:19
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:89
 #: apps/web/src/components/features/settings/panels/Appearance.tsx:20
-#: apps/web/src/pages/profile/Profile.tsx:101
+#: apps/web/src/pages/profile/Profile.tsx:114
 msgid "Appearance"
 msgstr ""
 
@@ -817,7 +829,7 @@ msgstr "क्या आप सच में यह वर्कस्पेस 
 msgid "Are you sure you want to delete {0}?"
 msgstr "क्या आप सच में {0} को हटाना चाहते हैं?"
 
-#: apps/web/src/pages/profile/Profile.tsx:202
+#: apps/web/src/pages/profile/Profile.tsx:215
 msgid "Are you sure you want to log out of your account?"
 msgstr "क्या आप सच में अपने अकाउंट से लॉग आउट करना चाहते हैं?"
 
@@ -917,7 +929,7 @@ msgid "Auto Fill Options"
 msgstr "विकल्प अपने-आप भरें"
 
 #. Option for the 'Quiet Hours Nudge' (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:228
+#: raven/raven/doctype/raven_user/raven_user.json:240
 msgid "Auto Silent"
 msgstr "ऑटो साइलेंट"
 
@@ -936,34 +948,39 @@ msgstr "हर विभाग के लिए अपने-आप एक च�
 msgid "Automatically add system users to Raven"
 msgstr "सिस्टम उपयोगकर्ताओं को अपने-आप Raven में जोड़ें"
 
-#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:100
-#: apps/web/src/components/features/settings/panels/Profile.tsx:142
+#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:108
+#: apps/web/src/components/features/settings/panels/Profile.tsx:156
 msgid "Availability"
 msgstr "उपलब्धता"
 
+#. Label of the availability_expires_at (Datetime) field in DocType 'Raven
+#. User'
+#: raven/raven/doctype/raven_user/raven_user.json:136
+msgid "Availability Expires At"
+msgstr "उपलब्धता समाप्त होने का समय"
+
 #. Label of the availability_status (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:128
+#: raven/raven/doctype/raven_user/raven_user.json:130
 msgid "Availability Status"
 msgstr "उपलब्धता स्थिति"
 
 #. Option for the 'Availability Status' (Select) field in DocType 'Raven User'
-#: apps/web/src/components/features/settings/panels/Profile.tsx:31
-#: apps/web/src/hooks/useSetAvailability.ts:9
-#: raven/raven/doctype/raven_user/raven_user.json:129
+#: apps/web/src/hooks/useSetAvailability.ts:14
+#: raven/raven/doctype/raven_user/raven_user.json:131
 msgid "Available"
 msgstr "उपलब्ध"
 
 #. Option for the 'Availability Status' (Select) field in DocType 'Raven User'
-#: apps/web/src/components/features/settings/panels/Profile.tsx:32
-#: apps/web/src/hooks/useSetAvailability.ts:10
-#: raven/raven/doctype/raven_user/raven_user.json:129
+#: apps/web/src/hooks/useSetAvailability.ts:15
+#: raven/raven/doctype/raven_user/raven_user.json:131
 msgid "Away"
 msgstr "दूर"
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:74
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:79
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:84
 #: apps/web/src/components/features/message/ThreadHeader.tsx:54
 #: apps/web/src/components/features/message/actions/MessageActionMenu.tsx:746
+#: apps/web/src/components/features/profile/StatusDrawer.tsx:49
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:194
 #: apps/web/src/components/features/setup/SetupPage.tsx:248
 msgid "Back"
@@ -1046,10 +1063,10 @@ msgstr ""
 #. Label of the bot (Link) field in DocType 'Raven Message'
 #: apps/web/src/components/features/cmdk/UserList.tsx:126
 #: apps/web/src/components/features/cmdk/UserList.tsx:170
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:153
-#: apps/web/src/components/features/message/renderers/UserProfileHoverCard.tsx:94
-#: raven/raven/doctype/raven_user/raven_user.json:94
-#: raven/raven/doctype/raven_user/raven_user.json:103
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:158
+#: apps/web/src/components/features/message/renderers/UserProfileHoverCard.tsx:100
+#: raven/raven/doctype/raven_user/raven_user.json:96
+#: raven/raven/doctype/raven_user/raven_user.json:105
 #: raven/raven_integrations/doctype/raven_incoming_webhook/raven_incoming_webhook.json:31
 #: raven/raven_integrations/doctype/raven_scheduler_event/raven_scheduler_event.json:52
 #: raven/raven_messaging/doctype/raven_message/raven_message.json:141
@@ -1066,11 +1083,11 @@ msgstr "बॉट फ़ंक्शन"
 msgid "Bot Name"
 msgstr "बॉट का नाम"
 
-#: apps/web/src/components/features/message/UserAvatar.tsx:224
+#: apps/web/src/components/features/message/UserAvatar.tsx:225
 msgid "Bot account"
 msgstr "बॉट अकाउंट"
 
-#: raven/raven/doctype/raven_user/raven_user.py:87
+#: raven/raven/doctype/raven_user/raven_user.py:89
 msgid "Bot is mandatory"
 msgstr "बॉट ज़रूरी है"
 
@@ -1166,13 +1183,13 @@ msgstr "सिर्फ़ आमंत्रण से जुड़ सकत�
 #: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:135
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:345
 #: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:86
-#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:139
+#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:151
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:163
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:152
 #: apps/web/src/components/features/reminders/RemindersList.tsx:601
 #: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:110
 #: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:81
-#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:83
+#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:88
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:284
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:300
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationDetailsTab.tsx:37
@@ -1194,7 +1211,7 @@ msgstr "सिर्फ़ आमंत्रण से जुड़ सकत�
 #: apps/web/src/components/features/setup/steps/SiteUsersDialog.tsx:82
 #: apps/web/src/components/features/workspaces/LeaveWorkspaceDialog.tsx:59
 #: apps/web/src/native/SitePicker.tsx:244
-#: apps/web/src/pages/profile/Profile.tsx:206
+#: apps/web/src/pages/profile/Profile.tsx:219
 #: raven/raven_integrations/doctype/raven_document_notification/raven_document_notification.json:53
 msgid "Cancel"
 msgstr ""
@@ -1245,7 +1262,7 @@ msgstr "संगठन के काम के घंटे बदलें"
 
 #: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:78
 #: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:90
-#: apps/web/src/components/features/settings/panels/Profile.tsx:192
+#: apps/web/src/components/features/settings/panels/Profile.tsx:208
 msgid "Change password"
 msgstr "पासवर्ड बदलें"
 
@@ -1258,7 +1275,7 @@ msgstr "फ़ोटो बदलें"
 msgid "Change quick emoji {0}"
 msgstr "क्विक इमोजी {0} बदलें"
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:190
+#: apps/web/src/components/features/settings/panels/Profile.tsx:206
 msgid "Change the password you sign in with"
 msgstr "वह पासवर्ड बदलें जिससे आप साइन इन करते हैं"
 
@@ -1337,7 +1354,7 @@ msgid "Channel Group"
 msgstr "चैनल ग्रुप"
 
 #. Label of the channel_groups (Table) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:169
+#: raven/raven/doctype/raven_user/raven_user.json:181
 msgid "Channel Groups"
 msgstr "चैनल ग्रुप"
 
@@ -1492,7 +1509,7 @@ msgstr "चैनल {0} वापस लाया गया"
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:131
 #: apps/web/src/components/features/settings/panels/Channels/Channels.tsx:140
 #: apps/web/src/pages/share/ShareTarget.tsx:168
-#: raven/raven/doctype/raven_user/raven_user.json:164
+#: raven/raven/doctype/raven_user/raven_user.json:176
 #: raven/raven/workspace/raven/raven.json:107
 msgid "Channels"
 msgstr "चैनल"
@@ -1522,7 +1539,7 @@ msgid "Chat Layout"
 msgstr "चैट लेआउट"
 
 #. Label of the chat_style (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:149
+#: raven/raven/doctype/raven_user/raven_user.json:161
 msgid "Chat Style"
 msgstr "चैट स्टाइल"
 
@@ -1555,7 +1572,7 @@ msgstr "इसे चुनने पर बॉट सिस्टम में 
 
 #. Description of the 'Only show channels with recent activity' (Check) field
 #. in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:185
+#: raven/raven/doctype/raven_user/raven_user.json:197
 msgid "Checking this will remove channels without any activity in the last 30 days from the sidebar. "
 msgstr "इसे चुनने पर पिछले 30 दिनों में बिना किसी गतिविधि वाले चैनल साइडबार से हट जाएँगे। "
 
@@ -1617,11 +1634,19 @@ msgstr "साइट चुनें"
 msgid "Choose an existing document processor for this bot. Processors can be shared across multiple bots."
 msgstr "इस बॉट के लिए कोई मौजूदा दस्तावेज़ प्रोसेसर चुनें। प्रोसेसर कई बॉट में शेयर किए जा सकते हैं।"
 
+#: apps/web/src/lib/statusExpiry.ts:19 apps/web/src/lib/statusExpiry.ts:30
+msgid "Choose date and time…"
+msgstr "तारीख और समय चुनें…"
+
+#: apps/web/src/components/features/profile/StatusDrawer.tsx:55
+msgid "Choose how long it lasts"
+msgstr "चुनें कि यह कितनी देर रहे"
+
 #: apps/web/src/components/features/settings/panels/Preferences.tsx:159
 msgid "Choose how to sort channels in the sidebar."
 msgstr "चुनें कि साइडबार में चैनल किस क्रम में दिखें।"
 
-#: apps/web/src/components/features/profile/StatusDrawer.tsx:29
+#: apps/web/src/components/features/profile/StatusDrawer.tsx:55
 msgid "Choose how you appear to others"
 msgstr "चुनें कि आप दूसरों को कैसे दिखें"
 
@@ -1654,6 +1679,10 @@ msgstr "कंपनियों के हिसाब से वर्कस�
 msgid "Clear"
 msgstr ""
 
+#: apps/web/src/components/features/profile/ClearAfterField.tsx:55
+msgid "Clear after"
+msgstr "इसके बाद हटाएँ"
+
 #: apps/web/src/components/features/channel/CreateChannel/AddMembersStep.tsx:197
 #: apps/web/src/components/features/setup/steps/SiteUsersDialog.tsx:138
 msgid "Clear all"
@@ -1677,11 +1706,15 @@ msgstr "पंक्ति खाली करें"
 msgid "Clear search"
 msgstr "खोज हटाएँ"
 
+#: apps/web/src/components/features/profile/ClearAfterField.tsx:90
+msgid "Clear status after"
+msgstr "इसके बाद स्थिति हटाएँ"
+
 #: apps/web/src/components/features/settings/panels/Preferences.tsx:302
 msgid "Click to apply these emojis as your quick reactions"
 msgstr "इन इमोजी को अपने क्विक रिएक्शन बनाने के लिए क्लिक करें"
 
-#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:108
+#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:116
 msgid "Click to copy"
 msgstr "कॉपी करने के लिए क्लिक करें"
 
@@ -1911,7 +1944,7 @@ msgid "Connection to OpenAI API failed. Please check your Organization ID and AP
 msgstr "OpenAI API से कनेक्शन नहीं हो सका। कृपया अपनी Organization ID और API Key में अतिरिक्त स्पेस जाँचें। त्रुटि: {0}"
 
 #. Label of the contact_number (Data) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:181
+#: raven/raven/doctype/raven_user/raven_user.json:193
 msgid "Contact Number"
 msgstr "संपर्क नंबर"
 
@@ -1941,7 +1974,7 @@ msgstr "बातचीत नहीं मिली"
 msgid "Copied meeting ID"
 msgstr "मीटिंग ID कॉपी की गई"
 
-#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:93
+#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:101
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:275
 msgid "Copied to clipboard"
 msgstr "क्लिपबोर्ड पर कॉपी किया गया"
@@ -2055,7 +2088,7 @@ msgstr "फ़ाइलें डाउनलोड नहीं की जा �
 msgid "Could not edit message"
 msgstr "संदेश एडिट नहीं किया जा सका"
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:58
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:59
 msgid "Could not enable user"
 msgstr "उपयोगकर्ता को चालू नहीं किया जा सका"
 
@@ -2122,7 +2155,7 @@ msgid "Could not mute"
 msgstr "म्यूट नहीं हो सका"
 
 #: apps/web/src/components/channel-sidebar/TrialCard.tsx:128
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:58
+#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:57
 msgid "Could not open Cloud Settings"
 msgstr "Cloud सेटिंग्स नहीं खुल सकीं"
 
@@ -2171,7 +2204,7 @@ msgstr "आपका संदेश शेड्यूल नहीं हो �
 msgid "Could not send message"
 msgstr "संदेश नहीं भेजा जा सका"
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:66
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:67
 msgid "Could not send reset email"
 msgstr "रीसेट ईमेल नहीं भेजा जा सका"
 
@@ -2235,8 +2268,8 @@ msgstr "फ़ोटो अपडेट नहीं हो सकी"
 msgid "Could not update preference"
 msgstr "पसंद अपडेट नहीं हो सकी"
 
-#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:66
-#: apps/web/src/components/features/settings/panels/Profile.tsx:92
+#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:74
+#: apps/web/src/components/features/settings/panels/Profile.tsx:106
 msgid "Could not update profile"
 msgstr "प्रोफ़ाइल अपडेट नहीं हो सकी"
 
@@ -2251,7 +2284,7 @@ msgstr "रिएक्शन अपडेट नहीं हो सका"
 msgid "Could not update settings"
 msgstr "सेटिंग्स अपडेट नहीं हो सकीं"
 
-#: apps/web/src/hooks/useSetAvailability.ts:34
+#: apps/web/src/hooks/useSetAvailability.ts:54
 msgid "Could not update status"
 msgstr "स्थिति अपडेट नहीं हो सकी"
 
@@ -2531,6 +2564,7 @@ msgid "Cron expression is required."
 msgstr "Cron एक्सप्रेशन ज़रूरी है।"
 
 #: apps/web/src/components/features/cmdk/NavigationList.tsx:77
+#: apps/web/src/components/features/header/NavUserMenu/StatusSubMenu.tsx:40
 msgid "Current"
 msgstr ""
 
@@ -2569,9 +2603,15 @@ msgid "Custom Function Path"
 msgstr "कस्टम फ़ंक्शन पाथ"
 
 #. Label of the custom_status (Data) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:134
+#: raven/raven/doctype/raven_user/raven_user.json:141
 msgid "Custom Status"
 msgstr "कस्टम स्थिति"
+
+#. Label of the custom_status_expires_at (Datetime) field in DocType 'Raven
+#. User'
+#: raven/raven/doctype/raven_user/raven_user.json:146
+msgid "Custom Status Expires At"
+msgstr "कस्टम स्थिति समाप्त होने का समय"
 
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:435
 #: apps/web/src/components/features/schedule-send/ScheduleSendMenu.tsx:89
@@ -2624,8 +2664,8 @@ msgid "Daily"
 msgstr ""
 
 #: apps/web/src/components/features/settings/panels/Appearance.tsx:73
-#: apps/web/src/pages/profile/Profile.tsx:105
-#: apps/web/src/pages/profile/Profile.tsx:113
+#: apps/web/src/pages/profile/Profile.tsx:118
+#: apps/web/src/pages/profile/Profile.tsx:126
 msgid "Dark"
 msgstr "डार्क"
 
@@ -2871,7 +2911,7 @@ msgid "Deleting…"
 msgstr "हटाया जा रहा है…"
 
 #: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:77
-#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:54
+#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:60
 msgid "Delivery time"
 msgstr "भेजने का समय"
 
@@ -3003,11 +3043,11 @@ msgstr "message_reactions को सीधे बदलने की अनु�
 
 #: apps/web/src/components/features/settings/panels/EnabledRecord.tsx:28
 #: apps/web/src/components/features/settings/panels/Users/DisableUserDialog.tsx:48
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:210
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:216
 msgid "Disable"
 msgstr ""
 
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:122
+#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:131
 msgid "Disable Notifications"
 msgstr "सूचनाएँ बंद करें"
 
@@ -3018,15 +3058,15 @@ msgstr "{0} बंद करें?"
 
 #. Label of the disabled (Check) field in DocType 'Raven Scheduler Event'
 #: apps/web/src/components/features/cmdk/UserList.tsx:130
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:159
-#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:45
-#: apps/web/src/components/features/message/renderers/UserProfileHoverCard.tsx:100
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:164
+#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:52
+#: apps/web/src/components/features/message/renderers/UserProfileHoverCard.tsx:106
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationListView.tsx:70
 #: apps/web/src/components/features/settings/panels/EnabledRecord.tsx:24
 #: apps/web/src/components/features/settings/panels/EnabledRecord.tsx:38
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:63
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageListView.tsx:79
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:161
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:162
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookListView.tsx:57
 #: raven/raven_integrations/doctype/raven_scheduler_event/raven_scheduler_event.json:35
 msgid "Disabled"
@@ -3051,8 +3091,8 @@ msgid "Dismiss"
 msgstr ""
 
 #: apps/web/src/components/features/settings/panels/FrappeHR.tsx:46
-msgid "Display a leave indicator on users who are off today."
-msgstr "आज छुट्टी पर रहने वाले उपयोगकर्ताओं पर छुट्टी का निशान दिखाएँ।"
+msgid "Display an indicator on users who are off or working remotely today."
+msgstr "आज छुट्टी पर या घर से काम कर रहे उपयोगकर्ताओं पर एक निशान दिखाएँ।"
 
 #: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableBuilder.tsx:111
 msgid "Do not ask AI"
@@ -3075,9 +3115,8 @@ msgid "Do not attach document with message"
 msgstr "संदेश के साथ दस्तावेज़ अटैच न करें"
 
 #. Option for the 'Availability Status' (Select) field in DocType 'Raven User'
-#: apps/web/src/components/features/settings/panels/Profile.tsx:33
-#: apps/web/src/hooks/useSetAvailability.ts:11
-#: raven/raven/doctype/raven_user/raven_user.json:129
+#: apps/web/src/hooks/useSetAvailability.ts:16
+#: raven/raven/doctype/raven_user/raven_user.json:131
 msgid "Do not disturb"
 msgstr "परेशान न करें"
 
@@ -3191,6 +3230,10 @@ msgstr "डॉक्यूमेंटेशन"
 #: apps/web/src/components/common/filters/fileTypeOptions.ts:22
 msgid "Documents"
 msgstr ""
+
+#: apps/web/src/lib/statusExpiry.ts:20
+msgid "Don't clear"
+msgstr "न हटाएँ"
 
 #: apps/web/src/components/features/header/HomeWorkspacesDrawer.tsx:225
 #: apps/web/src/components/features/setup/steps/SiteUsersDialog.tsx:61
@@ -3331,9 +3374,9 @@ msgstr "पिछला संदेश एडिट करें"
 msgid "Edit message..."
 msgstr "संदेश एडिट करें..."
 
-#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:73
-#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:77
-#: apps/web/src/pages/profile/Profile.tsx:171
+#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:81
+#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:85
+#: apps/web/src/pages/profile/Profile.tsx:184
 msgid "Edit profile"
 msgstr "प्रोफ़ाइल एडिट करें"
 
@@ -3358,11 +3401,11 @@ msgstr "फ़ंक्शन में वेरिएबल - {0} एडिट
 msgid "Editor"
 msgstr "एडिटर"
 
-#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:57
-#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:60
+#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:65
+#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:68
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:151
 #: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:151
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:168
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:169
 #: apps/web/src/components/features/setup/steps/InviteTable.tsx:46
 #: apps/web/src/components/features/setup/steps/InviteTable.tsx:70
 #: raven/api/login.py:52
@@ -3397,7 +3440,7 @@ msgid "Emojis"
 msgstr "इमोजी"
 
 #: apps/web/src/components/features/settings/panels/EnabledRecord.tsx:28
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:215
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:221
 msgid "Enable"
 msgstr ""
 
@@ -3434,7 +3477,7 @@ msgstr "Google APIs चालू करें"
 msgid "Enable Local LLM"
 msgstr "Local LLM चालू करें"
 
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:122
+#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:131
 msgid "Enable Notifications"
 msgstr "सूचनाएँ चालू करें"
 
@@ -3492,7 +3535,7 @@ msgstr "अगर आप चाहते हैं कि बॉट PDF फ़�
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:63
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageListView.tsx:79
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookListView.tsx:57
-#: raven/raven/doctype/raven_user/raven_user.json:80
+#: raven/raven/doctype/raven_user/raven_user.json:82
 #: raven/raven_integrations/doctype/raven_document_notification/raven_document_notification.json:38
 #: raven/raven_integrations/doctype/raven_message_action/raven_message_action.json:65
 #: raven/raven_integrations/doctype/raven_webhook/raven_webhook.json:45
@@ -3503,8 +3546,8 @@ msgstr ""
 msgid "Enabled site-wide."
 msgstr "पूरी साइट के लिए चालू है।"
 
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:71
-#: apps/web/src/pages/profile/Profile.tsx:54
+#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:74
+#: apps/web/src/pages/profile/Profile.tsx:57
 msgid "Enabling…"
 msgstr "चालू किया जा रहा है…"
 
@@ -3934,7 +3977,7 @@ msgstr "फ़ाइल अपलोड"
 #: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:88
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:103
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:89
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:117
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:122
 #: apps/web/src/components/features/search/SearchTabsBar.tsx:9
 #: apps/web/src/components/features/settings/panels/Agents/AgentForm.tsx:52
 msgid "Files"
@@ -3996,7 +4039,7 @@ msgstr "पहले Frappe HR, अब Raven। आप तो छा गए।"
 
 #. Label of the first_name (Data) field in DocType 'Raven User'
 #: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:182
-#: raven/raven/doctype/raven_user/raven_user.json:68
+#: raven/raven/doctype/raven_user/raven_user.json:70
 msgid "First Name"
 msgstr ""
 
@@ -4017,6 +4060,18 @@ msgstr "पहला नाम ज़रूरी है"
 #: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:186
 msgid "First name must be less than 140 characters"
 msgstr "पहला नाम 140 अक्षरों से कम होना चाहिए"
+
+#: apps/web/src/lib/statusExpiry.ts:26
+msgid "For 1 hour"
+msgstr "1 घंटे के लिए"
+
+#: apps/web/src/lib/statusExpiry.ts:25
+msgid "For 30 minutes"
+msgstr "30 मिनट के लिए"
+
+#: apps/web/src/lib/statusExpiry.ts:27
+msgid "For 4 hours"
+msgstr "4 घंटे के लिए"
 
 #. Description of the 'Model' (Data) field in DocType 'Raven Bot'
 #: raven/raven_bot/doctype/raven_bot/raven_bot.json:186
@@ -4127,11 +4182,11 @@ msgid "Friday"
 msgstr ""
 
 #. Label of the full_name (Data) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:60
+#: raven/raven/doctype/raven_user/raven_user.json:62
 msgid "Full Name"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:134
+#: apps/web/src/components/features/settings/panels/Profile.tsx:148
 #: apps/web/src/components/features/setup/steps/ProfileStep.tsx:93
 msgid "Full name"
 msgstr "पूरा नाम"
@@ -4347,12 +4402,12 @@ msgstr "ग्रुप का नाम"
 msgid "Group name is required"
 msgstr "ग्रुप का नाम ज़रूरी है"
 
-#: raven/raven/doctype/raven_user/raven_user.py:112
+#: raven/raven/doctype/raven_user/raven_user.py:140
 #, python-brace-format
 msgid "Group name {0} is already used."
 msgstr "ग्रुप का नाम {0} पहले से इस्तेमाल हो रहा है।"
 
-#: raven/raven/doctype/raven_user/raven_user.py:110
+#: raven/raven/doctype/raven_user/raven_user.py:138
 #, python-brace-format
 msgid "Group name {0} is reserved."
 msgstr "ग्रुप का नाम {0} आरक्षित है।"
@@ -4366,7 +4421,7 @@ msgid "Group options"
 msgstr "ग्रुप के विकल्प"
 
 #. Label of the grouped_channels (Table) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:175
+#: raven/raven/doctype/raven_user/raven_user.json:187
 msgid "Grouped Channels"
 msgstr "ग्रुप किए गए चैनल"
 
@@ -4406,7 +4461,7 @@ msgid "Hidden from your sidebar - your preferences only show channels you have j
 msgstr "आपके साइडबार से छिपा है - आपकी पसंद के अनुसार सिर्फ़ वही चैनल दिखते हैं जिनसे आप जुड़े हैं।"
 
 #. Label of the hide_read_receipts (Check) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:221
+#: raven/raven/doctype/raven_user/raven_user.json:233
 msgid "Hide Read Receipts"
 msgstr "पढ़ने की रसीद छिपाएँ"
 
@@ -4657,7 +4712,7 @@ msgid "Instructions"
 msgstr ""
 
 #: raven/api/raven_users.py:26 raven/api/raven_users.py:56
-#: raven/api/raven_users.py:95
+#: raven/api/raven_users.py:99
 msgid "Insufficient permissions. Please contact your administrator."
 msgstr "पर्याप्त अनुमति नहीं है। कृपया अपने एडमिनिस्ट्रेटर से संपर्क करें।"
 
@@ -4692,9 +4747,8 @@ msgid "Invalid search filter: {0}"
 msgstr "अमान्य खोज फ़िल्टर: {0}"
 
 #. Option for the 'Availability Status' (Select) field in DocType 'Raven User'
-#: apps/web/src/components/features/settings/panels/Profile.tsx:34
-#: apps/web/src/hooks/useSetAvailability.ts:12
-#: raven/raven/doctype/raven_user/raven_user.json:129
+#: apps/web/src/hooks/useSetAvailability.ts:17
+#: raven/raven/doctype/raven_user/raven_user.json:131
 msgid "Invisible"
 msgstr "अदृश्य"
 
@@ -5004,7 +5058,7 @@ msgid "Largest file anyone can upload on this site, in MB. Leave it empty to use
 msgstr "इस साइट पर कोई भी जितनी बड़ी फ़ाइल अपलोड कर सकता है, MB में। साइट का डिफ़ॉल्ट इस्तेमाल करने के लिए इसे खाली छोड़ें।"
 
 #. Label of the last_mention_viewed_on (Datetime) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:159
+#: raven/raven/doctype/raven_user/raven_user.json:171
 msgid "Last Mention Viewed On"
 msgstr "आखिरी मेंशन देखने का समय"
 
@@ -5045,7 +5099,7 @@ msgstr "उपनाम 140 अक्षरों से कम होना च
 #: apps/web/src/components/layout/DocumentTitle.tsx:47
 #: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:222
 #: apps/web/src/pages/later/Later.tsx:108
-#: apps/web/src/pages/profile/Profile.tsx:139
+#: apps/web/src/pages/profile/Profile.tsx:152
 msgid "Later"
 msgstr "बाद में"
 
@@ -5097,21 +5151,21 @@ msgstr "छोड़ा जा रहा है…"
 
 #. Option for the 'Chat Style' (Select) field in DocType 'Raven User'
 #: apps/web/src/components/features/settings/panels/Appearance.tsx:298
-#: raven/raven/doctype/raven_user/raven_user.json:150
+#: raven/raven/doctype/raven_user/raven_user.json:162
 msgid "Left-Right"
 msgstr "बाएँ-दाएँ"
 
 #: apps/web/src/components/features/setup/steps/HRStep.tsx:57
-msgid "Let the two talk: Raven can show who's on leave, so no one chases a teammate who's away."
-msgstr "दोनों को जोड़ दें: Raven दिखा सकता है कि कौन छुट्टी पर है, ताकि कोई भी बाहर गए साथी के पीछे न पड़े।"
+msgid "Let the two talk: Raven can show who's on leave or working from home, so no one chases a teammate who's away."
+msgstr "दोनों को जोड़ दें: Raven दिखा सकता है कि कौन छुट्टी पर है या घर से काम कर रहा है, ताकि कोई भी बाहर गए साथी के पीछे न पड़े।"
 
 #: apps/web/src/components/features/message/renderers/DocumentPrintDialog.tsx:113
 msgid "Letterhead"
 msgstr "लेटरहेड"
 
 #: apps/web/src/components/features/settings/panels/Appearance.tsx:69
-#: apps/web/src/pages/profile/Profile.tsx:105
-#: apps/web/src/pages/profile/Profile.tsx:112
+#: apps/web/src/pages/profile/Profile.tsx:118
+#: apps/web/src/pages/profile/Profile.tsx:125
 msgid "Light"
 msgstr ""
 
@@ -5136,12 +5190,12 @@ msgid "Link Document"
 msgstr "लिंक दस्तावेज़"
 
 #. Option for the 'Link Previews' (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:215
+#: raven/raven/doctype/raven_user/raven_user.json:227
 msgid "Link Hover"
 msgstr "लिंक होवर"
 
 #. Label of the link_previews (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:214
+#: raven/raven/doctype/raven_user/raven_user.json:226
 msgid "Link Previews"
 msgstr "लिंक प्रीव्यू"
 
@@ -5197,7 +5251,7 @@ msgstr "उस सूचना से लिंक है जिसने यह
 #. Label of the links (Small Text) field in DocType 'Raven Message'
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:113
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:90
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:121
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:126
 #: apps/web/src/components/features/search/SearchTabsBar.tsx:10
 #: raven/raven_messaging/doctype/raven_message/raven_message.json:213
 msgid "Links"
@@ -5259,9 +5313,9 @@ msgstr "Local LLM प्रोवाइडर"
 msgid "LocalAI"
 msgstr "LocalAI"
 
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:133
-#: apps/web/src/pages/profile/Profile.tsx:183
-#: apps/web/src/pages/profile/Profile.tsx:210
+#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:142
+#: apps/web/src/pages/profile/Profile.tsx:196
+#: apps/web/src/pages/profile/Profile.tsx:223
 msgid "Log out"
 msgstr ""
 
@@ -5269,12 +5323,12 @@ msgstr ""
 msgid "Log out of other devices"
 msgstr "दूसरे डिवाइस से लॉग आउट करें"
 
-#: apps/web/src/pages/profile/Profile.tsx:199
+#: apps/web/src/pages/profile/Profile.tsx:212
 msgid "Log out of your account?"
 msgstr "अपने अकाउंट से लॉग आउट करें?"
 
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:133
-#: apps/web/src/pages/profile/Profile.tsx:209
+#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:142
+#: apps/web/src/pages/profile/Profile.tsx:222
 msgid "Logging out…"
 msgstr "लॉग आउट हो रहा है…"
 
@@ -5334,7 +5388,7 @@ msgstr "पक्का करें कि आपकी OpenAI-संगत स
 msgid "Manage"
 msgstr "मैनेज करें"
 
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:118
+#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:127
 msgid "Manage Billing"
 msgstr "बिलिंग मैनेज करें"
 
@@ -5348,7 +5402,7 @@ msgid "Manage Workspaces"
 msgstr "वर्कस्पेस मैनेज करें"
 
 #: apps/web/src/components/features/settings/panels/Users/ManageAccessDialog.tsx:25
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:237
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:243
 msgid "Manage access"
 msgstr "एक्सेस मैनेज करें"
 
@@ -5357,12 +5411,12 @@ msgid "Manage billing"
 msgstr "बिलिंग मैनेज करें"
 
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:118
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:105
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:106
 msgid "Manage users added to Raven."
 msgstr "Raven में जोड़े गए उपयोगकर्ताओं को मैनेज करें।"
 
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:84
-#: apps/web/src/components/features/settings/panels/Profile.tsx:118
+#: apps/web/src/components/features/settings/panels/Profile.tsx:132
 msgid "Manage your Raven profile"
 msgstr "अपनी Raven प्रोफ़ाइल मैनेज करें"
 
@@ -5490,7 +5544,7 @@ msgid "Mentions"
 msgstr ""
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:74
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:139
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:144
 msgid "Mentions Only"
 msgstr "सिर्फ़ मेंशन"
 
@@ -5504,7 +5558,7 @@ msgstr "आपके संदेशों पर मेंशन और रि�
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/ChannelMembersList.tsx:187
 #: apps/web/src/components/features/message/ThreadRootMessage.tsx:61
 #: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:40
-#: apps/web/src/components/features/message/renderers/UserProfileHoverCard.tsx:138
+#: apps/web/src/components/features/message/renderers/UserProfileHoverCard.tsx:156
 #: apps/web/src/components/features/reminders/RemindersList.tsx:122
 #: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:51
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageForm.tsx:134
@@ -5757,7 +5811,7 @@ msgid "Multiple choice"
 msgstr "एक से ज़्यादा विकल्प"
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:78
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:143
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:148
 #: apps/web/src/components/features/settings/panels/Channels/Channels.tsx:291
 #: apps/web/src/components/features/settings/panels/Channels/Channels.tsx:302
 msgid "Mute Channel"
@@ -5779,7 +5833,7 @@ msgstr "म्यूट है"
 #. Label of the event_name (Data) field in DocType 'Raven Scheduler Event'
 #: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:241
 #: apps/web/src/components/features/channel/CustomizeSidebar/ChannelTable.tsx:73
-#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:85
+#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:93
 #: apps/web/src/components/features/settings/panels/Agents/AgentFileSourcesTab.tsx:96
 #: apps/web/src/components/features/settings/panels/Agents/AgentFileSourcesTab.tsx:184
 #: apps/web/src/components/features/settings/panels/Agents/AgentGeneralTab.tsx:21
@@ -5797,7 +5851,7 @@ msgstr "म्यूट है"
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:45
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageForm.tsx:43
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageListView.tsx:71
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:155
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:156
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookForm.tsx:52
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookListView.tsx:46
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceListView.tsx:30
@@ -5807,7 +5861,7 @@ msgstr "म्यूट है"
 msgid "Name"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:138
+#: apps/web/src/components/features/settings/panels/Profile.tsx:152
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageForm.tsx:48
 #: apps/web/src/components/features/setup/steps/ProfileStep.tsx:97
 msgid "Name cannot be more than 140 characters."
@@ -5823,7 +5877,7 @@ msgstr "नाम में स्पेस नहीं हो सकते"
 #: apps/web/src/components/features/settings/panels/Functions/FunctionDetailsTab.tsx:85
 #: apps/web/src/components/features/settings/panels/Instructions/InstructionTemplateForm.tsx:15
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionForm.tsx:44
-#: apps/web/src/components/features/settings/panels/Profile.tsx:137
+#: apps/web/src/components/features/settings/panels/Profile.tsx:151
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookForm.tsx:56
 #: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:87
 #: apps/web/src/components/features/setup/steps/ProfileStep.tsx:96
@@ -5939,7 +5993,7 @@ msgid "No Google Project ID is set. Please set a Project ID in Raven Settings"
 msgstr "कोई Google Project ID सेट नहीं है। कृपया Raven सेटिंग्स में Project ID सेट करें"
 
 #. Option for the 'Quiet Hours Nudge' (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:228
+#: raven/raven/doctype/raven_user/raven_user.json:240
 msgid "No Nudge"
 msgstr "कोई संकेत नहीं"
 
@@ -5990,7 +6044,7 @@ msgstr "कोई डेटा उपलब्ध नहीं है।"
 msgid "No document processors have been created yet. You need to create at least one processor before you can assign it to this bot."
 msgstr "अभी तक कोई दस्तावेज़ प्रोसेसर नहीं बनाया गया है। इस बॉट को प्रोसेसर देने से पहले आपको कम से कम एक प्रोसेसर बनाना होगा।"
 
-#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:59
+#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:67
 msgid "No email added"
 msgstr "कोई ईमेल नहीं जोड़ा गया"
 
@@ -6111,7 +6165,7 @@ msgstr "कोई भी इस चैनल में संदेश नही
 msgid "No one will be able to vote once it's closed, and this can't be undone."
 msgstr "बंद होने के बाद कोई वोट नहीं कर पाएगा, और इसे वापस नहीं किया जा सकता।"
 
-#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:66
+#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:74
 msgid "No phone number"
 msgstr "कोई फ़ोन नंबर नहीं"
 
@@ -6162,7 +6216,7 @@ msgid "No threads yet"
 msgstr "अभी कोई थ्रेड नहीं"
 
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:123
-#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:66
+#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:71
 msgid "No times left today"
 msgstr "आज के लिए कोई समय नहीं बचा"
 
@@ -6170,7 +6224,7 @@ msgstr "आज के लिए कोई समय नहीं बचा"
 msgid "No unread notifications at the moment."
 msgstr "फ़िलहाल कोई बिना पढ़ी सूचना नहीं है।"
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:134
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:135
 msgid "No users found"
 msgstr "कोई उपयोगकर्ता नहीं मिला"
 
@@ -6183,7 +6237,7 @@ msgstr "आपकी खोज से मेल खाता कोई उपय
 msgid "No users found."
 msgstr "कोई उपयोगकर्ता नहीं मिला।"
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:137
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:138
 msgid "No users match your search."
 msgstr "आपकी खोज से कोई उपयोगकर्ता मेल नहीं खाता।"
 
@@ -6292,7 +6346,7 @@ msgid "Now,"
 msgstr "अभी,"
 
 #. Option for the 'Quiet Hours Nudge' (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:228
+#: raven/raven/doctype/raven_user/raven_user.json:240
 msgid "Nudge"
 msgstr "संकेत दें"
 
@@ -6327,7 +6381,7 @@ msgstr ""
 msgid "Off"
 msgstr ""
 
-#: apps/web/src/components/features/message/UserAvatar.tsx:156
+#: apps/web/src/components/features/message/UserAvatar.tsx:157
 msgid "Offline"
 msgstr "ऑफ़लाइन"
 
@@ -6342,11 +6396,6 @@ msgstr "ऑनलाइन वापस आने पर पुराने स�
 msgid "Ollama"
 msgstr "Ollama"
 
-#: apps/web/src/components/common/OnLeaveBadge.tsx:18
-#: apps/web/src/components/features/setup/preview/PreviewDMHeader.tsx:24
-msgid "On Leave"
-msgstr "छुट्टी पर"
-
 #. Description of the 'Is Dynamic URL?' (Check) field in DocType 'Raven
 #. Webhook'
 #: raven/raven_integrations/doctype/raven_webhook/raven_webhook.json:87
@@ -6357,8 +6406,10 @@ msgstr "इसे चुनने पर URL को Jinja टेम्पले�
 msgid "On hover"
 msgstr "होवर करने पर"
 
-#: apps/web/src/components/features/message/UserAvatar.tsx:144
-#: apps/web/src/components/features/message/UserAvatar.tsx:146
+#: apps/web/src/components/common/OnLeaveBadge.tsx:18
+#: apps/web/src/components/features/message/UserAvatar.tsx:145
+#: apps/web/src/components/features/message/UserAvatar.tsx:147
+#: apps/web/src/components/features/setup/preview/PreviewDMHeader.tsx:24
 msgid "On leave"
 msgstr "छुट्टी पर"
 
@@ -6371,11 +6422,11 @@ msgid "On which days?"
 msgstr "किन दिनों में?"
 
 #. Label of the onboarded (Check) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:236
+#: raven/raven/doctype/raven_user/raven_user.json:248
 msgid "Onboarded"
 msgstr "जुड़ चुके"
 
-#: apps/web/src/components/features/message/UserAvatar.tsx:156
+#: apps/web/src/components/features/message/UserAvatar.tsx:157
 msgid "Online"
 msgstr "ऑनलाइन"
 
@@ -6413,7 +6464,7 @@ msgid "Only lowercase letters, numbers, and underscores allowed"
 msgstr "सिर्फ़ छोटे अक्षर, अंक और अंडरस्कोर ही चल सकते हैं"
 
 #. Label of the filter_joined_channels (Check) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:195
+#: raven/raven/doctype/raven_user/raven_user.json:207
 msgid "Only show channels I have joined"
 msgstr "सिर्फ़ वे चैनल दिखाएँ जिनसे मैं जुड़ा हूँ"
 
@@ -6424,7 +6475,7 @@ msgstr "सिर्फ़ वे चैनल दिखाएँ जिनस�
 #. Label of the filter_recent_activity (Check) field in DocType 'Raven User'
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:109
 #: apps/web/src/components/features/settings/panels/Preferences.tsx:119
-#: raven/raven/doctype/raven_user/raven_user.json:188
+#: raven/raven/doctype/raven_user/raven_user.json:200
 msgid "Only show channels with recent activity"
 msgstr "सिर्फ़ हाल की गतिविधि वाले चैनल दिखाएँ"
 
@@ -6455,8 +6506,8 @@ msgstr "चैट खोलें"
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:128
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:132
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:192
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:196
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:198
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:202
 #: apps/web/src/components/features/message/ThreadHeader.tsx:69
 msgid "Open channel"
 msgstr "चैनल खोलें"
@@ -6698,7 +6749,7 @@ msgstr "cursor_creation और cursor_id दोनों भेजें"
 msgid "Pass parameters as JSON"
 msgstr "पैरामीटर JSON के रूप में भेजें"
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:189
+#: apps/web/src/components/features/settings/panels/Profile.tsx:205
 #: apps/web/src/components/features/setup/steps/ProfileStep.tsx:104
 msgid "Password"
 msgstr ""
@@ -6711,7 +6762,7 @@ msgstr ""
 msgid "Password is required"
 msgstr "पासवर्ड ज़रूरी है"
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:65
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:66
 #, python-brace-format
 msgid "Password reset email sent to {0}"
 msgstr "पासवर्ड रीसेट ईमेल {0} को भेजा गया"
@@ -6744,8 +6795,8 @@ msgstr ""
 msgid "Permanently delete this channel and all of its messages"
 msgstr "इस चैनल और इसके सभी संदेशों को हमेशा के लिए हटाएँ"
 
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:68
-#: apps/web/src/pages/profile/Profile.tsx:51
+#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:71
+#: apps/web/src/pages/profile/Profile.tsx:54
 msgid "Permission denied for push notifications"
 msgstr "पुश नोटिफ़िकेशन की अनुमति नहीं मिली"
 
@@ -6760,13 +6811,13 @@ msgstr "व्यक्ति"
 msgid "Personalize your chats with custom emojis."
 msgstr "कस्टम इमोजी से अपनी चैट को अपना अंदाज़ दें।"
 
-#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:64
+#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:72
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:152
-#: apps/web/src/components/features/settings/panels/Profile.tsx:165
+#: apps/web/src/components/features/settings/panels/Profile.tsx:181
 msgid "Phone"
 msgstr ""
 
-#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:67
+#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:75
 msgid "Phone number"
 msgstr "फ़ोन नंबर"
 
@@ -6814,6 +6865,10 @@ msgstr "एक्शन का प्रकार चुनें"
 msgid "Pick at least one day."
 msgstr "कम से कम एक दिन चुनें।"
 
+#: apps/web/src/components/features/profile/StatusEndTimeDialog.tsx:21
+msgid "Pick when this status ends."
+msgstr "चुनें कि यह स्थिति कब समाप्त हो।"
+
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:107
 msgid "Pick when to be reminded about this message."
 msgstr "चुनें कि इस संदेश के बारे में आपको कब याद दिलाया जाए।"
@@ -6822,19 +6877,19 @@ msgstr "चुनें कि इस संदेश के बारे मे
 msgid "Pin"
 msgstr "पिन करें"
 
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:175
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:181
 #: apps/web/src/components/features/message/renderers/MessageContent.tsx:143
 msgid "Pinned"
 msgstr "पिन किया गया"
 
 #. Label of the pinned_channels (Table) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:116
+#: raven/raven/doctype/raven_user/raven_user.json:118
 msgid "Pinned Channels"
 msgstr "पिन किए गए चैनल"
 
 #. Label of the pinned_messages (Table) field in DocType 'Raven Channel'
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:117
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:180
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:186
 #: raven/raven_channel_management/doctype/raven_channel/raven_channel.json:191
 msgid "Pinned Messages"
 msgstr "पिन किए गए संदेश"
@@ -6846,7 +6901,7 @@ msgid "Pinned Messages String"
 msgstr "पिन किए गए संदेशों की स्ट्रिंग"
 
 #. Label of the pinned_workspaces (Table) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:122
+#: raven/raven/doctype/raven_user/raven_user.json:124
 msgid "Pinned Workspaces"
 msgstr "पिन किए गए वर्कस्पेस"
 
@@ -7040,8 +7095,8 @@ msgstr "पोल"
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:104
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:97
 #: apps/web/src/components/features/settings/panels/Preferences.tsx:73
-#: apps/web/src/pages/profile/Profile.tsx:132
-#: raven/raven/doctype/raven_user/raven_user.json:144
+#: apps/web/src/pages/profile/Profile.tsx:145
+#: raven/raven/doctype/raven_user/raven_user.json:156
 msgid "Preferences"
 msgstr "पसंद"
 
@@ -7067,7 +7122,7 @@ msgid "Preview"
 msgstr ""
 
 #. Option for the 'Link Previews' (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:215
+#: raven/raven/doctype/raven_user/raven_user.json:227
 msgid "Preview Card"
 msgstr "प्रीव्यू कार्ड"
 
@@ -7175,8 +7230,8 @@ msgstr "प्रोसेसर हटा दिया गया"
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:41
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:314
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:81
-#: apps/web/src/components/features/settings/panels/Profile.tsx:117
-#: apps/web/src/pages/profile/Profile.tsx:69
+#: apps/web/src/components/features/settings/panels/Profile.tsx:131
+#: apps/web/src/pages/profile/Profile.tsx:72
 #: apps/web/src/pages/profile/ProfilePageSkeleton.tsx:19
 msgid "Profile"
 msgstr "प्रोफ़ाइल"
@@ -7185,8 +7240,8 @@ msgstr "प्रोफ़ाइल"
 msgid "Profile picture"
 msgstr "प्रोफ़ाइल फ़ोटो"
 
-#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:63
-#: apps/web/src/components/features/settings/panels/Profile.tsx:81
+#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:71
+#: apps/web/src/components/features/settings/panels/Profile.tsx:82
 msgid "Profile updated"
 msgstr "प्रोफ़ाइल अपडेट की गई"
 
@@ -7273,8 +7328,8 @@ msgstr "पुश नोटिफ़िकेशन सेवा Raven Cloud प
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:65
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:142
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:130
-#: apps/web/src/pages/profile/Profile.tsx:124
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:135
+#: apps/web/src/pages/profile/Profile.tsx:137
 msgid "Push notifications"
 msgstr "पुश नोटिफ़िकेशन"
 
@@ -7286,13 +7341,13 @@ msgstr "मौजूदा Framework वर्शन में पुश नो�
 msgid "Push notifications are sent through Raven Cloud. To set it up:"
 msgstr "पुश नोटिफ़िकेशन Raven Cloud से भेजे जाते हैं। इसे सेट अप करने के लिए:"
 
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:75
-#: apps/web/src/pages/profile/Profile.tsx:58
+#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:78
+#: apps/web/src/pages/profile/Profile.tsx:61
 msgid "Push notifications disabled"
 msgstr "पुश नोटिफ़िकेशन बंद किए गए"
 
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:71
-#: apps/web/src/pages/profile/Profile.tsx:54
+#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:74
+#: apps/web/src/pages/profile/Profile.tsx:57
 msgid "Push notifications enabled"
 msgstr "पुश नोटिफ़िकेशन चालू किए गए"
 
@@ -7326,7 +7381,7 @@ msgid "Quiet Hours"
 msgstr "शांत घंटे"
 
 #. Label of the quiet_hours_nudge (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:227
+#: raven/raven/doctype/raven_user/raven_user.json:239
 msgid "Quiet Hours Nudge"
 msgstr "शांत घंटों का संकेत"
 
@@ -7583,8 +7638,8 @@ msgstr "Raven सेटिंग्स"
 #. Label of the raven_user (Link) field in DocType 'Raven Bot'
 #: raven/raven/doctype/raven_push_token/raven_push_token.json:82
 #: raven/raven/doctype/raven_reminder/raven_reminder.json:98
-#: raven/raven/doctype/raven_user/raven_user.json:245
-#: raven/raven/doctype/raven_user/raven_user.json:269
+#: raven/raven/doctype/raven_user/raven_user.json:257
+#: raven/raven/doctype/raven_user/raven_user.json:281
 #: raven/raven/doctype/raven_workspace/raven_workspace.json:109
 #: raven/raven/doctype/raven_workspace_member/raven_workspace_member.json:74
 #: raven/raven_bot/doctype/raven_bot/raven_bot.json:83
@@ -7730,7 +7785,7 @@ msgstr ""
 #. Option for the 'Sort By' (Select) field in DocType 'Raven Channel Groups'
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:142
 #: apps/web/src/components/features/settings/panels/Preferences.tsx:168
-#: raven/raven/doctype/raven_user/raven_user.json:208
+#: raven/raven/doctype/raven_user/raven_user.json:220
 #: raven/raven_channel_management/doctype/raven_channel_groups/raven_channel_groups.json:25
 msgid "Recent Activity"
 msgstr "हाल की गतिविधि"
@@ -8106,7 +8161,7 @@ msgstr ""
 #: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:114
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:371
 #: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:138
-#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:140
+#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:152
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:162
 #: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:113
 #: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:84
@@ -8116,7 +8171,7 @@ msgstr ""
 #: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:209
 #: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:301
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:44
-#: apps/web/src/components/features/settings/panels/Profile.tsx:113
+#: apps/web/src/components/features/settings/panels/Profile.tsx:127
 #: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:245
 #: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:197
 #: apps/web/src/components/features/settings/panels/Users/ManageAccessDialog.tsx:116
@@ -8163,7 +8218,7 @@ msgstr "सेव किया गया"
 msgid "Saved Prompts"
 msgstr "सेव किए गए प्रॉम्प्ट"
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:110
+#: apps/web/src/components/features/settings/panels/Profile.tsx:124
 #: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:196
 #: apps/web/src/components/features/settings/panels/Users/ManageAccessDialog.tsx:115
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:104
@@ -8184,7 +8239,7 @@ msgstr "सेव हो रहा है..."
 msgid "Saving…"
 msgstr "सेव हो रहा है…"
 
-#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:94
+#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:99
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageListView.tsx:87
 msgid "Schedule"
 msgstr "शेड्यूल करें"
@@ -8245,7 +8300,7 @@ msgstr "शेड्यूल किए गए संदेश के एक्�
 msgid "Scheduled message deleted"
 msgstr "शेड्यूल किया गया संदेश हटाया गया"
 
-#: apps/web/src/pages/profile/Profile.tsx:158
+#: apps/web/src/pages/profile/Profile.tsx:171
 msgid "Scheduled messages"
 msgstr "शेड्यूल किए गए संदेश"
 
@@ -8298,7 +8353,7 @@ msgstr "नतीजे फ़िल्टर करने के लिए क�
 msgid "Search anywhere"
 msgstr "हर जगह खोजें"
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:114
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:115
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceMembers.tsx:128
 msgid "Search by name or email"
 msgstr "नाम या ईमेल से खोजें"
@@ -8415,7 +8470,7 @@ msgstr "टीम के सदस्य खोजें"
 msgid "Search threads..."
 msgstr "थ्रेड खोजें..."
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:115
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:116
 msgid "Search users"
 msgstr "उपयोगकर्ता खोजें"
 
@@ -8713,7 +8768,7 @@ msgstr "अभी भेजें, बिना आवाज़ के भेज
 msgid "Send options"
 msgstr "भेजने के विकल्प"
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:243
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:249
 msgid "Send password reset email"
 msgstr "पासवर्ड रीसेट ईमेल भेजें"
 
@@ -8859,6 +8914,10 @@ msgstr "Server Script {0} बंद है।"
 msgid "Server scripts are not enabled on this site."
 msgstr "इस साइट पर Server Script चालू नहीं हैं।"
 
+#: apps/web/src/components/features/profile/StatusEndTimeDialog.tsx:24
+msgid "Set"
+msgstr ""
+
 #. Option for the 'Type' (Select) field in DocType 'Raven AI Function'
 #: raven/raven_ai/doctype/raven_ai_function/raven_ai_function.json:53
 msgid "Set Value"
@@ -8868,8 +8927,8 @@ msgstr ""
 msgid "Set a reminder from a message's actions — Remind me — or adjust your search."
 msgstr "किसी संदेश के एक्शन से रिमाइंडर सेट करें — मुझे याद दिलाएँ — या अपनी खोज बदलें।"
 
-#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:104
-#: apps/web/src/components/features/profile/StatusDrawer.tsx:27
+#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:112
+#: apps/web/src/components/features/profile/StatusDrawer.tsx:53
 msgid "Set availability"
 msgstr "उपलब्धता सेट करें"
 
@@ -8884,7 +8943,7 @@ msgid "Set once the first admin finishes or skips the setup flow"
 msgstr "पहला एडमिन सेटअप पूरा करने या छोड़ने पर सेट होता है"
 
 #. Description of the 'Onboarded' (Check) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:232
+#: raven/raven/doctype/raven_user/raven_user.json:244
 msgid "Set once the user finishes the profile step in the web app"
 msgstr "उपयोगकर्ता के वेब ऐप में प्रोफ़ाइल वाला चरण पूरा करने पर सेट होता है"
 
@@ -8916,7 +8975,7 @@ msgstr "क्विक रिएक्शन के लिए अपने प�
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:93
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:93
 #: apps/web/src/components/features/cmdk/SettingsList.tsx:65
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:114
+#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:123
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:47
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:58
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:172
@@ -8964,10 +9023,6 @@ msgstr "यहाँ शेयर करें"
 msgid "Share to…"
 msgstr "यहाँ शेयर करें…"
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:156
-msgid "Share what you are up to"
-msgstr "बताएँ कि आप क्या कर रहे हैं"
-
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:385
 #, python-brace-format
 msgid "Shared {0}"
@@ -8993,8 +9048,8 @@ msgstr "त्रुटि की जानकारी दिखाएँ"
 #. Settings'
 #: apps/web/src/components/features/settings/panels/FrappeHR.tsx:45
 #: raven/raven/doctype/raven_settings/raven_settings.json:108
-msgid "Show if a user is on leave"
-msgstr "दिखाएँ कि कोई उपयोगकर्ता छुट्टी पर है"
+msgid "Show if a user is on leave or working from home"
+msgstr "दिखाएँ कि कोई उपयोगकर्ता छुट्टी पर है या घर से काम कर रहा है"
 
 #: apps/web/src/components/features/message/renderers/MessageCodeBlock.tsx:141
 msgid "Show more"
@@ -9017,8 +9072,8 @@ msgid "Show the previous image."
 msgstr "पिछली इमेज दिखाएँ।"
 
 #: apps/web/src/components/features/setup/steps/HRStep.tsx:61
-msgid "Show who's on leave"
-msgstr "दिखाएँ कि कौन छुट्टी पर है"
+msgid "Show who's on leave or working from home"
+msgstr "दिखाएँ कि कौन छुट्टी पर है या घर से काम कर रहा है"
 
 #: apps/web/src/components/ui/table-pagination.tsx:44
 #, python-brace-format
@@ -9038,7 +9093,7 @@ msgstr "डायलॉग पर दिखाया जाता है"
 msgid "Shown on the message action dialog."
 msgstr "संदेश एक्शन डायलॉग पर दिखाया जाता है।"
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:166
+#: apps/web/src/components/features/settings/panels/Profile.tsx:182
 msgid "Shown on your profile"
 msgstr "आपकी प्रोफ़ाइल पर दिखाया जाता है"
 
@@ -9056,7 +9111,7 @@ msgstr "अपनी टीम की साइट में साइन इन
 
 #. Option for the 'Chat Style' (Select) field in DocType 'Raven User'
 #: apps/web/src/components/features/settings/panels/Appearance.tsx:297
-#: raven/raven/doctype/raven_user/raven_user.json:150
+#: raven/raven/doctype/raven_user/raven_user.json:162
 msgid "Simple"
 msgstr "सरल"
 
@@ -9129,7 +9184,7 @@ msgstr "क्रम"
 #: apps/web/src/components/features/channel/CustomizeSidebar/PreviewGroupHeader.tsx:102
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:132
 #: apps/web/src/components/features/settings/panels/Preferences.tsx:157
-#: raven/raven/doctype/raven_user/raven_user.json:207
+#: raven/raven/doctype/raven_user/raven_user.json:219
 msgid "Sort channels by"
 msgstr "चैनलों का क्रम"
 
@@ -9208,8 +9263,8 @@ msgstr "बिना भेजे नई पंक्ति शुरू कर�
 msgid "Start and end times cannot be the same"
 msgstr "शुरू और खत्म होने का समय एक जैसा नहीं हो सकता"
 
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:202
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:206
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:208
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:212
 msgid "Start call"
 msgstr "कॉल शुरू करें"
 
@@ -9234,26 +9289,31 @@ msgstr "कोई स्थिर वैल्यू, चुने गए सं
 
 #. Label of the status (Select) field in DocType 'Raven Link Preview'
 #. Label of the status (Select) field in DocType 'Raven Scheduled Message'
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:149
-#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:129
+#: apps/web/src/components/features/header/NavUserMenu/StatusSubMenu.tsx:28
+#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:139
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationListView.tsx:66
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:59
-#: apps/web/src/components/features/settings/panels/Profile.tsx:155
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:175
+#: apps/web/src/components/features/settings/panels/Profile.tsx:170
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:176
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookListView.tsx:53
 #: raven/raven_messaging/doctype/raven_link_preview/raven_link_preview.json:76
 #: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:45
 msgid "Status"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:159
+#: apps/web/src/components/features/settings/panels/Profile.tsx:173
 msgid "Status cannot be more than 140 characters."
 msgstr "स्थिति 140 अक्षरों से ज़्यादा नहीं हो सकती।"
 
-#: apps/web/src/hooks/useSetAvailability.ts:32
+#: apps/web/src/hooks/useSetAvailability.ts:51
 #, python-brace-format
 msgid "Status set to {0}"
 msgstr "स्थिति {0} पर सेट की गई"
+
+#: apps/web/src/hooks/useSetAvailability.ts:50
+#, python-brace-format
+msgid "Status set to {0} until {1}"
+msgstr "स्थिति {1} तक {0} पर सेट की गई"
 
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationListView.tsx:98
 msgid "Stay in the Loop"
@@ -9353,7 +9413,7 @@ msgid "Switch between simple and left-right chat layout"
 msgstr "सरल और बाएँ-दाएँ चैट लेआउट में से चुनें"
 
 #: apps/web/src/native/BootErrorScreen.tsx:42
-#: apps/web/src/pages/profile/Profile.tsx:180
+#: apps/web/src/pages/profile/Profile.tsx:193
 msgid "Switch site"
 msgstr "साइट बदलें"
 
@@ -9386,8 +9446,8 @@ msgid "Syncing Data to Raven Cloud..."
 msgstr "Raven Cloud में डेटा सिंक हो रहा है..."
 
 #. Option for the 'Message Type' (Select) field in DocType 'Raven Message'
-#: apps/web/src/pages/profile/Profile.tsx:105
-#: apps/web/src/pages/profile/Profile.tsx:114
+#: apps/web/src/pages/profile/Profile.tsx:118
+#: apps/web/src/pages/profile/Profile.tsx:127
 #: raven/raven_messaging/doctype/raven_message/raven_message.json:74
 msgid "System"
 msgstr ""
@@ -9396,7 +9456,7 @@ msgstr ""
 #: raven/raven/doctype/raven_push_token/raven_push_token.json:69
 #: raven/raven/doctype/raven_reminder/raven_reminder.json:87
 #: raven/raven/doctype/raven_settings/raven_settings.json:358
-#: raven/raven/doctype/raven_user/raven_user.json:257
+#: raven/raven/doctype/raven_user/raven_user.json:269
 #: raven/raven/doctype/raven_workspace/raven_workspace.json:86
 #: raven/raven/doctype/raven_workspace_member/raven_workspace_member.json:62
 #: raven/raven_ai/doctype/raven_ai_file_source/raven_ai_file_source.json:69
@@ -9676,8 +9736,8 @@ msgstr "{1} में सिर्फ़ {0} विकल्प हैं।"
 msgid "There is no one else in this workspace to add."
 msgstr "इस वर्कस्पेस में जोड़ने के लिए और कोई नहीं है।"
 
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:76
-#: apps/web/src/pages/profile/Profile.tsx:59
+#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:79
+#: apps/web/src/pages/profile/Profile.tsx:62
 msgid "There was an error"
 msgstr "एक त्रुटि हुई"
 
@@ -9909,6 +9969,10 @@ msgstr "इस उपयोगकर्ता को निष्क्रिय
 msgid "This user is already on Raven."
 msgstr "यह उपयोगकर्ता पहले से Raven पर है।"
 
+#: apps/web/src/lib/statusExpiry.ts:18
+msgid "This week"
+msgstr "इस सप्ताह"
+
 #: apps/web/src/components/features/message/actions/dialogs/DeleteMessageDialog.tsx:96
 msgid "This will be removed for everyone in the conversation. This can't be undone."
 msgstr "यह बातचीत में सभी के लिए हट जाएगा। इसे वापस नहीं किया जा सकता।"
@@ -9952,7 +10016,7 @@ msgstr "थ्रेड सेटिंग्स"
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:123
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:91
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:125
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:130
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:31
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:147
 #: apps/web/src/components/layout/DocumentTitle.tsx:46
@@ -9988,13 +10052,13 @@ msgstr "टिकट बन गया।"
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:117
 #: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:82
 #: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:54
-#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:60
+#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:65
 #: raven/raven_integrations/doctype/raven_message_action_fields/raven_message_action_fields.json:55
 msgid "Time"
 msgstr ""
 
 #. Label of the time_format (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:201
+#: raven/raven/doctype/raven_user/raven_user.json:213
 msgid "Time Format"
 msgstr ""
 
@@ -10039,7 +10103,7 @@ msgstr "संदेश एक्शन डायलॉग का शीर्�
 
 #: apps/web/src/components/features/message/renderers/DocumentLinkRenderer.tsx:650
 #: apps/web/src/components/features/schedule-send/ScheduledMessagesList.tsx:37
-#: apps/web/src/lib/timeUtils.ts:117
+#: apps/web/src/lib/statusExpiry.ts:17 apps/web/src/lib/timeUtils.ts:117
 msgid "Today"
 msgstr ""
 
@@ -10182,7 +10246,7 @@ msgstr "मौजूदा ब्लॉक को कोट में बदल�
 
 #. Description of the 'Only show channels I have joined' (Check) field in
 #. DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:192
+#: raven/raven/doctype/raven_user/raven_user.json:204
 msgid "Turning this on will remove any public channels where you have not joined from the sidebar."
 msgstr "इसे चालू करने पर वे सभी सार्वजनिक चैनल साइडबार से हट जाएँगे जिनसे आप नहीं जुड़े हैं।"
 
@@ -10202,7 +10266,7 @@ msgstr "इसे चालू करने पर वे सभी सार्
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:132
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:52
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceListView.tsx:37
-#: raven/raven/doctype/raven_user/raven_user.json:93
+#: raven/raven/doctype/raven_user/raven_user.json:95
 #: raven/raven/doctype/raven_workspace/raven_workspace.json:23
 #: raven/raven_ai/doctype/raven_ai_function/raven_ai_function.json:52
 #: raven/raven_ai/doctype/raven_ai_function_params/raven_ai_function_params.json:61
@@ -10302,13 +10366,34 @@ msgstr "सिर्फ़ बिना पढ़े"
 
 #. Option for the 'Sort channels by' (Select) field in DocType 'Raven User'
 #: apps/web/src/components/features/settings/panels/Preferences.tsx:169
-#: raven/raven/doctype/raven_user/raven_user.json:208
+#: raven/raven/doctype/raven_user/raven_user.json:220
 msgid "Unreads First"
 msgstr "बिना पढ़े पहले"
 
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:371
 msgid "Unsave"
 msgstr "सेव से हटाएँ"
+
+#: apps/web/src/components/features/profile/StatusEndTimeDialog.tsx:23
+msgid "Until"
+msgstr "कब तक"
+
+#: apps/web/src/lib/statusExpiry.ts:31
+msgid "Until I change it"
+msgstr "जब तक मैं न बदलूँ"
+
+#: apps/web/src/lib/statusExpiry.ts:29
+msgid "Until end of week"
+msgstr "सप्ताह के अंत तक"
+
+#: apps/web/src/lib/statusExpiry.ts:28
+msgid "Until tonight"
+msgstr "आज रात तक"
+
+#: apps/web/src/lib/statusExpiry.ts:66
+#, python-brace-format
+msgid "Until {0}"
+msgstr "{0} तक"
 
 #: apps/web/src/components/features/search/results/SearchFileResults.tsx:165
 msgid "Untitled"
@@ -10341,7 +10426,7 @@ msgstr "कई दस्तावेज़ अपडेट करें"
 msgid "Update the channel name and description"
 msgstr "चैनल का नाम और विवरण अपडेट करें"
 
-#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:74
+#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:82
 msgid "Update your name, photo and profile details"
 msgstr "अपना नाम, फ़ोटो और प्रोफ़ाइल की जानकारी अपडेट करें"
 
@@ -10489,8 +10574,8 @@ msgstr "एजेंट को भेजने से पहले दस्त�
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookConditionForm.tsx:108
 #: raven/raven/doctype/raven_push_token/raven_push_token.json:20
 #: raven/raven/doctype/raven_reminder/raven_reminder.json:22
-#: raven/raven/doctype/raven_user/raven_user.json:47
-#: raven/raven/doctype/raven_user/raven_user.json:94
+#: raven/raven/doctype/raven_user/raven_user.json:49
+#: raven/raven/doctype/raven_user/raven_user.json:96
 #: raven/raven/doctype/raven_workspace_member/raven_workspace_member.json:19
 #: raven/raven_channel_management/doctype/raven_channel_member/raven_channel_member.json:39
 #: raven/raven_integrations/doctype/raven_document_notification_recipients/raven_document_notification_recipients.json:19
@@ -10512,17 +10597,17 @@ msgid "User Deleted"
 msgstr "उपयोगकर्ता हटाया गया"
 
 #. Label of the user_image (Attach Image) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:74
+#: raven/raven/doctype/raven_user/raven_user.json:76
 msgid "User Image"
 msgstr ""
 
 #. Label of the user_status_section (Section Break) field in DocType 'Raven
 #. User'
-#: raven/raven/doctype/raven_user/raven_user.json:139
+#: raven/raven/doctype/raven_user/raven_user.json:151
 msgid "User Status"
 msgstr "उपयोगकर्ता की स्थिति"
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:230
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:236
 msgid "User actions"
 msgstr "उपयोगकर्ता एक्शन"
 
@@ -10538,7 +10623,7 @@ msgstr "उपयोगकर्ता बदला गया"
 msgid "User is already a member of the workspace"
 msgstr "उपयोगकर्ता पहले से वर्कस्पेस का सदस्य है"
 
-#: raven/raven/doctype/raven_user/raven_user.py:90
+#: raven/raven/doctype/raven_user/raven_user.py:92
 msgid "User is mandatory"
 msgstr "उपयोगकर्ता ज़रूरी है"
 
@@ -10557,11 +10642,11 @@ msgstr ""
 
 #: apps/web/src/components/features/cmdk/UserList.tsx:96
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:115
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:104
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:105
 msgid "Users"
 msgstr "उपयोगकर्ता"
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:138
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:139
 msgid "Users added to Raven will show up here."
 msgstr "Raven में जोड़े गए उपयोगकर्ता यहाँ दिखेंगे।"
 
@@ -10654,7 +10739,7 @@ msgstr "संदेश देखें"
 msgid "View poll details"
 msgstr "पोल की जानकारी देखें"
 
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:113
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:118
 msgid "View profile"
 msgstr "प्रोफ़ाइल देखें"
 
@@ -10855,7 +10940,7 @@ msgstr "आपके सूचनाएँ टैब में क्या द�
 msgid "What would you like to ask?"
 msgstr "आप क्या पूछना चाहेंगे?"
 
-#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:131
+#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:141
 msgid "What's your status?"
 msgstr "आपकी स्थिति क्या है?"
 
@@ -10947,6 +11032,10 @@ msgstr "काम के घंटों का अंत"
 #: raven/raven/doctype/raven_settings/raven_settings.json:326
 msgid "Working Hours Start"
 msgstr "काम के घंटों की शुरुआत"
+
+#: apps/web/src/components/common/WorkFromHomeBadge.tsx:14
+msgid "Working from home"
+msgstr "घर से काम कर रहे हैं"
 
 #: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:88
 msgid "Working hours"
@@ -11084,7 +11173,7 @@ msgstr "हाँ, मैं समझता/समझती हूँ, यह �
 msgid "Yesterday"
 msgstr ""
 
-#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:36
+#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:40
 #: apps/web/src/components/features/message/renderers/MessageReactions.tsx:239
 msgid "You"
 msgstr "आप"
@@ -11234,7 +11323,7 @@ msgid "You cannot schedule a message in a channel you are not a member of."
 msgstr "जिस चैनल के आप सदस्य नहीं हैं, उसमें आप संदेश शेड्यूल नहीं कर सकते।"
 
 #: raven/api/raven_users.py:24 raven/api/raven_users.py:54
-#: raven/api/raven_users.py:93
+#: raven/api/raven_users.py:97
 msgid "You do not have a <b>Raven User</b> role. Please contact your administrator to add your user profile as a <b>Raven User</b>."
 msgstr "आपके पास <b>Raven उपयोगकर्ता</b> रोल नहीं है। अपनी उपयोगकर्ता प्रोफ़ाइल को <b>Raven उपयोगकर्ता</b> के रूप में जुड़वाने के लिए कृपया अपने एडमिनिस्ट्रेटर से संपर्क करें।"
 
@@ -11468,7 +11557,7 @@ msgstr "YouTube वीडियो प्लेयर"
 msgid "Your API Key"
 msgstr "आपकी API Key"
 
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:89
+#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:93
 msgid "Your Profile"
 msgstr "आपकी प्रोफ़ाइल"
 
@@ -11553,7 +11642,7 @@ msgstr "जैसे नमस्ते, यह आपके बकाया भ
 msgid "e.g. My Workspace"
 msgstr "जैसे मेरा वर्कस्पेस"
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:157
+#: apps/web/src/components/features/settings/panels/Profile.tsx:171
 msgid "e.g. Out of office"
 msgstr "जैसे ऑफ़िस से बाहर"
 
@@ -11832,7 +11921,7 @@ msgstr "{0} ने यह थ्रेड बनाया।"
 msgid "{0} created {1}."
 msgstr "{0} ने {1} बनाया।"
 
-#: raven/api/raven_users.py:155
+#: raven/api/raven_users.py:163
 #, python-brace-format
 msgid "{0} gets their roles from a role profile. Add the Raven User role there."
 msgstr "{0} को रोल एक रोल प्रोफ़ाइल से मिलते हैं। Raven उपयोगकर्ता रोल वहीं जोड़ें।"
@@ -11847,7 +11936,7 @@ msgstr "{0} आपके Google Cloud प्रोजेक्ट से हट�
 msgid "{0} has been disabled"
 msgstr "{0} को बंद कर दिया गया है"
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:57
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:58
 #, python-brace-format
 msgid "{0} has been enabled"
 msgstr "{0} को चालू कर दिया गया है"
@@ -11856,6 +11945,11 @@ msgstr "{0} को चालू कर दिया गया है"
 #, python-brace-format
 msgid "{0} is no longer an admin."
 msgstr "{0} अब एडमिन नहीं हैं।"
+
+#: raven/raven/doctype/raven_user/raven_user.py:115
+#, python-brace-format
+msgid "{0} is not a valid date and time."
+msgstr "{0} मान्य तारीख और समय नहीं है।"
 
 #: apps/web/src/components/features/message/renderers/SystemMessage.tsx:152
 #, python-brace-format
@@ -12017,6 +12111,11 @@ msgstr "{0} सोर्स"
 #, python-brace-format
 msgid "{0} types"
 msgstr "{0} प्रकार"
+
+#: apps/web/src/components/features/profile/StatusEndTimeDialog.tsx:54
+#, python-brace-format
+msgid "{0} until"
+msgstr "{0} कब तक"
 
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:213
 #: apps/web/src/components/features/message/renderers/PollMessageContent.tsx:157

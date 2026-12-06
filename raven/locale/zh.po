@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Raven VERSION\n"
 "Report-Msgid-Bugs-To: support@frappe.io\n"
-"POT-Creation-Date: 2026-12-04 12:49+0553\n"
+"POT-Creation-Date: 2026-12-06 19:43+0553\n"
 "PO-Revision-Date: 2026-10-31 19:17+0553\n"
 "Last-Translator: support@frappe.io\n"
 "Language: zh\n"
@@ -58,6 +58,10 @@ msgstr "1 个附件"
 msgid "1 channel"
 msgstr "1 个频道"
 
+#: apps/web/src/lib/statusExpiry.ts:15
+msgid "1 hour"
+msgstr ""
+
 #: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:104
 msgid "1 link blocked"
 msgstr "已屏蔽 1 个链接"
@@ -96,7 +100,7 @@ msgid "12 Hour (e.g. 2:00 PM)"
 msgstr "12 小时制（例如 2:00 PM）"
 
 #. Option for the 'Time Format' (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:202
+#: raven/raven/doctype/raven_user/raven_user.json:214
 msgid "12-hour"
 msgstr "12 小时制"
 
@@ -110,9 +114,17 @@ msgid "24 Hour (e.g. 14:00)"
 msgstr "24 小时制（例如 14:00）"
 
 #. Option for the 'Time Format' (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:202
+#: raven/raven/doctype/raven_user/raven_user.json:214
 msgid "24-hour"
 msgstr "24 小时制"
+
+#: apps/web/src/lib/statusExpiry.ts:14
+msgid "30 minutes"
+msgstr ""
+
+#: apps/web/src/lib/statusExpiry.ts:16
+msgid "4 hours"
+msgstr ""
 
 #. Content of the 'html_condition' (HTML) field in DocType 'Raven Webhook'
 #: raven/raven_integrations/doctype/raven_webhook/raven_webhook.json:63
@@ -126,7 +138,7 @@ msgstr ""
 "</pre>"
 
 #. Content of the 'html_xuuw' (HTML) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:86
+#: raven/raven/doctype/raven_user/raven_user.json:88
 msgid "<p>To disable the user from accessing Raven, go to \"Users\" and remove the \"Raven User\" role.</p>"
 msgstr "<p>要禁止该用户访问 Raven，请前往“用户”并移除“Raven User”角色。</p>"
 
@@ -144,8 +156,8 @@ msgid "A System Manager can add them."
 msgstr "系统管理员可以添加他们。"
 
 #: apps/web/src/components/features/setup/steps/HRStep.tsx:62
-msgid "A badge on their profile, and a heads-up when you mention them."
-msgstr "在其个人资料上显示徽标，并在你提及对方时给你提示。"
+msgid "A badge on their profile, and a heads-up when you mention someone on leave."
+msgstr "在其个人资料上显示徽标，并在你提及休假中的人时给你提示。"
 
 #: apps/web/src/components/features/settings/panels/Agents/AgentGeneralTab.tsx:35
 msgid "A bot to handle accounts"
@@ -598,7 +610,7 @@ msgid "All Channels"
 msgstr "所有频道"
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:70
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:135
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:140
 #: apps/web/src/components/features/settings/panels/Channels/Channels.tsx:297
 msgid "All Notifications"
 msgstr "所有通知"
@@ -672,7 +684,7 @@ msgstr "按字母排序"
 #. Option for the 'Sort By' (Select) field in DocType 'Raven Channel Groups'
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:143
 #: apps/web/src/components/features/settings/panels/Preferences.tsx:170
-#: raven/raven/doctype/raven_user/raven_user.json:208
+#: raven/raven/doctype/raven_user/raven_user.json:220
 #: raven/raven_channel_management/doctype/raven_channel_groups/raven_channel_groups.json:25
 msgid "Alphabetical Order"
 msgstr "按字母顺序"
@@ -752,7 +764,7 @@ msgstr "你组织中的任何人都可以加入此频道并查看其历史消息
 #: apps/web/src/components/features/cmdk/SettingsList.tsx:19
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:89
 #: apps/web/src/components/features/settings/panels/Appearance.tsx:20
-#: apps/web/src/pages/profile/Profile.tsx:101
+#: apps/web/src/pages/profile/Profile.tsx:114
 msgid "Appearance"
 msgstr "外观"
 
@@ -817,7 +829,7 @@ msgstr "确定要删除此工作区吗？继续操作后，工作区内的所有
 msgid "Are you sure you want to delete {0}?"
 msgstr "确定要删除 {0} 吗？"
 
-#: apps/web/src/pages/profile/Profile.tsx:202
+#: apps/web/src/pages/profile/Profile.tsx:215
 msgid "Are you sure you want to log out of your account?"
 msgstr "确定要退出登录吗？"
 
@@ -917,7 +929,7 @@ msgid "Auto Fill Options"
 msgstr "自动填充选项"
 
 #. Option for the 'Quiet Hours Nudge' (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:228
+#: raven/raven/doctype/raven_user/raven_user.json:240
 msgid "Auto Silent"
 msgstr "自动静默"
 
@@ -936,34 +948,39 @@ msgstr "为每个部门自动创建频道"
 msgid "Automatically add system users to Raven"
 msgstr "自动将系统用户添加到 Raven"
 
-#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:100
-#: apps/web/src/components/features/settings/panels/Profile.tsx:142
+#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:108
+#: apps/web/src/components/features/settings/panels/Profile.tsx:156
 msgid "Availability"
 msgstr "在线状态"
 
+#. Label of the availability_expires_at (Datetime) field in DocType 'Raven
+#. User'
+#: raven/raven/doctype/raven_user/raven_user.json:136
+msgid "Availability Expires At"
+msgstr "可用状态到期时间"
+
 #. Label of the availability_status (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:128
+#: raven/raven/doctype/raven_user/raven_user.json:130
 msgid "Availability Status"
 msgstr "在线状态"
 
 #. Option for the 'Availability Status' (Select) field in DocType 'Raven User'
-#: apps/web/src/components/features/settings/panels/Profile.tsx:31
-#: apps/web/src/hooks/useSetAvailability.ts:9
-#: raven/raven/doctype/raven_user/raven_user.json:129
+#: apps/web/src/hooks/useSetAvailability.ts:14
+#: raven/raven/doctype/raven_user/raven_user.json:131
 msgid "Available"
 msgstr "有空"
 
 #. Option for the 'Availability Status' (Select) field in DocType 'Raven User'
-#: apps/web/src/components/features/settings/panels/Profile.tsx:32
-#: apps/web/src/hooks/useSetAvailability.ts:10
-#: raven/raven/doctype/raven_user/raven_user.json:129
+#: apps/web/src/hooks/useSetAvailability.ts:15
+#: raven/raven/doctype/raven_user/raven_user.json:131
 msgid "Away"
 msgstr "离开"
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:74
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:79
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:84
 #: apps/web/src/components/features/message/ThreadHeader.tsx:54
 #: apps/web/src/components/features/message/actions/MessageActionMenu.tsx:746
+#: apps/web/src/components/features/profile/StatusDrawer.tsx:49
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:194
 #: apps/web/src/components/features/setup/SetupPage.tsx:248
 msgid "Back"
@@ -1046,10 +1063,10 @@ msgstr "布尔值"
 #. Label of the bot (Link) field in DocType 'Raven Message'
 #: apps/web/src/components/features/cmdk/UserList.tsx:126
 #: apps/web/src/components/features/cmdk/UserList.tsx:170
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:153
-#: apps/web/src/components/features/message/renderers/UserProfileHoverCard.tsx:94
-#: raven/raven/doctype/raven_user/raven_user.json:94
-#: raven/raven/doctype/raven_user/raven_user.json:103
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:158
+#: apps/web/src/components/features/message/renderers/UserProfileHoverCard.tsx:100
+#: raven/raven/doctype/raven_user/raven_user.json:96
+#: raven/raven/doctype/raven_user/raven_user.json:105
 #: raven/raven_integrations/doctype/raven_incoming_webhook/raven_incoming_webhook.json:31
 #: raven/raven_integrations/doctype/raven_scheduler_event/raven_scheduler_event.json:52
 #: raven/raven_messaging/doctype/raven_message/raven_message.json:141
@@ -1066,11 +1083,11 @@ msgstr "机器人函数"
 msgid "Bot Name"
 msgstr "机器人名称"
 
-#: apps/web/src/components/features/message/UserAvatar.tsx:224
+#: apps/web/src/components/features/message/UserAvatar.tsx:225
 msgid "Bot account"
 msgstr "机器人账号"
 
-#: raven/raven/doctype/raven_user/raven_user.py:87
+#: raven/raven/doctype/raven_user/raven_user.py:89
 msgid "Bot is mandatory"
 msgstr "必须选择机器人"
 
@@ -1166,13 +1183,13 @@ msgstr "仅限邀请加入？"
 #: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:135
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:345
 #: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:86
-#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:139
+#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:151
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:163
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:152
 #: apps/web/src/components/features/reminders/RemindersList.tsx:601
 #: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:110
 #: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:81
-#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:83
+#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:88
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:284
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:300
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationDetailsTab.tsx:37
@@ -1194,7 +1211,7 @@ msgstr "仅限邀请加入？"
 #: apps/web/src/components/features/setup/steps/SiteUsersDialog.tsx:82
 #: apps/web/src/components/features/workspaces/LeaveWorkspaceDialog.tsx:59
 #: apps/web/src/native/SitePicker.tsx:244
-#: apps/web/src/pages/profile/Profile.tsx:206
+#: apps/web/src/pages/profile/Profile.tsx:219
 #: raven/raven_integrations/doctype/raven_document_notification/raven_document_notification.json:53
 msgid "Cancel"
 msgstr ""
@@ -1245,7 +1262,7 @@ msgstr "更改组织的工作时间"
 
 #: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:78
 #: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:90
-#: apps/web/src/components/features/settings/panels/Profile.tsx:192
+#: apps/web/src/components/features/settings/panels/Profile.tsx:208
 msgid "Change password"
 msgstr "更改密码"
 
@@ -1258,7 +1275,7 @@ msgstr "更换照片"
 msgid "Change quick emoji {0}"
 msgstr "更改快捷表情 {0}"
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:190
+#: apps/web/src/components/features/settings/panels/Profile.tsx:206
 msgid "Change the password you sign in with"
 msgstr "更改你用于登录的密码"
 
@@ -1337,7 +1354,7 @@ msgid "Channel Group"
 msgstr "频道分组"
 
 #. Label of the channel_groups (Table) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:169
+#: raven/raven/doctype/raven_user/raven_user.json:181
 msgid "Channel Groups"
 msgstr "频道分组"
 
@@ -1492,7 +1509,7 @@ msgstr "频道 {0} 已恢复"
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:131
 #: apps/web/src/components/features/settings/panels/Channels/Channels.tsx:140
 #: apps/web/src/pages/share/ShareTarget.tsx:168
-#: raven/raven/doctype/raven_user/raven_user.json:164
+#: raven/raven/doctype/raven_user/raven_user.json:176
 #: raven/raven/workspace/raven/raven.json:107
 msgid "Channels"
 msgstr "频道"
@@ -1522,7 +1539,7 @@ msgid "Chat Layout"
 msgstr "聊天布局"
 
 #. Label of the chat_style (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:149
+#: raven/raven/doctype/raven_user/raven_user.json:161
 msgid "Chat Style"
 msgstr "聊天样式"
 
@@ -1555,7 +1572,7 @@ msgstr "勾选后，机器人可以在系统中创建、更新和删除单据。
 
 #. Description of the 'Only show channels with recent activity' (Check) field
 #. in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:185
+#: raven/raven/doctype/raven_user/raven_user.json:197
 msgid "Checking this will remove channels without any activity in the last 30 days from the sidebar. "
 msgstr "勾选后，最近 30 天没有任何动态的频道将从侧边栏移除。"
 
@@ -1617,11 +1634,19 @@ msgstr "选择站点"
 msgid "Choose an existing document processor for this bot. Processors can be shared across multiple bots."
 msgstr "为此机器人选择一个已有的文档处理器。处理器可以在多个机器人之间共用。"
 
+#: apps/web/src/lib/statusExpiry.ts:19 apps/web/src/lib/statusExpiry.ts:30
+msgid "Choose date and time…"
+msgstr "选择日期和时间…"
+
+#: apps/web/src/components/features/profile/StatusDrawer.tsx:55
+msgid "Choose how long it lasts"
+msgstr "选择持续时间"
+
 #: apps/web/src/components/features/settings/panels/Preferences.tsx:159
 msgid "Choose how to sort channels in the sidebar."
 msgstr "选择侧边栏中频道的排序方式。"
 
-#: apps/web/src/components/features/profile/StatusDrawer.tsx:29
+#: apps/web/src/components/features/profile/StatusDrawer.tsx:55
 msgid "Choose how you appear to others"
 msgstr "选择你在他人眼中的状态"
 
@@ -1654,6 +1679,10 @@ msgstr "根据公司选择工作区"
 msgid "Clear"
 msgstr ""
 
+#: apps/web/src/components/features/profile/ClearAfterField.tsx:55
+msgid "Clear after"
+msgstr "清除时间"
+
 #: apps/web/src/components/features/channel/CreateChannel/AddMembersStep.tsx:197
 #: apps/web/src/components/features/setup/steps/SiteUsersDialog.tsx:138
 msgid "Clear all"
@@ -1677,11 +1706,15 @@ msgstr "清空此行"
 msgid "Clear search"
 msgstr "清除搜索"
 
+#: apps/web/src/components/features/profile/ClearAfterField.tsx:90
+msgid "Clear status after"
+msgstr "在此之后清除状态"
+
 #: apps/web/src/components/features/settings/panels/Preferences.tsx:302
 msgid "Click to apply these emojis as your quick reactions"
 msgstr "点击将这些表情设为你的快捷表情回应"
 
-#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:108
+#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:116
 msgid "Click to copy"
 msgstr "点击复制"
 
@@ -1911,7 +1944,7 @@ msgid "Connection to OpenAI API failed. Please check your Organization ID and AP
 msgstr "连接 OpenAI API 失败。请检查 Organization ID 和 API Key 中是否有多余的空格。错误：{0}"
 
 #. Label of the contact_number (Data) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:181
+#: raven/raven/doctype/raven_user/raven_user.json:193
 msgid "Contact Number"
 msgstr "联系电话"
 
@@ -1941,7 +1974,7 @@ msgstr "未找到会话"
 msgid "Copied meeting ID"
 msgstr "已复制会议 ID"
 
-#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:93
+#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:101
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:275
 msgid "Copied to clipboard"
 msgstr "已复制到剪贴板"
@@ -2055,7 +2088,7 @@ msgstr "无法下载文件"
 msgid "Could not edit message"
 msgstr "无法编辑消息"
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:58
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:59
 msgid "Could not enable user"
 msgstr "无法启用用户"
 
@@ -2122,7 +2155,7 @@ msgid "Could not mute"
 msgstr "无法开启免打扰"
 
 #: apps/web/src/components/channel-sidebar/TrialCard.tsx:128
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:58
+#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:57
 msgid "Could not open Cloud Settings"
 msgstr "无法打开云设置"
 
@@ -2171,7 +2204,7 @@ msgstr "无法定时发送你的消息"
 msgid "Could not send message"
 msgstr "无法发送消息"
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:66
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:67
 msgid "Could not send reset email"
 msgstr "无法发送重置邮件"
 
@@ -2235,8 +2268,8 @@ msgstr "无法更新照片"
 msgid "Could not update preference"
 msgstr "无法更新偏好设置"
 
-#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:66
-#: apps/web/src/components/features/settings/panels/Profile.tsx:92
+#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:74
+#: apps/web/src/components/features/settings/panels/Profile.tsx:106
 msgid "Could not update profile"
 msgstr "无法更新个人资料"
 
@@ -2251,7 +2284,7 @@ msgstr "无法更新表情回应"
 msgid "Could not update settings"
 msgstr "无法更新设置"
 
-#: apps/web/src/hooks/useSetAvailability.ts:34
+#: apps/web/src/hooks/useSetAvailability.ts:54
 msgid "Could not update status"
 msgstr "无法更新状态"
 
@@ -2531,6 +2564,7 @@ msgid "Cron expression is required."
 msgstr "必须填写 Cron 表达式。"
 
 #: apps/web/src/components/features/cmdk/NavigationList.tsx:77
+#: apps/web/src/components/features/header/NavUserMenu/StatusSubMenu.tsx:40
 msgid "Current"
 msgstr ""
 
@@ -2569,9 +2603,15 @@ msgid "Custom Function Path"
 msgstr "自定义函数路径"
 
 #. Label of the custom_status (Data) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:134
+#: raven/raven/doctype/raven_user/raven_user.json:141
 msgid "Custom Status"
 msgstr "自定义状态"
+
+#. Label of the custom_status_expires_at (Datetime) field in DocType 'Raven
+#. User'
+#: raven/raven/doctype/raven_user/raven_user.json:146
+msgid "Custom Status Expires At"
+msgstr "自定义状态到期时间"
 
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:435
 #: apps/web/src/components/features/schedule-send/ScheduleSendMenu.tsx:89
@@ -2624,8 +2664,8 @@ msgid "Daily"
 msgstr ""
 
 #: apps/web/src/components/features/settings/panels/Appearance.tsx:73
-#: apps/web/src/pages/profile/Profile.tsx:105
-#: apps/web/src/pages/profile/Profile.tsx:113
+#: apps/web/src/pages/profile/Profile.tsx:118
+#: apps/web/src/pages/profile/Profile.tsx:126
 msgid "Dark"
 msgstr ""
 
@@ -2871,7 +2911,7 @@ msgid "Deleting…"
 msgstr "正在删除…"
 
 #: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:77
-#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:54
+#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:60
 msgid "Delivery time"
 msgstr "发送时间"
 
@@ -3003,11 +3043,11 @@ msgstr "不允许直接修改 message_reactions。请使用 Reactions API。"
 
 #: apps/web/src/components/features/settings/panels/EnabledRecord.tsx:28
 #: apps/web/src/components/features/settings/panels/Users/DisableUserDialog.tsx:48
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:210
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:216
 msgid "Disable"
 msgstr ""
 
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:122
+#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:131
 msgid "Disable Notifications"
 msgstr "关闭通知"
 
@@ -3018,15 +3058,15 @@ msgstr "要停用 {0} 吗？"
 
 #. Label of the disabled (Check) field in DocType 'Raven Scheduler Event'
 #: apps/web/src/components/features/cmdk/UserList.tsx:130
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:159
-#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:45
-#: apps/web/src/components/features/message/renderers/UserProfileHoverCard.tsx:100
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:164
+#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:52
+#: apps/web/src/components/features/message/renderers/UserProfileHoverCard.tsx:106
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationListView.tsx:70
 #: apps/web/src/components/features/settings/panels/EnabledRecord.tsx:24
 #: apps/web/src/components/features/settings/panels/EnabledRecord.tsx:38
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:63
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageListView.tsx:79
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:161
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:162
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookListView.tsx:57
 #: raven/raven_integrations/doctype/raven_scheduler_event/raven_scheduler_event.json:35
 msgid "Disabled"
@@ -3051,8 +3091,8 @@ msgid "Dismiss"
 msgstr ""
 
 #: apps/web/src/components/features/settings/panels/FrappeHR.tsx:46
-msgid "Display a leave indicator on users who are off today."
-msgstr "为今天休假的用户显示休假标识。"
+msgid "Display an indicator on users who are off or working remotely today."
+msgstr "为今天休假或远程办公的用户显示标识。"
 
 #: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableBuilder.tsx:111
 msgid "Do not ask AI"
@@ -3075,9 +3115,8 @@ msgid "Do not attach document with message"
 msgstr "不随消息附加单据"
 
 #. Option for the 'Availability Status' (Select) field in DocType 'Raven User'
-#: apps/web/src/components/features/settings/panels/Profile.tsx:33
-#: apps/web/src/hooks/useSetAvailability.ts:11
-#: raven/raven/doctype/raven_user/raven_user.json:129
+#: apps/web/src/hooks/useSetAvailability.ts:16
+#: raven/raven/doctype/raven_user/raven_user.json:131
 msgid "Do not disturb"
 msgstr "勿扰"
 
@@ -3191,6 +3230,10 @@ msgstr ""
 #: apps/web/src/components/common/filters/fileTypeOptions.ts:22
 msgid "Documents"
 msgstr ""
+
+#: apps/web/src/lib/statusExpiry.ts:20
+msgid "Don't clear"
+msgstr "不清除"
 
 #: apps/web/src/components/features/header/HomeWorkspacesDrawer.tsx:225
 #: apps/web/src/components/features/setup/steps/SiteUsersDialog.tsx:61
@@ -3331,9 +3374,9 @@ msgstr "编辑上一条消息"
 msgid "Edit message..."
 msgstr "编辑消息……"
 
-#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:73
-#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:77
-#: apps/web/src/pages/profile/Profile.tsx:171
+#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:81
+#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:85
+#: apps/web/src/pages/profile/Profile.tsx:184
 msgid "Edit profile"
 msgstr "编辑个人资料"
 
@@ -3358,11 +3401,11 @@ msgstr "编辑函数中的变量 - {0}。"
 msgid "Editor"
 msgstr "编辑器"
 
-#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:57
-#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:60
+#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:65
+#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:68
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:151
 #: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:151
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:168
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:169
 #: apps/web/src/components/features/setup/steps/InviteTable.tsx:46
 #: apps/web/src/components/features/setup/steps/InviteTable.tsx:70
 #: raven/api/login.py:52
@@ -3397,7 +3440,7 @@ msgid "Emojis"
 msgstr "表情"
 
 #: apps/web/src/components/features/settings/panels/EnabledRecord.tsx:28
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:215
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:221
 msgid "Enable"
 msgstr ""
 
@@ -3434,7 +3477,7 @@ msgstr "启用 Google API"
 msgid "Enable Local LLM"
 msgstr "启用本地 LLM"
 
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:122
+#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:131
 msgid "Enable Notifications"
 msgstr "开启通知"
 
@@ -3492,7 +3535,7 @@ msgstr "如果希望机器人能读取和扫描 PDF 文件，请启用此项。\
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:63
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageListView.tsx:79
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookListView.tsx:57
-#: raven/raven/doctype/raven_user/raven_user.json:80
+#: raven/raven/doctype/raven_user/raven_user.json:82
 #: raven/raven_integrations/doctype/raven_document_notification/raven_document_notification.json:38
 #: raven/raven_integrations/doctype/raven_message_action/raven_message_action.json:65
 #: raven/raven_integrations/doctype/raven_webhook/raven_webhook.json:45
@@ -3503,8 +3546,8 @@ msgstr ""
 msgid "Enabled site-wide."
 msgstr "已在整个站点启用。"
 
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:71
-#: apps/web/src/pages/profile/Profile.tsx:54
+#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:74
+#: apps/web/src/pages/profile/Profile.tsx:57
 msgid "Enabling…"
 msgstr "正在启用…"
 
@@ -3934,7 +3977,7 @@ msgstr "文件上传"
 #: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:88
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:103
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:89
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:117
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:122
 #: apps/web/src/components/features/search/SearchTabsBar.tsx:9
 #: apps/web/src/components/features/settings/panels/Agents/AgentForm.tsx:52
 msgid "Files"
@@ -3996,7 +4039,7 @@ msgstr "先是 Frappe HR，现在又是 Raven，势头不错！"
 
 #. Label of the first_name (Data) field in DocType 'Raven User'
 #: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:182
-#: raven/raven/doctype/raven_user/raven_user.json:68
+#: raven/raven/doctype/raven_user/raven_user.json:70
 msgid "First Name"
 msgstr ""
 
@@ -4017,6 +4060,18 @@ msgstr "必须填写名字"
 #: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:186
 msgid "First name must be less than 140 characters"
 msgstr "名字必须少于 140 个字符"
+
+#: apps/web/src/lib/statusExpiry.ts:26
+msgid "For 1 hour"
+msgstr "1 小时"
+
+#: apps/web/src/lib/statusExpiry.ts:25
+msgid "For 30 minutes"
+msgstr "30 分钟"
+
+#: apps/web/src/lib/statusExpiry.ts:27
+msgid "For 4 hours"
+msgstr "4 小时"
 
 #. Description of the 'Model' (Data) field in DocType 'Raven Bot'
 #: raven/raven_bot/doctype/raven_bot/raven_bot.json:186
@@ -4127,11 +4182,11 @@ msgid "Friday"
 msgstr ""
 
 #. Label of the full_name (Data) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:60
+#: raven/raven/doctype/raven_user/raven_user.json:62
 msgid "Full Name"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:134
+#: apps/web/src/components/features/settings/panels/Profile.tsx:148
 #: apps/web/src/components/features/setup/steps/ProfileStep.tsx:93
 msgid "Full name"
 msgstr "全名"
@@ -4347,12 +4402,12 @@ msgstr "分组名称"
 msgid "Group name is required"
 msgstr "必须填写分组名称"
 
-#: raven/raven/doctype/raven_user/raven_user.py:112
+#: raven/raven/doctype/raven_user/raven_user.py:140
 #, python-brace-format
 msgid "Group name {0} is already used."
 msgstr "分组名称 {0} 已被使用。"
 
-#: raven/raven/doctype/raven_user/raven_user.py:110
+#: raven/raven/doctype/raven_user/raven_user.py:138
 #, python-brace-format
 msgid "Group name {0} is reserved."
 msgstr "分组名称 {0} 为保留名称。"
@@ -4366,7 +4421,7 @@ msgid "Group options"
 msgstr "分组选项"
 
 #. Label of the grouped_channels (Table) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:175
+#: raven/raven/doctype/raven_user/raven_user.json:187
 msgid "Grouped Channels"
 msgstr "已分组的频道"
 
@@ -4406,7 +4461,7 @@ msgid "Hidden from your sidebar - your preferences only show channels you have j
 msgstr "已从侧边栏隐藏：你的偏好设置只显示你已加入的频道。"
 
 #. Label of the hide_read_receipts (Check) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:221
+#: raven/raven/doctype/raven_user/raven_user.json:233
 msgid "Hide Read Receipts"
 msgstr "隐藏已读回执"
 
@@ -4657,7 +4712,7 @@ msgid "Instructions"
 msgstr ""
 
 #: raven/api/raven_users.py:26 raven/api/raven_users.py:56
-#: raven/api/raven_users.py:95
+#: raven/api/raven_users.py:99
 msgid "Insufficient permissions. Please contact your administrator."
 msgstr "权限不足，请联系管理员。"
 
@@ -4692,9 +4747,8 @@ msgid "Invalid search filter: {0}"
 msgstr "无效的搜索筛选条件：{0}"
 
 #. Option for the 'Availability Status' (Select) field in DocType 'Raven User'
-#: apps/web/src/components/features/settings/panels/Profile.tsx:34
-#: apps/web/src/hooks/useSetAvailability.ts:12
-#: raven/raven/doctype/raven_user/raven_user.json:129
+#: apps/web/src/hooks/useSetAvailability.ts:17
+#: raven/raven/doctype/raven_user/raven_user.json:131
 msgid "Invisible"
 msgstr "隐身"
 
@@ -5004,7 +5058,7 @@ msgid "Largest file anyone can upload on this site, in MB. Leave it empty to use
 msgstr "此站点上任何人可上传的最大文件大小（单位：MB）。留空则使用站点默认值。"
 
 #. Label of the last_mention_viewed_on (Datetime) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:159
+#: raven/raven/doctype/raven_user/raven_user.json:171
 msgid "Last Mention Viewed On"
 msgstr "最后查看提及时间"
 
@@ -5045,7 +5099,7 @@ msgstr "姓氏必须少于 140 个字符"
 #: apps/web/src/components/layout/DocumentTitle.tsx:47
 #: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:222
 #: apps/web/src/pages/later/Later.tsx:108
-#: apps/web/src/pages/profile/Profile.tsx:139
+#: apps/web/src/pages/profile/Profile.tsx:152
 msgid "Later"
 msgstr "稍后"
 
@@ -5097,21 +5151,21 @@ msgstr "正在退出…"
 
 #. Option for the 'Chat Style' (Select) field in DocType 'Raven User'
 #: apps/web/src/components/features/settings/panels/Appearance.tsx:298
-#: raven/raven/doctype/raven_user/raven_user.json:150
+#: raven/raven/doctype/raven_user/raven_user.json:162
 msgid "Left-Right"
 msgstr "左右分布"
 
 #: apps/web/src/components/features/setup/steps/HRStep.tsx:57
-msgid "Let the two talk: Raven can show who's on leave, so no one chases a teammate who's away."
-msgstr "将两者连接起来：Raven 可以显示谁在休假，这样就不会有人去找不在的同事了。"
+msgid "Let the two talk: Raven can show who's on leave or working from home, so no one chases a teammate who's away."
+msgstr "将两者连接起来：Raven 可以显示谁在休假或居家办公，这样就不会有人去找不在的同事了。"
 
 #: apps/web/src/components/features/message/renderers/DocumentPrintDialog.tsx:113
 msgid "Letterhead"
 msgstr "信头"
 
 #: apps/web/src/components/features/settings/panels/Appearance.tsx:69
-#: apps/web/src/pages/profile/Profile.tsx:105
-#: apps/web/src/pages/profile/Profile.tsx:112
+#: apps/web/src/pages/profile/Profile.tsx:118
+#: apps/web/src/pages/profile/Profile.tsx:125
 msgid "Light"
 msgstr ""
 
@@ -5136,12 +5190,12 @@ msgid "Link Document"
 msgstr "链接单据"
 
 #. Option for the 'Link Previews' (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:215
+#: raven/raven/doctype/raven_user/raven_user.json:227
 msgid "Link Hover"
 msgstr "链接悬停"
 
 #. Label of the link_previews (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:214
+#: raven/raven/doctype/raven_user/raven_user.json:226
 msgid "Link Previews"
 msgstr "链接预览"
 
@@ -5197,7 +5251,7 @@ msgstr "关联到触发此消息的通知"
 #. Label of the links (Small Text) field in DocType 'Raven Message'
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:113
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:90
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:121
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:126
 #: apps/web/src/components/features/search/SearchTabsBar.tsx:10
 #: raven/raven_messaging/doctype/raven_message/raven_message.json:213
 msgid "Links"
@@ -5259,9 +5313,9 @@ msgstr "本地 LLM 服务商"
 msgid "LocalAI"
 msgstr "LocalAI"
 
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:133
-#: apps/web/src/pages/profile/Profile.tsx:183
-#: apps/web/src/pages/profile/Profile.tsx:210
+#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:142
+#: apps/web/src/pages/profile/Profile.tsx:196
+#: apps/web/src/pages/profile/Profile.tsx:223
 msgid "Log out"
 msgstr ""
 
@@ -5269,12 +5323,12 @@ msgstr ""
 msgid "Log out of other devices"
 msgstr "退出其他设备的登录"
 
-#: apps/web/src/pages/profile/Profile.tsx:199
+#: apps/web/src/pages/profile/Profile.tsx:212
 msgid "Log out of your account?"
 msgstr "要退出登录吗？"
 
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:133
-#: apps/web/src/pages/profile/Profile.tsx:209
+#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:142
+#: apps/web/src/pages/profile/Profile.tsx:222
 msgid "Logging out…"
 msgstr "正在退出登录…"
 
@@ -5334,7 +5388,7 @@ msgstr "请确保你的 OpenAI 兼容服务正在指定 URL 上运行，并且�
 msgid "Manage"
 msgstr ""
 
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:118
+#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:127
 msgid "Manage Billing"
 msgstr ""
 
@@ -5348,7 +5402,7 @@ msgid "Manage Workspaces"
 msgstr "管理工作区"
 
 #: apps/web/src/components/features/settings/panels/Users/ManageAccessDialog.tsx:25
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:237
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:243
 msgid "Manage access"
 msgstr "管理访问权限"
 
@@ -5357,12 +5411,12 @@ msgid "Manage billing"
 msgstr "管理账单"
 
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:118
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:105
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:106
 msgid "Manage users added to Raven."
 msgstr "管理已添加到 Raven 的用户。"
 
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:84
-#: apps/web/src/components/features/settings/panels/Profile.tsx:118
+#: apps/web/src/components/features/settings/panels/Profile.tsx:132
 msgid "Manage your Raven profile"
 msgstr "管理你的 Raven 个人资料"
 
@@ -5490,7 +5544,7 @@ msgid "Mentions"
 msgstr ""
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:74
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:139
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:144
 msgid "Mentions Only"
 msgstr "仅提及"
 
@@ -5504,7 +5558,7 @@ msgstr "提及你的消息和对你消息的表情回应会显示在这里。"
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/ChannelMembersList.tsx:187
 #: apps/web/src/components/features/message/ThreadRootMessage.tsx:61
 #: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:40
-#: apps/web/src/components/features/message/renderers/UserProfileHoverCard.tsx:138
+#: apps/web/src/components/features/message/renderers/UserProfileHoverCard.tsx:156
 #: apps/web/src/components/features/reminders/RemindersList.tsx:122
 #: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:51
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageForm.tsx:134
@@ -5757,7 +5811,7 @@ msgid "Multiple choice"
 msgstr "多选"
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:78
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:143
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:148
 #: apps/web/src/components/features/settings/panels/Channels/Channels.tsx:291
 #: apps/web/src/components/features/settings/panels/Channels/Channels.tsx:302
 msgid "Mute Channel"
@@ -5779,7 +5833,7 @@ msgstr "免打扰"
 #. Label of the event_name (Data) field in DocType 'Raven Scheduler Event'
 #: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:241
 #: apps/web/src/components/features/channel/CustomizeSidebar/ChannelTable.tsx:73
-#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:85
+#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:93
 #: apps/web/src/components/features/settings/panels/Agents/AgentFileSourcesTab.tsx:96
 #: apps/web/src/components/features/settings/panels/Agents/AgentFileSourcesTab.tsx:184
 #: apps/web/src/components/features/settings/panels/Agents/AgentGeneralTab.tsx:21
@@ -5797,7 +5851,7 @@ msgstr "免打扰"
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:45
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageForm.tsx:43
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageListView.tsx:71
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:155
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:156
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookForm.tsx:52
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookListView.tsx:46
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceListView.tsx:30
@@ -5807,7 +5861,7 @@ msgstr "免打扰"
 msgid "Name"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:138
+#: apps/web/src/components/features/settings/panels/Profile.tsx:152
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageForm.tsx:48
 #: apps/web/src/components/features/setup/steps/ProfileStep.tsx:97
 msgid "Name cannot be more than 140 characters."
@@ -5823,7 +5877,7 @@ msgstr "名称不能包含空格"
 #: apps/web/src/components/features/settings/panels/Functions/FunctionDetailsTab.tsx:85
 #: apps/web/src/components/features/settings/panels/Instructions/InstructionTemplateForm.tsx:15
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionForm.tsx:44
-#: apps/web/src/components/features/settings/panels/Profile.tsx:137
+#: apps/web/src/components/features/settings/panels/Profile.tsx:151
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookForm.tsx:56
 #: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:87
 #: apps/web/src/components/features/setup/steps/ProfileStep.tsx:96
@@ -5939,7 +5993,7 @@ msgid "No Google Project ID is set. Please set a Project ID in Raven Settings"
 msgstr "未设置 Google 项目 ID。请在 Raven 设置中设置项目 ID"
 
 #. Option for the 'Quiet Hours Nudge' (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:228
+#: raven/raven/doctype/raven_user/raven_user.json:240
 msgid "No Nudge"
 msgstr "不提示"
 
@@ -5990,7 +6044,7 @@ msgstr "暂无数据。"
 msgid "No document processors have been created yet. You need to create at least one processor before you can assign it to this bot."
 msgstr "尚未创建文档处理器。你需要至少创建一个处理器，才能将其分配给此机器人。"
 
-#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:59
+#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:67
 msgid "No email added"
 msgstr "未添加邮箱"
 
@@ -6111,7 +6165,7 @@ msgstr "任何人都将无法在此频道中发送消息"
 msgid "No one will be able to vote once it's closed, and this can't be undone."
 msgstr "投票结束后任何人都无法再投票，且此操作无法撤销。"
 
-#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:66
+#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:74
 msgid "No phone number"
 msgstr "无电话号码"
 
@@ -6162,7 +6216,7 @@ msgid "No threads yet"
 msgstr "还没有话题"
 
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:123
-#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:66
+#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:71
 msgid "No times left today"
 msgstr "今天没有可选的时间了"
 
@@ -6170,7 +6224,7 @@ msgstr "今天没有可选的时间了"
 msgid "No unread notifications at the moment."
 msgstr "目前没有未读通知。"
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:134
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:135
 msgid "No users found"
 msgstr "未找到用户"
 
@@ -6183,7 +6237,7 @@ msgstr "未找到符合搜索条件的用户。"
 msgid "No users found."
 msgstr "未找到用户。"
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:137
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:138
 msgid "No users match your search."
 msgstr "没有符合搜索条件的用户。"
 
@@ -6292,7 +6346,7 @@ msgid "Now,"
 msgstr "现在，"
 
 #. Option for the 'Quiet Hours Nudge' (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:228
+#: raven/raven/doctype/raven_user/raven_user.json:240
 msgid "Nudge"
 msgstr "提示"
 
@@ -6327,7 +6381,7 @@ msgstr "对象"
 msgid "Off"
 msgstr ""
 
-#: apps/web/src/components/features/message/UserAvatar.tsx:156
+#: apps/web/src/components/features/message/UserAvatar.tsx:157
 msgid "Offline"
 msgstr "离线"
 
@@ -6342,11 +6396,6 @@ msgstr "恢复联网后会加载更早的消息。"
 msgid "Ollama"
 msgstr "Ollama"
 
-#: apps/web/src/components/common/OnLeaveBadge.tsx:18
-#: apps/web/src/components/features/setup/preview/PreviewDMHeader.tsx:24
-msgid "On Leave"
-msgstr "休假中"
-
 #. Description of the 'Is Dynamic URL?' (Check) field in DocType 'Raven
 #. Webhook'
 #: raven/raven_integrations/doctype/raven_webhook/raven_webhook.json:87
@@ -6357,8 +6406,10 @@ msgstr ""
 msgid "On hover"
 msgstr "悬停时"
 
-#: apps/web/src/components/features/message/UserAvatar.tsx:144
-#: apps/web/src/components/features/message/UserAvatar.tsx:146
+#: apps/web/src/components/common/OnLeaveBadge.tsx:18
+#: apps/web/src/components/features/message/UserAvatar.tsx:145
+#: apps/web/src/components/features/message/UserAvatar.tsx:147
+#: apps/web/src/components/features/setup/preview/PreviewDMHeader.tsx:24
 msgid "On leave"
 msgstr "休假中"
 
@@ -6371,11 +6422,11 @@ msgid "On which days?"
 msgstr "哪几天？"
 
 #. Label of the onboarded (Check) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:236
+#: raven/raven/doctype/raven_user/raven_user.json:248
 msgid "Onboarded"
 msgstr "已加入"
 
-#: apps/web/src/components/features/message/UserAvatar.tsx:156
+#: apps/web/src/components/features/message/UserAvatar.tsx:157
 msgid "Online"
 msgstr "在线"
 
@@ -6413,7 +6464,7 @@ msgid "Only lowercase letters, numbers, and underscores allowed"
 msgstr "只能包含小写字母、数字和下划线"
 
 #. Label of the filter_joined_channels (Check) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:195
+#: raven/raven/doctype/raven_user/raven_user.json:207
 msgid "Only show channels I have joined"
 msgstr "只显示我已加入的频道"
 
@@ -6424,7 +6475,7 @@ msgstr "只显示我已加入的频道"
 #. Label of the filter_recent_activity (Check) field in DocType 'Raven User'
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:109
 #: apps/web/src/components/features/settings/panels/Preferences.tsx:119
-#: raven/raven/doctype/raven_user/raven_user.json:188
+#: raven/raven/doctype/raven_user/raven_user.json:200
 msgid "Only show channels with recent activity"
 msgstr "只显示最近有动态的频道"
 
@@ -6455,8 +6506,8 @@ msgstr "打开聊天"
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:128
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:132
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:192
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:196
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:198
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:202
 #: apps/web/src/components/features/message/ThreadHeader.tsx:69
 msgid "Open channel"
 msgstr "打开频道"
@@ -6698,7 +6749,7 @@ msgstr "请同时传入 cursor_creation 和 cursor_id"
 msgid "Pass parameters as JSON"
 msgstr "以 JSON 传递参数"
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:189
+#: apps/web/src/components/features/settings/panels/Profile.tsx:205
 #: apps/web/src/components/features/setup/steps/ProfileStep.tsx:104
 msgid "Password"
 msgstr ""
@@ -6711,7 +6762,7 @@ msgstr "密码已更改"
 msgid "Password is required"
 msgstr "必须填写密码"
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:65
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:66
 #, python-brace-format
 msgid "Password reset email sent to {0}"
 msgstr "密码重置邮件已发送至 {0}"
@@ -6744,8 +6795,8 @@ msgstr ""
 msgid "Permanently delete this channel and all of its messages"
 msgstr "永久删除此频道及其所有消息"
 
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:68
-#: apps/web/src/pages/profile/Profile.tsx:51
+#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:71
+#: apps/web/src/pages/profile/Profile.tsx:54
 msgid "Permission denied for push notifications"
 msgstr "推送通知权限被拒绝"
 
@@ -6760,13 +6811,13 @@ msgstr "用户"
 msgid "Personalize your chats with custom emojis."
 msgstr "使用自定义表情，让聊天更有个性。"
 
-#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:64
+#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:72
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:152
-#: apps/web/src/components/features/settings/panels/Profile.tsx:165
+#: apps/web/src/components/features/settings/panels/Profile.tsx:181
 msgid "Phone"
 msgstr ""
 
-#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:67
+#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:75
 msgid "Phone number"
 msgstr "电话号码"
 
@@ -6814,6 +6865,10 @@ msgstr "选择操作类型"
 msgid "Pick at least one day."
 msgstr "请至少选择一天。"
 
+#: apps/web/src/components/features/profile/StatusEndTimeDialog.tsx:21
+msgid "Pick when this status ends."
+msgstr "选择此状态何时结束。"
+
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:107
 msgid "Pick when to be reminded about this message."
 msgstr "选择何时提醒你处理这条消息。"
@@ -6822,19 +6877,19 @@ msgstr "选择何时提醒你处理这条消息。"
 msgid "Pin"
 msgstr "置顶"
 
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:175
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:181
 #: apps/web/src/components/features/message/renderers/MessageContent.tsx:143
 msgid "Pinned"
 msgstr ""
 
 #. Label of the pinned_channels (Table) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:116
+#: raven/raven/doctype/raven_user/raven_user.json:118
 msgid "Pinned Channels"
 msgstr "置顶频道"
 
 #. Label of the pinned_messages (Table) field in DocType 'Raven Channel'
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:117
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:180
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:186
 #: raven/raven_channel_management/doctype/raven_channel/raven_channel.json:191
 msgid "Pinned Messages"
 msgstr "置顶消息"
@@ -6846,7 +6901,7 @@ msgid "Pinned Messages String"
 msgstr "置顶消息字符串"
 
 #. Label of the pinned_workspaces (Table) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:122
+#: raven/raven/doctype/raven_user/raven_user.json:124
 msgid "Pinned Workspaces"
 msgstr "置顶工作区"
 
@@ -7040,8 +7095,8 @@ msgstr "投票"
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:104
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:97
 #: apps/web/src/components/features/settings/panels/Preferences.tsx:73
-#: apps/web/src/pages/profile/Profile.tsx:132
-#: raven/raven/doctype/raven_user/raven_user.json:144
+#: apps/web/src/pages/profile/Profile.tsx:145
+#: raven/raven/doctype/raven_user/raven_user.json:156
 msgid "Preferences"
 msgstr ""
 
@@ -7067,7 +7122,7 @@ msgid "Preview"
 msgstr ""
 
 #. Option for the 'Link Previews' (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:215
+#: raven/raven/doctype/raven_user/raven_user.json:227
 msgid "Preview Card"
 msgstr "预览卡片"
 
@@ -7175,8 +7230,8 @@ msgstr "处理器已删除"
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:41
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:314
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:81
-#: apps/web/src/components/features/settings/panels/Profile.tsx:117
-#: apps/web/src/pages/profile/Profile.tsx:69
+#: apps/web/src/components/features/settings/panels/Profile.tsx:131
+#: apps/web/src/pages/profile/Profile.tsx:72
 #: apps/web/src/pages/profile/ProfilePageSkeleton.tsx:19
 msgid "Profile"
 msgstr ""
@@ -7185,8 +7240,8 @@ msgstr ""
 msgid "Profile picture"
 msgstr "头像"
 
-#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:63
-#: apps/web/src/components/features/settings/panels/Profile.tsx:81
+#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:71
+#: apps/web/src/components/features/settings/panels/Profile.tsx:82
 msgid "Profile updated"
 msgstr "个人资料已更新"
 
@@ -7273,8 +7328,8 @@ msgstr "推送通知服务未设置为 Raven Cloud。"
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:65
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:142
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:130
-#: apps/web/src/pages/profile/Profile.tsx:124
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:135
+#: apps/web/src/pages/profile/Profile.tsx:137
 msgid "Push notifications"
 msgstr "推送通知"
 
@@ -7286,13 +7341,13 @@ msgstr "当前框架版本不支持推送通知"
 msgid "Push notifications are sent through Raven Cloud. To set it up:"
 msgstr "推送通知通过 Raven Cloud 发送。设置方法："
 
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:75
-#: apps/web/src/pages/profile/Profile.tsx:58
+#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:78
+#: apps/web/src/pages/profile/Profile.tsx:61
 msgid "Push notifications disabled"
 msgstr "推送通知已关闭"
 
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:71
-#: apps/web/src/pages/profile/Profile.tsx:54
+#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:74
+#: apps/web/src/pages/profile/Profile.tsx:57
 msgid "Push notifications enabled"
 msgstr "推送通知已开启"
 
@@ -7326,7 +7381,7 @@ msgid "Quiet Hours"
 msgstr "免打扰时段"
 
 #. Label of the quiet_hours_nudge (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:227
+#: raven/raven/doctype/raven_user/raven_user.json:239
 msgid "Quiet Hours Nudge"
 msgstr "免打扰时段提示"
 
@@ -7583,8 +7638,8 @@ msgstr "Raven 设置"
 #. Label of the raven_user (Link) field in DocType 'Raven Bot'
 #: raven/raven/doctype/raven_push_token/raven_push_token.json:82
 #: raven/raven/doctype/raven_reminder/raven_reminder.json:98
-#: raven/raven/doctype/raven_user/raven_user.json:245
-#: raven/raven/doctype/raven_user/raven_user.json:269
+#: raven/raven/doctype/raven_user/raven_user.json:257
+#: raven/raven/doctype/raven_user/raven_user.json:281
 #: raven/raven/doctype/raven_workspace/raven_workspace.json:109
 #: raven/raven/doctype/raven_workspace_member/raven_workspace_member.json:74
 #: raven/raven_bot/doctype/raven_bot/raven_bot.json:83
@@ -7730,7 +7785,7 @@ msgstr "最近使用"
 #. Option for the 'Sort By' (Select) field in DocType 'Raven Channel Groups'
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:142
 #: apps/web/src/components/features/settings/panels/Preferences.tsx:168
-#: raven/raven/doctype/raven_user/raven_user.json:208
+#: raven/raven/doctype/raven_user/raven_user.json:220
 #: raven/raven_channel_management/doctype/raven_channel_groups/raven_channel_groups.json:25
 msgid "Recent Activity"
 msgstr "最近动态"
@@ -8106,7 +8161,7 @@ msgstr ""
 #: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:114
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:371
 #: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:138
-#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:140
+#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:152
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:162
 #: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:113
 #: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:84
@@ -8116,7 +8171,7 @@ msgstr ""
 #: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:209
 #: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:301
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:44
-#: apps/web/src/components/features/settings/panels/Profile.tsx:113
+#: apps/web/src/components/features/settings/panels/Profile.tsx:127
 #: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:245
 #: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:197
 #: apps/web/src/components/features/settings/panels/Users/ManageAccessDialog.tsx:116
@@ -8163,7 +8218,7 @@ msgstr ""
 msgid "Saved Prompts"
 msgstr "已保存的提示词"
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:110
+#: apps/web/src/components/features/settings/panels/Profile.tsx:124
 #: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:196
 #: apps/web/src/components/features/settings/panels/Users/ManageAccessDialog.tsx:115
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:104
@@ -8184,7 +8239,7 @@ msgstr ""
 msgid "Saving…"
 msgstr "正在保存…"
 
-#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:94
+#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:99
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageListView.tsx:87
 msgid "Schedule"
 msgstr ""
@@ -8245,7 +8300,7 @@ msgstr "定时消息操作"
 msgid "Scheduled message deleted"
 msgstr "定时消息已删除"
 
-#: apps/web/src/pages/profile/Profile.tsx:158
+#: apps/web/src/pages/profile/Profile.tsx:171
 msgid "Scheduled messages"
 msgstr "定时消息"
 
@@ -8298,7 +8353,7 @@ msgstr "搜索并选择一个选项来筛选结果"
 msgid "Search anywhere"
 msgstr "全局搜索"
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:114
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:115
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceMembers.tsx:128
 msgid "Search by name or email"
 msgstr "按名称或邮箱搜索"
@@ -8415,7 +8470,7 @@ msgstr "搜索团队成员"
 msgid "Search threads..."
 msgstr "搜索话题……"
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:115
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:116
 msgid "Search users"
 msgstr "搜索用户"
 
@@ -8713,7 +8768,7 @@ msgstr "立即发送、静默发送或定时发送消息"
 msgid "Send options"
 msgstr "发送选项"
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:243
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:249
 msgid "Send password reset email"
 msgstr "发送密码重置邮件"
 
@@ -8859,6 +8914,10 @@ msgstr "Server Script {0} 已停用。"
 msgid "Server scripts are not enabled on this site."
 msgstr "此站点未启用 Server Script。"
 
+#: apps/web/src/components/features/profile/StatusEndTimeDialog.tsx:24
+msgid "Set"
+msgstr ""
+
 #. Option for the 'Type' (Select) field in DocType 'Raven AI Function'
 #: raven/raven_ai/doctype/raven_ai_function/raven_ai_function.json:53
 msgid "Set Value"
@@ -8868,8 +8927,8 @@ msgstr ""
 msgid "Set a reminder from a message's actions — Remind me — or adjust your search."
 msgstr "在消息操作中选择“提醒我”来设置提醒，或调整你的搜索条件。"
 
-#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:104
-#: apps/web/src/components/features/profile/StatusDrawer.tsx:27
+#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:112
+#: apps/web/src/components/features/profile/StatusDrawer.tsx:53
 msgid "Set availability"
 msgstr "设置在线状态"
 
@@ -8884,7 +8943,7 @@ msgid "Set once the first admin finishes or skips the setup flow"
 msgstr "在第一位管理员完成或跳过设置流程后设置"
 
 #. Description of the 'Onboarded' (Check) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:232
+#: raven/raven/doctype/raven_user/raven_user.json:244
 msgid "Set once the user finishes the profile step in the web app"
 msgstr "在用户于网页应用中完成个人资料步骤后设置"
 
@@ -8916,7 +8975,7 @@ msgstr "设置你常用的表情作为快捷表情回应。"
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:93
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:93
 #: apps/web/src/components/features/cmdk/SettingsList.tsx:65
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:114
+#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:123
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:47
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:58
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:172
@@ -8964,10 +9023,6 @@ msgstr "分享到"
 msgid "Share to…"
 msgstr "分享到…"
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:156
-msgid "Share what you are up to"
-msgstr "分享你在忙什么"
-
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:385
 #, python-brace-format
 msgid "Shared {0}"
@@ -8993,8 +9048,8 @@ msgstr "显示错误详情"
 #. Settings'
 #: apps/web/src/components/features/settings/panels/FrappeHR.tsx:45
 #: raven/raven/doctype/raven_settings/raven_settings.json:108
-msgid "Show if a user is on leave"
-msgstr "显示用户是否在休假"
+msgid "Show if a user is on leave or working from home"
+msgstr "显示用户是否在休假或居家办公"
 
 #: apps/web/src/components/features/message/renderers/MessageCodeBlock.tsx:141
 msgid "Show more"
@@ -9017,8 +9072,8 @@ msgid "Show the previous image."
 msgstr "显示上一张图片。"
 
 #: apps/web/src/components/features/setup/steps/HRStep.tsx:61
-msgid "Show who's on leave"
-msgstr "显示谁在休假"
+msgid "Show who's on leave or working from home"
+msgstr "显示谁在休假或居家办公"
 
 #: apps/web/src/components/ui/table-pagination.tsx:44
 #, python-brace-format
@@ -9038,7 +9093,7 @@ msgstr "在对话框中显示"
 msgid "Shown on the message action dialog."
 msgstr "在消息操作对话框中显示。"
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:166
+#: apps/web/src/components/features/settings/panels/Profile.tsx:182
 msgid "Shown on your profile"
 msgstr "在你的个人资料中显示"
 
@@ -9056,7 +9111,7 @@ msgstr "登录你团队的站点。"
 
 #. Option for the 'Chat Style' (Select) field in DocType 'Raven User'
 #: apps/web/src/components/features/settings/panels/Appearance.tsx:297
-#: raven/raven/doctype/raven_user/raven_user.json:150
+#: raven/raven/doctype/raven_user/raven_user.json:162
 msgid "Simple"
 msgstr "简洁"
 
@@ -9129,7 +9184,7 @@ msgstr "排序方式"
 #: apps/web/src/components/features/channel/CustomizeSidebar/PreviewGroupHeader.tsx:102
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:132
 #: apps/web/src/components/features/settings/panels/Preferences.tsx:157
-#: raven/raven/doctype/raven_user/raven_user.json:207
+#: raven/raven/doctype/raven_user/raven_user.json:219
 msgid "Sort channels by"
 msgstr "频道排序方式"
 
@@ -9208,8 +9263,8 @@ msgstr "换行而不发送。"
 msgid "Start and end times cannot be the same"
 msgstr "开始时间和结束时间不能相同"
 
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:202
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:206
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:208
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:212
 msgid "Start call"
 msgstr "发起通话"
 
@@ -9234,26 +9289,31 @@ msgstr "静态值、所选消息中的字段，或以消息为上下文的 Jinja
 
 #. Label of the status (Select) field in DocType 'Raven Link Preview'
 #. Label of the status (Select) field in DocType 'Raven Scheduled Message'
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:149
-#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:129
+#: apps/web/src/components/features/header/NavUserMenu/StatusSubMenu.tsx:28
+#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:139
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationListView.tsx:66
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:59
-#: apps/web/src/components/features/settings/panels/Profile.tsx:155
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:175
+#: apps/web/src/components/features/settings/panels/Profile.tsx:170
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:176
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookListView.tsx:53
 #: raven/raven_messaging/doctype/raven_link_preview/raven_link_preview.json:76
 #: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:45
 msgid "Status"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:159
+#: apps/web/src/components/features/settings/panels/Profile.tsx:173
 msgid "Status cannot be more than 140 characters."
 msgstr "状态不能超过 140 个字符。"
 
-#: apps/web/src/hooks/useSetAvailability.ts:32
+#: apps/web/src/hooks/useSetAvailability.ts:51
 #, python-brace-format
 msgid "Status set to {0}"
 msgstr "状态已设为{0}"
+
+#: apps/web/src/hooks/useSetAvailability.ts:50
+#, python-brace-format
+msgid "Status set to {0} until {1}"
+msgstr "状态已设为{0}，直到 {1}"
 
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationListView.tsx:98
 msgid "Stay in the Loop"
@@ -9353,7 +9413,7 @@ msgid "Switch between simple and left-right chat layout"
 msgstr "在简洁和左右分布聊天布局之间切换"
 
 #: apps/web/src/native/BootErrorScreen.tsx:42
-#: apps/web/src/pages/profile/Profile.tsx:180
+#: apps/web/src/pages/profile/Profile.tsx:193
 msgid "Switch site"
 msgstr "切换站点"
 
@@ -9386,8 +9446,8 @@ msgid "Syncing Data to Raven Cloud..."
 msgstr "正在同步数据到 Raven Cloud……"
 
 #. Option for the 'Message Type' (Select) field in DocType 'Raven Message'
-#: apps/web/src/pages/profile/Profile.tsx:105
-#: apps/web/src/pages/profile/Profile.tsx:114
+#: apps/web/src/pages/profile/Profile.tsx:118
+#: apps/web/src/pages/profile/Profile.tsx:127
 #: raven/raven_messaging/doctype/raven_message/raven_message.json:74
 msgid "System"
 msgstr ""
@@ -9396,7 +9456,7 @@ msgstr ""
 #: raven/raven/doctype/raven_push_token/raven_push_token.json:69
 #: raven/raven/doctype/raven_reminder/raven_reminder.json:87
 #: raven/raven/doctype/raven_settings/raven_settings.json:358
-#: raven/raven/doctype/raven_user/raven_user.json:257
+#: raven/raven/doctype/raven_user/raven_user.json:269
 #: raven/raven/doctype/raven_workspace/raven_workspace.json:86
 #: raven/raven/doctype/raven_workspace_member/raven_workspace_member.json:62
 #: raven/raven_ai/doctype/raven_ai_file_source/raven_ai_file_source.json:69
@@ -9676,8 +9736,8 @@ msgstr "{1} 中只有 {0} 个选项。"
 msgid "There is no one else in this workspace to add."
 msgstr "此工作区中没有其他可添加的人了。"
 
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:76
-#: apps/web/src/pages/profile/Profile.tsx:59
+#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:79
+#: apps/web/src/pages/profile/Profile.tsx:62
 msgid "There was an error"
 msgstr "出错了"
 
@@ -9909,6 +9969,10 @@ msgstr "此用户已被停用，你无法给对方发送消息。"
 msgid "This user is already on Raven."
 msgstr "此用户已在 Raven 上。"
 
+#: apps/web/src/lib/statusExpiry.ts:18
+msgid "This week"
+msgstr "本周"
+
 #: apps/web/src/components/features/message/actions/dialogs/DeleteMessageDialog.tsx:96
 msgid "This will be removed for everyone in the conversation. This can't be undone."
 msgstr "这将对会话中的所有人删除，且无法撤销。"
@@ -9952,7 +10016,7 @@ msgstr "话题设置"
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:123
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:91
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:125
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:130
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:31
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:147
 #: apps/web/src/components/layout/DocumentTitle.tsx:46
@@ -9988,13 +10052,13 @@ msgstr "工单已创建。"
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:117
 #: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:82
 #: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:54
-#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:60
+#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:65
 #: raven/raven_integrations/doctype/raven_message_action_fields/raven_message_action_fields.json:55
 msgid "Time"
 msgstr ""
 
 #. Label of the time_format (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:201
+#: raven/raven/doctype/raven_user/raven_user.json:213
 msgid "Time Format"
 msgstr ""
 
@@ -10039,7 +10103,7 @@ msgstr "消息操作对话框的标题。"
 
 #: apps/web/src/components/features/message/renderers/DocumentLinkRenderer.tsx:650
 #: apps/web/src/components/features/schedule-send/ScheduledMessagesList.tsx:37
-#: apps/web/src/lib/timeUtils.ts:117
+#: apps/web/src/lib/statusExpiry.ts:17 apps/web/src/lib/timeUtils.ts:117
 msgid "Today"
 msgstr ""
 
@@ -10182,7 +10246,7 @@ msgstr "将当前块转为引用。"
 
 #. Description of the 'Only show channels I have joined' (Check) field in
 #. DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:192
+#: raven/raven/doctype/raven_user/raven_user.json:204
 msgid "Turning this on will remove any public channels where you have not joined from the sidebar."
 msgstr "开启后，你未加入的公开频道将从侧边栏移除。"
 
@@ -10202,7 +10266,7 @@ msgstr "开启后，你未加入的公开频道将从侧边栏移除。"
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:132
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:52
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceListView.tsx:37
-#: raven/raven/doctype/raven_user/raven_user.json:93
+#: raven/raven/doctype/raven_user/raven_user.json:95
 #: raven/raven/doctype/raven_workspace/raven_workspace.json:23
 #: raven/raven_ai/doctype/raven_ai_function/raven_ai_function.json:52
 #: raven/raven_ai/doctype/raven_ai_function_params/raven_ai_function_params.json:61
@@ -10302,13 +10366,34 @@ msgstr "仅未读"
 
 #. Option for the 'Sort channels by' (Select) field in DocType 'Raven User'
 #: apps/web/src/components/features/settings/panels/Preferences.tsx:169
-#: raven/raven/doctype/raven_user/raven_user.json:208
+#: raven/raven/doctype/raven_user/raven_user.json:220
 msgid "Unreads First"
 msgstr "未读优先"
 
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:371
 msgid "Unsave"
 msgstr "取消收藏"
+
+#: apps/web/src/components/features/profile/StatusEndTimeDialog.tsx:23
+msgid "Until"
+msgstr "直到"
+
+#: apps/web/src/lib/statusExpiry.ts:31
+msgid "Until I change it"
+msgstr "直到我更改"
+
+#: apps/web/src/lib/statusExpiry.ts:29
+msgid "Until end of week"
+msgstr "到本周结束"
+
+#: apps/web/src/lib/statusExpiry.ts:28
+msgid "Until tonight"
+msgstr "到今晚"
+
+#: apps/web/src/lib/statusExpiry.ts:66
+#, python-brace-format
+msgid "Until {0}"
+msgstr "到 {0}"
 
 #: apps/web/src/components/features/search/results/SearchFileResults.tsx:165
 msgid "Untitled"
@@ -10341,7 +10426,7 @@ msgstr "更新多个单据"
 msgid "Update the channel name and description"
 msgstr "更新频道名称和描述"
 
-#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:74
+#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:82
 msgid "Update your name, photo and profile details"
 msgstr "更新你的姓名、照片和个人资料"
 
@@ -10489,8 +10574,8 @@ msgstr "可用于在发送给智能体之前从文档中提取信息"
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookConditionForm.tsx:108
 #: raven/raven/doctype/raven_push_token/raven_push_token.json:20
 #: raven/raven/doctype/raven_reminder/raven_reminder.json:22
-#: raven/raven/doctype/raven_user/raven_user.json:47
-#: raven/raven/doctype/raven_user/raven_user.json:94
+#: raven/raven/doctype/raven_user/raven_user.json:49
+#: raven/raven/doctype/raven_user/raven_user.json:96
 #: raven/raven/doctype/raven_workspace_member/raven_workspace_member.json:19
 #: raven/raven_channel_management/doctype/raven_channel_member/raven_channel_member.json:39
 #: raven/raven_integrations/doctype/raven_document_notification_recipients/raven_document_notification_recipients.json:19
@@ -10512,17 +10597,17 @@ msgid "User Deleted"
 msgstr "已删除用户"
 
 #. Label of the user_image (Attach Image) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:74
+#: raven/raven/doctype/raven_user/raven_user.json:76
 msgid "User Image"
 msgstr ""
 
 #. Label of the user_status_section (Section Break) field in DocType 'Raven
 #. User'
-#: raven/raven/doctype/raven_user/raven_user.json:139
+#: raven/raven/doctype/raven_user/raven_user.json:151
 msgid "User Status"
 msgstr "用户状态"
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:230
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:236
 msgid "User actions"
 msgstr "用户操作"
 
@@ -10538,7 +10623,7 @@ msgstr "用户已更改"
 msgid "User is already a member of the workspace"
 msgstr "用户已是该工作区的成员"
 
-#: raven/raven/doctype/raven_user/raven_user.py:90
+#: raven/raven/doctype/raven_user/raven_user.py:92
 msgid "User is mandatory"
 msgstr "必须选择用户"
 
@@ -10557,11 +10642,11 @@ msgstr ""
 
 #: apps/web/src/components/features/cmdk/UserList.tsx:96
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:115
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:104
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:105
 msgid "Users"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:138
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:139
 msgid "Users added to Raven will show up here."
 msgstr "添加到 Raven 的用户会显示在这里。"
 
@@ -10654,7 +10739,7 @@ msgstr "查看消息"
 msgid "View poll details"
 msgstr "查看投票详情"
 
-#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:113
+#: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:118
 msgid "View profile"
 msgstr "查看个人资料"
 
@@ -10855,7 +10940,7 @@ msgstr "通知标签页中显示的内容"
 msgid "What would you like to ask?"
 msgstr "你想问什么？"
 
-#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:131
+#: apps/web/src/components/features/profile/EditProfileDrawer.tsx:141
 msgid "What's your status?"
 msgstr "你的状态是什么？"
 
@@ -10947,6 +11032,10 @@ msgstr "工作结束时间"
 #: raven/raven/doctype/raven_settings/raven_settings.json:326
 msgid "Working Hours Start"
 msgstr "工作开始时间"
+
+#: apps/web/src/components/common/WorkFromHomeBadge.tsx:14
+msgid "Working from home"
+msgstr "居家办公"
 
 #: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:88
 msgid "Working hours"
@@ -11084,7 +11173,7 @@ msgstr "是的，我了解，永久删除此频道"
 msgid "Yesterday"
 msgstr ""
 
-#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:36
+#: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:40
 #: apps/web/src/components/features/message/renderers/MessageReactions.tsx:239
 msgid "You"
 msgstr "你"
@@ -11234,7 +11323,7 @@ msgid "You cannot schedule a message in a channel you are not a member of."
 msgstr "你不能在未加入的频道中定时发送消息。"
 
 #: raven/api/raven_users.py:24 raven/api/raven_users.py:54
-#: raven/api/raven_users.py:93
+#: raven/api/raven_users.py:97
 msgid "You do not have a <b>Raven User</b> role. Please contact your administrator to add your user profile as a <b>Raven User</b>."
 msgstr "你没有 <b>Raven User</b> 角色。请联系管理员将你的用户资料添加为 <b>Raven User</b>。"
 
@@ -11468,7 +11557,7 @@ msgstr "YouTube 视频播放器"
 msgid "Your API Key"
 msgstr "你的 API Key"
 
-#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:89
+#: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:93
 msgid "Your Profile"
 msgstr "你的个人资料"
 
@@ -11553,7 +11642,7 @@ msgstr "例如：你好，提醒你按时缴费。"
 msgid "e.g. My Workspace"
 msgstr "例如：我的工作区"
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:157
+#: apps/web/src/components/features/settings/panels/Profile.tsx:171
 msgid "e.g. Out of office"
 msgstr "例如：不在办公室"
 
@@ -11832,7 +11921,7 @@ msgstr "{0} 创建了此话题。"
 msgid "{0} created {1}."
 msgstr "{0} 创建了 {1}。"
 
-#: raven/api/raven_users.py:155
+#: raven/api/raven_users.py:163
 #, python-brace-format
 msgid "{0} gets their roles from a role profile. Add the Raven User role there."
 msgstr "{0} 的角色来自角色配置。请在那里添加 Raven User 角色。"
@@ -11847,7 +11936,7 @@ msgstr "{0} 已从你的 Google Cloud 项目中删除。"
 msgid "{0} has been disabled"
 msgstr "{0} 已被停用"
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:57
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:58
 #, python-brace-format
 msgid "{0} has been enabled"
 msgstr "{0} 已被启用"
@@ -11856,6 +11945,11 @@ msgstr "{0} 已被启用"
 #, python-brace-format
 msgid "{0} is no longer an admin."
 msgstr "{0} 不再是管理员。"
+
+#: raven/raven/doctype/raven_user/raven_user.py:115
+#, python-brace-format
+msgid "{0} is not a valid date and time."
+msgstr "{0}不是有效的日期和时间。"
 
 #: apps/web/src/components/features/message/renderers/SystemMessage.tsx:152
 #, python-brace-format
@@ -12017,6 +12111,11 @@ msgstr "{0} 个来源"
 #, python-brace-format
 msgid "{0} types"
 msgstr "{0} 种类型"
+
+#: apps/web/src/components/features/profile/StatusEndTimeDialog.tsx:54
+#, python-brace-format
+msgid "{0} until"
+msgstr "{0}直到"
 
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:213
 #: apps/web/src/components/features/message/renderers/PollMessageContent.tsx:157
