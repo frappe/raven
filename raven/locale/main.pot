@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Raven VERSION\n"
 "Report-Msgid-Bugs-To: support@frappe.io\n"
-"POT-Creation-Date: 2026-12-06 20:42+0553\n"
-"PO-Revision-Date: 2026-12-06 20:42+0553\n"
+"POT-Creation-Date: 2026-12-06 18:06+0000\n"
+"PO-Revision-Date: 2026-12-06 18:06+0000\n"
 "Last-Translator: support@frappe.io\n"
 "Language-Team: support@frappe.io\n"
 "MIME-Version: 1.0\n"
@@ -2185,7 +2185,7 @@ msgstr ""
 msgid "Could not save message"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:289
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:297
 msgid "Could not schedule your message"
 msgstr ""
 
@@ -4083,8 +4083,8 @@ msgstr ""
 msgid "Format JSON"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:534
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:545
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:542
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:553
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:148
 msgid "Formatting"
 msgstr ""
@@ -8356,7 +8356,7 @@ msgstr ""
 msgid "Scheduled Time"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:285
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:293
 #: apps/web/src/components/features/schedule-send/ScheduleSendDialog.tsx:97
 #, python-brace-format
 msgid "Scheduled for {0}"
@@ -9243,11 +9243,11 @@ msgstr ""
 msgid "Some examples:"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:361
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:369
 msgid "Some files failed to upload. Remove them and send again."
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:341
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:349
 msgid "Some files failed to upload. Remove them and try again."
 msgstr ""
 
@@ -9760,7 +9760,7 @@ msgstr ""
 msgid "The site is in maintenance mode. Try again in a few minutes."
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:422
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:430
 msgid "The site is in read-only mode right now. Please wait while the site is being updated."
 msgstr ""
 
@@ -10360,7 +10360,7 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:153
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:161
 msgid "Type a message..."
 msgstr ""
 
