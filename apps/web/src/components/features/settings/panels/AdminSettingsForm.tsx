@@ -4,7 +4,7 @@ import { useForm } from "@lib/form"
 import { useFrappeUpdateDoc } from "frappe-react-sdk"
 import { toast } from "sonner"
 import { useRavenSettings } from "@hooks/fetchers/useRavenSettings"
-import { hasRole } from "@lib/permissions"
+import { hasRole, isRavenSettingsAdmin } from "@lib/permissions"
 import { Alert, AlertDescription } from "@components/ui/alert"
 import { getErrorMessageAsMarkdown } from "@components/ui/error-banner"
 import { Button } from "@components/ui/button"
@@ -19,9 +19,6 @@ import {
 import type { RavenSettings } from "@raven/types/Raven/RavenSettings"
 import _ from "@lib/translate"
 import { useSaveHotkey } from "@hooks/useSaveHotkey"
-
-/** Only Raven Admins / System Managers may edit Raven Settings. */
-export const isRavenSettingsAdmin = () => hasRole("Raven Admin") || hasRole("System Manager")
 
 /**
  * Shared scaffold for the admin-facing Raven Settings panels (AI, HR, Notifications).
@@ -49,16 +46,19 @@ export function AdminSettingsForm({
     title,
     description,
     formId,
+    systemManagerOnly,
     children,
 }: {
     title: React.ReactNode
     description: string
     formId: string
+    /** For panels whose fields only a System Manager can change (permlevel 1 on Raven Settings). */
+    systemManagerOnly?: boolean
     children: React.ReactNode
 }) {
     const { ravenSettings, mutate, isLoading } = useRavenSettings()
     const { updateDoc, loading: saving } = useFrappeUpdateDoc<RavenSettings>()
-    const isAdmin = isRavenSettingsAdmin()
+    const isAdmin = systemManagerOnly ? hasRole("System Manager") : isRavenSettingsAdmin()
 
     const form = useForm<RavenSettings>({ disabled: !isAdmin })
 
@@ -110,7 +110,9 @@ export function AdminSettingsForm({
                             {!isAdmin && (
                                 <Alert theme="gray">
                                     <AlertDescription>
-                                        {_("You need the Raven Admin role to change these settings.")}
+                                        {systemManagerOnly
+                                            ? _("Only a System Manager can change these settings.")
+                                            : _("You need the Raven Admin role to change these settings.")}
                                     </AlertDescription>
                                 </Alert>
                             )}

@@ -13,6 +13,7 @@ import {
 import { cn } from "@lib/utils"
 import { SAFE_HREF } from "@utils/htmlUtils"
 import _ from "@lib/translate"
+import { GifImage } from "./GifImage"
 import { textDirection } from "@lib/locale"
 
 /**
@@ -213,6 +214,12 @@ const options: HTMLReactParserOptions = {
             // `emoji` class → sized by `.tiptap .emoji` (same rule as the composer),
             // which beats `.tiptap img` on specificity. Consistent inline emoji size.
             return <img src={fileSrc(src)} alt={alt} title={alt} loading="lazy" className="emoji" />
+        }
+
+        // KLIPY GIF: host check and sizing live in GifImage.
+        if (node.name === "img" && node.attribs?.["data-type"] === "gif") {
+            const { src, alt, width, height } = node.attribs
+            return <GifImage src={src} alt={alt} width={width} height={height} />
         }
 
         // Code blocks: <pre><code class="language-xxx">…</code></pre>. Returning

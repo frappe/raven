@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Raven VERSION\n"
 "Report-Msgid-Bugs-To: support@frappe.io\n"
-"POT-Creation-Date: 2026-12-06 19:43+0553\n"
+"POT-Creation-Date: 2026-12-06 20:42+0553\n"
 "PO-Revision-Date: 2026-10-31 19:17+0553\n"
 "Last-Translator: support@frappe.io\n"
 "Language: pt_BR\n"
@@ -212,10 +212,10 @@ msgstr "Uma mensagem agendada não foi enviada."
 #. Label of a Card Break in the Raven Workspace
 #. Label of the ai_tab (Tab Break) field in DocType 'Raven Bot'
 #. Label of the ai_tab (Tab Break) field in DocType 'Raven Channel'
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:50
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:51
 #: apps/web/src/components/features/settings/panels/Agents/AgentForm.tsx:40
 #: apps/web/src/components/features/settings/panels/Agents/AgentListView.tsx:160
-#: raven/raven/doctype/raven_settings/raven_settings.json:113
+#: raven/raven/doctype/raven_settings/raven_settings.json:114
 #: raven/raven/workspace/raven/raven.json:19
 #: raven/raven_bot/doctype/raven_bot/raven_bot.json:132
 #: raven/raven_channel_management/doctype/raven_channel/raven_channel.json:161
@@ -238,7 +238,7 @@ msgstr "Modelos de instruções de IA"
 msgid "AI Integration is not enabled"
 msgstr "A integração com IA não está ativada"
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:237
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:246
 #: apps/web/src/components/features/settings/panels/AISettings.tsx:201
 #: apps/web/src/components/features/settings/panels/ai/AINotEnabledCallout.tsx:39
 msgid "AI Settings"
@@ -269,7 +269,7 @@ msgid "API URL"
 msgstr "URL da API"
 
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:61
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:261
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:270
 #: apps/web/src/components/features/settings/panels/About.tsx:40
 msgid "About"
 msgstr ""
@@ -305,14 +305,14 @@ msgstr "O tipo de ação é obrigatório"
 msgid "Action completed"
 msgstr "Ação concluída"
 
-#: apps/web/src/components/features/message/actions/MessageActionMenu.tsx:751
+#: apps/web/src/components/features/message/actions/MessageActionMenu.tsx:753
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:319
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:91
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:95
 msgid "Actions"
 msgstr ""
 
-#: apps/web/src/components/features/message/actions/MessageActionMenu.tsx:715
+#: apps/web/src/components/features/message/actions/MessageActionMenu.tsx:717
 msgid "Actions for this message"
 msgstr "Ações para esta mensagem"
 
@@ -427,12 +427,12 @@ msgstr "Adicione ações que permitem criar documentos ou fazer chamadas de API 
 msgid "Add and invite"
 msgstr "Adicionar e convidar"
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:142
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:143
 #: apps/web/src/components/features/settings/panels/Emojis/Emojis.tsx:180
 msgid "Add custom emojis to use for your reactions. PNG, SVG and GIFs supported."
 msgstr "Adicione emojis personalizados para usar nas suas reações. PNG, SVG e GIFs são aceitos."
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:216
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:225
 #: apps/web/src/components/features/settings/panels/FileSources/FileSources.tsx:147
 msgid "Add files that can be used by AI Agents."
 msgstr "Adicione arquivos que podem ser usados pelos agentes de IA."
@@ -594,7 +594,7 @@ msgstr ""
 msgid "Agent is required."
 msgstr "O agente é obrigatório."
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:148
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:149
 #: apps/web/src/components/features/settings/panels/Agents/AgentListView.tsx:74
 msgid "Agents"
 msgstr ""
@@ -762,7 +762,7 @@ msgid "Anyone from your organisation can join this channel and view its message 
 msgstr "Qualquer pessoa da sua organização pode entrar neste canal e ver o histórico de mensagens."
 
 #: apps/web/src/components/features/cmdk/SettingsList.tsx:19
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:89
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:90
 #: apps/web/src/components/features/settings/panels/Appearance.tsx:20
 #: apps/web/src/pages/profile/Profile.tsx:114
 msgid "Appearance"
@@ -897,7 +897,7 @@ msgstr "Anexar arquivo ao documento"
 msgid "Attach files to document"
 msgstr "Anexar arquivos ao documento"
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:114
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:128
 msgid "Attach files, polls and more"
 msgstr "Anexe arquivos, enquetes e mais"
 
@@ -916,7 +916,7 @@ msgstr ""
 
 #. Label of the attendance_and_leaves_section (Section Break) field in DocType
 #. 'Raven Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:102
+#: raven/raven/doctype/raven_settings/raven_settings.json:103
 msgid "Attendance and Leaves"
 msgstr "Presença e licenças"
 
@@ -939,7 +939,7 @@ msgstr ""
 
 #. Label of the auto_create_department_channel (Check) field in DocType 'Raven
 #. Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:89
+#: raven/raven/doctype/raven_settings/raven_settings.json:90
 msgid "Automatically Create a Channel for each Department"
 msgstr "Criar automaticamente um canal para cada departamento"
 
@@ -979,7 +979,7 @@ msgstr "Ausente"
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:74
 #: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:84
 #: apps/web/src/components/features/message/ThreadHeader.tsx:54
-#: apps/web/src/components/features/message/actions/MessageActionMenu.tsx:746
+#: apps/web/src/components/features/message/actions/MessageActionMenu.tsx:748
 #: apps/web/src/components/features/profile/StatusDrawer.tsx:49
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:194
 #: apps/web/src/components/features/setup/SetupPage.tsx:248
@@ -1032,7 +1032,7 @@ msgid "Blocked"
 msgstr "Bloqueado"
 
 #. Label of the blocked_links (Table) field in DocType 'Raven Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:308
+#: raven/raven/doctype/raven_settings/raven_settings.json:309
 msgid "Blocked Links"
 msgstr "Links bloqueados"
 
@@ -1112,7 +1112,7 @@ msgstr "Bots + funções = mágica de IA"
 msgid "Bots can be used to send messages to channels with HTML formatted content."
 msgstr "Bots podem ser usados para enviar mensagens com conteúdo formatado em HTML para os canais."
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:134
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:135
 #: apps/web/src/components/features/settings/panels/Channels/Channels.tsx:142
 msgid "Browse and manage every channel in this workspace."
 msgstr "Veja e gerencie todos os canais deste espaço de trabalho."
@@ -1139,7 +1139,7 @@ msgstr "Lista com marcadores"
 msgid "CRON Expression"
 msgstr "Expressão CRON"
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:83
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:89
 msgid "Camera"
 msgstr ""
 
@@ -1180,7 +1180,7 @@ msgstr "Só é possível entrar por convite?"
 #: apps/web/src/components/features/message/actions/dialogs/DeleteMessageDialog.tsx:120
 #: apps/web/src/components/features/message/actions/dialogs/ForwardMessageDialog.tsx:444
 #: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:150
-#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:135
+#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:140
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:345
 #: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:86
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:151
@@ -1506,7 +1506,7 @@ msgstr "Canal {0} restaurado"
 #. Label of a Link in the Raven Workspace
 #: apps/web/src/components/features/cmdk/ChannelList.tsx:80
 #: apps/web/src/components/features/cmdk/SettingsList.tsx:22
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:131
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:132
 #: apps/web/src/components/features/settings/panels/Channels/Channels.tsx:140
 #: apps/web/src/pages/share/ShareTarget.tsx:168
 #: raven/raven/doctype/raven_user/raven_user.json:176
@@ -1831,7 +1831,7 @@ msgstr "Empresa"
 
 #. Label of the company_workspace_mapping (Table) field in DocType 'Raven
 #. Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:201
+#: raven/raven/doctype/raven_settings/raven_settings.json:202
 msgid "Company Workspace Mapping"
 msgstr "Mapeamento de empresa para espaço de trabalho"
 
@@ -1848,7 +1848,7 @@ msgstr "Empresa é obrigatória"
 msgid "Completed"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:113
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:127
 msgid "Composer actions"
 msgstr "Ações da caixa de mensagem"
 
@@ -1879,7 +1879,7 @@ msgid "Conditions On"
 msgstr "Condições em"
 
 #. Label of the config (Small Text) field in DocType 'Raven Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:246
+#: raven/raven/doctype/raven_settings/raven_settings.json:247
 msgid "Config"
 msgstr ""
 
@@ -1890,27 +1890,27 @@ msgstr ""
 msgid "Configure"
 msgstr "Configurar"
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:240
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:249
 #: apps/web/src/components/features/settings/panels/AISettings.tsx:202
 msgid "Configure AI providers to use AI features in Raven."
 msgstr "Configure provedores de IA para usar os recursos de IA no Raven."
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:168
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:177
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationListView.tsx:83
 msgid "Configure alerts to be sent to users or channels when documents are updated in the system."
 msgstr "Configure alertas para serem enviados a usuários ou canais quando documentos forem atualizados no sistema."
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:100
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:101
 #: apps/web/src/components/features/settings/panels/Preferences.tsx:74
 msgid "Configure behavior and preferences."
 msgstr "Configure comportamento e preferências."
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:92
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:93
 #: apps/web/src/components/features/settings/panels/Appearance.tsx:21
 msgid "Configure how you want Raven to look."
 msgstr "Configure a aparência do Raven."
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:248
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:257
 #: apps/web/src/components/features/settings/panels/PushNotifications.tsx:210
 msgid "Configure the push notification service here."
 msgstr "Configure o serviço de notificações push aqui."
@@ -1920,7 +1920,7 @@ msgstr "Configure o serviço de notificações push aqui."
 msgid "Configure {0}"
 msgstr "Configurar {0}"
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:160
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:161
 #: apps/web/src/components/features/settings/panels/FrappeHR.tsx:160
 msgid "Connect your HR system to Raven to sync employee data and send notifications."
 msgstr "Conecte seu sistema de RH ao Raven para sincronizar dados de funcionários e enviar notificações."
@@ -2066,7 +2066,7 @@ msgid "Could not create thread"
 msgstr "Não foi possível criar o tópico"
 
 #: apps/web/src/components/features/message/actions/dialogs/DeleteMessageDialog.tsx:82
-#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:92
+#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:97
 #: apps/web/src/components/features/schedule-send/ScheduledMessagesList.tsx:115
 msgid "Could not delete message"
 msgstr "Não foi possível excluir a mensagem"
@@ -2084,7 +2084,7 @@ msgstr "Não foi possível excluir o tópico"
 msgid "Could not download files"
 msgstr "Não foi possível baixar os arquivos"
 
-#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:108
+#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:113
 msgid "Could not edit message"
 msgstr "Não foi possível editar a mensagem"
 
@@ -2196,7 +2196,7 @@ msgstr "Não foi possível executar esta ação"
 msgid "Could not save message"
 msgstr "Não foi possível salvar a mensagem"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:296
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:289
 msgid "Could not schedule your message"
 msgstr "Não foi possível agendar sua mensagem"
 
@@ -2468,7 +2468,7 @@ msgstr "Criar um modelo de instruções"
 msgid "Create and finish"
 msgstr "Criar e concluir"
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:232
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:241
 msgid "Create and manage document processors for your bots."
 msgstr "Crie e gerencie processadores de documentos para seus bots."
 
@@ -2619,19 +2619,19 @@ msgstr "Status personalizado expira em"
 msgid "Custom date & time…"
 msgstr "Data e hora personalizadas…"
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:176
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:185
 #: apps/web/src/components/features/settings/panels/DocumentPreviews.tsx:42
 msgid "Customise how document links are displayed in the chat. You can add/remove fields to be displayed in the preview."
 msgstr "Personalize como os links de documentos são exibidos no chat. Você pode adicionar ou remover campos exibidos na pré-visualização."
 
 #: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarButton.tsx:47
 #: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:117
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:108
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:109
 msgid "Customize Sidebar"
 msgstr "Personalizar barra lateral"
 
 #: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:119
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:109
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:110
 msgid "Customize your sidebar channels and groups"
 msgstr "Personalize os canais e grupos da sua barra lateral"
 
@@ -2718,7 +2718,7 @@ msgstr "Modo de depuração"
 msgid "Decide how a group of images should appear in the chat stream. 5 or more images always use the carousel."
 msgstr "Defina como um grupo de imagens deve aparecer no chat. 5 ou mais imagens sempre usam o carrossel."
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:208
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:217
 #: apps/web/src/components/features/settings/panels/Functions/FunctionListView.tsx:87
 msgid "Declare functions to be used by your AI bots."
 msgstr "Declare funções para serem usadas pelos seus bots de IA."
@@ -2922,7 +2922,7 @@ msgstr "O horário de envio já passou"
 
 #. Label of the department_channel_type (Select) field in DocType 'Raven
 #. Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:96
+#: raven/raven/doctype/raven_settings/raven_settings.json:97
 msgid "Department Channel Type"
 msgstr "Tipo de canal do departamento"
 
@@ -2986,7 +2986,7 @@ msgid "Description is required"
 msgstr "A descrição é obrigatória"
 
 #. Name of a role
-#: raven/raven/doctype/raven_settings/raven_settings.json:364
+#: raven/raven/doctype/raven_settings/raven_settings.json:365
 msgid "Desk User"
 msgstr ""
 
@@ -3037,7 +3037,7 @@ msgstr "Conversa por mensagem direta"
 msgid "Direct messages"
 msgstr "Mensagens diretas"
 
-#: raven/raven_messaging/doctype/raven_message/raven_message.py:283
+#: raven/raven_messaging/doctype/raven_message/raven_message.py:285
 msgid "Direct modification of message_reactions is not allowed. Use the Reactions API."
 msgstr "Não é permitido modificar message_reactions diretamente. Use a API de reações."
 
@@ -3150,7 +3150,7 @@ msgid "DocTypes"
 msgstr "DocTypes"
 
 #: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:132
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:90
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:96
 #: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:198
 msgid "Document"
 msgstr ""
@@ -3160,7 +3160,7 @@ msgid "Document Field"
 msgstr "Campo do documento"
 
 #. Label of a Link in the Raven Workspace
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:165
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:174
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationListView.tsx:81
 #: raven/raven/workspace/raven/raven.json:176
 msgid "Document Notifications"
@@ -3171,7 +3171,7 @@ msgstr "Notificações de documentos"
 msgid "Document Parsing"
 msgstr "Análise de documentos"
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:173
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:182
 #: apps/web/src/components/features/settings/panels/DocumentPreviews.tsx:40
 msgid "Document Previews"
 msgstr "Pré-visualizações de documentos"
@@ -3180,7 +3180,7 @@ msgstr "Pré-visualizações de documentos"
 msgid "Document Processor Selection"
 msgstr "Seleção de processador de documentos"
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:229
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:238
 #: apps/web/src/components/features/settings/panels/Agents/AgentForm.tsx:49
 #: apps/web/src/components/features/settings/panels/DocumentProcessors/DocumentProcessors.tsx:108
 #: apps/web/src/components/features/settings/panels/DocumentProcessors/DocumentProcessors.tsx:139
@@ -3369,7 +3369,7 @@ msgstr "Editar campo"
 msgid "Edit last message"
 msgstr "Editar última mensagem"
 
-#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:73
+#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:78
 #: apps/web/src/components/features/schedule-send/useScheduledMessageEdit.ts:85
 msgid "Edit message..."
 msgstr "Editar mensagem..."
@@ -3433,12 +3433,13 @@ msgstr "Nome do emoji"
 msgid "Emoji {0} already exists."
 msgstr "O emoji {0} já existe."
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:139
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:140
 #: apps/web/src/components/features/settings/panels/Emojis/Emojis.tsx:36
 #: apps/web/src/components/features/settings/panels/Emojis/Emojis.tsx:178
 msgid "Emojis"
 msgstr "Emojis"
 
+#: apps/web/src/components/features/ChatInput/gifs/GifSetupNotice.tsx:78
 #: apps/web/src/components/features/settings/panels/EnabledRecord.tsx:28
 #: apps/web/src/components/features/settings/panels/Users/Users.tsx:221
 msgid "Enable"
@@ -3446,7 +3447,7 @@ msgstr ""
 
 #. Label of the enable_ai_integration (Check) field in DocType 'Raven Settings'
 #: apps/web/src/components/features/settings/panels/AISettings.tsx:73
-#: raven/raven/doctype/raven_settings/raven_settings.json:119
+#: raven/raven/doctype/raven_settings/raven_settings.json:120
 msgid "Enable AI Integration"
 msgstr "Ativar integração com IA"
 
@@ -3467,13 +3468,13 @@ msgid "Enable File Search"
 msgstr "Ativar File Search"
 
 #. Label of the enable_google_apis (Check) field in DocType 'Raven Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:267
+#: raven/raven/doctype/raven_settings/raven_settings.json:268
 msgid "Enable Google APIs"
 msgstr "Ativar APIs do Google"
 
 #. Label of the enable_local_llm (Check) field in DocType 'Raven Settings'
 #: apps/web/src/components/features/settings/panels/AISettings.tsx:125
-#: raven/raven/doctype/raven_settings/raven_settings.json:161
+#: raven/raven/doctype/raven_settings/raven_settings.json:162
 msgid "Enable Local LLM"
 msgstr "Ativar LLM local"
 
@@ -3484,12 +3485,12 @@ msgstr "Ativar notificações"
 #. Label of the enable_openai_services (Check) field in DocType 'Raven
 #. Settings'
 #: apps/web/src/components/features/settings/panels/AISettings.tsx:84
-#: raven/raven/doctype/raven_settings/raven_settings.json:126
+#: raven/raven/doctype/raven_settings/raven_settings.json:127
 msgid "Enable OpenAI Services"
 msgstr "Ativar serviços da OpenAI"
 
 #. Label of the enable_quiet_hours (Check) field in DocType 'Raven Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:320
+#: raven/raven/doctype/raven_settings/raven_settings.json:321
 msgid "Enable Quiet Hours"
 msgstr "Ativar horário de silêncio"
 
@@ -3563,6 +3564,11 @@ msgstr "Data de término"
 #: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:364
 msgid "End time"
 msgstr "Hora de término"
+
+#: apps/web/src/components/features/ChatInput/gifs/GifSetupNotice.tsx:39
+#: apps/web/src/components/features/ChatInput/gifs/GifSetupNotice.tsx:68
+msgid "Enter a KLIPY API key"
+msgstr "Digite uma chave de API da KLIPY"
 
 #: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:174
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:121
@@ -3654,7 +3660,7 @@ msgstr "Erro ao carregar o arquivo. Remova e tente novamente."
 msgid "Error while evaluating Raven Notification {0}. Please fix your template."
 msgstr "Erro ao avaliar a notificação do Raven {0}. Corrija seu modelo."
 
-#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:133
+#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:138
 #: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:79
 msgid "Esc to cancel"
 msgstr "Esc para cancelar"
@@ -3930,7 +3936,7 @@ msgid "File Size"
 msgstr ""
 
 #. Label of the file_sources (Table) field in DocType 'Raven Bot'
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:213
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:222
 #: apps/web/src/components/features/settings/panels/FileSources/FileSources.tsx:146
 #: apps/web/src/components/features/settings/panels/FileSources/FileSources.tsx:168
 #: raven/raven_bot/doctype/raven_bot/raven_bot.json:201
@@ -3974,7 +3980,7 @@ msgstr "Tipo de arquivo"
 msgid "File uploads"
 msgstr "Carregamento de arquivos"
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:88
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:94
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:103
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:89
 #: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:122
@@ -4028,7 +4034,7 @@ msgstr "Encontre mensagens, arquivos, links e enquetes. Digite uma busca ou esco
 msgid "Finish"
 msgstr "Finalizar"
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:200
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:209
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookListView.tsx:84
 msgid "Fire webhooks on specific events like when a message is sent or channel is created."
 msgstr "Dispare webhooks em eventos específicos, como quando uma mensagem é enviada ou um canal é criado."
@@ -4090,8 +4096,8 @@ msgstr "Progresso do formulário"
 msgid "Format JSON"
 msgstr "Formatar JSON"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:520
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:531
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:534
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:545
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:148
 msgid "Formatting"
 msgstr "Formatação"
@@ -4128,15 +4134,15 @@ msgstr "Frappe"
 
 #. Option for the 'Push Notification Service' (Select) field in DocType 'Raven
 #. Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:215
+#: raven/raven/doctype/raven_settings/raven_settings.json:216
 msgid "Frappe Cloud"
 msgstr "Frappe Cloud"
 
 #. Label of the frappe_hr_tab (Tab Break) field in DocType 'Raven Settings'
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:159
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:160
 #: apps/web/src/components/features/settings/panels/FrappeHR.tsx:159
 #: apps/web/src/components/features/setup/steps/HRStep.tsx:53
-#: raven/raven/doctype/raven_settings/raven_settings.json:82
+#: raven/raven/doctype/raven_settings/raven_settings.json:83
 msgid "Frappe HR"
 msgstr "Frappe HR"
 
@@ -4146,7 +4152,7 @@ msgstr "O Frappe HR não está instalado"
 
 #. Label of the frappe_integrations_tab (Tab Break) field in DocType 'Raven
 #. Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:296
+#: raven/raven/doctype/raven_settings/raven_settings.json:297
 msgid "Frappe Integrations"
 msgstr "Integrações Frappe"
 
@@ -4160,7 +4166,7 @@ msgstr "Frappe Meet"
 
 #. Label of the frappe_meet_hosted_urls (Small Text) field in DocType 'Raven
 #. Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:302
+#: raven/raven/doctype/raven_settings/raven_settings.json:303
 msgid "Frappe Meet Hosted URLs"
 msgstr "URLs hospedadas do Frappe Meet"
 
@@ -4180,6 +4186,11 @@ msgstr "Sex"
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageForm.tsx:23
 msgid "Friday"
 msgstr ""
+
+#. Description of the 'KLIPY API Key' (Data) field in DocType 'Raven Settings'
+#: raven/raven/doctype/raven_settings/raven_settings.json:69
+msgid "From the KLIPY Partner Panel (partner.klipy.com). Turns on GIFs."
+msgstr "Do KLIPY Partner Panel (partner.klipy.com). Ativa os GIFs."
 
 #. Label of the full_name (Data) field in DocType 'Raven User'
 #: raven/raven/doctype/raven_user/raven_user.json:62
@@ -4239,12 +4250,35 @@ msgid "Function {0} not found."
 msgstr "Função {0} não encontrada."
 
 #. Label of a Link in the Raven Workspace
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:205
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:214
 #: apps/web/src/components/features/settings/panels/Agents/AgentForm.tsx:46
 #: apps/web/src/components/features/settings/panels/Functions/FunctionListView.tsx:86
 #: raven/raven/workspace/raven/raven.json:38
 msgid "Functions"
 msgstr "Funções"
+
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:97
+#: apps/web/src/components/features/ChatInput/gifs/GifPicker.tsx:37
+#: apps/web/src/components/features/ChatInput/gifs/GifPickerButton.tsx:37
+#: apps/web/src/components/features/ChatInput/gifs/GifPickerButton.tsx:42
+#: apps/web/src/components/features/ChatInput/gifs/StagedGifBanner.tsx:20
+msgid "GIF"
+msgstr "GIF"
+
+#: apps/web/src/components/features/message/renderers/GifImage.tsx:16
+#: apps/web/src/components/features/message/renderers/GifImage.tsx:20
+msgid "GIF unavailable"
+msgstr "GIF indisponível"
+
+#: apps/web/src/components/features/ChatInput/gifs/GifSheet.tsx:19
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:166
+#: apps/web/src/components/features/settings/panels/Gifs.tsx:15
+msgid "GIFs"
+msgstr "GIFs"
+
+#: apps/web/src/components/features/ChatInput/gifs/GifSetupNotice.tsx:102
+msgid "GIFs aren't set up"
+msgstr "Os GIFs não estão configurados"
 
 #: apps/web/src/components/features/settings/panels/Agents/AgentForm.tsx:35
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionForm.tsx:18
@@ -4281,6 +4315,16 @@ msgstr "Obter resultado de relatório"
 #: raven/raven_ai/doctype/raven_ai_function/raven_ai_function.json:53
 msgid "Get Value"
 msgstr "Obter valor"
+
+#: apps/web/src/components/features/ChatInput/gifs/GifSetupNotice.tsx:104
+#, python-brace-format
+msgid "Get a key from the {0} to let people search and send GIFs."
+msgstr "Obtenha uma chave no {0} para que as pessoas possam buscar e enviar GIFs."
+
+#: apps/web/src/components/features/settings/panels/Gifs.tsx:26
+#, python-brace-format
+msgid "Get a key from the {0}."
+msgstr "Obtenha uma chave no {0}."
 
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:212
 msgid "Get around Raven quickly with keyboard shortcuts."
@@ -4354,24 +4398,24 @@ msgstr "Google Meet"
 
 #. Label of the google_processor_location (Select) field in DocType 'Raven
 #. Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:273
+#: raven/raven/doctype/raven_settings/raven_settings.json:274
 msgid "Google Processor Location"
 msgstr "Local do processador do Google"
 
 #. Label of the google_project_id (Data) field in DocType 'Raven Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:279
+#: raven/raven/doctype/raven_settings/raven_settings.json:280
 msgid "Google Project ID"
 msgstr "ID do projeto do Google"
 
 #. Label of the google_service_account_json_key (Password) field in DocType
 #. 'Raven Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:284
+#: raven/raven/doctype/raven_settings/raven_settings.json:285
 msgid "Google Service Account JSON Key"
 msgstr "Chave JSON da conta de serviço do Google"
 
 #. Label of the google_vision_and_document_ai_section (Section Break) field in
 #. DocType 'Raven Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:260
+#: raven/raven/doctype/raven_settings/raven_settings.json:261
 msgid "Google Vision and Document AI"
 msgstr "Google Vision e Document AI"
 
@@ -4524,7 +4568,7 @@ msgstr "Se preenchido, este prompt só será mostrado ao interagir com o bot"
 
 #. Description of the 'Automatically Create a Channel for each Department'
 #. (Check) field in DocType 'Raven Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:86
+#: raven/raven/doctype/raven_settings/raven_settings.json:87
 msgid "If checked, a channel will be created in Raven for each department and employees will be synced with Raven Users."
 msgstr "Se marcado, um canal será criado no Raven para cada departamento e os funcionários serão sincronizados com os usuários do Raven."
 
@@ -4571,7 +4615,7 @@ msgstr "Se não for definido, a integração usa o projeto padrão."
 
 #. Description of the 'OpenAI Project ID' (Data) field in DocType 'Raven
 #. Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:146
+#: raven/raven/doctype/raven_settings/raven_settings.json:147
 msgid "If not set, the integration will use the default project"
 msgstr "Se não for definido, a integração usará o projeto padrão"
 
@@ -4706,7 +4750,7 @@ msgstr "A instrução é obrigatória"
 msgid "Instruction view"
 msgstr "Visualização das instruções"
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:221
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:230
 #: apps/web/src/components/features/settings/panels/Agents/AgentForm.tsx:43
 msgid "Instructions"
 msgstr ""
@@ -4722,7 +4766,7 @@ msgstr "Inteiro"
 
 #. Label of the integrations_tab (Tab Break) field in DocType 'Raven Settings'
 #. Label of a Card Break in the Raven Workspace
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:49
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:50
 #: raven/raven/doctype/raven_settings/raven_settings.json:66
 #: raven/raven/workspace/raven/raven.json:157
 msgid "Integrations"
@@ -5007,6 +5051,21 @@ msgstr "Ir para o próximo item com mensagens não lidas."
 msgid "Jump to the previous item with unread messages."
 msgstr "Ir para o item anterior com mensagens não lidas."
 
+#. Label of the klipy_api_key (Data) field in DocType 'Raven Settings'
+#: apps/web/src/components/features/ChatInput/gifs/GifSetupNotice.tsx:69
+#: apps/web/src/components/features/settings/panels/Gifs.tsx:23
+#: raven/raven/doctype/raven_settings/raven_settings.json:72
+msgid "KLIPY API Key"
+msgstr "Chave de API da KLIPY"
+
+#: apps/web/src/components/features/ChatInput/gifs/KlipyPartnerPanelLink.tsx:7
+msgid "KLIPY Partner Panel"
+msgstr "KLIPY Partner Panel"
+
+#: apps/web/src/components/features/ChatInput/gifs/GifSetupNotice.tsx:18
+msgid "KLIPY didn't accept this key. Make sure it is correct."
+msgstr "A KLIPY não aceitou esta chave. Verifique se ela está correta."
+
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookDataTable.tsx:89
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookDataTable.tsx:150
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookHeaders.tsx:30
@@ -5018,7 +5077,7 @@ msgstr ""
 msgid "Key is required"
 msgstr "A chave é obrigatória"
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:253
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:262
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:211
 msgid "Keyboard Shortcuts"
 msgstr ""
@@ -5033,7 +5092,7 @@ msgstr "Palavras-chave"
 #. Option for the 'Local LLM Provider' (Select) field in DocType 'Raven
 #. Settings'
 #: apps/web/src/components/features/settings/panels/AISettings.tsx:145
-#: raven/raven/doctype/raven_settings/raven_settings.json:168
+#: raven/raven/doctype/raven_settings/raven_settings.json:169
 msgid "LM Studio"
 msgstr "LM Studio"
 
@@ -5116,6 +5175,10 @@ msgstr "Sair"
 msgid "Leave channel"
 msgstr "Sair do canal"
 
+#: apps/web/src/components/features/settings/panels/Gifs.tsx:27
+msgid "Leave it empty to turn GIFs off."
+msgstr "Deixe em branco para desativar os GIFs."
+
 #: apps/web/src/components/features/message/ThreadHeader.tsx:107
 msgid "Leave thread"
 msgstr "Sair do tópico"
@@ -5154,6 +5217,11 @@ msgstr "Saindo…"
 #: raven/raven/doctype/raven_user/raven_user.json:162
 msgid "Left-Right"
 msgstr "Esquerda-Direita"
+
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:169
+#: apps/web/src/components/features/settings/panels/Gifs.tsx:16
+msgid "Let people search and send GIFs from KLIPY."
+msgstr "Permita que as pessoas busquem e enviem GIFs da KLIPY."
 
 #: apps/web/src/components/features/setup/steps/HRStep.tsx:57
 msgid "Let the two talk: Raven can show who's on leave or working from home, so no one chases a teammate who's away."
@@ -5239,7 +5307,7 @@ msgstr "DocType vinculado"
 msgid "Linked Document"
 msgstr "Documento vinculado"
 
-#: raven/raven_messaging/doctype/raven_message/raven_message.py:294
+#: raven/raven_messaging/doctype/raven_message/raven_message.py:296
 msgid "Linked message should be in the same channel"
 msgstr "A mensagem vinculada deve estar no mesmo canal"
 
@@ -5293,7 +5361,7 @@ msgid "Local LLM"
 msgstr "LLM local"
 
 #. Label of the local_llm_api_url (Data) field in DocType 'Raven Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:175
+#: raven/raven/doctype/raven_settings/raven_settings.json:176
 msgid "Local LLM API URL"
 msgstr "URL da API do LLM local"
 
@@ -5302,14 +5370,14 @@ msgid "Local LLM API URL is not configured in Raven Settings"
 msgstr "A URL da API do LLM local não está configurada nas configurações do Raven"
 
 #. Label of the local_llm_provider (Select) field in DocType 'Raven Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:167
+#: raven/raven/doctype/raven_settings/raven_settings.json:168
 msgid "Local LLM Provider"
 msgstr "Provedor de LLM local"
 
 #. Option for the 'Local LLM Provider' (Select) field in DocType 'Raven
 #. Settings'
 #: apps/web/src/components/features/settings/panels/AISettings.tsx:147
-#: raven/raven/doctype/raven_settings/raven_settings.json:168
+#: raven/raven/doctype/raven_settings/raven_settings.json:169
 msgid "LocalAI"
 msgstr "LocalAI"
 
@@ -5410,12 +5478,12 @@ msgstr "Gerenciar acesso"
 msgid "Manage billing"
 msgstr "Gerenciar cobrança"
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:118
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:119
 #: apps/web/src/components/features/settings/panels/Users/Users.tsx:106
 msgid "Manage users added to Raven."
 msgstr "Gerencie os usuários adicionados ao Raven."
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:84
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:85
 #: apps/web/src/components/features/settings/panels/Profile.tsx:132
 msgid "Manage your Raven profile"
 msgstr "Gerencie seu perfil do Raven"
@@ -5576,7 +5644,7 @@ msgid "Message Action {0} is disabled"
 msgstr "A ação de mensagem {0} está desativada"
 
 #. Label of a Link in the Raven Workspace
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:181
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:190
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:74
 #: raven/raven/workspace/raven/raven.json:166
 msgid "Message Actions"
@@ -5651,7 +5719,7 @@ msgstr "URL da mensagem"
 msgid "Message action deleted"
 msgstr "Ação de mensagem excluída"
 
-#: apps/web/src/components/features/message/actions/MessageActionMenu.tsx:714
+#: apps/web/src/components/features/message/actions/MessageActionMenu.tsx:716
 msgid "Message actions"
 msgstr "Ações de mensagem"
 
@@ -5771,7 +5839,7 @@ msgstr "Segunda-feira às {0}"
 msgid "Monthly"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:108
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:122
 #: apps/web/src/components/features/message/actions/MessageHoverToolbar.tsx:193
 #: apps/web/src/components/features/message/actions/MessageHoverToolbar.tsx:199
 #: apps/web/src/components/features/message/actions/MessageHoverToolbar.tsx:206
@@ -5780,7 +5848,7 @@ msgstr ""
 msgid "More actions"
 msgstr "Mais ações"
 
-#: apps/web/src/components/features/message/actions/MessageActionMenu.tsx:799
+#: apps/web/src/components/features/message/actions/MessageActionMenu.tsx:801
 msgid "More reactions"
 msgstr "Mais reações"
 
@@ -5987,6 +6055,15 @@ msgstr "Nenhum provedor de IA está configurado. Configure a OpenAI ou um LLM lo
 #: apps/web/src/components/features/settings/panels/ai/AINotEnabledCallout.tsx:26
 msgid "No AI providers are configured. Please configure at least one provider in"
 msgstr "Nenhum provedor de IA está configurado. Configure pelo menos um provedor em"
+
+#: apps/web/src/components/features/ChatInput/gifs/GifPicker.tsx:86
+#, python-brace-format
+msgid "No GIFs for “{0}”"
+msgstr "Nenhum GIF para “{0}”"
+
+#: apps/web/src/components/features/ChatInput/gifs/GifPicker.tsx:86
+msgid "No GIFs found"
+msgstr "Nenhum GIF encontrado"
 
 #: apps/web/src/components/features/settings/panels/ai/GoogleAPINotEnabledCallout.tsx:30
 msgid "No Google Project ID is set. Please set a Project ID in Raven Settings"
@@ -6325,7 +6402,7 @@ msgstr "Notificação para um evento em {0} não é permitida."
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsTab.tsx:43
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:36
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:136
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:245
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:254
 #: apps/web/src/components/layout/DocumentTitle.tsx:45
 #: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:182
 #: apps/web/src/pages/notifications/Notifications.tsx:175
@@ -6365,7 +6442,7 @@ msgid "Numbered list"
 msgstr "Lista numerada"
 
 #. Label of the oauth_client (Link) field in DocType 'Raven Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:194
+#: raven/raven/doctype/raven_settings/raven_settings.json:195
 msgid "OAuth Client"
 msgstr ""
 
@@ -6392,7 +6469,7 @@ msgstr "As mensagens mais antigas serão carregadas quando você voltar a ficar 
 #. Option for the 'Local LLM Provider' (Select) field in DocType 'Raven
 #. Settings'
 #: apps/web/src/components/features/settings/panels/AISettings.tsx:146
-#: raven/raven/doctype/raven_settings/raven_settings.json:168
+#: raven/raven/doctype/raven_settings/raven_settings.json:169
 msgid "Ollama"
 msgstr "Ollama"
 
@@ -6435,6 +6512,7 @@ msgid "Only Public or Private channels can be transferred"
 msgstr "Só canais públicos ou privados podem ser transferidos"
 
 #: apps/web/src/components/features/settings/panels/AISettings.tsx:20
+#: apps/web/src/components/features/settings/panels/AdminSettingsForm.tsx:114
 #: apps/web/src/components/features/settings/panels/PushNotifications.tsx:72
 msgid "Only a System Manager can change these settings."
 msgstr "Só um System Manager pode alterar estas configurações."
@@ -6549,7 +6627,7 @@ msgstr "OpenAI"
 
 #. Label of the openai_api_key (Password) field in DocType 'Raven Settings'
 #: apps/web/src/components/features/settings/panels/AISettings.tsx:102
-#: raven/raven/doctype/raven_settings/raven_settings.json:140
+#: raven/raven/doctype/raven_settings/raven_settings.json:141
 msgid "OpenAI API Key"
 msgstr "Chave de API da OpenAI"
 
@@ -6566,13 +6644,13 @@ msgstr "ID do assistente da OpenAI"
 #. Option for the 'Local LLM Provider' (Select) field in DocType 'Raven
 #. Settings'
 #: apps/web/src/components/features/settings/panels/AISettings.tsx:148
-#: raven/raven/doctype/raven_settings/raven_settings.json:168
+#: raven/raven/doctype/raven_settings/raven_settings.json:169
 msgid "OpenAI Compatible"
 msgstr "Compatível com OpenAI"
 
 #. Label of the openai_compatible_api_key (Password) field in DocType 'Raven
 #. Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:183
+#: raven/raven/doctype/raven_settings/raven_settings.json:184
 msgid "OpenAI Compatible API Key"
 msgstr "Chave de API compatível com OpenAI"
 
@@ -6582,7 +6660,7 @@ msgid "OpenAI File ID"
 msgstr "ID do arquivo da OpenAI"
 
 #. Label of the openai_organisation_id (Data) field in DocType 'Raven Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:132
+#: raven/raven/doctype/raven_settings/raven_settings.json:133
 msgid "OpenAI Organisation ID"
 msgstr "ID da organização da OpenAI"
 
@@ -6592,7 +6670,7 @@ msgstr "ID da organização da OpenAI"
 
 #. Label of the openai_project_id (Data) field in DocType 'Raven Settings'
 #: apps/web/src/components/features/settings/panels/AISettings.tsx:109
-#: raven/raven/doctype/raven_settings/raven_settings.json:149
+#: raven/raven/doctype/raven_settings/raven_settings.json:150
 msgid "OpenAI Project ID"
 msgstr "ID do projeto da OpenAI"
 
@@ -6686,7 +6764,7 @@ msgstr "Opções:"
 
 #. Option for the 'Provider' (Select) field in DocType 'Raven Link Preview'
 #. Option for the 'Provider' (Select) field in DocType 'Raven Message Links'
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:51
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:52
 #: apps/web/src/pages/threads/Threads.tsx:29
 #: raven/raven_messaging/doctype/raven_link_preview/raven_link_preview.json:68
 #: raven/raven_messaging/doctype/raven_message_links/raven_message_links.json:32
@@ -6833,7 +6911,7 @@ msgstr "Foto removida"
 msgid "Photo updated"
 msgstr "Foto atualizada"
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:87
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:93
 msgid "Photos"
 msgstr "Fotos"
 
@@ -6922,7 +7000,7 @@ msgstr "Reproduzir vídeo"
 msgid "Please add a channel name"
 msgstr "Adicione um nome para o canal"
 
-#: raven/raven/doctype/raven_settings/raven_settings.py:91
+#: raven/raven/doctype/raven_settings/raven_settings.py:96
 msgid "Please add the Google Service Account JSON Key"
 msgstr "Adicione a chave JSON da conta de serviço do Google"
 
@@ -6946,23 +7024,23 @@ msgstr "Adicione seu segredo de API de notificações push"
 msgid "Please add your Push Notification Server URL"
 msgstr "Adicione a URL do seu servidor de notificações push"
 
-#: raven/raven/doctype/raven_settings/raven_settings.py:89
+#: raven/raven/doctype/raven_settings/raven_settings.py:94
 msgid "Please enter the Google Project ID"
 msgstr "Digite o ID do projeto do Google"
 
-#: raven/raven/doctype/raven_settings/raven_settings.py:78
+#: raven/raven/doctype/raven_settings/raven_settings.py:83
 msgid "Please enter the Push Notification API Key"
 msgstr "Digite a chave de API de notificações push"
 
-#: raven/raven/doctype/raven_settings/raven_settings.py:80
+#: raven/raven/doctype/raven_settings/raven_settings.py:85
 msgid "Please enter the Push Notification API Secret"
 msgstr "Digite o segredo de API de notificações push"
 
-#: raven/raven/doctype/raven_settings/raven_settings.py:76
+#: raven/raven/doctype/raven_settings/raven_settings.py:81
 msgid "Please enter the Push Notification Server URL"
 msgstr "Digite a URL do servidor de notificações push"
 
-#: raven/raven/doctype/raven_settings/raven_settings.py:61
+#: raven/raven/doctype/raven_settings/raven_settings.py:66
 msgid "Please map the companies to the workspace before enabling this feature."
 msgstr "Associe as empresas ao espaço de trabalho antes de ativar este recurso."
 
@@ -6991,7 +7069,7 @@ msgstr "Selecione um provedor de modelo"
 msgid "Please select at least one option."
 msgstr "Selecione pelo menos uma opção."
 
-#: raven/raven/doctype/raven_settings/raven_settings.py:93
+#: raven/raven/doctype/raven_settings/raven_settings.py:98
 msgid "Please select the Google Processor Location"
 msgstr "Selecione o local do processador do Google"
 
@@ -7023,7 +7101,7 @@ msgstr "Lembre-se de que, ao tornar {0} um canal aberto:"
 #. Vote'
 #. Label of the poll_id (Link) field in DocType 'Raven Poll Vote'
 #: apps/web/src/components/common/MessageResultBlock/pollPreviewHtml.ts:13
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:89
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:95
 #: apps/web/src/components/features/message/ChatContentView.tsx:184
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:141
 #: apps/web/src/components/features/reminders/RemindersList.tsx:119
@@ -7038,7 +7116,7 @@ msgstr "Enquete"
 msgid "Poll ID"
 msgstr "ID da enquete"
 
-#: raven/raven_messaging/doctype/raven_message/raven_message.py:301
+#: raven/raven_messaging/doctype/raven_message/raven_message.py:303
 msgid "Poll ID is mandatory for a poll message"
 msgstr "O ID da enquete é obrigatório para uma mensagem de enquete"
 
@@ -7093,7 +7171,7 @@ msgstr "Enquetes"
 #. User'
 #: apps/web/src/components/features/cmdk/SettingsList.tsx:20
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:104
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:97
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:98
 #: apps/web/src/components/features/settings/panels/Preferences.tsx:73
 #: apps/web/src/pages/profile/Profile.tsx:145
 #: raven/raven/doctype/raven_user/raven_user.json:156
@@ -7205,7 +7283,7 @@ msgstr "Imprimir {0}"
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookConditionForm.tsx:123
 #: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:106
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceEditForm.tsx:34
-#: raven/raven/doctype/raven_settings/raven_settings.json:97
+#: raven/raven/doctype/raven_settings/raven_settings.json:98
 #: raven/raven/doctype/raven_workspace/raven_workspace.json:24
 #: raven/raven_channel_management/doctype/raven_channel/raven_channel.json:49
 #: raven/raven_integrations/doctype/raven_webhook/raven_webhook.json:180
@@ -7229,7 +7307,7 @@ msgstr "Processador excluído com sucesso"
 #: apps/web/src/components/features/cmdk/SettingsList.tsx:18
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:41
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:314
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:81
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:82
 #: apps/web/src/components/features/settings/panels/Profile.tsx:131
 #: apps/web/src/pages/profile/Profile.tsx:72
 #: apps/web/src/pages/profile/ProfilePageSkeleton.tsx:19
@@ -7270,7 +7348,7 @@ msgstr ""
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookConditionForm.tsx:122
 #: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:103
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceEditForm.tsx:31
-#: raven/raven/doctype/raven_settings/raven_settings.json:97
+#: raven/raven/doctype/raven_settings/raven_settings.json:98
 #: raven/raven/doctype/raven_workspace/raven_workspace.json:24
 #: raven/raven_channel_management/doctype/raven_channel/raven_channel.json:49
 #: raven/raven_integrations/doctype/raven_webhook/raven_webhook.json:180
@@ -7292,33 +7370,33 @@ msgstr "Espaços de trabalho públicos em que você pode entrar"
 #. Label of the push_notification_api_key (Data) field in DocType 'Raven
 #. Settings'
 #: apps/web/src/components/features/settings/panels/PushNotifications.tsx:121
-#: raven/raven/doctype/raven_settings/raven_settings.json:230
+#: raven/raven/doctype/raven_settings/raven_settings.json:231
 msgid "Push Notification API Key"
 msgstr "Chave de API de notificações push"
 
 #. Label of the push_notification_api_secret (Password) field in DocType 'Raven
 #. Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:238
+#: raven/raven/doctype/raven_settings/raven_settings.json:239
 msgid "Push Notification API Secret"
 msgstr "Segredo de API de notificações push"
 
 #. Label of the push_notification_server_url (Data) field in DocType 'Raven
 #. Settings'
 #: apps/web/src/components/features/settings/panels/PushNotifications.tsx:104
-#: raven/raven/doctype/raven_settings/raven_settings.json:221
+#: raven/raven/doctype/raven_settings/raven_settings.json:222
 msgid "Push Notification Server URL"
 msgstr "URL do servidor de notificações push"
 
 #. Label of the push_notification_service (Select) field in DocType 'Raven
 #. Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:214
+#: raven/raven/doctype/raven_settings/raven_settings.json:215
 msgid "Push Notification Service"
 msgstr "Serviço de notificações push"
 
 #. Label of the push_notifications_tab (Tab Break) field in DocType 'Raven
 #. Settings'
 #: apps/web/src/components/features/settings/panels/PushNotifications.tsx:209
-#: raven/raven/doctype/raven_settings/raven_settings.json:208
+#: raven/raven/doctype/raven_settings/raven_settings.json:209
 msgid "Push Notifications"
 msgstr ""
 
@@ -7376,7 +7454,7 @@ msgstr "Importar rapidamente os registros de {0}?"
 
 #. Label of the quiet_hours_section (Section Break) field in DocType 'Raven
 #. Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:314
+#: raven/raven/doctype/raven_settings/raven_settings.json:315
 msgid "Quiet Hours"
 msgstr "Horário de silêncio"
 
@@ -7412,7 +7490,7 @@ msgstr "Aumente o limite ou escolha um plano menor para encerrar seu período de
 #. Name of a Workspace
 #: apps/web/src/components/features/setup/steps/HRStep.tsx:55
 #: apps/web/src/components/layout/PrimarySidebar/AppSwitcher.tsx:9
-#: raven/raven/doctype/raven_settings/raven_settings.json:215
+#: raven/raven/doctype/raven_settings/raven_settings.json:216
 #: raven/raven/workspace/raven/raven.json:14
 msgid "Raven"
 msgstr "Raven"
@@ -7442,7 +7520,7 @@ msgid "Raven AI is not enabled. Please enable it in"
 msgstr "A IA do Raven não está ativada. Ative-a em"
 
 #. Name of a role
-#: raven/raven/doctype/raven_settings/raven_settings.json:381
+#: raven/raven/doctype/raven_settings/raven_settings.json:382
 #: raven/raven/doctype/raven_workspace/raven_workspace.json:98
 #: raven/raven/doctype/raven_workspace_member/raven_workspace_member.json:87
 #: raven/raven_ai/doctype/raven_ai_file_source/raven_ai_file_source.json:81
@@ -7572,7 +7650,7 @@ msgid "Raven Message Reaction"
 msgstr "Reação a mensagem do Raven"
 
 #. Label of the raven_mobile_tab (Tab Break) field in DocType 'Raven Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:189
+#: raven/raven/doctype/raven_settings/raven_settings.json:190
 msgid "Raven Mobile"
 msgstr "Raven Mobile"
 
@@ -7628,7 +7706,7 @@ msgstr "Evento do agendador do Raven"
 
 #. Name of a DocType
 #. Label of a Link in the Raven Workspace
-#: raven/raven/doctype/raven_settings/raven_settings.json:349
+#: raven/raven/doctype/raven_settings/raven_settings.json:350
 #: raven/raven/workspace/raven/raven.json:147
 msgid "Raven Settings"
 msgstr "Configurações do Raven"
@@ -7691,7 +7769,7 @@ msgstr "Membro do espaço de trabalho do Raven"
 msgid "Raven can nudge users to send messages silently outside work hours."
 msgstr "O Raven pode sugerir que os usuários enviem mensagens em silêncio fora do horário de trabalho."
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:264
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:273
 msgid "Raven version, installed apps, and resource links."
 msgstr "Versão do Raven, apps instalados e links de recursos."
 
@@ -7711,7 +7789,7 @@ msgstr "Em breve o Raven terá integrações de IA pelo Frappe Flow."
 msgid "Re-Register Site on Raven Cloud"
 msgstr "Registrar o site novamente no Raven Cloud"
 
-#: apps/web/src/components/features/message/actions/MessageActionMenu.tsx:770
+#: apps/web/src/components/features/message/actions/MessageActionMenu.tsx:772
 #: apps/web/src/components/features/message/actions/MessageHoverToolbar.tsx:110
 #, python-brace-format
 msgid "React with {0}"
@@ -7921,6 +7999,11 @@ msgstr ""
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceMembers.tsx:222
 msgid "Remove Admin"
 msgstr "Remover admin"
+
+#: apps/web/src/components/features/ChatInput/gifs/StagedGifBanner.tsx:31
+#: apps/web/src/components/features/ChatInput/gifs/StagedGifBanner.tsx:32
+msgid "Remove GIF"
+msgstr "Remover GIF"
 
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceMembers.tsx:226
 msgid "Remove Member"
@@ -8160,7 +8243,7 @@ msgstr ""
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:271
 #: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:114
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:371
-#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:138
+#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:143
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:152
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:162
 #: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:113
@@ -8198,7 +8281,7 @@ msgstr "Salvar e concluir"
 msgid "Save commonly used instructions as templates for your AI bots."
 msgstr "Salve instruções muito usadas como modelos para seus bots de IA."
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:224
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:233
 #: apps/web/src/components/features/settings/panels/Instructions/InstructionListView.tsx:72
 msgid "Save commonly used instructions as templates for your bots."
 msgstr "Salve instruções muito usadas como modelos para seus bots."
@@ -8270,7 +8353,7 @@ msgstr ""
 
 #: apps/web/src/App.tsx:81
 #: apps/web/src/components/features/schedule-send/ScheduledMessagesDialog.tsx:46
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:189
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:198
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageListView.tsx:107
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageListView.tsx:125
 #: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:119
@@ -8285,7 +8368,7 @@ msgstr "Mensagens agendadas"
 msgid "Scheduled Time"
 msgstr "Horário agendado"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:292
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:285
 #: apps/web/src/components/features/schedule-send/ScheduleSendDialog.tsx:97
 #, python-brace-format
 msgid "Scheduled for {0}"
@@ -8336,6 +8419,15 @@ msgstr "ID do evento do agendador"
 #: apps/web/src/pages/search/Search.tsx:272
 msgid "Search"
 msgstr ""
+
+#: apps/web/src/components/features/ChatInput/gifs/GifPicker.tsx:114
+#: apps/web/src/components/features/ChatInput/gifs/GifPicker.tsx:115
+msgid "Search KLIPY"
+msgstr "Buscar na KLIPY"
+
+#: apps/web/src/components/features/ChatInput/gifs/GifSheet.tsx:20
+msgid "Search KLIPY and tap a GIF to send it"
+msgstr "Busque na KLIPY e toque em um GIF para enviar"
 
 #: apps/web/src/pages/search/Search.tsx:296
 msgid "Search Raven"
@@ -8938,7 +9030,7 @@ msgstr "Defina os horários de início e de término"
 
 #. Description of the 'Setup Completed' (Check) field in DocType 'Raven
 #. Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:335
+#: raven/raven/doctype/raven_settings/raven_settings.json:336
 msgid "Set once the first admin finishes or skips the setup flow"
 msgstr "Definido quando o primeiro admin conclui ou pula a configuração inicial"
 
@@ -8976,7 +9068,7 @@ msgstr "Defina seus emojis favoritos para reações rápidas."
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:93
 #: apps/web/src/components/features/cmdk/SettingsList.tsx:65
 #: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:123
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:47
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:48
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:58
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:172
 msgid "Settings"
@@ -8992,7 +9084,7 @@ msgid "Settings updated"
 msgstr "Configurações atualizadas"
 
 #. Label of the setup_completed (Check) field in DocType 'Raven Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:339
+#: raven/raven/doctype/raven_settings/raven_settings.json:340
 msgid "Setup Completed"
 msgstr "Configuração concluída"
 
@@ -9047,7 +9139,7 @@ msgstr "Mostrar detalhes do erro"
 #. Label of the show_if_a_user_is_on_leave (Check) field in DocType 'Raven
 #. Settings'
 #: apps/web/src/components/features/settings/panels/FrappeHR.tsx:45
-#: raven/raven/doctype/raven_settings/raven_settings.json:108
+#: raven/raven/doctype/raven_settings/raven_settings.json:109
 msgid "Show if a user is on leave or working from home"
 msgstr "Mostrar se um usuário está de licença ou trabalhando de casa"
 
@@ -9097,7 +9189,7 @@ msgstr "Mostrado na caixa de diálogo da ação de mensagem."
 msgid "Shown on your profile"
 msgstr "Mostrado no seu perfil"
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:105
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:106
 msgid "Sidebar"
 msgstr ""
 
@@ -9129,7 +9221,7 @@ msgstr "Nome do site"
 
 #. Description of the 'Frappe Meet Hosted URLs' (Small Text) field in DocType
 #. 'Raven Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:299
+#: raven/raven/doctype/raven_settings/raven_settings.json:300
 msgid "Site URLs of where Frappe Meet is hosted to show previews of meeting links. Separated by newline characters."
 msgstr "URLs dos sites onde o Frappe Meet está hospedado, para mostrar pré-visualizações dos links de reunião. Separe com quebras de linha."
 
@@ -9163,11 +9255,11 @@ msgstr "Redes sociais"
 msgid "Some examples:"
 msgstr "Alguns exemplos:"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:348
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:361
 msgid "Some files failed to upload. Remove them and send again."
 msgstr "Alguns arquivos não foram carregados. Remova-os e envie de novo."
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:328
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:341
 msgid "Some files failed to upload. Remove them and try again."
 msgstr "Alguns arquivos não foram carregados. Remova-os e tente de novo."
 
@@ -9204,7 +9296,7 @@ msgstr "Player do SoundCloud"
 msgid "Source"
 msgstr ""
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:256
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:265
 msgid "Speed up your workflow with keyboard shortcuts."
 msgstr "Agilize seu trabalho com atalhos de teclado."
 
@@ -9213,7 +9305,7 @@ msgstr "Agilize seu trabalho com atalhos de teclado."
 msgid "Spoiler"
 msgstr "Spoiler"
 
-#: apps/web/src/components/features/message/renderers/RichTextRenderer.tsx:54
+#: apps/web/src/components/features/message/renderers/RichTextRenderer.tsx:55
 msgid "Spoiler — click to reveal"
 msgstr "Spoiler — clique para revelar"
 
@@ -9455,7 +9547,7 @@ msgstr ""
 #. Name of a role
 #: raven/raven/doctype/raven_push_token/raven_push_token.json:69
 #: raven/raven/doctype/raven_reminder/raven_reminder.json:87
-#: raven/raven/doctype/raven_settings/raven_settings.json:358
+#: raven/raven/doctype/raven_settings/raven_settings.json:359
 #: raven/raven/doctype/raven_user/raven_user.json:269
 #: raven/raven/doctype/raven_workspace/raven_workspace.json:86
 #: raven/raven/doctype/raven_workspace_member/raven_workspace_member.json:62
@@ -9501,11 +9593,6 @@ msgstr "Temperatura"
 #: raven/raven_ai/doctype/raven_bot_instruction_template/raven_bot_instruction_template.json:21
 msgid "Template Name"
 msgstr "Nome do modelo"
-
-#. Label of the tenor_api_key (Data) field in DocType 'Raven Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:71
-msgid "Tenor API Key"
-msgstr "Chave de API do Tenor"
 
 #: apps/web/src/components/features/settings/panels/AISettings.tsx:133
 #: apps/web/src/components/features/settings/panels/AISettings.tsx:165
@@ -9685,7 +9772,7 @@ msgstr "O site respondeu com um erro. Tente novamente daqui a pouco."
 msgid "The site is in maintenance mode. Try again in a few minutes."
 msgstr "O site está em modo de manutenção. Tente novamente em alguns minutos."
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:409
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:422
 msgid "The site is in read-only mode right now. Please wait while the site is being updated."
 msgstr "O site está em modo somente leitura no momento. Aguarde enquanto o site é atualizado."
 
@@ -9694,7 +9781,7 @@ msgid "The site may be down or its address may have changed."
 msgstr "O site pode estar fora do ar ou o endereço pode ter mudado."
 
 #. Description of the 'Blocked Links' (Table) field in DocType 'Raven Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:305
+#: raven/raven/doctype/raven_settings/raven_settings.json:306
 msgid "The system will not generate link previews for these links if they appear in messages."
 msgstr "O sistema não vai gerar pré-visualizações para estes links quando aparecerem em mensagens."
 
@@ -10146,6 +10233,14 @@ msgstr "Amanhã"
 msgid "Tomorrow at {0}"
 msgstr "Amanhã às {0}"
 
+#: apps/web/src/components/features/ChatInput/gifs/GifPicker.tsx:84
+msgid "Too many GIF searches. Try again in a few minutes."
+msgstr "Muitas buscas de GIF. Tente novamente em alguns minutos."
+
+#: apps/web/src/components/features/ChatInput/gifs/GifSetupNotice.tsx:17
+msgid "Too many requests to KLIPY. Try again in a few minutes."
+msgstr "Muitas solicitações à KLIPY. Tente novamente em alguns minutos."
+
 #. Label of the top_p (Float) field in DocType 'Raven Bot'
 #: apps/web/src/components/features/settings/panels/Agents/AgentAITab.tsx:121
 #: raven/raven_bot/doctype/raven_bot/raven_bot.json:228
@@ -10202,6 +10297,7 @@ msgstr "Tente outra pesquisa ou outro filtro."
 msgid "Try a different search term."
 msgstr "Tente outro termo de pesquisa."
 
+#: apps/web/src/components/features/ChatInput/gifs/GifPicker.tsx:63
 #: apps/web/src/components/features/message/ChatStream.tsx:403
 #: apps/web/src/pages/dm-channel/DirectMessage.tsx:41
 #: apps/web/src/pages/workspace/Channel.tsx:52
@@ -10276,7 +10372,7 @@ msgstr "Ativar esta opção remove da barra lateral os canais públicos em que v
 msgid "Type"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:148
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:153
 msgid "Type a message..."
 msgstr "Digite uma mensagem..."
 
@@ -10301,6 +10397,18 @@ msgstr "URL"
 #: apps/web/src/components/features/settings/panels/PushNotifications.tsx:108
 msgid "URL cannot be more than 300 characters."
 msgstr "A URL não pode ter mais de 300 caracteres."
+
+#: apps/web/src/components/features/ChatInput/gifs/GifPicker.tsx:85
+msgid "Unable to load GIFs. Check your connection and try again."
+msgstr "Não foi possível carregar os GIFs. Verifique sua conexão e tente novamente."
+
+#: apps/web/src/components/features/ChatInput/gifs/GifSetupNotice.tsx:16
+msgid "Unable to reach KLIPY. Check your connection and try again."
+msgstr "Não foi possível acessar a KLIPY. Verifique sua conexão e tente novamente."
+
+#: apps/web/src/components/features/ChatInput/gifs/GifSetupNotice.tsx:19
+msgid "Unable to save the key. Try again."
+msgstr "Não foi possível salvar a chave. Tente novamente."
 
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ArchiveChannelButton.tsx:154
 msgid "Unarchive"
@@ -10511,7 +10619,7 @@ msgid "Use OpenAI models for AI features."
 msgstr "Use modelos da OpenAI para os recursos de IA."
 
 #. Label of the use_website_favicon (Check) field in DocType 'Raven Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:291
+#: raven/raven/doctype/raven_settings/raven_settings.json:292
 msgid "Use Website Favicon"
 msgstr "Usar o favicon do site"
 
@@ -10519,7 +10627,7 @@ msgstr "Usar o favicon do site"
 msgid "Use a self-hosted, OpenAI-compatible model."
 msgstr "Use um modelo auto-hospedado compatível com a OpenAI."
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:151
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:152
 #: apps/web/src/components/features/settings/panels/Agents/AgentListView.tsx:75
 msgid "Use agents to send reminders, run AI assistants, and more."
 msgstr "Use agentes para enviar lembretes, executar assistentes de IA e mais."
@@ -10532,7 +10640,7 @@ msgstr "Use cinco partes: minuto, hora, dia do mês, mês, dia da semana."
 msgid "Use the no-code builder to create functions that allow AI bots to perform actions within the system when requested, like creating documents, or fetching reports to analyze."
 msgstr "Use o builder sem código para criar funções que permitem aos bots de IA executar ações no sistema quando solicitado, como criar documentos ou buscar relatórios para análise."
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:184
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:193
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:76
 msgid "Use these to add custom actions - like creating an issue/task from a message."
 msgstr "Use isto para adicionar ações personalizadas - como criar uma issue/tarefa a partir de uma mensagem."
@@ -10550,7 +10658,7 @@ msgstr "Usado para agrupar mensagens no frontend"
 
 #. Description of the 'Enable Google APIs' (Check) field in DocType 'Raven
 #. Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:264
+#: raven/raven/doctype/raven_settings/raven_settings.json:265
 msgid "Useful for extracting information from documents before sending it to agents"
 msgstr "Útil para extrair informações de documentos antes de enviá-los aos agentes"
 
@@ -10641,7 +10749,7 @@ msgid "Username"
 msgstr ""
 
 #: apps/web/src/components/features/cmdk/UserList.tsx:96
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:115
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:116
 #: apps/web/src/components/features/settings/panels/Users/Users.tsx:105
 msgid "Users"
 msgstr ""
@@ -10651,7 +10759,7 @@ msgid "Users added to Raven will show up here."
 msgstr "Os usuários adicionados ao Raven aparecerão aqui."
 
 #. Label of the vapid_public_key (Data) field in DocType 'Raven Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:253
+#: raven/raven/doctype/raven_settings/raven_settings.json:254
 msgid "VAPID Public Key"
 msgstr "Chave pública VAPID"
 
@@ -10697,7 +10805,7 @@ msgstr ""
 msgid "Variables you can use — click to copy."
 msgstr "Variáveis que você pode usar — clique para copiar."
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:86
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:92
 #: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:22
 msgid "Video"
 msgstr ""
@@ -10875,7 +10983,7 @@ msgstr "O webhook só será disparado se a mensagem for enviada por este usuári
 msgid "Webhook will trigger only if the message is sent on this channel."
 msgstr "O webhook só será disparado se a mensagem for enviada neste canal."
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:197
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:206
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookListView.tsx:82
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookListView.tsx:99
 msgid "Webhooks"
@@ -11024,12 +11132,12 @@ msgid "Workflow updated"
 msgstr "Fluxo de trabalho atualizado"
 
 #. Label of the working_hours_end (Time) field in DocType 'Raven Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:332
+#: raven/raven/doctype/raven_settings/raven_settings.json:333
 msgid "Working Hours End"
 msgstr "Fim do horário de trabalho"
 
 #. Label of the working_hours_start (Time) field in DocType 'Raven Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:326
+#: raven/raven/doctype/raven_settings/raven_settings.json:327
 msgid "Working Hours Start"
 msgstr "Início do horário de trabalho"
 
@@ -11054,7 +11162,7 @@ msgstr "Início do horário de trabalho"
 #. Label of the workspace (Link) field in DocType 'Raven Workspace Member'
 #. Label of the workspace (Link) field in DocType 'Raven Channel'
 #: apps/web/src/components/common/filters/providerOptions.ts:61
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:48
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:49
 #: apps/web/src/components/features/settings/panels/FrappeHR.tsx:99
 #: raven/raven/doctype/raven_user_pinned_workspaces/raven_user_pinned_workspaces.json:17
 #: raven/raven/doctype/raven_workspace_member/raven_workspace_member.json:32
@@ -11119,14 +11227,14 @@ msgstr "Espaço de trabalho renomeado"
 #: apps/web/src/components/features/cmdk/NavigationList.tsx:105
 #: apps/web/src/components/features/cmdk/SettingsList.tsx:21
 #: apps/web/src/components/features/header/HomeWorkspacesDrawer.tsx:76
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:123
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:124
 #: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:206
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceListView.tsx:70
 #: raven/raven/workspace/raven/raven.json:87
 msgid "Workspaces"
 msgstr ""
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:126
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:127
 #: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:46
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceListView.tsx:72
 msgid "Workspaces allow you to organize your channels and teams."
@@ -11234,7 +11342,7 @@ msgstr "Você também pode usar as variáveis Jinja padrão disponíveis no sist
 msgid "You can archive this channel instead to preserve your messages"
 msgstr "Você pode arquivar este canal em vez disso para manter suas mensagens"
 
-#: apps/web/src/components/features/settings/SettingsDialog.tsx:192
+#: apps/web/src/components/features/settings/SettingsDialog.tsx:201
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageListView.tsx:108
 msgid "You can create a scheduled message & a bot will send it to you at the specified time."
 msgstr "Você pode criar uma mensagem agendada e um bot vai enviá-la a você no horário definido."
@@ -11451,7 +11559,7 @@ msgstr "Você precisa ser admin dos dois espaços de trabalho"
 msgid "You need Raven Admin permissions to manage document processors."
 msgstr "Você precisa de permissões de Raven Admin para gerenciar processadores de documentos."
 
-#: apps/web/src/components/features/settings/panels/AdminSettingsForm.tsx:113
+#: apps/web/src/components/features/settings/panels/AdminSettingsForm.tsx:115
 msgid "You need the Raven Admin role to change these settings."
 msgstr "Você precisa da função Raven Admin para alterar estas configurações."
 
@@ -11668,7 +11776,7 @@ msgstr "editada"
 
 #. Option for the 'Google Processor Location' (Select) field in DocType 'Raven
 #. Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:274
+#: raven/raven/doctype/raven_settings/raven_settings.json:275
 msgid "eu"
 msgstr "eu"
 
@@ -11783,7 +11891,7 @@ msgstr ""
 
 #. Option for the 'Google Processor Location' (Select) field in DocType 'Raven
 #. Settings'
-#: raven/raven/doctype/raven_settings/raven_settings.json:274
+#: raven/raven/doctype/raven_settings/raven_settings.json:275
 msgid "us"
 msgstr "us"
 
