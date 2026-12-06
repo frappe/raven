@@ -48,24 +48,15 @@ const useChannelRoomSubscriptions = (channelIDs: readonly string[]) => {
         }
     }, [socket, channelIDs])
 
-    // Rooms are dropped on disconnect — rejoin the whole set on reconnect. A join
-    // also fails silently when the server's permission check errors, so rejoin on
-    // focus and on becoming visible too: the server skips rooms we're already in.
+    // Rooms are dropped on disconnect — rejoin the whole set on reconnect.
     useEffect(() => {
         if (!socket) return
-        const rejoin = () => {
+        const onReconnect = () => {
             for (const id of subscribed.current) socket.emit("doc_subscribe", ROOM_DOCTYPE, id)
         }
-        const rejoinIfVisible = () => {
-            if (socket.connected && document.visibilityState === "visible") rejoin()
-        }
-        socket.io.on("reconnect", rejoin)
-        window.addEventListener("focus", rejoinIfVisible)
-        document.addEventListener("visibilitychange", rejoinIfVisible)
+        socket.io.on("reconnect", onReconnect)
         return () => {
-            socket.io.off("reconnect", rejoin)
-            window.removeEventListener("focus", rejoinIfVisible)
-            document.removeEventListener("visibilitychange", rejoinIfVisible)
+            socket.io.off("reconnect", onReconnect)
         }
     }, [socket])
 

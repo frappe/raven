@@ -1,6 +1,7 @@
 import type { FrappeError } from "frappe-react-sdk"
 import {
     NotificationListState,
+    NotificationMessageEdit,
     NotificationObject,
     NotificationTab,
     applyInitialPage,
@@ -11,6 +12,7 @@ import {
     markLoading,
     mergePage,
     patchAllRead,
+    patchMessage,
     patchRead,
 } from "./reducers"
 
@@ -123,6 +125,13 @@ class NotificationListStore {
     markAllRead() {
         for (const viewKey of this.states.keys()) {
             this.update(viewKey, patchAllRead(this.getState(viewKey)))
+        }
+    }
+
+    /** A message edited or its preview removed, from the realtime event; applied to ALL views. */
+    messageEdited(messageId: string, edit: NotificationMessageEdit) {
+        for (const viewKey of this.states.keys()) {
+            this.update(viewKey, patchMessage(this.getState(viewKey), messageId, edit))
         }
     }
 

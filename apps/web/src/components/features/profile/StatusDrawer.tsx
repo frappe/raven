@@ -10,7 +10,7 @@ import { durationEndsAt, getAvailabilityDurations } from "@lib/statusExpiry"
 import { cn } from "@lib/utils"
 import _ from "@lib/translate"
 
-const ROW = "flex w-full items-center gap-3 rounded-md px-2 py-3 text-left active:bg-surface-gray-2"
+const ROW = "flex w-full items-center gap-3 rounded-md px-2 py-3 text-start active:bg-surface-gray-2"
 
 /**
  * Quick availability picker — opened by LONG-PRESSING the footer's Profile tab
@@ -44,7 +44,7 @@ export const StatusDrawer = ({
         <>
             <Drawer open={open} onOpenChange={onOpenChange}>
                 <DrawerContent>
-                    <DrawerHeader className="flex flex-row items-center gap-1 px-4 pb-2 pt-0 text-left">
+                    <DrawerHeader className="flex flex-row items-center gap-1 px-4 pb-2 pt-0 text-start">
                         {durationsFor && (
                             <Button variant="ghost" size="lg" isIconButton aria-label={_("Back")} className="-ms-2" onClick={() => setDurationsFor(null)}>
                                 <ChevronLeft className="size-6" />

@@ -122,6 +122,12 @@ def get_users_hr_day_status():
 	return users
 
 
+@frappe.whitelist(methods=["GET"])
+def get_all_users_on_leave():
+	"""User ids on leave today. Older apps still call this."""
+	return get_users_hr_day_status()["on_leave"]
+
+
 @frappe.whitelist(methods=["POST"])
 def enable_user(user: str):
 	"""Give a user their Raven access back.

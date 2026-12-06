@@ -10,8 +10,8 @@ import type { StatusFormValues } from "./statusForm"
 
 /**
  * When the written status clears, shared by the desktop panel and the mobile sheet.
- * Disabled while the status is empty. Editing the text moves it to Today until the user picks
- * one themselves.
+ * Disabled while the status is empty. A new or edited status does not clear, unless the
+ * user picks a time themselves.
  */
 export const ClearAfterField = ({ inline = false }: {
     /** A muted row tucked under the status input, label beside the value. */
@@ -33,7 +33,8 @@ export const ClearAfterField = ({ inline = false }: {
     }, [seededStatus, seededClearAfter])
     useEffect(() => {
         if (picked.current) return
-        const next = customStatus !== seededStatus ? "today" : (seededClearAfter ?? "never")
+        // Edited text is a new status. It does not take the old one's end time.
+        const next = customStatus !== seededStatus ? "never" : (seededClearAfter ?? "never")
         // setValue notifies watchers even when the value is unchanged.
         if (getValues("clear_after") !== next) setValue("clear_after", next)
     }, [customStatus, seededStatus, seededClearAfter, getValues, setValue])
@@ -51,7 +52,7 @@ export const ClearAfterField = ({ inline = false }: {
                 name="clear_after"
                 render={({ field }) => (
                     <FormItem className={inline ? "flex items-center gap-1" : undefined}>
-                        <FormLabel className={inline ? "text-p-base text-ink-gray-6" : undefined}>{_("Duration")}</FormLabel>
+                        <FormLabel className={inline ? "text-p-base text-ink-gray-6" : undefined}>{_("Clear after")}</FormLabel>
                         <Select
                             // Radix shows a blank trigger when the picked item mounts in the same render as the value.
                             key={untilLabel ? "with-end" : "no-end"}
@@ -64,7 +65,7 @@ export const ClearAfterField = ({ inline = false }: {
                             }}
                         >
                             <FormControl>
-                                <SelectTrigger variant={inline ? "ghost" : "subtle"} inputSize={inline ? "sm" : "md"} className={inline ? "h-9" : "w-40"}>
+                                <SelectTrigger variant={inline ? "ghost" : "subtle"} inputSize={inline ? "sm" : "md"} className={inline ? "h-9" : "w-56"}>
                                     <SelectValue />
                                 </SelectTrigger>
                             </FormControl>
