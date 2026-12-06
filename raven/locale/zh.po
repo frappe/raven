@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Raven VERSION\n"
 "Report-Msgid-Bugs-To: support@frappe.io\n"
-"POT-Creation-Date: 2026-12-04 02:53+0553\n"
+"POT-Creation-Date: 2026-12-04 12:49+0553\n"
 "PO-Revision-Date: 2026-10-31 19:17+0553\n"
 "Last-Translator: support@frappe.io\n"
 "Language: zh\n"
@@ -58,12 +58,12 @@ msgstr "1 个附件"
 msgid "1 channel"
 msgstr "1 个频道"
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:103
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:104
 msgid "1 link blocked"
 msgstr "已屏蔽 1 个链接"
 
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/AddChannelMembers.tsx:87
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:174
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:175
 msgid "1 member added"
 msgstr "已添加 1 名成员"
 
@@ -79,7 +79,7 @@ msgstr "已选择 1 人"
 msgid "1 reply"
 msgstr "1 条回复"
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:74
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:75
 msgid "1 site"
 msgstr "1 个站点"
 
@@ -143,7 +143,7 @@ msgstr "系统管理员可以添加他们"
 msgid "A System Manager can add them."
 msgstr "系统管理员可以添加他们。"
 
-#: apps/web/src/components/features/setup/steps/HRStep.tsx:61
+#: apps/web/src/components/features/setup/steps/HRStep.tsx:62
 msgid "A badge on their profile, and a heads-up when you mention them."
 msgstr "在其个人资料上显示徽标，并在你提及对方时给你提示。"
 
@@ -188,7 +188,7 @@ msgstr "此站点有更新版本的 Raven 应用可用。"
 msgid "A piece of craft by Frappe."
 msgstr "由 Frappe 用心打造。"
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:251
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:252
 msgid "A row blocks its whole domain. Tick Exact to block just that one URL - like \"frappe.io\" can be blocked without losing previews on \"frappe.io/blog\"."
 msgstr "每一行会屏蔽整个域名。勾选“精确”可只屏蔽该 URL，例如屏蔽“frappe.io”的同时保留“frappe.io/blog”的预览。"
 
@@ -289,7 +289,7 @@ msgstr ""
 msgid "Action Type is required"
 msgstr "必须填写操作类型"
 
-#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:123
+#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:124
 msgid "Action completed"
 msgstr "操作已完成"
 
@@ -324,10 +324,10 @@ msgstr "启用的处理器（{0}）"
 #: apps/web/src/components/features/settings/panels/Agents/AgentFunctionsTab.tsx:78
 #: apps/web/src/components/features/settings/panels/FrappeHR.tsx:91
 #: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableBuilder.tsx:152
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:51
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:52
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:146
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:43
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:232
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:44
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:233
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookDataTable.tsx:71
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookHeaders.tsx:22
 #: apps/web/src/components/features/settings/panels/ai/InstructionField.tsx:281
@@ -335,12 +335,12 @@ msgid "Add"
 msgstr ""
 
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/AddChannelMembers.tsx:105
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:185
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:186
 msgid "Add 1 member"
 msgstr "添加 1 名成员"
 
 #: apps/web/src/components/features/setup/steps/SiteUsersDialog.tsx:85
-#: apps/web/src/components/features/setup/steps/TeamStep.tsx:51
+#: apps/web/src/components/features/setup/steps/TeamStep.tsx:52
 msgid "Add 1 person"
 msgstr "添加 1 人"
 
@@ -352,7 +352,7 @@ msgstr ""
 msgid "Add Emoji"
 msgstr "添加表情"
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:36
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:37
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldsBuilder.tsx:34
 msgid "Add Field"
 msgstr "添加字段"
@@ -361,7 +361,7 @@ msgstr "添加字段"
 msgid "Add Function"
 msgstr "添加函数"
 
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:199
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:200
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceMembers.tsx:263
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceMembers.tsx:268
 msgid "Add Members"
@@ -371,8 +371,8 @@ msgstr "添加成员"
 msgid "Add Recipient"
 msgstr "添加收件人"
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:57
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:64
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:58
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:65
 msgid "Add User"
 msgstr "添加用户"
 
@@ -391,7 +391,7 @@ msgid "Add a custom emoji to use in your chats and reactions."
 msgstr "添加自定义表情，用于聊天和表情回应。"
 
 #: apps/web/src/components/features/channel/CreateChannel/ChannelDescriptionInput.tsx:15
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:262
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:263
 msgid "Add a description to help others understand what this channel is for..."
 msgstr "添加描述，帮助其他人了解这个频道的用途……"
 
@@ -411,7 +411,7 @@ msgstr "在函数 schema 中添加新变量。"
 msgid "Add actions that allow you to create documents or make API calls from the contents of a message - like creating a support ticket or project issue from a message sent in a channel."
 msgstr "添加操作，以便根据消息内容创建单据或调用 API，例如根据频道中的消息创建支持工单或项目问题。"
 
-#: apps/web/src/components/features/setup/steps/TeamStep.tsx:50
+#: apps/web/src/components/features/setup/steps/TeamStep.tsx:51
 msgid "Add and invite"
 msgstr "添加并邀请"
 
@@ -430,14 +430,14 @@ msgid "Add functions that the bot can use to create or update documents in the s
 msgstr "添加函数，让机器人可以在系统中创建或更新单据。"
 
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:142
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:293
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:294
 msgid "Add link"
 msgstr "添加链接"
 
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/AddChannelMembers.tsx:143
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/AddChannelMembers.tsx:181
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/AddChannelMembers.tsx:208
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:282
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:283
 msgid "Add members"
 msgstr "添加成员"
 
@@ -445,24 +445,24 @@ msgstr "添加成员"
 msgid "Add members to your workspace."
 msgstr "向你的工作区添加成员。"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:252
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:253
 msgid "Add option"
 msgstr "添加选项"
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:164
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:165
 msgid "Add options on new lines"
 msgstr "每行添加一个选项"
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:193
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:194
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:132
 msgid "Add options separated by a new line."
 msgstr "添加选项，每行一个。"
 
-#: apps/web/src/components/features/setup/steps/TeamStep.tsx:58
+#: apps/web/src/components/features/setup/steps/TeamStep.tsx:59
 msgid "Add people already on this site, and invite others by email."
 msgstr "添加此站点上的已有用户，并通过邮件邀请其他人。"
 
-#: apps/web/src/components/features/setup/steps/TeamStep.tsx:59
+#: apps/web/src/components/features/setup/steps/TeamStep.tsx:60
 msgid "Add people already on this site."
 msgstr "添加此站点上的已有用户。"
 
@@ -481,7 +481,7 @@ msgstr "添加表情回应"
 msgid "Add row"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:201
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:202
 #: apps/web/src/native/SitePicker.tsx:217
 msgid "Add site"
 msgstr "添加站点"
@@ -509,14 +509,14 @@ msgid "Add your team"
 msgstr "添加你的团队"
 
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/AddChannelMembers.tsx:106
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:186
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:187
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceMembers.tsx:288
 #, python-brace-format
 msgid "Add {0} members"
 msgstr "添加 {0} 名成员"
 
 #: apps/web/src/components/features/setup/steps/SiteUsersDialog.tsx:85
-#: apps/web/src/components/features/setup/steps/TeamStep.tsx:51
+#: apps/web/src/components/features/setup/steps/TeamStep.tsx:52
 #, python-brace-format
 msgid "Add {0} people"
 msgstr "添加 {0} 人"
@@ -540,7 +540,7 @@ msgid "Adding members..."
 msgstr "正在添加成员……"
 
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/AddChannelMembers.tsx:206
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:321
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:322
 msgid "Adding..."
 msgstr "正在添加……"
 
@@ -654,7 +654,7 @@ msgstr "允许智能体写入单据"
 msgid "Allow Bot to Write Documents"
 msgstr "允许机器人写入单据"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:271
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:272
 msgid "Allow multiple choices"
 msgstr "允许多选"
 
@@ -705,7 +705,7 @@ msgstr ""
 msgid "An alternative to sampling with temperature, called nucleus sampling, where the model considers the results of the tokens with top_p probability mass. So 0.1 means only the tokens comprising the top 10% probability mass are considered.\\n\\nWe generally recommend altering this or temperature but not both."
 msgstr "这是 temperature 采样的替代方式，称为核采样（nucleus sampling），模型只考虑累计概率达到 top_p 的 token。因此 0.1 表示只考虑概率最高、累计占前 10% 的 token。\\n\\n我们一般建议只调整此项或 temperature 其中之一，不要同时调整。"
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:222
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:223
 msgid "An invite will be sent on their email."
 msgstr "邀请将发送到对方的邮箱。"
 
@@ -713,11 +713,11 @@ msgstr "邀请将发送到对方的邮箱。"
 msgid "Anonymous"
 msgstr "匿名"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:321
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:322
 msgid "Anonymous poll"
 msgstr "匿名投票"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:302
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:303
 #: apps/web/src/components/features/search/SearchFiltersSheet.tsx:306
 msgid "Any"
 msgstr "任意"
@@ -843,7 +843,7 @@ msgstr "提出一个问题并添加选项，供大家投票。"
 msgid "Ask an admin to add you to a workspace."
 msgstr "请联系管理员将你添加到工作区。"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:145
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:146
 msgid "At least 2 options are required"
 msgstr "至少需要 2 个选项"
 
@@ -851,12 +851,12 @@ msgstr "至少需要 2 个选项"
 msgid "At what time?"
 msgstr "什么时间？"
 
-#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:143
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:214
+#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:144
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:215
 msgid "Attach"
 msgstr ""
 
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:214
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:215
 #, python-brace-format
 msgid "Attach ({0})"
 msgstr "附加（{0}）"
@@ -866,9 +866,9 @@ msgstr "附加（{0}）"
 msgid "Attach File to Document"
 msgstr "将文件附加到单据"
 
-#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:86
-#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:93
-#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:111
+#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:87
+#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:94
+#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:112
 msgid "Attach document from other apps"
 msgstr "附加其他应用中的单据"
 
@@ -877,11 +877,11 @@ msgstr "附加其他应用中的单据"
 msgid "Attach file"
 msgstr "附加文件"
 
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:153
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:154
 msgid "Attach file to document"
 msgstr "将文件附加到单据"
 
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:153
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:154
 msgid "Attach files to document"
 msgstr "将文件附加到单据"
 
@@ -893,7 +893,7 @@ msgstr "附加文件、投票等"
 msgid "Attach to document"
 msgstr "附加到单据"
 
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:131
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:132
 #, python-brace-format
 msgid "Attached to {0}"
 msgstr "已附加到 {0}"
@@ -912,7 +912,7 @@ msgstr "考勤与休假"
 msgid "Audio"
 msgstr "音频"
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:248
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:249
 msgid "Auto Fill Options"
 msgstr "自动填充选项"
 
@@ -937,7 +937,7 @@ msgid "Automatically add system users to Raven"
 msgstr "自动将系统用户添加到 Raven"
 
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:100
-#: apps/web/src/components/features/settings/panels/Profile.tsx:139
+#: apps/web/src/components/features/settings/panels/Profile.tsx:142
 msgid "Availability"
 msgstr "在线状态"
 
@@ -947,14 +947,14 @@ msgid "Availability Status"
 msgstr "在线状态"
 
 #. Option for the 'Availability Status' (Select) field in DocType 'Raven User'
-#: apps/web/src/components/features/settings/panels/Profile.tsx:28
+#: apps/web/src/components/features/settings/panels/Profile.tsx:31
 #: apps/web/src/hooks/useSetAvailability.ts:9
 #: raven/raven/doctype/raven_user/raven_user.json:129
 msgid "Available"
 msgstr "有空"
 
 #. Option for the 'Availability Status' (Select) field in DocType 'Raven User'
-#: apps/web/src/components/features/settings/panels/Profile.tsx:29
+#: apps/web/src/components/features/settings/panels/Profile.tsx:32
 #: apps/web/src/hooks/useSetAvailability.ts:10
 #: raven/raven/doctype/raven_user/raven_user.json:129
 msgid "Away"
@@ -1001,11 +1001,11 @@ msgstr "返回定时消息"
 msgid "Back to webhooks"
 msgstr "返回 Webhook"
 
-#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:113
+#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:114
 msgid "Back to workspaces"
 msgstr "返回工作区"
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:264
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:265
 msgid "Block only this exact URL instead of the whole domain"
 msgstr "只屏蔽这个 URL，而不是整个域名"
 
@@ -1019,8 +1019,8 @@ msgstr "已屏蔽"
 msgid "Blocked Links"
 msgstr "已屏蔽的链接"
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:89
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:249
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:90
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:250
 msgid "Blocked link previews"
 msgstr "已屏蔽的链接预览"
 
@@ -1034,7 +1034,7 @@ msgstr "Blurhash"
 msgid "Bold"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:153
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:154
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:62
 msgid "Boolean"
 msgstr "布尔值"
@@ -1145,9 +1145,9 @@ msgstr "仅限邀请加入？"
 #. Option for the 'Send Alert On' (Select) field in DocType 'Raven Document
 #. Notification'
 #: apps/web/src/components/common/DownloadToast.tsx:20
-#: apps/web/src/components/common/UploadDocDialog.tsx:142
-#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:140
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:376
+#: apps/web/src/components/common/UploadDocDialog.tsx:143
+#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:141
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:377
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/AddChannelMembers.tsx:147
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/AddChannelMembers.tsx:198
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ArchiveChannelButton.tsx:135
@@ -1156,15 +1156,16 @@ msgstr "仅限邀请加入？"
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:204
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:262
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/LeaveChannelButton.tsx:87
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:300
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:301
 #: apps/web/src/components/features/channel/CustomizeSidebar/GroupNameDialog.tsx:80
 #: apps/web/src/components/features/message/ThreadDrawer.tsx:224
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:211
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:212
 #: apps/web/src/components/features/message/actions/dialogs/DeleteMessageDialog.tsx:120
 #: apps/web/src/components/features/message/actions/dialogs/ForwardMessageDialog.tsx:444
-#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:149
+#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:150
 #: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:135
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:345
+#: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:86
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:139
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:163
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:152
@@ -1178,15 +1179,15 @@ msgstr "仅限邀请加入？"
 #: apps/web/src/components/features/settings/panels/DocumentProcessors/DocumentProcessors.tsx:258
 #: apps/web/src/components/features/settings/panels/Emojis/DeleteEmojiDialog.tsx:60
 #: apps/web/src/components/features/settings/panels/FileSources/FileSources.tsx:220
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:205
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:297
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:223
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:206
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:298
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:224
 #: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:242
 #: apps/web/src/components/features/settings/panels/RecordActionsMenu.tsx:74
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:228
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:229
 #: apps/web/src/components/features/settings/panels/Users/DisableUserDialog.tsx:46
 #: apps/web/src/components/features/settings/panels/Users/ManageAccessDialog.tsx:113
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:129
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:130
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceActionMenu.tsx:162
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceMembers.tsx:285
 #: apps/web/src/components/features/setup/steps/SiteUsersDialog.tsx:58
@@ -1219,6 +1220,10 @@ msgstr "不能发送空消息"
 msgid "Change double-tap reaction"
 msgstr "更改双击表情回应"
 
+#: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:139
+msgid "Change in System Settings"
+msgstr "在系统设置中更改"
+
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:83
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:127
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:173
@@ -1238,6 +1243,12 @@ msgstr "更改 Logo"
 msgid "Change organization's working hours"
 msgstr "更改组织的工作时间"
 
+#: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:78
+#: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:90
+#: apps/web/src/components/features/settings/panels/Profile.tsx:192
+msgid "Change password"
+msgstr "更改密码"
+
 #: apps/web/src/components/features/profile/ProfileImageMenu.tsx:77
 msgid "Change photo"
 msgstr "更换照片"
@@ -1246,6 +1257,10 @@ msgstr "更换照片"
 #, python-brace-format
 msgid "Change quick emoji {0}"
 msgstr "更改快捷表情 {0}"
+
+#: apps/web/src/components/features/settings/panels/Profile.tsx:190
+msgid "Change the password you sign in with"
+msgstr "更改你用于登录的密码"
 
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelTypeSelect.tsx:118
 msgid "Change to a private channel?"
@@ -1263,6 +1278,10 @@ msgstr "要改为开放频道吗？"
 #, python-brace-format
 msgid "Change to {0}"
 msgstr "改为{0}"
+
+#: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:88
+msgid "Changing"
+msgstr "正在更改"
 
 #. Label of the channel_id (Link) field in DocType 'Raven Reminder'
 #. Label of the channel_id (Link) field in DocType 'Raven Channel Member'
@@ -1308,7 +1327,7 @@ msgstr "频道已删除"
 msgid "Channel Description"
 msgstr "频道描述"
 
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:198
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:199
 msgid "Channel Details"
 msgstr "频道详情"
 
@@ -1327,7 +1346,7 @@ msgstr "频道分组"
 #. Label of the channel_id (Link) field in DocType 'Raven Incoming Webhook'
 #. Label of the channel_id (Link) field in DocType 'Raven Message'
 #. Label of the channel_id (Link) field in DocType 'Raven Message Reaction'
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:200
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:201
 #: raven/raven/doctype/raven_grouped_channels/raven_grouped_channels.json:19
 #: raven/raven/doctype/raven_pinned_channels/raven_pinned_channels.json:16
 #: raven/raven_integrations/doctype/raven_incoming_webhook/raven_incoming_webhook.json:39
@@ -1383,7 +1402,7 @@ msgstr "频道不能在用户上触发"
 msgid "Channel changed to {0}"
 msgstr "频道已改为{0}"
 
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:154
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:155
 msgid "Channel created"
 msgstr "频道已创建"
 
@@ -1391,7 +1410,7 @@ msgstr "频道已创建"
 msgid "Channel description"
 msgstr "频道描述"
 
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:231
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:232
 #: apps/web/src/components/features/message/ChatContentView.tsx:201
 msgid "Channel details"
 msgstr "频道详情"
@@ -1568,7 +1587,7 @@ msgstr "选择"
 msgid "Choose a direct message from the sidebar to start chatting."
 msgstr "从侧边栏选择一条私信开始聊天。"
 
-#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:112
+#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:113
 msgid "Choose a document from the system to send with your message."
 msgstr "从系统中选择一个单据随消息一起发送。"
 
@@ -1681,7 +1700,7 @@ msgstr "点击预览"
 #: apps/web/src/components/features/message/renderers/MediaPreviewHeader.tsx:121
 #: apps/web/src/components/features/message/renderers/MediaPreviewHeader.tsx:122
 #: apps/web/src/components/features/settings/panels/Agents/AgentFileSourcesTab.tsx:216
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:50
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:51
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:144
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:63
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceActionMenu.tsx:111
@@ -1709,7 +1728,7 @@ msgstr "频道不再接收新消息，并从你的列表中隐藏"
 msgid "Close the open thread, drawer or panel. In the message box, cancel the reply."
 msgstr "关闭已打开的话题、抽屉或面板。在消息框中则取消回复。"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:337
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:338
 msgid "Close this poll automatically"
 msgstr "自动结束此投票"
 
@@ -1832,8 +1851,8 @@ msgid "Config"
 msgstr ""
 
 #: apps/web/src/components/features/settings/panels/DocumentPreviews.tsx:53
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:72
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:101
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:73
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:102
 #: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:75
 msgid "Configure"
 msgstr "配置"
@@ -1903,14 +1922,14 @@ msgstr "联系电话"
 msgid "Content"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:193
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:194
 msgid "Content (plain text)"
 msgstr "内容（纯文本）"
 
-#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:60
-#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:112
-#: apps/web/src/components/features/setup/steps/TeamStep.tsx:53
-#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:108
+#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:61
+#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:113
+#: apps/web/src/components/features/setup/steps/TeamStep.tsx:54
+#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:109
 msgid "Continue"
 msgstr ""
 
@@ -1980,7 +1999,7 @@ msgstr "无法添加函数"
 msgid "Could not apply workflow action"
 msgstr "无法执行工作流操作"
 
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:136
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:137
 msgid "Could not attach file"
 msgstr "无法附加文件"
 
@@ -2005,7 +2024,7 @@ msgstr "无法复制链接"
 msgid "Could not create a DM channel"
 msgstr "无法创建私信频道"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:172
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:173
 msgid "Could not create poll"
 msgstr "无法创建投票"
 
@@ -2074,7 +2093,7 @@ msgstr "无法退出 {0}。"
 msgid "Could not load messages"
 msgstr "无法加载消息"
 
-#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:76
+#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:77
 msgid "Could not load this action."
 msgstr "无法加载此操作。"
 
@@ -2085,6 +2104,10 @@ msgstr "无法加载工作流操作"
 #: apps/web/src/hooks/useLogout.ts:132
 msgid "Could not log out"
 msgstr "无法退出登录"
+
+#: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:52
+msgid "Could not log out the Raven app on other devices"
+msgstr "无法在其他设备上退出 Raven 应用"
 
 #: apps/web/src/stores/unread/useMarkUnread.ts:44
 msgid "Could not mark as unread"
@@ -2132,7 +2155,7 @@ msgstr "无法移除预览"
 msgid "Could not retract your vote"
 msgstr "无法撤回你的投票"
 
-#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:130
+#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:131
 msgid "Could not run this action"
 msgstr "无法运行此操作"
 
@@ -2147,6 +2170,10 @@ msgstr "无法定时发送你的消息"
 #: apps/web/src/components/features/schedule-send/ScheduledMessagesList.tsx:106
 msgid "Could not send message"
 msgstr "无法发送消息"
+
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:66
+msgid "Could not send reset email"
+msgstr "无法发送重置邮件"
 
 #: apps/web/src/stores/messages/messageSender.ts:254
 msgid "Could not send your message"
@@ -2209,7 +2236,7 @@ msgid "Could not update preference"
 msgstr "无法更新偏好设置"
 
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:66
-#: apps/web/src/components/features/settings/panels/Profile.tsx:89
+#: apps/web/src/components/features/settings/panels/Profile.tsx:92
 msgid "Could not update profile"
 msgstr "无法更新个人资料"
 
@@ -2219,7 +2246,7 @@ msgstr "无法更新表情回应"
 
 #: apps/web/src/components/features/settings/panels/AdminSettingsForm.tsx:85
 #: apps/web/src/components/features/settings/panels/FileUploadsAdminSection.tsx:111
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:128
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:129
 #: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:184
 msgid "Could not update settings"
 msgstr "无法更新设置"
@@ -2262,7 +2289,7 @@ msgstr "无法加载话题"
 msgid "Couldn't open site"
 msgstr "无法打开站点"
 
-#: apps/web/src/components/features/setup/steps/TeamStep.tsx:96
+#: apps/web/src/components/features/setup/steps/TeamStep.tsx:97
 msgid "Couldn't send this invite"
 msgstr "无法发送此邀请"
 
@@ -2281,15 +2308,15 @@ msgstr "无法加载此会话"
 #: apps/web/src/components/features/settings/panels/Instructions/InstructionListView.tsx:70
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:73
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageListView.tsx:106
-#: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:101
+#: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:102
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookListView.tsx:81
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:38
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:39
 msgid "Create"
 msgstr ""
 
 #: apps/web/src/components/features/channel/CreateChannel/CreateChannelButton.tsx:60
 #: apps/web/src/components/features/channel/CreateChannel/CreateChannelButton.tsx:77
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:303
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:304
 #: apps/web/src/components/features/settings/panels/Channels/Channels.tsx:318
 msgid "Create Channel"
 msgstr "创建频道"
@@ -2323,7 +2350,7 @@ msgstr "新建{0}"
 
 #: apps/web/src/components/features/ChatInput/CreatePollDialog.tsx:50
 #: apps/web/src/components/features/ChatInput/CreatePollDialog.tsx:85
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:379
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:380
 msgid "Create Poll"
 msgstr "创建投票"
 
@@ -2331,7 +2358,7 @@ msgstr "创建投票"
 msgid "Create Processor"
 msgstr "创建处理器"
 
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:43
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:44
 msgid "Create Workspace"
 msgstr "创建工作区"
 
@@ -2404,7 +2431,7 @@ msgstr "创建智能体"
 msgid "Create an Instruction Template"
 msgstr "创建指令模板"
 
-#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:62
+#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:63
 msgid "Create and finish"
 msgstr "创建并完成"
 
@@ -2412,7 +2439,7 @@ msgstr "创建并完成"
 msgid "Create and manage document processors for your bots."
 msgstr "为你的机器人创建和管理文档处理器。"
 
-#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:62
+#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:63
 msgid "Create channel"
 msgstr "创建频道"
 
@@ -2429,7 +2456,7 @@ msgstr "创建支持工单"
 msgid "Create thread"
 msgstr "创建话题"
 
-#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:108
+#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:109
 msgid "Create workspace"
 msgstr "创建工作区"
 
@@ -2476,16 +2503,16 @@ msgid "Created by {0} on {1}"
 msgstr "由 {0} 于 {1} 创建"
 
 #: apps/web/src/components/features/settings/panels/DocumentProcessors/DocumentProcessors.tsx:132
-#: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:100
+#: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:101
 msgid "Creating"
 msgstr "正在创建"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:378
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:302
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:379
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:303
 msgid "Creating..."
 msgstr "正在创建……"
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:196
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:197
 msgid "Creation"
 msgstr ""
 
@@ -2558,12 +2585,12 @@ msgid "Customise how document links are displayed in the chat. You can add/remov
 msgstr "自定义单据链接在聊天中的显示方式。你可以添加或移除预览中显示的字段。"
 
 #: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarButton.tsx:47
-#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:116
+#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:117
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:108
 msgid "Customize Sidebar"
 msgstr "自定义侧边栏"
 
-#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:118
+#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:119
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:109
 msgid "Customize your sidebar channels and groups"
 msgstr "自定义侧边栏中的频道和分组"
@@ -2664,10 +2691,10 @@ msgstr ""
 #. Params'
 #. Label of the default_value (Small Text) field in DocType 'Raven Message
 #. Action Fields'
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:160
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:191
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:207
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:211
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:161
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:192
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:208
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:212
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldsBuilder.tsx:47
 #: raven/raven_ai/doctype/raven_ai_function_params/raven_ai_function_params.json:38
 #: raven/raven_integrations/doctype/raven_message_action_fields/raven_message_action_fields.json:44
@@ -2676,7 +2703,7 @@ msgstr ""
 
 #. Label of the default_value_type (Select) field in DocType 'Raven Message
 #. Action Fields'
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:182
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:183
 #: raven/raven_integrations/doctype/raven_message_action_fields/raven_message_action_fields.json:77
 msgid "Default Value Type"
 msgstr "默认值类型"
@@ -2691,7 +2718,7 @@ msgstr "默认值："
 msgid "Default Values"
 msgstr "默认值"
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:163
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:164
 msgid "Default value is required if AI is not asked to fill this field"
 msgstr "如果不让 AI 填写此字段，则必须填写默认值"
 
@@ -2881,21 +2908,21 @@ msgstr "描述此函数的作用。"
 #. Label of the description (Small Text) field in DocType 'Raven Message
 #. Action'
 #. Label of the description (Small Text) field in DocType 'Raven Link Preview'
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:259
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:260
 #: apps/web/src/components/features/channel/CustomizeSidebar/ChannelTable.tsx:104
 #: apps/web/src/components/features/settings/panels/Agents/AgentGeneralTab.tsx:29
 #: apps/web/src/components/features/settings/panels/Agents/AgentListView.tsx:57
 #: apps/web/src/components/features/settings/panels/Channels/Channels.tsx:106
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DoctypeVariables.tsx:64
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:170
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:171
 #: apps/web/src/components/features/settings/panels/Functions/FunctionDetailsTab.tsx:94
 #: apps/web/src/components/features/settings/panels/Functions/FunctionListView.tsx:58
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:112
 #: apps/web/src/components/features/settings/panels/Instructions/InstructionListView.tsx:58
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:224
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:216
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:217
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionForm.tsx:136
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:91
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:92
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceEditForm.tsx:20
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceListView.tsx:51
 #: apps/web/src/components/features/settings/panels/ai/InstructionField.tsx:88
@@ -2910,7 +2937,7 @@ msgstr "描述此函数的作用。"
 msgid "Description"
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:103
+#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:104
 msgid "Description (optional)"
 msgstr "描述（可选）"
 
@@ -2925,7 +2952,7 @@ msgstr ""
 
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationForm.tsx:12
 #: apps/web/src/components/features/settings/panels/Functions/FunctionForm.tsx:48
-#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:128
+#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:129
 msgid "Details"
 msgstr ""
 
@@ -2976,7 +3003,7 @@ msgstr "不允许直接修改 message_reactions。请使用 Reactions API。"
 
 #: apps/web/src/components/features/settings/panels/EnabledRecord.tsx:28
 #: apps/web/src/components/features/settings/panels/Users/DisableUserDialog.tsx:48
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:200
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:210
 msgid "Disable"
 msgstr ""
 
@@ -2999,7 +3026,7 @@ msgstr "要停用 {0} 吗？"
 #: apps/web/src/components/features/settings/panels/EnabledRecord.tsx:38
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:63
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageListView.tsx:79
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:152
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:161
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookListView.tsx:57
 #: raven/raven_integrations/doctype/raven_scheduler_event/raven_scheduler_event.json:35
 msgid "Disabled"
@@ -3014,7 +3041,7 @@ msgstr "正在停用"
 msgid "Discard"
 msgstr ""
 
-#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:105
+#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:106
 msgid "Discard changes"
 msgstr "放弃更改"
 
@@ -3031,7 +3058,7 @@ msgstr "为今天休假的用户显示休假标识。"
 msgid "Do not ask AI"
 msgstr "不让 AI 填写"
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:156
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:157
 msgid "Do not ask AI to fill this field?"
 msgstr "不让 AI 填写此字段？"
 
@@ -3048,7 +3075,7 @@ msgid "Do not attach document with message"
 msgstr "不随消息附加单据"
 
 #. Option for the 'Availability Status' (Select) field in DocType 'Raven User'
-#: apps/web/src/components/features/settings/panels/Profile.tsx:30
+#: apps/web/src/components/features/settings/panels/Profile.tsx:33
 #: apps/web/src/hooks/useSetAvailability.ts:11
 #: raven/raven/doctype/raven_user/raven_user.json:129
 msgid "Do not disturb"
@@ -3059,7 +3086,7 @@ msgstr "勿扰"
 msgid "Do nothing"
 msgstr "不做处理"
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:244
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:245
 msgid "Do you want to autofill these as options?"
 msgstr "要自动将这些填为选项吗？"
 
@@ -3074,7 +3101,7 @@ msgstr ""
 msgid "DocField"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:79
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:80
 msgid "DocType"
 msgstr ""
 
@@ -3083,9 +3110,9 @@ msgstr ""
 msgid "DocTypes"
 msgstr "DocType"
 
-#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:131
+#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:132
 #: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:90
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:197
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:198
 msgid "Document"
 msgstr ""
 
@@ -3128,21 +3155,21 @@ msgstr "文档处理器需要在 Raven 设置中启用 Google Cloud API。"
 #. Label of the document_type (Link) field in DocType 'Raven Document
 #. Notification'
 #. Label of the document_type (Link) field in DocType 'Raven Message Action'
-#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:117
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:183
+#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:118
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:184
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationDetailsTab.tsx:42
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationListView.tsx:52
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:172
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:173
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionForm.tsx:73
 #: raven/raven_integrations/doctype/raven_document_notification/raven_document_notification.json:64
 #: raven/raven_integrations/doctype/raven_message_action/raven_message_action.json:52
 msgid "Document Type"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:125
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:191
+#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:126
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:192
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationDetailsTab.tsx:46
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:176
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:177
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionForm.tsx:77
 msgid "Document Type is required"
 msgstr "必须选择单据类型"
@@ -3151,8 +3178,8 @@ msgstr "必须选择单据类型"
 msgid "Document Type is required."
 msgstr "必须选择单据类型。"
 
-#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:134
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:201
+#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:135
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:202
 msgid "Document is required"
 msgstr "必须选择单据"
 
@@ -3266,7 +3293,7 @@ msgstr "动态指令允许你在给机器人的指令中嵌入 Jinja 标签。�
 msgid "Edit"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:36
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:37
 msgid "Edit Field"
 msgstr "编辑字段"
 
@@ -3333,16 +3360,16 @@ msgstr "编辑器"
 
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:57
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:60
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:150
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:150
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:159
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:151
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:151
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:168
 #: apps/web/src/components/features/setup/steps/InviteTable.tsx:46
 #: apps/web/src/components/features/setup/steps/InviteTable.tsx:70
 #: raven/api/login.py:52
 msgid "Email"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:146
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:147
 #: apps/web/src/components/features/setup/steps/InviteTable.tsx:20
 msgid "Email is required"
 msgstr "必须填写邮箱"
@@ -3370,7 +3397,7 @@ msgid "Emojis"
 msgstr "表情"
 
 #: apps/web/src/components/features/settings/panels/EnabledRecord.tsx:28
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:205
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:215
 msgid "Enable"
 msgstr ""
 
@@ -3472,6 +3499,10 @@ msgstr "如果希望机器人能读取和扫描 PDF 文件，请启用此项。\
 msgid "Enabled"
 msgstr ""
 
+#: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:136
+msgid "Enabled site-wide."
+msgstr "已在整个站点启用。"
+
 #: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:71
 #: apps/web/src/pages/profile/Profile.tsx:54
 msgid "Enabling…"
@@ -3482,15 +3513,15 @@ msgstr "正在启用…"
 msgid "End Date"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:351
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:352
 msgid "End date"
 msgstr "结束日期"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:363
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:364
 msgid "End time"
 msgstr "结束时间"
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:173
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:174
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:121
 msgid "Enter a description for this variable"
 msgstr "输入此变量的描述"
@@ -3631,7 +3662,7 @@ msgstr "所有人都已是此工作区的成员。"
 msgid "Everyone on this site who isn't in a workspace yet."
 msgstr "此站点上尚未加入任何工作区的所有人。"
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:270
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:271
 msgid "Exact"
 msgstr "精确"
 
@@ -3722,7 +3753,7 @@ msgstr "测试连接失败"
 msgid "Failed to update member"
 msgstr "更新成员失败"
 
-#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:84
+#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:85
 msgid "Failed to update sidebar"
 msgstr "更新侧边栏失败"
 
@@ -3752,12 +3783,12 @@ msgstr "已获取"
 msgid "Fetched On"
 msgstr "获取时间"
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:114
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:247
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:115
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:248
 msgid "Field"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:108
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:109
 msgid "Field Name"
 msgstr ""
 
@@ -3765,9 +3796,9 @@ msgstr ""
 msgid "Field info"
 msgstr "字段信息"
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:120
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:111
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:251
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:121
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:112
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:252
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookConditionForm.tsx:57
 msgid "Field is required"
 msgstr "此字段为必填项"
@@ -3831,7 +3862,7 @@ msgstr "Figma"
 #. Label of the file (Attach) field in DocType 'Raven Message'
 #. Option for the 'Message Type' (Select) field in DocType 'Raven Message'
 #: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:25
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:194
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:195
 #: apps/web/src/utils/messageUtils.ts:108
 #: raven/raven_ai/doctype/raven_ai_bot_files/raven_ai_bot_files.json:16
 #: raven/raven_ai/doctype/raven_ai_file_source/raven_ai_file_source.json:30
@@ -3885,7 +3916,7 @@ msgstr "必须填写文件名"
 msgid "File not found"
 msgstr "未找到文件"
 
-#: apps/web/src/components/common/UploadDocDialog.tsx:87
+#: apps/web/src/components/common/UploadDocDialog.tsx:88
 #, python-brace-format
 msgid "File size should not exceed {0}MB"
 msgstr "文件大小不能超过 {0}MB"
@@ -3947,10 +3978,10 @@ msgstr "筛选，已启用 {0} 项"
 msgid "Find messages, files, links and polls. Type a query or pick a filter to start."
 msgstr "查找消息、文件、链接和投票。输入关键词或选择筛选条件开始。"
 
-#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:60
-#: apps/web/src/components/features/setup/steps/HRStep.tsx:65
-#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:112
-#: apps/web/src/components/features/setup/steps/TeamStep.tsx:53
+#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:61
+#: apps/web/src/components/features/setup/steps/HRStep.tsx:66
+#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:113
+#: apps/web/src/components/features/setup/steps/TeamStep.tsx:54
 msgid "Finish"
 msgstr "完成"
 
@@ -3964,12 +3995,12 @@ msgid "First Frappe HR, now Raven. You're on a roll."
 msgstr "先是 Frappe HR，现在又是 Raven，势头不错！"
 
 #. Label of the first_name (Data) field in DocType 'Raven User'
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:181
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:182
 #: raven/raven/doctype/raven_user/raven_user.json:68
 msgid "First Name"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:184
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:185
 msgid "First Name is required"
 msgstr "必须填写名字"
 
@@ -3983,7 +4014,7 @@ msgstr "名字"
 msgid "First name is required"
 msgstr "必须填写名字"
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:185
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:186
 msgid "First name must be less than 140 characters"
 msgstr "名字必须少于 140 个字符"
 
@@ -4049,7 +4080,7 @@ msgstr "Frappe Cloud"
 #. Label of the frappe_hr_tab (Tab Break) field in DocType 'Raven Settings'
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:159
 #: apps/web/src/components/features/settings/panels/FrappeHR.tsx:159
-#: apps/web/src/components/features/setup/steps/HRStep.tsx:52
+#: apps/web/src/components/features/setup/steps/HRStep.tsx:53
 #: raven/raven/doctype/raven_settings/raven_settings.json:82
 msgid "Frappe HR"
 msgstr "Frappe HR"
@@ -4078,8 +4109,8 @@ msgstr "Frappe Meet"
 msgid "Frappe Meet Hosted URLs"
 msgstr "Frappe Meet 托管 URL"
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:60
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:172
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:61
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:173
 msgid "Frappe Meet sites"
 msgstr "Frappe Meet 站点"
 
@@ -4100,8 +4131,8 @@ msgstr ""
 msgid "Full Name"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:131
-#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:92
+#: apps/web/src/components/features/settings/panels/Profile.tsx:134
+#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:93
 msgid "Full name"
 msgstr "全名"
 
@@ -4392,7 +4423,11 @@ msgstr "在通知消息中隐藏单据预览"
 msgid "Hide link preview"
 msgstr "隐藏链接预览"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:322
+#: apps/web/src/components/ui/password-field.tsx:24
+msgid "Hide password"
+msgstr "隐藏密码"
+
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:323
 msgid "Hide voter identities from other participants"
 msgstr "对其他参与者隐藏投票人身份"
 
@@ -4410,7 +4445,7 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:292
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:293
 msgid "How many options each person can select"
 msgstr "每人可选择的选项数量"
 
@@ -4626,7 +4661,7 @@ msgstr ""
 msgid "Insufficient permissions. Please contact your administrator."
 msgstr "权限不足，请联系管理员。"
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:151
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:152
 msgid "Integer"
 msgstr "整数"
 
@@ -4657,25 +4692,25 @@ msgid "Invalid search filter: {0}"
 msgstr "无效的搜索筛选条件：{0}"
 
 #. Option for the 'Availability Status' (Select) field in DocType 'Raven User'
-#: apps/web/src/components/features/settings/panels/Profile.tsx:31
+#: apps/web/src/components/features/settings/panels/Profile.tsx:34
 #: apps/web/src/hooks/useSetAvailability.ts:12
 #: raven/raven/doctype/raven_user/raven_user.json:129
 msgid "Invisible"
 msgstr "隐身"
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:65
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:66
 msgid "Invite a new user to Raven."
 msgstr "邀请新用户加入 Raven。"
 
-#: apps/web/src/components/features/setup/steps/TeamStep.tsx:127
+#: apps/web/src/components/features/setup/steps/TeamStep.tsx:128
 msgid "Invite by email"
 msgstr "通过邮件邀请"
 
-#: apps/web/src/components/features/setup/steps/TeamStep.tsx:127
+#: apps/web/src/components/features/setup/steps/TeamStep.tsx:128
 msgid "Invite others by email"
 msgstr "通过邮件邀请其他人"
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:132
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:133
 msgid "Invite sent"
 msgstr "邀请已发送"
 
@@ -4838,7 +4873,7 @@ msgstr ""
 #. Option for the 'Default Value Type' (Select) field in DocType 'Raven Message
 #. Action Fields'
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationRecipientsTab.tsx:99
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:187
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:188
 #: raven/raven_integrations/doctype/raven_document_notification_recipients/raven_document_notification_recipients.json:27
 #: raven/raven_integrations/doctype/raven_message_action_fields/raven_message_action_fields.json:78
 msgid "Jinja"
@@ -4949,13 +4984,13 @@ msgid "LM Studio"
 msgstr "LM Studio"
 
 #. Label of the label (Data) field in DocType 'Raven Message Action Fields'
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:120
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:121
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldsBuilder.tsx:43
 #: raven/raven_integrations/doctype/raven_message_action_fields/raven_message_action_fields.json:32
 msgid "Label"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:122
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:123
 msgid "Label is required"
 msgstr "必须填写标签"
 
@@ -4989,11 +5024,11 @@ msgstr "最后一条消息 ID"
 msgid "Last Message Timestamp"
 msgstr "最后一条消息时间"
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:190
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:191
 msgid "Last Name"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:193
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:194
 msgid "Last Name is required"
 msgstr "必须填写姓氏"
 
@@ -5002,7 +5037,7 @@ msgstr "必须填写姓氏"
 msgid "Last Visit"
 msgstr "最后访问"
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:194
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:195
 msgid "Last name must be less than 140 characters"
 msgstr "姓氏必须少于 140 个字符"
 
@@ -5066,7 +5101,7 @@ msgstr "正在退出…"
 msgid "Left-Right"
 msgstr "左右分布"
 
-#: apps/web/src/components/features/setup/steps/HRStep.tsx:56
+#: apps/web/src/components/features/setup/steps/HRStep.tsx:57
 msgid "Let the two talk: Raven can show who's on leave, so no one chases a teammate who's away."
 msgstr "将两者连接起来：Raven 可以显示谁在休假，这样就不会有人去找不在的同事了。"
 
@@ -5135,7 +5170,7 @@ msgstr "关联到公司"
 
 #. Label of the linked_doctype (Link) field in DocType 'Raven Channel'
 #. Label of the linked_doctype (Link) field in DocType 'Raven Channel Member'
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:198
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:199
 #: raven/raven_channel_management/doctype/raven_channel/raven_channel.json:133
 #: raven/raven_channel_management/doctype/raven_channel_member/raven_channel_member.json:76
 msgid "Linked DocType"
@@ -5144,7 +5179,7 @@ msgstr "关联的 DocType"
 #. Label of the linked_document (Dynamic Link) field in DocType 'Raven Channel'
 #. Label of the linked_document (Dynamic Link) field in DocType 'Raven Channel
 #. Member'
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:199
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:200
 #: raven/raven_channel_management/doctype/raven_channel/raven_channel.json:140
 #: raven/raven_channel_management/doctype/raven_channel_member/raven_channel_member.json:83
 msgid "Linked Document"
@@ -5173,7 +5208,7 @@ msgstr ""
 msgid "Links Table"
 msgstr "链接表"
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:93
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:94
 msgid "Links matching these never show previews. Applies to everyone."
 msgstr "匹配这些规则的链接不会显示预览。对所有人生效。"
 
@@ -5185,7 +5220,7 @@ msgstr "列表视图"
 msgid "Loading"
 msgstr ""
 
-#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:87
+#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:88
 msgid "Loading action details"
 msgstr "正在加载操作详情"
 
@@ -5229,6 +5264,10 @@ msgstr "LocalAI"
 #: apps/web/src/pages/profile/Profile.tsx:210
 msgid "Log out"
 msgstr ""
+
+#: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:132
+msgid "Log out of other devices"
+msgstr "退出其他设备的登录"
 
 #: apps/web/src/pages/profile/Profile.tsx:199
 msgid "Log out of your account?"
@@ -5309,7 +5348,7 @@ msgid "Manage Workspaces"
 msgstr "管理工作区"
 
 #: apps/web/src/components/features/settings/panels/Users/ManageAccessDialog.tsx:25
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:227
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:237
 msgid "Manage access"
 msgstr "管理访问权限"
 
@@ -5318,12 +5357,12 @@ msgid "Manage billing"
 msgstr "管理账单"
 
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:118
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:96
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:105
 msgid "Manage users added to Raven."
 msgstr "管理已添加到 Raven 的用户。"
 
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:84
-#: apps/web/src/components/features/settings/panels/Profile.tsx:115
+#: apps/web/src/components/features/settings/panels/Profile.tsx:118
 msgid "Manage your Raven profile"
 msgstr "管理你的 Raven 个人资料"
 
@@ -5356,11 +5395,11 @@ msgstr "最多选择数"
 msgid "Max file size"
 msgstr "最大文件大小"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:291
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:292
 msgid "Maximum choices"
 msgstr "最多选择数"
 
-#: apps/web/src/components/common/UploadDocDialog.tsx:137
+#: apps/web/src/components/common/UploadDocDialog.tsx:138
 #, python-brace-format
 msgid "Maximum file size: {0}MB"
 msgstr "最大文件大小：{0}MB"
@@ -5378,11 +5417,11 @@ msgstr "媒体"
 msgid "Medium"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:175
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:176
 msgid "Meeting links from these sites show a join card in chat."
 msgstr "来自这些站点的会议链接会在聊天中显示加入卡片。"
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:64
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:65
 msgid "Meeting links from these sites show a join card in chat. Applies to everyone."
 msgstr "来自这些站点的会议链接会在聊天中显示加入卡片。对所有人生效。"
 
@@ -5414,7 +5453,7 @@ msgstr "成员已移除"
 #. Label of a Link in the Raven Workspace
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:133
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/ChannelMembersDrawer.tsx:45
-#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:131
+#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:132
 #: raven/raven/workspace/raven/raven.json:117
 msgid "Members"
 msgstr ""
@@ -5513,7 +5552,7 @@ msgstr "消息已编辑"
 
 #. Option for the 'Default Value Type' (Select) field in DocType 'Raven Message
 #. Action Fields'
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:186
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:187
 #: raven/raven_integrations/doctype/raven_message_action_fields/raven_message_action_fields.json:78
 msgid "Message Field"
 msgstr "消息字段"
@@ -5545,12 +5584,12 @@ msgid "Message Sent"
 msgstr ""
 
 #. Label of the message_type (Select) field in DocType 'Raven Message'
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:197
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:198
 #: raven/raven_messaging/doctype/raven_message/raven_message.json:73
 msgid "Message Type"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:202
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:203
 msgid "Message URL"
 msgstr "消息 URL"
 
@@ -5738,7 +5777,7 @@ msgid "Muted"
 msgstr "免打扰"
 
 #. Label of the event_name (Data) field in DocType 'Raven Scheduler Event'
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:240
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:241
 #: apps/web/src/components/features/channel/CustomizeSidebar/ChannelTable.tsx:73
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:85
 #: apps/web/src/components/features/settings/panels/Agents/AgentFileSourcesTab.tsx:96
@@ -5758,19 +5797,19 @@ msgstr "免打扰"
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:45
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageForm.tsx:43
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageListView.tsx:71
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:146
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:155
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookForm.tsx:52
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookListView.tsx:46
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceListView.tsx:30
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceMembers.tsx:77
-#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:115
+#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:116
 #: raven/raven_integrations/doctype/raven_scheduler_event/raven_scheduler_event.json:27
 msgid "Name"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:135
+#: apps/web/src/components/features/settings/panels/Profile.tsx:138
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageForm.tsx:48
-#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:96
+#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:97
 msgid "Name cannot be more than 140 characters."
 msgstr "名称不能超过 140 个字符。"
 
@@ -5784,11 +5823,11 @@ msgstr "名称不能包含空格"
 #: apps/web/src/components/features/settings/panels/Functions/FunctionDetailsTab.tsx:85
 #: apps/web/src/components/features/settings/panels/Instructions/InstructionTemplateForm.tsx:15
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionForm.tsx:44
-#: apps/web/src/components/features/settings/panels/Profile.tsx:134
+#: apps/web/src/components/features/settings/panels/Profile.tsx:137
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookForm.tsx:56
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:86
-#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:95
-#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:98
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:87
+#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:96
+#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:99
 msgid "Name is required"
 msgstr "必须填写名称"
 
@@ -5851,6 +5890,14 @@ msgstr "换行"
 #: apps/web/src/components/features/message/renderers/UnreadSeparator.tsx:20
 msgid "New messages"
 msgstr "新消息"
+
+#: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:125
+msgid "New password"
+msgstr "新密码"
+
+#: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:127
+msgid "New password is required"
+msgstr "请输入新密码"
 
 #: apps/web/src/components/features/message/ChatStream.tsx:347
 msgid "Newer messages load when you're back online."
@@ -6123,7 +6170,7 @@ msgstr "今天没有可选的时间了"
 msgid "No unread notifications at the moment."
 msgstr "目前没有未读通知。"
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:125
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:134
 msgid "No users found"
 msgstr "未找到用户"
 
@@ -6136,7 +6183,7 @@ msgstr "未找到符合搜索条件的用户。"
 msgid "No users found."
 msgstr "未找到用户。"
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:128
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:137
 msgid "No users match your search."
 msgstr "没有符合搜索条件的用户。"
 
@@ -6148,7 +6195,7 @@ msgstr "未定义变量"
 msgid "No workspaces found"
 msgstr "未找到工作区"
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:147
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:148
 msgid "None"
 msgstr ""
 
@@ -6162,8 +6209,8 @@ msgstr "未选择"
 msgid "Normalized URL"
 msgstr "规范化 URL"
 
-#: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:204
-#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:118
+#: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:205
+#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:119
 msgid "Not Saved"
 msgstr ""
 
@@ -6251,7 +6298,7 @@ msgstr "提示"
 
 #. Option for the 'Type' (Select) field in DocType 'Raven Message Action
 #. Fields'
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:152
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:153
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:61
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:104
 #: raven/raven_integrations/doctype/raven_message_action_fields/raven_message_action_fields.json:55
@@ -6341,7 +6388,7 @@ msgstr "只能转移公开或私有频道"
 msgid "Only a System Manager can change these settings."
 msgstr "只有系统管理员可以更改这些设置。"
 
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:116
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:117
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceEditForm.tsx:45
 msgid "Only admins can create channels"
 msgstr "只有管理员可以创建频道"
@@ -6519,8 +6566,8 @@ msgstr "OpenAI 向量存储 ID"
 msgid "Option"
 msgstr "选项"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:215
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:221
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:216
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:222
 #, python-brace-format
 msgid "Option {0}"
 msgstr "选项 {0}"
@@ -6530,7 +6577,7 @@ msgstr "选项 {0}"
 msgid "Option {0} is not valid for field {1} in {2}"
 msgstr "选项 {0} 对 {2} 中的字段 {1} 无效"
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:217
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:218
 msgid "Optional"
 msgstr "可选"
 
@@ -6538,7 +6585,7 @@ msgstr "可选"
 msgid "Optional — only if your provider requires it."
 msgstr "可选，仅在服务商要求时填写。"
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:148
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:149
 msgid "Optional. Checks the value is a valid email, phone number or URL."
 msgstr "可选。检查值是否为有效的邮箱、电话号码或 URL。"
 
@@ -6557,10 +6604,10 @@ msgstr "可选：仅当此表达式为真时才发送通知。"
 #. Label of the options (Small Text) field in DocType 'Raven Message Action
 #. Fields'
 #. Label of the options (Table) field in DocType 'Raven Poll'
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:201
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:192
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:202
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:193
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:128
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:163
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:164
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldsBuilder.tsx:46
 #: apps/web/src/components/features/settings/panels/RecordActionsMenu.tsx:52
 #: raven/raven_ai/doctype/raven_ai_function_params/raven_ai_function_params.json:45
@@ -6569,7 +6616,7 @@ msgstr "可选：仅当此表达式为真时才发送通知。"
 msgid "Options"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:165
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:166
 msgid "Options are required"
 msgstr "必须填写选项"
 
@@ -6603,7 +6650,7 @@ msgstr "其他频道"
 msgid "Other sites"
 msgstr "其他站点"
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:195
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:196
 msgid "Owner"
 msgstr ""
 
@@ -6651,13 +6698,23 @@ msgstr "请同时传入 cursor_creation 和 cursor_id"
 msgid "Pass parameters as JSON"
 msgstr "以 JSON 传递参数"
 
-#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:103
+#: apps/web/src/components/features/settings/panels/Profile.tsx:189
+#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:104
 msgid "Password"
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:106
+#: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:111
+msgid "Password changed"
+msgstr "密码已更改"
+
+#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:107
 msgid "Password is required"
 msgstr "必须填写密码"
+
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:65
+#, python-brace-format
+msgid "Password reset email sent to {0}"
+msgstr "密码重置邮件已发送至 {0}"
 
 #: apps/web/src/components/features/editor/EditorFormattingToolbar.tsx:241
 msgid "Paste a link"
@@ -6704,8 +6761,8 @@ msgid "Personalize your chats with custom emojis."
 msgstr "使用自定义表情，让聊天更有个性。"
 
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:64
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:151
-#: apps/web/src/components/features/settings/panels/Profile.tsx:162
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:152
+#: apps/web/src/components/features/settings/panels/Profile.tsx:165
 msgid "Phone"
 msgstr ""
 
@@ -6733,7 +6790,7 @@ msgstr "照片"
 msgid "Pick a Create/Update document type or Custom Function on the Details tab to define variables."
 msgstr "请在“详情”标签页中选择创建/更新单据类型或自定义函数，以定义变量。"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:356
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:357
 msgid "Pick a date to close the poll on"
 msgstr "选择结束投票的日期"
 
@@ -6950,7 +7007,7 @@ msgstr "投票问题"
 
 #. Label of the section_break_poll_settings (Section Break) field in DocType
 #. 'Raven Poll'
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:263
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:264
 #: raven/raven_messaging/doctype/raven_poll/raven_poll.json:51
 msgid "Poll Settings"
 msgstr "投票设置"
@@ -6965,7 +7022,7 @@ msgstr "投票记录"
 msgid "Poll details and votes"
 msgstr "投票详情和投票记录"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:193
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:194
 msgid "Poll question is required"
 msgstr "必须填写投票问题"
 
@@ -7000,7 +7057,7 @@ msgstr "按 Enter 换行。按 Ctrl / ⌘ + Enter 发送消息。"
 msgid "Pressing Enter will immediately send your message. Use Shift+Enter to add a new line."
 msgstr "按 Enter 立即发送消息。按 Shift+Enter 换行。"
 
-#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:141
+#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:142
 #: apps/web/src/components/features/message/renderers/AttachmentPreviewModal.tsx:261
 #: apps/web/src/components/features/settings/panels/DocumentPreviews.tsx:65
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookDataTable.tsx:228
@@ -7091,7 +7148,7 @@ msgstr "打印 {0}"
 #: apps/web/src/components/features/settings/panels/Channels/ChannelFilters.tsx:73
 #: apps/web/src/components/features/settings/panels/FrappeHR.tsx:66
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookConditionForm.tsx:123
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:105
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:106
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceEditForm.tsx:34
 #: raven/raven/doctype/raven_settings/raven_settings.json:97
 #: raven/raven/doctype/raven_workspace/raven_workspace.json:24
@@ -7100,7 +7157,7 @@ msgstr "打印 {0}"
 msgid "Private"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:111
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:112
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceEditForm.tsx:40
 msgid "Private workspaces can only be viewed or joined by invitation. Public workspaces are open to everyone."
 msgstr "私有工作区只能通过邀请查看或加入。公开工作区对所有人开放。"
@@ -7118,18 +7175,18 @@ msgstr "处理器已删除"
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:41
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:314
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:81
-#: apps/web/src/components/features/settings/panels/Profile.tsx:114
+#: apps/web/src/components/features/settings/panels/Profile.tsx:117
 #: apps/web/src/pages/profile/Profile.tsx:69
 #: apps/web/src/pages/profile/ProfilePageSkeleton.tsx:19
 msgid "Profile"
 msgstr ""
 
-#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:85
+#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:86
 msgid "Profile picture"
 msgstr "头像"
 
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:63
-#: apps/web/src/components/features/settings/panels/Profile.tsx:78
+#: apps/web/src/components/features/settings/panels/Profile.tsx:81
 msgid "Profile updated"
 msgstr "个人资料已更新"
 
@@ -7156,7 +7213,7 @@ msgstr ""
 #: apps/web/src/components/features/settings/panels/Channels/ChannelFilters.tsx:72
 #: apps/web/src/components/features/settings/panels/FrappeHR.tsx:65
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookConditionForm.tsx:122
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:102
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:103
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceEditForm.tsx:31
 #: raven/raven/doctype/raven_settings/raven_settings.json:97
 #: raven/raven/doctype/raven_workspace/raven_workspace.json:24
@@ -7240,7 +7297,7 @@ msgid "Push notifications enabled"
 msgstr "推送通知已开启"
 
 #. Label of the question (Small Text) field in DocType 'Raven Poll'
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:191
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:192
 #: raven/raven_messaging/doctype/raven_poll/raven_poll.json:33
 msgid "Question"
 msgstr "问题"
@@ -7257,7 +7314,7 @@ msgstr "快捷表情回应"
 msgid "Quick reactions and composer preferences"
 msgstr "快捷表情回应和输入框偏好"
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:231
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:232
 #, python-brace-format
 msgid "Quickly import {0}s?"
 msgstr "要快速导入{0}吗？"
@@ -7298,7 +7355,7 @@ msgstr "提高上限或选择更小的套餐以结束试用。"
 #. Option for the 'Push Notification Service' (Select) field in DocType 'Raven
 #. Settings'
 #. Name of a Workspace
-#: apps/web/src/components/features/setup/steps/HRStep.tsx:54
+#: apps/web/src/components/features/setup/steps/HRStep.tsx:55
 #: apps/web/src/components/layout/PrimarySidebar/AppSwitcher.tsx:9
 #: raven/raven/doctype/raven_settings/raven_settings.json:215
 #: raven/raven/workspace/raven/raven.json:14
@@ -7818,11 +7875,11 @@ msgstr "移除成员"
 msgid "Remove admin"
 msgstr "移除管理员"
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:279
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:280
 msgid "Remove blocked link"
 msgstr "移除已屏蔽的链接"
 
-#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:211
+#: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:212
 msgid "Remove document"
 msgstr "移除单据"
 
@@ -7859,7 +7916,7 @@ msgstr "移除 Logo"
 msgid "Remove mapping"
 msgstr "移除映射"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:242
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:243
 #, python-brace-format
 msgid "Remove option {0}"
 msgstr "移除选项 {0}"
@@ -7880,7 +7937,7 @@ msgstr "移除收件人"
 msgid "Remove row"
 msgstr "移除行"
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:187
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:188
 #: apps/web/src/native/SitePicker.tsx:94
 msgid "Remove site"
 msgstr "移除站点"
@@ -7965,10 +8022,10 @@ msgstr "请求 URL 不能超过 140 个字符"
 
 #. Label of the required (Check) field in DocType 'Raven AI Function Params'
 #: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableBuilder.tsx:102
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:155
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:156
 #: apps/web/src/components/features/settings/panels/Functions/VariableBuilder.tsx:151
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:72
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:158
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:159
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldsBuilder.tsx:45
 #: raven/raven_ai/doctype/raven_ai_function_params/raven_ai_function_params.json:32
 msgid "Required"
@@ -8010,7 +8067,7 @@ msgid "Retract vote"
 msgstr "撤回投票"
 
 #: apps/web/src/components/features/message/renderers/OptimisticStatus.tsx:64
-#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:38
+#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:39
 #: apps/web/src/components/features/threads/ThreadsList.tsx:238
 #: apps/web/src/components/layout/ProtectedRoute.tsx:74
 #: apps/web/src/native/BootErrorScreen.tsx:41
@@ -8027,8 +8084,8 @@ msgstr "重新上传"
 msgid "Rows per page"
 msgstr "每页行数"
 
-#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:76
-#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:87
+#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:77
+#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:88
 msgid "Run action"
 msgstr "运行操作"
 
@@ -8046,7 +8103,7 @@ msgstr ""
 
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:217
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:271
-#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:113
+#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:114
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:371
 #: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:138
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:140
@@ -8056,15 +8113,15 @@ msgstr ""
 #: apps/web/src/components/features/settings/panels/AdminSettingsForm.tsx:97
 #: apps/web/src/components/features/settings/panels/Emojis/AddEmojiDialog.tsx:48
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:181
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:208
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:300
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:43
-#: apps/web/src/components/features/settings/panels/Profile.tsx:110
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:209
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:301
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:44
+#: apps/web/src/components/features/settings/panels/Profile.tsx:113
 #: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:245
-#: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:196
+#: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:197
 #: apps/web/src/components/features/settings/panels/Users/ManageAccessDialog.tsx:116
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:132
-#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:104
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:133
+#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:105
 msgid "Save"
 msgstr ""
 
@@ -8072,13 +8129,13 @@ msgstr ""
 msgid "Save a message to find it here, or adjust your search."
 msgstr "收藏消息后可在这里找到，或调整你的搜索条件。"
 
-#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:63
-#: apps/web/src/components/features/setup/steps/HRStep.tsx:65
-#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:108
+#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:64
+#: apps/web/src/components/features/setup/steps/HRStep.tsx:66
+#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:109
 msgid "Save and continue"
 msgstr "保存并继续"
 
-#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:63
+#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:64
 msgid "Save and finish"
 msgstr "保存并完成"
 
@@ -8095,8 +8152,8 @@ msgstr "将常用指令保存为模板，供机器人使用。"
 msgid "Save the open settings form."
 msgstr "保存当前打开的设置表单。"
 
-#: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:156
-#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:77
+#: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:157
+#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:78
 #: apps/web/src/pages/later/Later.tsx:25
 msgid "Saved"
 msgstr ""
@@ -8106,10 +8163,10 @@ msgstr ""
 msgid "Saved Prompts"
 msgstr "已保存的提示词"
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:107
-#: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:195
+#: apps/web/src/components/features/settings/panels/Profile.tsx:110
+#: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:196
 #: apps/web/src/components/features/settings/panels/Users/ManageAccessDialog.tsx:115
-#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:103
+#: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:104
 msgid "Saving"
 msgstr ""
 
@@ -8117,12 +8174,12 @@ msgstr ""
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:269
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:171
 #: apps/web/src/components/features/settings/panels/Emojis/AddEmojiDialog.tsx:49
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:131
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:132
 msgid "Saving..."
 msgstr ""
 
 #: apps/web/src/components/features/settings/panels/AdminSettingsForm.tsx:75
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:128
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:129
 #: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:184
 msgid "Saving…"
 msgstr "正在保存…"
@@ -8217,7 +8274,7 @@ msgstr "调度事件 ID"
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:139
 #: apps/web/src/components/features/search/SearchFiltersSheet.tsx:344
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DoctypeVariables.tsx:58
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:281
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:282
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:53
 #: apps/web/src/components/layout/DocumentTitle.tsx:48
 #: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:98
@@ -8241,7 +8298,7 @@ msgstr "搜索并选择一个选项来筛选结果"
 msgid "Search anywhere"
 msgstr "全局搜索"
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:105
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:114
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceMembers.tsx:128
 msgid "Search by name or email"
 msgstr "按名称或邮箱搜索"
@@ -8358,7 +8415,7 @@ msgstr "搜索团队成员"
 msgid "Search threads..."
 msgstr "搜索话题……"
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:106
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:115
 msgid "Search users"
 msgstr "搜索用户"
 
@@ -8385,8 +8442,8 @@ msgstr ""
 msgid "Select Attachments"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:116
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:249
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:117
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:250
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookConditionForm.tsx:60
 msgid "Select Field"
 msgstr ""
@@ -8423,7 +8480,7 @@ msgstr "选择频道类型"
 msgid "Select a conversation"
 msgstr "选择会话"
 
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:200
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:201
 #: apps/web/src/components/features/settings/panels/DocumentPreviews.tsx:215
 msgid "Select a document"
 msgstr "选择单据"
@@ -8479,7 +8536,7 @@ msgstr "选择一个话题以查看会话。"
 msgid "Select a user"
 msgstr "选择用户"
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:147
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:148
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:56
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:100
 msgid "Select a variable type"
@@ -8510,7 +8567,7 @@ msgid "Select channels"
 msgstr "选择频道"
 
 #: apps/web/src/components/features/reminders/DatePickerPopover.tsx:61
-#: apps/web/src/components/ui/form-elements.tsx:166
+#: apps/web/src/components/ui/form-elements.tsx:169
 msgid "Select date"
 msgstr ""
 
@@ -8566,7 +8623,7 @@ msgstr "选择要删除的内容。此操作无法撤销。"
 msgid "Select {0}"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:270
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:271
 #, python-brace-format
 msgid "Select {0}s"
 msgstr "选择{0}"
@@ -8604,7 +8661,7 @@ msgstr ""
 msgid "Send Alert On"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:232
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:233
 msgid "Send Invite"
 msgstr "发送邀请"
 
@@ -8618,7 +8675,7 @@ msgstr "发送消息"
 msgid "Send a Raven"
 msgstr "发送到 Raven"
 
-#: apps/web/src/components/features/setup/steps/TeamStep.tsx:52
+#: apps/web/src/components/features/setup/steps/TeamStep.tsx:53
 msgid "Send invites"
 msgstr "发送邀请"
 
@@ -8655,6 +8712,10 @@ msgstr "立即发送、静默发送或定时发送消息"
 #: apps/web/src/components/features/schedule-send/ScheduleSendSheet.tsx:57
 msgid "Send options"
 msgstr "发送选项"
+
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:243
+msgid "Send password reset email"
+msgstr "发送密码重置邮件"
 
 #: apps/web/src/components/features/settings/panels/Agents/AgentListView.tsx:96
 msgid "Send reminders, document notifications and run AI assistants."
@@ -8698,7 +8759,7 @@ msgstr ""
 msgid "Sender is required"
 msgstr "必须选择发送者"
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:231
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:232
 msgid "Sending Invite..."
 msgstr "正在发送邀请……"
 
@@ -8864,7 +8925,7 @@ msgstr ""
 
 #: apps/web/src/components/features/settings/panels/AdminSettingsForm.tsx:80
 #: apps/web/src/components/features/settings/panels/FileUploadsAdminSection.tsx:106
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:128
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:129
 #: apps/web/src/components/features/settings/panels/Preferences.tsx:56
 #: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:184
 #: apps/web/src/hooks/useQuietHours.ts:62
@@ -8903,7 +8964,7 @@ msgstr "分享到"
 msgid "Share to…"
 msgstr "分享到…"
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:153
+#: apps/web/src/components/features/settings/panels/Profile.tsx:156
 msgid "Share what you are up to"
 msgstr "分享你在忙什么"
 
@@ -8939,6 +9000,10 @@ msgstr "显示用户是否在休假"
 msgid "Show more"
 msgstr "显示更多"
 
+#: apps/web/src/components/ui/password-field.tsx:24
+msgid "Show password"
+msgstr "显示密码"
+
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:506
 msgid "Show preview"
 msgstr "显示预览"
@@ -8951,7 +9016,7 @@ msgstr "显示下一张图片。"
 msgid "Show the previous image."
 msgstr "显示上一张图片。"
 
-#: apps/web/src/components/features/setup/steps/HRStep.tsx:60
+#: apps/web/src/components/features/setup/steps/HRStep.tsx:61
 msgid "Show who's on leave"
 msgstr "显示谁在休假"
 
@@ -8973,7 +9038,7 @@ msgstr "在对话框中显示"
 msgid "Shown on the message action dialog."
 msgstr "在消息操作对话框中显示。"
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:163
+#: apps/web/src/components/features/settings/panels/Profile.tsx:166
 msgid "Shown on your profile"
 msgstr "在你的个人资料中显示"
 
@@ -8981,7 +9046,7 @@ msgstr "在你的个人资料中显示"
 msgid "Sidebar"
 msgstr ""
 
-#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:81
+#: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:82
 msgid "Sidebar updated"
 msgstr "侧边栏已更新"
 
@@ -9025,7 +9090,7 @@ msgstr "站点已在 Raven Cloud 上注册。现在可以发送推送通知了�
 msgid "Sites"
 msgstr "站点"
 
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:315
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:316
 msgid "Skip for now"
 msgstr "暂时跳过"
 
@@ -9157,13 +9222,13 @@ msgstr "发送一条消息开始会话吧。"
 #. Option for the 'Default Value Type' (Select) field in DocType 'Raven Message
 #. Action Fields'
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationRecipientsTab.tsx:97
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:185
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:186
 #: raven/raven_integrations/doctype/raven_document_notification_recipients/raven_document_notification_recipients.json:27
 #: raven/raven_integrations/doctype/raven_message_action_fields/raven_message_action_fields.json:78
 msgid "Static"
 msgstr "静态值"
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:183
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:184
 msgid "Static value, a field from the selected message, or a Jinja template with the message as context."
 msgstr "静态值、所选消息中的字段，或以消息为上下文的 Jinja 模板。"
 
@@ -9173,15 +9238,15 @@ msgstr "静态值、所选消息中的字段，或以消息为上下文的 Jinja
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:129
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationListView.tsx:66
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:59
-#: apps/web/src/components/features/settings/panels/Profile.tsx:152
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:166
+#: apps/web/src/components/features/settings/panels/Profile.tsx:155
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:175
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookListView.tsx:53
 #: raven/raven_messaging/doctype/raven_link_preview/raven_link_preview.json:76
 #: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:45
 msgid "Status"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:156
+#: apps/web/src/components/features/settings/panels/Profile.tsx:159
 msgid "Status cannot be more than 140 characters."
 msgstr "状态不能超过 140 个字符。"
 
@@ -9194,7 +9259,7 @@ msgstr "状态已设为{0}"
 msgid "Stay in the Loop"
 msgstr "随时掌握动态"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:338
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:339
 msgid "Stop accepting votes at a chosen date and time"
 msgstr "在指定日期和时间停止接受投票"
 
@@ -9213,7 +9278,7 @@ msgstr "严格"
 msgid "Strikethrough"
 msgstr "删除线"
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:150
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:151
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:59
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:103
 msgid "String"
@@ -9221,7 +9286,7 @@ msgstr "字符串"
 
 #. Option for the 'Send Alert On' (Select) field in DocType 'Raven Document
 #. Notification'
-#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:152
+#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:153
 #: apps/web/src/components/features/message/renderers/MultiChoicePollVoting.tsx:118
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationDetailsTab.tsx:36
 #: raven/raven_integrations/doctype/raven_document_notification/raven_document_notification.json:53
@@ -9233,7 +9298,7 @@ msgstr ""
 msgid "Submit Document"
 msgstr "提交单据"
 
-#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:152
+#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:153
 msgid "Submitting..."
 msgstr ""
 
@@ -9269,7 +9334,7 @@ msgstr "周日"
 msgid "Sunday"
 msgstr ""
 
-#: apps/web/src/components/common/UploadDocDialog.tsx:136
+#: apps/web/src/components/common/UploadDocDialog.tsx:137
 #, python-brace-format
 msgid "Supported formats: {0}"
 msgstr "支持的格式：{0}"
@@ -9396,11 +9461,11 @@ msgstr "测试连接"
 msgid "Text"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:192
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:193
 msgid "Text (with HTML)"
 msgstr "文本（含 HTML）"
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:172
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:173
 msgid "That is you! No invite needed, you are already in."
 msgstr "这就是你！无需邀请，你已经在里面了。"
 
@@ -9461,7 +9526,7 @@ msgstr "你希望此函数操作的单据。"
 msgid "The email of the user"
 msgstr "用户的邮箱"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:357
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:358
 msgid "The end date must be in the future"
 msgstr "结束日期必须是将来的日期"
 
@@ -9470,7 +9535,7 @@ msgstr "结束日期必须是将来的日期"
 msgid "The file search tool is not available for the model {0}, hence it has been disabled."
 msgstr "模型 {0} 不支持文件搜索工具，因此已将其停用。"
 
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:154
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:155
 msgid "The file stays on this message and is also attached to the document you pick."
 msgstr "文件会保留在此消息中，同时也会附加到你选择的单据上。"
 
@@ -9602,7 +9667,7 @@ msgstr ""
 msgid "There are no unread threads to show. Clear the filter to see all threads."
 msgstr "没有未读话题。清除筛选即可查看所有话题。"
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:242
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:243
 #, python-brace-format
 msgid "There are only {0} options in {1}."
 msgstr "{1} 中只有 {0} 个选项。"
@@ -9629,7 +9694,7 @@ msgstr "这些快捷键可在频道列表、私信、话题和通知中使用。
 msgid "They'll be added to {0}."
 msgstr "他们将被添加到 {0}。"
 
-#: apps/web/src/components/features/setup/steps/TeamStep.tsx:56
+#: apps/web/src/components/features/setup/steps/TeamStep.tsx:57
 #, python-brace-format
 msgid "They'll get an email to sign in, and are added to {0}."
 msgstr "他们会收到登录邮件，并被添加到 {0}。"
@@ -9683,11 +9748,11 @@ msgstr "这将停用其在此站点上的账号。对方会在所有设备上退
 msgid "This does not look like a Raven site."
 msgstr "这似乎不是一个 Raven 站点。"
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:112
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:113
 msgid "This field is already added"
 msgstr "此字段已添加"
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:198
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:199
 msgid "This helps the bot to make less mistakes."
 msgstr "这有助于减少机器人出错。"
 
@@ -9695,7 +9760,7 @@ msgstr "这有助于减少机器人出错。"
 msgid "This is how people will know what this channel is about."
 msgstr "大家可以借此了解这个频道的主题。"
 
-#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:81
+#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:82
 msgid "This is how you’ll appear to your team."
 msgstr "这是你在团队中显示的样子。"
 
@@ -9707,7 +9772,7 @@ msgstr "耗时比平常更久。"
 msgid "This is used to describe what this function does to the AI Agent."
 msgstr "用于向 AI 智能体描述此函数的作用。"
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:174
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:175
 msgid "This is used to describe what this variable is used for. A better description will help the AI Bot perform better."
 msgstr "用于描述此变量的用途。描述越清楚，AI 机器人的表现越好。"
 
@@ -9832,7 +9897,7 @@ msgstr "此站点通过 Frappe Cloud 发送推送通知。"
 msgid "This thread is archived. You can't send new messages."
 msgstr "此话题已归档，无法发送新消息。"
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:221
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:222
 msgid "This user already exists in Frappe. Add them to Raven?"
 msgstr "此用户已存在于 Frappe 中。要将其添加到 Raven 吗？"
 
@@ -9840,7 +9905,7 @@ msgstr "此用户已存在于 Frappe 中。要将其添加到 Raven 吗？"
 msgid "This user has been deactivated. You can't send them messages."
 msgstr "此用户已被停用，你无法给对方发送消息。"
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:167
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:168
 msgid "This user is already on Raven."
 msgstr "此用户已在 Raven 上。"
 
@@ -10134,7 +10199,7 @@ msgstr "开启后，你未加入的公开频道将从侧边栏移除。"
 #: apps/web/src/components/features/settings/panels/Functions/FunctionDetailsTab.tsx:138
 #: apps/web/src/components/features/settings/panels/Functions/FunctionListView.tsx:65
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:51
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:131
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:132
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:52
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceListView.tsx:37
 #: raven/raven/doctype/raven_user/raven_user.json:93
@@ -10151,9 +10216,9 @@ msgstr ""
 msgid "Type a message..."
 msgstr "输入消息……"
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:148
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:149
 #: apps/web/src/components/features/settings/panels/Functions/FunctionDetailsTab.tsx:143
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:133
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:134
 msgid "Type is required"
 msgstr "必须选择类型"
 
@@ -10163,7 +10228,7 @@ msgstr "数组中元素的类型"
 
 #. Label of the url (Data) field in DocType 'Raven Link Preview'
 #. Label of the url (Small Text) field in DocType 'Raven Message Links'
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:152
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:153
 #: raven/raven_messaging/doctype/raven_link_preview/raven_link_preview.json:54
 #: raven/raven_messaging/doctype/raven_message_links/raven_message_links.json:19
 msgid "URL"
@@ -10288,7 +10353,7 @@ msgstr ""
 msgid "Upgrade to a better experience"
 msgstr "升级以获得更好的体验"
 
-#: apps/web/src/components/common/UploadDocDialog.tsx:145
+#: apps/web/src/components/common/UploadDocDialog.tsx:146
 #: apps/web/src/components/features/settings/panels/Agents/AgentFileSourcesTab.tsx:67
 #: apps/web/src/components/features/settings/panels/Emojis/Emojis.tsx:48
 #: apps/web/src/components/features/settings/panels/Emojis/Emojis.tsx:174
@@ -10341,7 +10406,7 @@ msgstr "已上传"
 msgid "Uploaded By"
 msgstr "上传者"
 
-#: apps/web/src/components/common/UploadDocDialog.tsx:144
+#: apps/web/src/components/common/UploadDocDialog.tsx:145
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceLogoField.tsx:143
 msgid "Uploading"
 msgstr ""
@@ -10457,11 +10522,11 @@ msgstr ""
 msgid "User Status"
 msgstr "用户状态"
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:220
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:230
 msgid "User actions"
 msgstr "用户操作"
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:132
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:133
 msgid "User added to Raven"
 msgstr "用户已添加到 Raven"
 
@@ -10492,11 +10557,11 @@ msgstr ""
 
 #: apps/web/src/components/features/cmdk/UserList.tsx:96
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:115
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:95
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:104
 msgid "Users"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/Users.tsx:129
+#: apps/web/src/components/features/settings/panels/Users/Users.tsx:138
 msgid "Users added to Raven will show up here."
 msgstr "添加到 Raven 的用户会显示在这里。"
 
@@ -10505,7 +10570,7 @@ msgstr "添加到 Raven 的用户会显示在这里。"
 msgid "VAPID Public Key"
 msgstr "VAPID 公钥"
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:145
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:146
 msgid "Validation"
 msgstr "校验"
 
@@ -10530,7 +10595,7 @@ msgstr "变量"
 #. Label of the variable_type (Select) field in DocType 'Raven Document
 #. Notification Recipients'
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationRecipientsTab.tsx:47
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:145
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:146
 #: raven/raven_integrations/doctype/raven_document_notification_recipients/raven_document_notification_recipients.json:26
 msgid "Variable Type"
 msgstr "变量类型"
@@ -10552,9 +10617,9 @@ msgstr "可用的变量，点击即可复制。"
 msgid "Video"
 msgstr ""
 
-#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:132
+#: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:133
 #: apps/web/src/components/features/message/actions/dialogs/ForwardMessageDialog.tsx:401
-#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:125
+#: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:126
 #: apps/web/src/components/features/schedule-send/ScheduledMessagesBanner.tsx:53
 msgid "View"
 msgstr ""
@@ -10635,7 +10700,7 @@ msgstr "Vimeo 视频播放器"
 msgid "Vote Selection"
 msgstr "投票选择"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:272
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:273
 msgid "Voters can select more than one option"
 msgstr "投票人可以选择多个选项"
 
@@ -10763,15 +10828,15 @@ msgstr "欢迎使用 Raven"
 msgid "What Enter does can be changed in Preferences."
 msgstr "可以在偏好设置中更改 Enter 键的行为。"
 
-#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:104
+#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:105
 msgid "What does your team do?"
 msgstr "你的团队是做什么的？"
 
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:260
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:261
 msgid "What is this channel about?"
 msgstr "这个频道是关于什么的？"
 
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:92
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:93
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceEditForm.tsx:21
 msgid "What is this workspace for?"
 msgstr "这个工作区是做什么用的？"
@@ -10786,7 +10851,7 @@ msgstr "采样 temperature，取值 0 到 2。较高的值（如 0.8）会让输
 msgid "What shows up in your Notifications tab"
 msgstr "通知标签页中显示的内容"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:194
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:195
 msgid "What would you like to ask?"
 msgstr "你想问什么？"
 
@@ -10828,11 +10893,11 @@ msgstr "退出此频道后，你将无法再发送消息。如需继续参与，
 msgid "Where do you want to send this?"
 msgstr "你想把它发送到哪里？"
 
-#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:96
+#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:97
 msgid "Where your team talks in your workspace. Add more anytime from the sidebar."
 msgstr "团队在工作区中交流的地方。可随时从侧边栏添加更多频道。"
 
-#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:95
+#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:96
 #, python-brace-format
 msgid "Where your team talks in {0}. Add more anytime from the sidebar."
 msgstr "团队在 {0} 中交流的地方。可随时从侧边栏添加更多频道。"
@@ -10908,11 +10973,11 @@ msgstr "工作开始时间"
 msgid "Workspace"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:201
+#: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:202
 msgid "Workspace ID"
 msgstr "工作区 ID"
 
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:119
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:120
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceLogoField.tsx:42
 msgid "Workspace Logo"
 msgstr "工作区 Logo"
@@ -10923,17 +10988,17 @@ msgid "Workspace Members"
 msgstr "工作区成员"
 
 #. Label of the workspace_name (Data) field in DocType 'Raven Workspace'
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:84
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:85
 #: raven/raven/doctype/raven_workspace/raven_workspace.json:46
 msgid "Workspace Name"
 msgstr "工作区名称"
 
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:95
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:96
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceEditForm.tsx:24
 msgid "Workspace Type"
 msgstr "工作区类型"
 
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:69
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:70
 msgid "Workspace created"
 msgstr "工作区已创建"
 
@@ -10945,11 +11010,11 @@ msgstr "工作区已删除"
 msgid "Workspace is required"
 msgstr "必须选择工作区"
 
-#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:89
+#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:90
 msgid "Workspace logo"
 msgstr "工作区 Logo"
 
-#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:96
+#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:97
 msgid "Workspace name"
 msgstr "工作区名称"
 
@@ -10966,19 +11031,19 @@ msgstr "工作区已重命名"
 #: apps/web/src/components/features/cmdk/SettingsList.tsx:21
 #: apps/web/src/components/features/header/HomeWorkspacesDrawer.tsx:76
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:123
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:205
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:206
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceListView.tsx:70
 #: raven/raven/workspace/raven/raven.json:87
 msgid "Workspaces"
 msgstr ""
 
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:126
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:45
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:46
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceListView.tsx:72
 msgid "Workspaces allow you to organize your channels and teams."
 msgstr "工作区可以帮你组织频道和团队。"
 
-#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:85
+#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:86
 msgid "Workspaces group channels and people. Start with one for your company. You can add more later."
 msgstr "工作区用于将频道和人员归组。先为你的公司创建一个，之后可以再添加更多。"
 
@@ -11090,11 +11155,11 @@ msgstr "你可以创建定时消息，机器人会在指定时间发送给你。
 msgid "You can keep this as \"{0}\" if you are using the default Raven Cloud instance."
 msgstr "如果使用默认的 Raven Cloud 实例，可以保留为“{0}”。"
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:196
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:197
 msgid "You can limit the values that the bot can fill in this field by adding options."
 msgstr "添加选项可以限制机器人在此字段中填写的值。"
 
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:70
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:71
 #, python-brace-format
 msgid "You can now invite members to {0}"
 msgstr "现在你可以邀请成员加入 {0}"
@@ -11127,7 +11192,7 @@ msgstr "要发送带有系统中任意单据链接的消息，请设置"
 msgid "You can send markdown formatted text to a channel by setting the"
 msgstr "要向频道发送 Markdown 格式的文本，请将"
 
-#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:165
+#: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:166
 msgid "You can specify a default value for this variable. If the AI does not fill this field, then the default value will be used."
 msgstr "你可以为此变量指定默认值。如果 AI 没有填写此字段，将使用默认值。"
 
@@ -11341,9 +11406,13 @@ msgstr "你将无法访问其中的频道。你可以随时重新加入。"
 msgid "You'll need an invite to rejoin this channel"
 msgstr "你需要邀请才能重新加入此频道"
 
-#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:105
+#: apps/web/src/components/features/setup/steps/ProfileStep.tsx:106
 msgid "You'll need it to sign in to this site."
 msgstr "登录此站点时需要用到它。"
+
+#: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:79
+msgid "You'll stay logged in on this device."
+msgstr "你在此设备上将保持登录。"
 
 #: apps/web/src/components/features/threads/ThreadsList.tsx:263
 #: apps/web/src/pages/notifications/Notifications.tsx:331
@@ -11472,7 +11541,7 @@ msgstr "中创建函数，然后在这里添加。"
 msgid "boolean"
 msgstr "布尔值"
 
-#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:99
+#: apps/web/src/components/features/setup/steps/WorkspaceStep.tsx:100
 msgid "e.g. Acme"
 msgstr "例如：Acme"
 
@@ -11480,11 +11549,11 @@ msgstr "例如：Acme"
 msgid "e.g. Hello, this is a reminder to pay your dues."
 msgstr "例如：你好，提醒你按时缴费。"
 
-#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:87
+#: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:88
 msgid "e.g. My Workspace"
 msgstr "例如：我的工作区"
 
-#: apps/web/src/components/features/settings/panels/Profile.tsx:154
+#: apps/web/src/components/features/settings/panels/Profile.tsx:157
 msgid "e.g. Out of office"
 msgstr "例如：不在办公室"
 
@@ -11661,12 +11730,12 @@ msgstr "{0} 添加了 {1} 和 {2}。"
 msgid "{0} added {1}."
 msgstr "{0} 添加了 {1}。"
 
-#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:146
+#: apps/web/src/components/features/setup/steps/ChannelStep.tsx:147
 #, python-brace-format
 msgid "{0} already has #general, so setup uses it."
 msgstr "{0} 已有 #general，设置时将直接使用它。"
 
-#: apps/web/src/components/features/setup/steps/TeamStep.tsx:34
+#: apps/web/src/components/features/setup/steps/TeamStep.tsx:35
 #, python-brace-format
 msgid "{0} and #{1}"
 msgstr "{0} 和 #{1}"
@@ -11853,13 +11922,13 @@ msgstr "{0} 已退出，{1} 成为此频道的新管理员。"
 msgid "{0} left."
 msgstr "{0} 退出了。"
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:104
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:105
 #, python-brace-format
 msgid "{0} links blocked"
 msgstr "已屏蔽 {0} 个链接"
 
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/AddChannelMembers.tsx:88
-#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:175
+#: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:176
 #, python-brace-format
 msgid "{0} members added"
 msgstr "已添加 {0} 名成员"
@@ -11934,7 +12003,7 @@ msgstr "{0} 条回复"
 msgid "{0} scheduled messages failed to send."
 msgstr "{0} 条定时消息发送失败。"
 
-#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:75
+#: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:76
 #, python-brace-format
 msgid "{0} sites"
 msgstr "{0} 个站点"
