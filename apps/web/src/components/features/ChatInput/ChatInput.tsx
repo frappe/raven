@@ -25,6 +25,7 @@ import type { SchedulePick } from "@lib/timeUtils"
 import { ReplyPreviewBanner } from "./ReplyPreviewBanner"
 import { replyContext } from "./replyContext"
 import { GifPickerButton } from "./gifs/GifPickerButton"
+import { StagedGifBanner } from "./gifs/StagedGifBanner"
 import { MentionWarningBanner } from "./MentionWarningBanner"
 import { QuietHoursBanner } from "./QuietHoursBanner"
 import { MobileComposerActions } from "./MobileComposerActions"
@@ -35,7 +36,7 @@ import { useIsMobile } from "@hooks/use-mobile"
 import { useIsKeyboardOpen } from "@hooks/useIsKeyboardOpen"
 import { enqueueSend } from "@stores/messages/messageSender"
 import { buildGifHtml, getKlipyConfig, registerShare, type KlipyGif } from "@lib/klipy"
-import { editingMessageAtom, linkedDocumentAtom, replyToMessageAtom } from "@utils/channelAtoms"
+import { editingMessageAtom, linkedDocumentAtom, replyToMessageAtom, stagedGifAtom } from "@utils/channelAtoms"
 import { getLastEditableMessage } from "@components/features/message/actions/editTarget"
 import { useChannelById } from "@stores/channels/useChannelList"
 import { isInReadOnlyMode } from "@lib/frappe"
@@ -83,6 +84,7 @@ const ChatInput = forwardRef<HTMLFormElement, ChatInputProps>(({ channelID, isDi
     const [pendingSend, setPendingSend] = useAtom(pendingSendAtom(channelID))
     const [replyTo, setReplyTo] = useAtom(replyToMessageAtom(channelID))
     const [linkedDocument, setLinkedDocument] = useAtom(linkedDocumentAtom(channelID))
+    const [stagedGif, setStagedGif] = useAtom(stagedGifAtom(channelID))
     const { name: currentUser } = useUserCookieData()
     const isMobile = useIsMobile()
     // The mention warning banner (on-leave / non-member) is channel-only — DMs and DM
@@ -117,11 +119,19 @@ const ChatInput = forwardRef<HTMLFormElement, ChatInputProps>(({ channelID, isDi
     }, [channelID])
     const filesRef = useRef<(files: File[]) => void>(() => { })
     filesRef.current = onAddFile
-    // Escape / Backspace-when-empty cancel the active reply (reads the latest replyTo).
+    // Escape, or a fresh Backspace press when empty, cancels the active reply (reads the latest replyTo).
     const cancelReplyRef = useRef<() => boolean>(() => false)
     cancelReplyRef.current = () => {
         if (!replyTo) return false
         setReplyTo(null)
+        return true
+    }
+
+    // A fresh Backspace press in the empty composer removes the picked GIF.
+    const removeStagedGifRef = useRef<() => boolean>(() => false)
+    removeStagedGifRef.current = () => {
+        if (!stagedGif) return false
+        setStagedGif(null)
         return true
     }
 
@@ -148,7 +158,7 @@ const ChatInput = forwardRef<HTMLFormElement, ChatInputProps>(({ channelID, isDi
         useMemo(() => selectAtom(uploadingFilesAtom(channelID), (f) => f.some((file) => file.status === "error")), [channelID]),
     )
 
-    const editor = useRavenEditor({ submitRef: sendRef, linkRef, filesRef, cancelReplyRef, editLastRef, content: initialDraft || undefined, autofocus: true, placeholder: _("Type a message...") })
+    const editor = useRavenEditor({ submitRef: sendRef, linkRef, filesRef, cancelReplyRef, removeStagedRef: removeStagedGifRef, editLastRef, content: initialDraft || undefined, autofocus: true, placeholder: _("Type a message...") })
 
     // On mobile the composer bottom padding is keyboard-aware: closed → clear the home
     // indicator (safe-area inset, with an Android floor); open → just the row's own py-2,
@@ -222,13 +232,15 @@ const ChatInput = forwardRef<HTMLFormElement, ChatInputProps>(({ channelID, isDi
     const dispatchSend = useCallback((opts?: { sendSilently?: boolean }) => {
         if (!editor) return
         const isEmpty = editor.isEmpty
-        // A staged document is sendable on its own — like a files-only send.
-        if (isEmpty && files.length === 0 && !linkedDocument) return
+        const gifHtml = (stagedGif && buildGifHtml(stagedGif.gif)) || ""
+        // A staged document or GIF is sendable on its own — like a files-only send.
+        if (isEmpty && files.length === 0 && !linkedDocument && !gifHtml) return
 
         // Catch URLs the live linkifiers missed (mobile IME paste fires no
         // ClipboardEvent; autolink waits for a delimiter that send never types).
         if (!isEmpty) linkifyBeforeSend(editor)
-        const content = isEmpty ? "" : editor.getHTML()
+        // The GIF goes below the text, in the same message.
+        const content = (isEmpty ? "" : editor.getHTML()) + gifHtml
         const outgoingFiles = files.map((f) => ({ file_url: f.fileURL, file_size: f.size, width: f.width, height: f.height }))
         const batchId = randomUUID()
 
@@ -240,6 +252,8 @@ const ChatInput = forwardRef<HTMLFormElement, ChatInputProps>(({ channelID, isDi
         setFiles([])
         if (replyTo) setReplyTo(null)
         if (linkedDocument) setLinkedDocument(null)
+        if (stagedGif && gifHtml) registerShare(stagedGif.gif.slug, stagedGif.query)
+        if (stagedGif) setStagedGif(null)
         // Drop the saved draft (and any pending debounced write of the old text).
         persistDraft.cancel()
         saveDraft(channelID, "")
@@ -251,7 +265,7 @@ const ChatInput = forwardRef<HTMLFormElement, ChatInputProps>(({ channelID, isDi
         // and a file-only send with the keyboard closed — including a held send
         // dispatched later by the uploads-settled effect — must not pop it.
         if (!isMobile) editor.commands.focus()
-    }, [editor, files, channelID, currentUser, call, setFiles, replyTo, setReplyTo, linkedDocument, setLinkedDocument, persistDraft, stopTyping, isMobile])
+    }, [editor, files, channelID, currentUser, call, setFiles, replyTo, setReplyTo, linkedDocument, setLinkedDocument, stagedGif, setStagedGif, persistDraft, stopTyping, isMobile])
 
     const [scheduleOpen, setScheduleOpen] = useState(false)
     const [scheduleBusy, setScheduleBusy] = useState(false)
@@ -289,7 +303,13 @@ const ChatInput = forwardRef<HTMLFormElement, ChatInputProps>(({ channelID, isDi
     // one dispatch gate, so Enter, the button, and held sends all agree.
     const quietSendMode = useQuietSendMode()
 
-    /** A picked GIF goes out as a message of its own: the draft, staged files and document stay. */
+    /** Desktop: a picked GIF is added to the draft. It goes out with the next send, like a file. */
+    const stageGif = useCallback((gif: KlipyGif, query: string) => {
+        setStagedGif({ gif, query })
+        editor?.commands.focus()
+    }, [setStagedGif, editor])
+
+    /** Mobile: a picked GIF goes out at once as a message of its own. The draft and staged files stay. */
     const sendGif = useCallback((gif: KlipyGif, query: string) => {
         // Never null here: tiles show only GIFs buildGifHtml can build (see pickPreview).
         const content = buildGifHtml(gif)
@@ -299,15 +319,14 @@ const ChatInput = forwardRef<HTMLFormElement, ChatInputProps>(({ channelID, isDi
         enqueueSend(call, { channelID, batchId: randomUUID(), owner: currentUser, content, files: [], ...replyContext(reply), sendSilently: quietSendMode === "auto" ? true : undefined })
         if (reply) setReplyTo(null)
         registerShare(gif.slug, query)
-        if (!isMobile) editor?.commands.focus()
-    }, [call, channelID, currentUser, pendingSend, replyTo, setReplyTo, quietSendMode, isMobile, editor])
+    }, [call, channelID, currentUser, pendingSend, replyTo, setReplyTo, quietSendMode])
     // The site's KLIPY key turns GIFs on. Mobile has no Settings to add one in, so its tile waits for the key.
     const klipyEnabled = !!getKlipyConfig()
 
     const handleSend = useCallback((opts?: { sendSilently?: boolean }) => {
         if (!editor) return
         // Nothing to send — no meaningful text/content, no uploaded files, nothing staged.
-        if (!editorHasContent && files.length === 0 && !hasUploadsInFlight && !hasFailedUploads && !linkedDocument) return
+        if (!editorHasContent && files.length === 0 && !hasUploadsInFlight && !hasFailedUploads && !linkedDocument && !stagedGif) return
 
         // ?? keeps explicit choices: {sendSilently: false} is the loud
         // override from the quiet-hours menu, and stays false.
@@ -332,13 +351,13 @@ const ChatInput = forwardRef<HTMLFormElement, ChatInputProps>(({ channelID, isDi
         }
 
         dispatchSend({ sendSilently })
-    }, [editor, editorHasContent, files, hasUploadsInFlight, hasFailedUploads, linkedDocument, dispatchSend, setPendingSend, quietSendMode])
+    }, [editor, editorHasContent, files, hasUploadsInFlight, hasFailedUploads, linkedDocument, stagedGif, dispatchSend, setPendingSend, quietSendMode])
 
     // Disable send when there's genuinely nothing to send (mirrors the handleSend guard).
-    const nothingToSend = !editorHasContent && files.length === 0 && !hasUploadsInFlight && !hasFailedUploads && !linkedDocument
+    const nothingToSend = !editorHasContent && files.length === 0 && !hasUploadsInFlight && !hasFailedUploads && !linkedDocument && !stagedGif
 
-    // Scheduling needs text, no attachments and no reply context (v1) — mirrors the SendButton prop.
-    const scheduleDisabled = disableSchedule || !editorHasContent || !!replyTo || files.length > 0 || hasUploadsInFlight || hasFailedUploads
+    // Scheduling needs text, no attachments, no GIF and no reply context (v1) — mirrors the SendButton prop.
+    const scheduleDisabled = disableSchedule || !editorHasContent || !!replyTo || files.length > 0 || hasUploadsInFlight || hasFailedUploads || !!stagedGif
 
     // Held send: once uploads settle, dispatch (or back off if any failed so the
     // user can remove the bad file and retry — we never quietly send without it).
@@ -468,6 +487,7 @@ const ChatInput = forwardRef<HTMLFormElement, ChatInputProps>(({ channelID, isDi
                         </div>
                         <LinkedDocumentBanner channelID={channelID} />
                         <InputFileList channelID={channelID} />
+                        <StagedGifBanner channelID={channelID} />
                         {/* Reserve the editor's min-height before it mounts (EditorContent is
                             empty until `editor` is ready) so the composer — and the stream's
                             height — don't jump on channel open. Same class as the editor surface. */}
@@ -535,7 +555,7 @@ const ChatInput = forwardRef<HTMLFormElement, ChatInputProps>(({ channelID, isDi
                                     <Separator orientation="vertical" className="mx-1 h-4!" />
                                     {editor && <MentionButton editor={editor} />}
                                     {editor && <EmojiPickerButton editor={editor} />}
-                                    <GifPickerButton onPick={sendGif} />
+                                    <GifPickerButton onPick={stageGif} />
                                     <Separator orientation="vertical" className="mx-1 h-4!" />
                                     <CreatePollDialog channelID={channelID} />
                                     <AttachFrappeDocumentDialog channelID={channelID} />

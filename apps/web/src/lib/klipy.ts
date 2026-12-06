@@ -101,6 +101,15 @@ export const buildGifHtml = (gif: KlipyGif): string | null => {
     return `<p><img ${attributes.join(" ")}></p>`
 }
 
+/** The GIF paragraph buildGifHtml makes, at the end of a message. */
+const TRAILING_GIF = /<p><img[^>]*data-type="gif"[^>]*><\/p>$/
+
+/** A message's HTML as its text and the GIF that ends it. `gif` is "" when there is none. */
+export const splitTrailingGif = (html: string): { body: string; gif: string } => {
+    const gif = html.match(TRAILING_GIF)?.[0] ?? ""
+    return { body: gif ? html.slice(0, -gif.length) : html, gif }
+}
+
 /** KLIPY's locale is an ISO 3166 country code: the region of a BCP 47 tag. */
 export const localeFromLanguage = (lang?: string): string | undefined => {
     const region = lang?.split("-")[1]

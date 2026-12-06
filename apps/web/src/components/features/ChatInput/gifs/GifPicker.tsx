@@ -71,7 +71,7 @@ export const GifPicker = ({ onPick, className }: { onPick: (gif: KlipyGif, query
     const searchSize = isMobile ? "lg" : "md"
     const { state, setQuery, loadMore, retry } = useGifSearch()
     // Tiles stay clickable while the popover or sheet animates closed: a double-click would
-    // send twice. Each open mounts a new picker, so one pick per picker is one per open.
+    // pick twice. Each open mounts a new picker, so one pick per picker is one per open.
     const picked = useRef(false)
     const pick = (gif: KlipyGif, query: string) => {
         if (picked.current) return

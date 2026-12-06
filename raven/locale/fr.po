@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Raven VERSION\n"
 "Report-Msgid-Bugs-To: support@frappe.io\n"
-"POT-Creation-Date: 2026-12-06 20:08+0553\n"
+"POT-Creation-Date: 2026-12-06 20:42+0553\n"
 "PO-Revision-Date: 2026-10-31 19:17+0553\n"
 "Last-Translator: support@frappe.io\n"
 "Language: fr\n"
@@ -1180,7 +1180,7 @@ msgstr "Accès sur invitation uniquement ?"
 #: apps/web/src/components/features/message/actions/dialogs/DeleteMessageDialog.tsx:120
 #: apps/web/src/components/features/message/actions/dialogs/ForwardMessageDialog.tsx:444
 #: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:150
-#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:135
+#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:140
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:345
 #: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:86
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:151
@@ -2066,7 +2066,7 @@ msgid "Could not create thread"
 msgstr "Impossible de créer le fil de discussion"
 
 #: apps/web/src/components/features/message/actions/dialogs/DeleteMessageDialog.tsx:82
-#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:92
+#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:97
 #: apps/web/src/components/features/schedule-send/ScheduledMessagesList.tsx:115
 msgid "Could not delete message"
 msgstr "Impossible de supprimer le message"
@@ -2084,7 +2084,7 @@ msgstr "Impossible de supprimer le fil de discussion"
 msgid "Could not download files"
 msgstr "Impossible de télécharger les fichiers"
 
-#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:108
+#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:113
 msgid "Could not edit message"
 msgstr "Impossible de modifier le message"
 
@@ -2196,7 +2196,7 @@ msgstr "Impossible d'exécuter cette action"
 msgid "Could not save message"
 msgstr "Impossible d'enregistrer le message"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:283
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:289
 msgid "Could not schedule your message"
 msgstr "Impossible de programmer votre message"
 
@@ -3369,7 +3369,7 @@ msgstr "Modifier le champ"
 msgid "Edit last message"
 msgstr "Modifier le dernier message"
 
-#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:73
+#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:78
 #: apps/web/src/components/features/schedule-send/useScheduledMessageEdit.ts:85
 msgid "Edit message..."
 msgstr "Modifier le message..."
@@ -3660,7 +3660,7 @@ msgstr "Erreur lors du chargement du fichier. Retirez-le et réessayez."
 msgid "Error while evaluating Raven Notification {0}. Please fix your template."
 msgstr "Erreur lors de l'évaluation de la notification Raven {0}. Corrigez votre modèle."
 
-#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:133
+#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:138
 #: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:79
 msgid "Esc to cancel"
 msgstr "Esc pour annuler"
@@ -4096,8 +4096,8 @@ msgstr "Progression du formulaire"
 msgid "Format JSON"
 msgstr "Formater le JSON"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:522
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:533
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:534
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:545
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:148
 msgid "Formatting"
 msgstr "Mise en forme"
@@ -4261,6 +4261,7 @@ msgstr "Fonctions"
 #: apps/web/src/components/features/ChatInput/gifs/GifPicker.tsx:37
 #: apps/web/src/components/features/ChatInput/gifs/GifPickerButton.tsx:37
 #: apps/web/src/components/features/ChatInput/gifs/GifPickerButton.tsx:42
+#: apps/web/src/components/features/ChatInput/gifs/StagedGifBanner.tsx:20
 msgid "GIF"
 msgstr "GIF"
 
@@ -7999,6 +8000,11 @@ msgstr ""
 msgid "Remove Admin"
 msgstr "Retirer les droits d'admin"
 
+#: apps/web/src/components/features/ChatInput/gifs/StagedGifBanner.tsx:31
+#: apps/web/src/components/features/ChatInput/gifs/StagedGifBanner.tsx:32
+msgid "Remove GIF"
+msgstr "Retirer le GIF"
+
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceMembers.tsx:226
 msgid "Remove Member"
 msgstr "Retirer le membre"
@@ -8237,7 +8243,7 @@ msgstr ""
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:271
 #: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:114
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:371
-#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:138
+#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:143
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:152
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:162
 #: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:113
@@ -8362,7 +8368,7 @@ msgstr "Messages programmés"
 msgid "Scheduled Time"
 msgstr "Heure programmée"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:279
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:285
 #: apps/web/src/components/features/schedule-send/ScheduleSendDialog.tsx:97
 #, python-brace-format
 msgid "Scheduled for {0}"
@@ -9249,11 +9255,11 @@ msgstr "Réseaux sociaux"
 msgid "Some examples:"
 msgstr "Quelques exemples :"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:350
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:361
 msgid "Some files failed to upload. Remove them and send again."
 msgstr "Le chargement de certains fichiers a échoué. Retirez-les et renvoyez le message."
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:330
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:341
 msgid "Some files failed to upload. Remove them and try again."
 msgstr "Le chargement de certains fichiers a échoué. Retirez-les et réessayez."
 
@@ -9766,7 +9772,7 @@ msgstr "Le site a renvoyé une erreur. Réessayez dans un instant."
 msgid "The site is in maintenance mode. Try again in a few minutes."
 msgstr "Le site est en mode maintenance. Réessayez dans quelques minutes."
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:411
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:422
 msgid "The site is in read-only mode right now. Please wait while the site is being updated."
 msgstr "Le site est actuellement en lecture seule. Patientez pendant sa mise à jour."
 
@@ -10366,7 +10372,7 @@ msgstr "Si vous activez cette option, les canaux publics que vous n'avez pas rej
 msgid "Type"
 msgstr "Type"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:151
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:153
 msgid "Type a message..."
 msgstr "Écrivez un message..."
 

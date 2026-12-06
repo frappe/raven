@@ -10,7 +10,7 @@ import { GifPicker } from "./GifPicker"
 import { GifSetupNotice } from "./GifSetupNotice"
 
 /**
- * Desktop composer toolbar: the GIF picker in a popover. A pick sends and closes it.
+ * Desktop composer toolbar: the GIF picker in a popover. A pick adds the GIF to the draft and closes it.
  * Without a KLIPY key only System Managers see the button. It opens the form that adds the key.
  */
 export const GifPickerButton = ({ onPick }: { onPick: (gif: KlipyGif, query: string) => void }) => {

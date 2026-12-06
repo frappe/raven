@@ -15,6 +15,16 @@ describe("resolveEditTarget", () => {
         expect(resolveEditTarget(message('<p><img data-type="gif" src="https://static.klipy.com/ii/a" alt="Hi"></p>'))).toBeNull()
     })
 
+    it("edits the text of a message that ends with a GIF", () => {
+        const captioned = message('<p>nice</p><p><img alt="Hi" data-type="gif" src="https://static.klipy.com/ii/a"></p>')
+        expect(resolveEditTarget(captioned)).toBe(captioned)
+    })
+
+    // Only a GIF at the end is set aside while editing. One in the middle would be lost.
+    it("doesn't edit a message with a GIF before its text", () => {
+        expect(resolveEditTarget(message('<p><img data-type="gif" src="https://static.klipy.com/ii/a"></p><p>nice</p>'))).toBeNull()
+    })
+
     it("doesn't edit a Tenor GIF", () => {
         expect(resolveEditTarget(message('<p><img src="https://media.tenor.com/abc.gif"></p>'))).toBeNull()
     })

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Raven VERSION\n"
 "Report-Msgid-Bugs-To: support@frappe.io\n"
-"POT-Creation-Date: 2026-12-06 20:08+0553\n"
+"POT-Creation-Date: 2026-12-06 20:42+0553\n"
 "PO-Revision-Date: 2026-10-31 19:17+0553\n"
 "Last-Translator: support@frappe.io\n"
 "Language: tr\n"
@@ -1180,7 +1180,7 @@ msgstr "Yalnızca davetle mi katılınabilir?"
 #: apps/web/src/components/features/message/actions/dialogs/DeleteMessageDialog.tsx:120
 #: apps/web/src/components/features/message/actions/dialogs/ForwardMessageDialog.tsx:444
 #: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:150
-#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:135
+#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:140
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:345
 #: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:86
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:151
@@ -2066,7 +2066,7 @@ msgid "Could not create thread"
 msgstr "İleti dizisi oluşturulamadı"
 
 #: apps/web/src/components/features/message/actions/dialogs/DeleteMessageDialog.tsx:82
-#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:92
+#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:97
 #: apps/web/src/components/features/schedule-send/ScheduledMessagesList.tsx:115
 msgid "Could not delete message"
 msgstr "Mesaj silinemedi"
@@ -2084,7 +2084,7 @@ msgstr "İleti dizisi silinemedi"
 msgid "Could not download files"
 msgstr "Dosyalar indirilemedi"
 
-#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:108
+#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:113
 msgid "Could not edit message"
 msgstr "Mesaj düzenlenemedi"
 
@@ -2196,7 +2196,7 @@ msgstr "Bu eylem çalıştırılamadı"
 msgid "Could not save message"
 msgstr "Mesaj kaydedilemedi"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:283
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:289
 msgid "Could not schedule your message"
 msgstr "Mesajınız zamanlanamadı"
 
@@ -3369,7 +3369,7 @@ msgstr "Alanı düzenle"
 msgid "Edit last message"
 msgstr "Son mesajı düzenle"
 
-#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:73
+#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:78
 #: apps/web/src/components/features/schedule-send/useScheduledMessageEdit.ts:85
 msgid "Edit message..."
 msgstr "Mesajı düzenle..."
@@ -3660,7 +3660,7 @@ msgstr "Dosya yüklenirken hata oluştu. Kaldırıp tekrar deneyin."
 msgid "Error while evaluating Raven Notification {0}. Please fix your template."
 msgstr "{0} Raven Bildirimi değerlendirilirken hata oluştu. Lütfen şablonunuzu düzeltin."
 
-#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:133
+#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:138
 #: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:79
 msgid "Esc to cancel"
 msgstr "İptal etmek için Esc"
@@ -4096,8 +4096,8 @@ msgstr "Form ilerlemesi"
 msgid "Format JSON"
 msgstr "JSON'u Biçimlendir"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:522
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:533
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:534
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:545
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:148
 msgid "Formatting"
 msgstr "Biçimlendirme"
@@ -4261,6 +4261,7 @@ msgstr "Fonksiyonlar"
 #: apps/web/src/components/features/ChatInput/gifs/GifPicker.tsx:37
 #: apps/web/src/components/features/ChatInput/gifs/GifPickerButton.tsx:37
 #: apps/web/src/components/features/ChatInput/gifs/GifPickerButton.tsx:42
+#: apps/web/src/components/features/ChatInput/gifs/StagedGifBanner.tsx:20
 msgid "GIF"
 msgstr "GIF"
 
@@ -7999,6 +8000,11 @@ msgstr ""
 msgid "Remove Admin"
 msgstr "Yöneticiliği Kaldır"
 
+#: apps/web/src/components/features/ChatInput/gifs/StagedGifBanner.tsx:31
+#: apps/web/src/components/features/ChatInput/gifs/StagedGifBanner.tsx:32
+msgid "Remove GIF"
+msgstr "GIF'i kaldır"
+
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceMembers.tsx:226
 msgid "Remove Member"
 msgstr "Üyeyi Kaldır"
@@ -8237,7 +8243,7 @@ msgstr ""
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:271
 #: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:114
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:371
-#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:138
+#: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:143
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:152
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:162
 #: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:113
@@ -8362,7 +8368,7 @@ msgstr "Zamanlanmış Mesajlar"
 msgid "Scheduled Time"
 msgstr "Zamanlanan Saat"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:279
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:285
 #: apps/web/src/components/features/schedule-send/ScheduleSendDialog.tsx:97
 #, python-brace-format
 msgid "Scheduled for {0}"
@@ -9249,11 +9255,11 @@ msgstr "Sosyal"
 msgid "Some examples:"
 msgstr "Bazı örnekler:"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:350
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:361
 msgid "Some files failed to upload. Remove them and send again."
 msgstr "Bazı dosyalar yüklenemedi. Bunları kaldırıp yeniden gönderin."
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:330
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:341
 msgid "Some files failed to upload. Remove them and try again."
 msgstr "Bazı dosyalar yüklenemedi. Bunları kaldırıp tekrar deneyin."
 
@@ -9766,7 +9772,7 @@ msgstr "Site bir hatayla yanıt verdi. Biraz sonra tekrar deneyin."
 msgid "The site is in maintenance mode. Try again in a few minutes."
 msgstr "Site bakım modunda. Birkaç dakika sonra tekrar deneyin."
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:411
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:422
 msgid "The site is in read-only mode right now. Please wait while the site is being updated."
 msgstr "Site şu anda salt okunur modda. Site güncellenirken lütfen bekleyin."
 
@@ -10366,7 +10372,7 @@ msgstr "Bunu açtığınızda katılmadığınız herkese açık kanallar kenar 
 msgid "Type"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:151
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:153
 msgid "Type a message..."
 msgstr "Bir mesaj yazın..."
 

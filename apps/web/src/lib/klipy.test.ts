@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { preconnect } from "react-dom"
-import { buildGifHtml, fetchGifs, isKlipyMediaUrl, localeFromLanguage, pickMedia, pickPreview, preconnectKlipy, registerShare, verifyKlipyKey, type KlipyGif, type KlipyMedia } from "./klipy"
+import { buildGifHtml, fetchGifs, isKlipyMediaUrl, localeFromLanguage, pickMedia, pickPreview, preconnectKlipy, registerShare, splitTrailingGif, verifyKlipyKey, type KlipyGif, type KlipyMedia } from "./klipy"
 
 const media = (url: string, width = 498, height = 280) => ({ url, width, height })
 const gif = (over: Partial<KlipyGif> = {}): KlipyGif => ({
@@ -86,6 +86,23 @@ describe("buildGifHtml", () => {
         const broken = { url: "https://static.klipy.com/ii/a", width: '1" onerror="x', height: Number.NaN } as unknown as KlipyMedia
         const html = buildGifHtml(gif({ file: { md: { webp: broken } } }))
         expect(html).toBe('<p><img data-type="gif" src="https://static.klipy.com/ii/a" alt="Hello" data-klipy-slug="hello-hi-662"></p>')
+    })
+})
+
+describe("splitTrailingGif", () => {
+    it("sets aside the GIF a message ends with", () => {
+        const sent = buildGifHtml(gif())!
+        expect(splitTrailingGif(`<p>nice</p>${sent}`)).toEqual({ body: "<p>nice</p>", gif: sent })
+    })
+
+    // The server writes the attributes back in its own order.
+    it("finds the GIF whatever order its attributes are in", () => {
+        const stored = '<p><img alt="Hi" data-klipy-slug="hi-1" data-type="gif" src="https://static.klipy.com/ii/a"></p>'
+        expect(splitTrailingGif(`<p>nice</p>${stored}`)).toEqual({ body: "<p>nice</p>", gif: stored })
+    })
+
+    it("leaves a message without a GIF at its end alone", () => {
+        expect(splitTrailingGif("<p>nice</p>")).toEqual({ body: "<p>nice</p>", gif: "" })
     })
 })
 
