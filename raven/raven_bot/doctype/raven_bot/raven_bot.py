@@ -544,6 +544,8 @@ class RavenBot(Document):
 					"doctype": "Raven Channel",
 					"channel_name": dm_user_1 + " _ " + dm_user_2,
 					"is_direct_message": 1,
+					"dm_user_1": dm_user_1,
+					"dm_user_2": dm_user_2,
 				}
 			)
 			channel.flags.is_created_by_bot = True
