@@ -187,6 +187,9 @@ scheduler_events = {
 		"raven.raven_cloud_notifications.sync_users_tokens_to_raven_cloud",
 	],
 	"cron": {
+		# Recap window days; each entry needs its own method path.
+		"0 0 25-31 12 *": ["raven.year_recap.site_stats.warm_december"],
+		"0 0 1-5 1 *": ["raven.year_recap.site_stats.warm_january"],
 		# run every 5 minutes. Reminder and scheduled message times are aligned to this
 		# grid in their validate methods, so both fire on time.
 		"*/5 * * * *": [
@@ -279,6 +282,7 @@ permission_query_conditions = {
 	"Raven Message": "raven.permissions.raven_message_query",
 	"Raven Poll": "raven.permissions.raven_poll_query",
 	"Raven Poll Vote": "raven.permissions.raven_poll_vote_query",
+	"Raven Year Recap": "raven.permissions.raven_year_recap_query",
 	"Raven Workspace": "raven.permissions.raven_workspace_query",
 	"Raven Workspace Member": "raven.permissions.raven_workspace_member_query",
 	"Raven Channel Member": "raven.permissions.raven_channel_member_query",
@@ -289,6 +293,7 @@ has_permission = {
 	"Raven Channel Member": "raven.permissions.channel_member_has_permission",
 	"Raven Message": "raven.permissions.message_has_permission",
 	"Raven Poll Vote": "raven.permissions.raven_poll_vote_has_permission",
+	"Raven Year Recap": "raven.permissions.raven_year_recap_has_permission",
 	"Raven Poll": "raven.permissions.raven_poll_has_permission",
 	"Raven User": "raven.permissions.raven_user_has_permission",
 	"Raven Workspace Member": "raven.permissions.workspace_member_has_permission",

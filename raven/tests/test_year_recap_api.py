@@ -1,0 +1,210 @@
+from datetime import date
+from unittest.mock import patch
+
+import frappe
+from frappe.tests import IntegrationTestCase
+from frappe.utils import add_days, now_datetime
+
+from raven.api.year_recap import get_year_recap, will_have_recap
+from raven.tests import test_year_recap_stats as stats
+from raven.year_recap import site_stats
+from raven.year_recap.user_stats import build_user_stats
+
+EXTRA_TEST_RECORD_DEPENDENCIES = ["User", "Raven User"]
+
+PLAIN_USER = "test3@example.com"
+YEAR = 2031
+DECEMBER_26 = date(YEAR, 12, 26)
+FUTURE_JANUARY = date(YEAR + 1, 1, 6)
+
+
+def _site(qualifies=True, threads=()):
+	return {"total_ravens": 5000, "qualifies": qualifies, "threads": list(threads)}
+
+
+class TestYearRecapApi(IntegrationTestCase):
+	_channel = stats.TestUserStats._channel
+	_message = stats.TestUserStats._message
+	_thread = stats.TestSiteStats._thread
+
+	def setUp(self):
+		stats.TestUserStats.setUp(self)
+		frappe.cache.delete_value(site_stats.cache_key(YEAR))
+		frappe.set_user("test@example.com")
+		self.today = patch("raven.api.year_recap.recap_today", return_value=DECEMBER_26)
+		self.today.start()
+
+	def tearDown(self):
+		self.today.stop()
+		frappe.cache.delete_value(site_stats.cache_key(YEAR))
+		stats.TestUserStats.tearDown(self)
+
+	def _site_returns(self, **kwargs):
+		return patch("raven.api.year_recap.get_site_stats", return_value=_site(**kwargs))
+
+	def _rows(self, user="test@example.com"):
+		return frappe.get_all("Raven Year Recap", {"year": YEAR, "user": user})
+
+	def test_api_outside_window(self):
+		with patch("raven.api.year_recap.recap_today", return_value=FUTURE_JANUARY):
+			self.assertEqual(get_year_recap(), {"available": False})
+		with patch("raven.api.year_recap.recap_today", return_value=date(YEAR + 1, 1, 5)):
+			with self._site_returns():
+				self.assertTrue(get_year_recap()["available"])
+
+	def test_api_cold_cache_is_pending(self):
+		with patch("frappe.enqueue"):
+			self.assertEqual(get_year_recap(), {"available": True, "pending": True, "year": YEAR})
+
+	def test_api_quiet_site_skips_user_stats(self):
+		with self._site_returns(qualifies=False):
+			result = get_year_recap()
+		self.assertTrue(result["available"])
+		self.assertFalse(result["qualifies"])
+		self.assertNotIn("allies", result)
+		self.assertEqual(self._rows(), [])
+
+	def test_api_reuses_fresh_row(self):
+		with self._site_returns():
+			get_year_recap()
+			with patch("raven.api.year_recap.build_user_stats", wraps=build_user_stats) as build:
+				result = get_year_recap()
+		build.assert_not_called()
+		self.assertEqual(len(self._rows()), 1)
+		self.assertIn("allies", result)
+
+	def test_api_refreshes_stale_row(self):
+		with self._site_returns():
+			get_year_recap()
+			frappe.db.set_value(
+				"Raven Year Recap", self._rows()[0].name, "computed_on", add_days(now_datetime(), -2)
+			)
+			with patch("raven.api.year_recap.build_user_stats", wraps=build_user_stats) as build:
+				get_year_recap()
+		build.assert_called_once()
+
+	def test_api_threads_filtered_to_member_workspaces(self):
+		frappe.set_user("Administrator")
+		root = self._thread(self.channel)
+		frappe.set_user("test@example.com")
+		thread = {
+			"thread": root,
+			"title": "t",
+			"channel_name": "c",
+			"workspace": self.workspace.name,
+			"replies": 2,
+			"participants": [],
+		}
+		with self._site_returns(threads=[thread]):
+			self.assertEqual(get_year_recap()["threads"], [])
+			frappe.get_doc(
+				{
+					"doctype": "Raven Workspace Member",
+					"workspace": self.workspace.name,
+					"user": "test@example.com",
+				}
+			).insert(ignore_if_duplicate=True)
+			self.assertEqual([row["thread"] for row in get_year_recap()["threads"]], [root])
+
+	def test_api_runs_without_ignore_permissions(self):
+		frappe.set_user(PLAIN_USER)
+		with self._site_returns():
+			result = get_year_recap()
+		self.assertIn("allies", result)
+		self.assertEqual(
+			frappe.db.get_value("Raven Year Recap", self._rows(PLAIN_USER)[0].name, "owner"), PLAIN_USER
+		)
+
+	def test_row_for_another_user_is_rejected(self):
+		frappe.set_user(PLAIN_USER)
+		doc = frappe.get_doc(
+			{"doctype": "Raven Year Recap", "year": YEAR, "user": "test@example.com", "data": "{}"}
+		)
+		with self.assertRaises(frappe.PermissionError):
+			doc.insert()
+
+	def _recap_row_for(self, user):
+		frappe.set_user(user)
+		name = (
+			frappe.get_doc({"doctype": "Raven Year Recap", "year": YEAR, "user": user, "data": "{}"})
+			.insert()
+			.name
+		)
+		frappe.set_user("Administrator")
+		return name
+
+	def test_recap_rows_are_private_to_their_user(self):
+		mine = self._recap_row_for("test@example.com")
+		theirs = self._recap_row_for(PLAIN_USER)
+		frappe.set_user("test@example.com")
+		self.assertEqual(frappe.get_list("Raven Year Recap", pluck="name"), [mine])
+		self.assertFalse(frappe.has_permission("Raven Year Recap", doc=theirs, ptype="read"))
+
+	def test_system_manager_cannot_read_another_users_recap(self):
+		theirs = self._recap_row_for(PLAIN_USER)
+		frappe.get_doc("User", "test@example.com").add_roles("System Manager")
+		frappe.set_user("test@example.com")
+		self.assertFalse(frappe.has_permission("Raven Year Recap", doc=theirs, ptype="read"))
+		self.assertEqual(frappe.get_list("Raven Year Recap", pluck="name"), [])
+
+	def test_administrator_can_open_a_row_but_get_list_applies_the_hook(self):
+		theirs = self._recap_row_for(PLAIN_USER)
+		self.assertTrue(frappe.has_permission("Raven Year Recap", doc=theirs, ptype="read"))
+		self.assertEqual(frappe.get_list("Raven Year Recap", filters={"year": YEAR}), [])
+
+
+class TestWillHaveRecap(IntegrationTestCase):
+	def setUp(self):
+		frappe.set_user("test@example.com")
+		frappe.cache.delete_value(f"raven:year_recap:count:{YEAR}")
+		self.today = patch("raven.api.year_recap.recap_today", return_value=DECEMBER_26)
+		self.today.start()
+
+	def tearDown(self):
+		self.today.stop()
+		frappe.cache.delete_value(f"raven:year_recap:count:{YEAR}")
+		frappe.set_user("Administrator")
+
+	def _count(self, value):
+		return patch("raven.year_recap.site_stats._threshold_row_exists", return_value=value)
+
+	def test_below_threshold_does_not_qualify(self):
+		with self._count(False):
+			self.assertFalse(will_have_recap()["qualifies"])
+
+	def test_at_threshold_qualifies(self):
+		with self._count(True):
+			self.assertTrue(will_have_recap()["qualifies"])
+
+	def test_returns_year_from_recap_today(self):
+		with self._count(True):
+			self.assertEqual(will_have_recap()["year"], YEAR)
+
+	def test_count_is_cached(self):
+		with self._count(True) as count:
+			will_have_recap()
+			will_have_recap()
+		count.assert_called_once()
+
+	def test_guest_is_rejected(self):
+		frappe.set_user("Guest")
+		with self.assertRaises(frappe.PermissionError):
+			frappe.is_whitelisted(will_have_recap)
+
+
+class TestYearRecapRoleGate(IntegrationTestCase):
+	def setUp(self):
+		frappe.set_user("Administrator")
+		self.user = frappe.get_doc(
+			{"doctype": "User", "email": "recap-outsider@example.com", "first_name": "Outsider"}
+		).insert()
+		frappe.set_user(self.user.name)
+
+	def tearDown(self):
+		frappe.set_user("Administrator")
+		frappe.db.rollback()
+
+	def test_users_without_the_raven_user_role_are_rejected(self):
+		for endpoint in (get_year_recap, will_have_recap):
+			with self.assertRaises(frappe.PermissionError):
+				endpoint()

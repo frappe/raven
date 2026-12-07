@@ -62,3 +62,4 @@ def on_doctype_update():
 		fields=["message", "owner", "reaction_escaped"],
 		constraint_name="unique_reaction",
 	)
+	frappe.db.add_index("Raven Message Reaction", ["owner", "creation"])
