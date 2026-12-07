@@ -2,7 +2,7 @@
 # See license.txt
 
 import frappe
-from frappe.tests.utils import FrappeTestCase
+from frappe.tests import IntegrationTestCase
 
 EXTRA_TEST_RECORD_DEPENDENCIES = ["Raven Workspace"]
 
@@ -16,7 +16,7 @@ def content_of(html):
 	return message.content
 
 
-class TestRavenMessage(FrappeTestCase):
+class TestRavenMessage(IntegrationTestCase):
 	def test_custom_emoji_shortcode_in_text(self):
 		self.assertEqual(content_of(f"<p>hi {EMOJI.format('party')} there</p>"), "hi :party: there")
 		self.assertEqual(content_of(f"<p>{EMOJI.format('what?')}</p>"), ":what?:")
