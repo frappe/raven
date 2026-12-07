@@ -1165,6 +1165,7 @@ def on_doctype_update():
 	# Index the selector (channel or message type) first for faster queries (less rows to sort in the next step)
 	frappe.db.add_index("Raven Message", ["channel_id", "creation"])
 	frappe.db.add_index("Raven Message", ["message_type", "creation"])
+	frappe.db.add_index("Raven Message", ["owner", "creation"])
 
 
 def json_dict(value) -> dict:
