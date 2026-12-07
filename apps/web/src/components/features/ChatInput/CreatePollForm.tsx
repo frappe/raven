@@ -1,4 +1,4 @@
-import { useFieldArray } from 'react-hook-form'
+import { useFieldArray, useWatch } from 'react-hook-form'
 import { useForm } from '@lib/form'
 import { useFrappePostCall } from 'frappe-react-sdk'
 import dayjs from 'dayjs'
@@ -124,9 +124,10 @@ export const CreatePollForm = ({ channelID, onClose }: CreatePollFormProps) => {
     const { fields, append, remove } = useFieldArray({ control: form.control, name: 'options' })
     const isMobile = useIsMobile()
 
-    const isMultiChoice = form.watch('is_multi_choice')
-    const autoClose = form.watch('auto_close')
-    const optionValues = form.watch('options')
+    const [question, isMultiChoice, autoClose, optionValues] = useWatch({
+        control: form.control,
+        name: ['question', 'is_multi_choice', 'auto_close', 'options'],
+    })
 
     // The suggested answer for a row: the first row matches a sequence by its typed prefix;
     // later rows take the next answer from whichever sequence the first row settled on.
@@ -376,7 +377,7 @@ export const CreatePollForm = ({ channelID, onClose }: CreatePollFormProps) => {
                     <Button type="button" variant="outline" size={isMobile ? 'lg' : 'md'} onClick={onClose} disabled={isCreating}>
                         {_('Cancel')}
                     </Button>
-                    <Button type="submit" size={isMobile ? 'lg' : 'md'} loading={isCreating} loadingText={_('Creating...')} disabled={!form.watch('question')?.trim()}>
+                    <Button type="submit" size={isMobile ? 'lg' : 'md'} loading={isCreating} loadingText={_('Creating...')} disabled={!question?.trim()}>
                         {_('Create Poll')}
                     </Button>
                 </DialogFooter>

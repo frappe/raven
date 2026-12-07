@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useWatch } from 'react-hook-form'
 import { useForm } from '@lib/form'
 import { useFrappeUpdateDoc } from 'frappe-react-sdk'
 import { toast } from 'sonner'
@@ -134,7 +135,7 @@ export const QuietHoursDialog = ({ trigger, open: controlledOpen, onOpenChange }
     const setQuietHoursConfig = useSetAtom(quietHoursConfigAtom)
 
     const form = useForm<QuietHoursForm>({ defaultValues: { enabled: false, start: '09:00', end: '18:00' } })
-    const enabled = form.watch('enabled')
+    const enabled = useWatch({ control: form.control, name: 'enabled' })
 
     // Seed from the stored settings on every open.
     useEffect(() => {
