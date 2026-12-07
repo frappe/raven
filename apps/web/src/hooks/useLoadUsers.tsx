@@ -43,19 +43,6 @@ const REFRESH_DEBOUNCE_MS = 300
  * ONLY those records (not the whole list). Names we requested that don't come
  * back were deleted, so we remove them from Dexie.
  */
-/** UserData fields to fetch — must match what get_list returns for the store's diff. */
-const USER_FIELDS: (keyof UserData)[] = [
-    "name",
-    "email",
-    "full_name",
-    "user_image",
-    "first_name",
-    "enabled",
-    "type",
-    "availability_status",
-    "custom_status",
-]
-
 /**
  * The in-progress (or finished) full user load. Module-level so the fetch runs once
  * per page load no matter how many times the effect mounts — React StrictMode mounts
@@ -93,8 +80,7 @@ const ensureUsersLoaded = (call: FrappeConfig["call"]) => {
 }
 
 export const useLoadUsers = () => {
-    // `db` here is the Frappe DB client (getDocList), distinct from the Dexie `db` import
-    const { call, db: frappeDB } = useContext(FrappeContext) as FrappeConfig
+    const { call } = useContext(FrappeContext) as FrappeConfig
     const [isReady, setIsReady] = useState(false)
     const pending = useRef<Set<string>>(new Set())
 
@@ -132,11 +118,8 @@ export const useLoadUsers = () => {
         pending.current.clear()
         if (names.length === 0) return
         try {
-            const fetched = await frappeDB.getDocList<UserData>("Raven User", {
-                fields: USER_FIELDS,
-                filters: [["name", "in", names]],
-                limit: 0,
-            })
+            const res = await call.post<{ message: UserData[] }>("raven.api.raven_users.get_list", { names })
+            const fetched = res.message
             const present = new Set(fetched.map((user) => user.name))
             const removed = names.filter((name) => !present.has(name)) // requested but gone → deleted
             if (fetched.length) await db.users.bulkPut(fetched)
@@ -144,7 +127,7 @@ export const useLoadUsers = () => {
         } catch (error) {
             console.error("Failed to refresh changed users", error)
         }
-    }, [frappeDB])
+    }, [call])
 
     const debouncedFlush = useDebounceCallback(flushChangedUsers, REFRESH_DEBOUNCE_MS)
 
