@@ -15,24 +15,15 @@ PREVIEW_LENGTH = 280
 def build_user_stats(user: str, year: int) -> dict:
 	"""Personal recap numbers for one user and calendar year."""
 	window = year_bounds(year)
-	channels = _top_channels(user, window)
+	messages = _messages_by_channel(user, window)
+	channels = _top_channels(user, window, messages)
 	return {
-		"your_ravens": _count_messages(user, window),
+		"your_ravens": sum(messages.values()),
 		"allies": _allies(user, window),
 		"channel": channels[0] if channels else None,
-		"channels": [_without_private(row) for row in channels[:CHANNEL_LIMIT]],
+		"channels": channels[:CHANNEL_LIMIT],
 		"cheered": _cheered(user, window),
 	}
-
-
-def _without_private(row: dict) -> dict:
-	return {key: row[key] for key in ("name", "channel_name", "type", "count")}
-
-
-def _count_messages(user: str, window) -> int:
-	message = DocType("Raven Message")
-	query = frappe.qb.from_(message).select(Count(message.name)).where(message.owner == user)
-	return human_messages(query, message, window).run()[0][0]
 
 
 def _allies(user: str, window) -> list[dict]:
@@ -102,10 +93,11 @@ def _dm_partners(user: str) -> dict[str, dict]:
 	}
 
 
-def _top_channels(user: str, window) -> list[dict]:
+def _top_channels(user: str, window, messages: dict[str, int]) -> list[dict]:
 	"""Non-DM channels ranked by the user's messages plus reactions given."""
-	scores = Counter(_resolve_threads(_messages_by_channel(user, window)))
-	scores.update(_resolve_threads(_reactions_by_channel(user, window)))
+	raw = Counter(messages)
+	raw.update(_reactions_by_channel(user, window))
+	scores = _resolve_threads(raw)
 	details = _channel_details(list(scores))
 	ranked = sorted(details, key=lambda name: (-scores[name], name))
 	return [{**details[name], "count": scores[name]} for name in ranked]

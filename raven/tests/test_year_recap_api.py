@@ -5,7 +5,7 @@ import frappe
 from frappe.tests import IntegrationTestCase
 from frappe.utils import add_days, now_datetime
 
-from raven.api.year_recap import get_year_recap, will_have_recap
+from raven.api.year_recap import _store, _user_stats, get_year_recap, will_have_recap
 from raven.tests import test_year_recap_stats as stats
 from raven.year_recap import site_stats
 from raven.year_recap.user_stats import build_user_stats
@@ -106,6 +106,72 @@ class TestYearRecapApi(IntegrationTestCase):
 			).insert(ignore_if_duplicate=True)
 			self.assertEqual([row["thread"] for row in get_year_recap()["threads"]], [root])
 
+	def _cached_thread(self):
+		frappe.set_user("Administrator")
+		root = self._thread(self.channel)
+		frappe.get_doc(
+			{
+				"doctype": "Raven Workspace Member",
+				"workspace": self.workspace.name,
+				"user": "test@example.com",
+			}
+		).insert(ignore_if_duplicate=True)
+		threads = site_stats.build_site_stats(YEAR)["threads"]
+		frappe.set_user("test@example.com")
+		return root, threads
+
+	def _visible(self, threads):
+		with self._site_returns(threads=threads):
+			return [row["thread"] for row in get_year_recap()["threads"]]
+
+	def test_api_thread_visibility_follows_privacy_changes(self):
+		root, threads = self._cached_thread()
+		self.assertEqual(self._visible(threads), [root])
+		frappe.set_user("Administrator")
+		channel = frappe.get_doc("Raven Channel", self.channel)
+		channel.type = "Private"
+		channel.save()
+		frappe.set_user("test@example.com")
+		self.assertEqual(self._visible(threads), [])
+
+	def test_api_thread_hidden_when_workspace_becomes_private(self):
+		root, threads = self._cached_thread()
+		frappe.set_user("Administrator")
+		workspace = frappe.get_doc("Raven Workspace", self.workspace.name)
+		workspace.type = "Private"
+		workspace.save()
+		frappe.set_user("test@example.com")
+		self.assertEqual(self._visible(threads), [])
+
+	def test_api_thread_hidden_when_channel_moves_to_private_workspace(self):
+		root, threads = self._cached_thread()
+		frappe.set_user("Administrator")
+		private_workspace = frappe.get_doc(
+			{"doctype": "Raven Workspace", "workspace_name": "Recap Moved", "type": "Private"}
+		).insert()
+		channel = frappe.get_doc("Raven Channel", self.channel)
+		channel.workspace = private_workspace.name
+		channel.save()
+		frappe.set_user("test@example.com")
+		self.assertEqual(self._visible(threads), [])
+
+	def test_api_thread_hidden_when_root_message_is_deleted(self):
+		root, threads = self._cached_thread()
+		frappe.db.delete("Raven Message", {"name": root})
+		self.assertEqual(self._visible(threads), [])
+
+	def test_store_survives_existing_row(self):
+		with self._site_returns():
+			get_year_recap()
+		filters = {"year": YEAR, "user": "test@example.com"}
+		_store(None, filters, {"allies": []}, now_datetime())
+		self.assertEqual(len(self._rows()), 1)
+
+	def test_store_survives_timestamp_mismatch(self):
+		with patch("frappe.model.document.Document.save", side_effect=frappe.TimestampMismatchError):
+			stats_value = _user_stats(YEAR)
+		self.assertIn("allies", stats_value)
+
 	def test_api_runs_without_ignore_permissions(self):
 		frappe.set_user(PLAIN_USER)
 		with self._site_returns():
@@ -156,13 +222,13 @@ class TestYearRecapApi(IntegrationTestCase):
 class TestWillHaveRecap(IntegrationTestCase):
 	def setUp(self):
 		frappe.set_user("test@example.com")
-		frappe.cache.delete_value(f"raven:year_recap:count:{YEAR}")
+		frappe.cache.delete_value(site_stats.count_cache_key(YEAR))
 		self.today = patch("raven.api.year_recap.recap_today", return_value=DECEMBER_26)
 		self.today.start()
 
 	def tearDown(self):
 		self.today.stop()
-		frappe.cache.delete_value(f"raven:year_recap:count:{YEAR}")
+		frappe.cache.delete_value(site_stats.count_cache_key(YEAR))
 		frappe.set_user("Administrator")
 
 	def _count(self, value):
@@ -179,6 +245,12 @@ class TestWillHaveRecap(IntegrationTestCase):
 	def test_returns_year_from_recap_today(self):
 		with self._count(True):
 			self.assertEqual(will_have_recap()["year"], YEAR)
+
+	def test_opens_at_is_dec_25_in_site_time_zone(self):
+		with self._count(True), patch(
+			"raven.api.year_recap.get_system_timezone", return_value="Asia/Kolkata"
+		):
+			self.assertEqual(will_have_recap()["opens_at"], "2031-12-25T00:00:00+05:30")
 
 	def test_count_is_cached(self):
 		with self._count(True) as count:
