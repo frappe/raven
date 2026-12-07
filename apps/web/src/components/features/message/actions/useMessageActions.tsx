@@ -11,6 +11,8 @@ import {
     BookmarkMinus,
     Copy,
     Link,
+    Link2,
+    Link2Off,
     MessageSquareDot,
     MessageSquareText,
     Edit3Icon,
@@ -42,6 +44,7 @@ import { useUserCookieData } from "@hooks/useUserCookieData"
 import { hideReadReceiptsAtom, timeFormatAtom } from "@utils/preferences"
 import { errorResponseToast } from "@components/ui/error-banner"
 import type { PollData } from "../renderers/PollMessageContent"
+import { useHasLinkPreview } from "../renderers/LinkPreview"
 import { useEnabledMessageActions } from "@hooks/useEnabledMessageActions"
 import { formatDateTimeLabel, getReminderPresets, toServerDatetime } from "@lib/timeUtils"
 import { canManageChannel } from "@lib/permissions"
@@ -157,6 +160,7 @@ export const useMessageActions = (
     const hideReadReceipts = useAtomValue(hideReadReceiptsAtom)
     // Reminder preset labels and the confirmation toast follow the user's clock format.
     const timeFormat = useAtomValue(timeFormatAtom)
+    const hasLinkPreview = useHasLinkPreview(message?.links)
 
     return useMemo(() => {
         if (!message) return { groups: [], isOwner: false }
@@ -492,6 +496,24 @@ export const useMessageActions = (
                     onSelect: () => getDefaultStore().set(editingMessageAtom(editTarget.channel_id), editTarget.name),
                 })
             }
+            // Hides or restores the message's previews, card and hover, for every reader: so sender only.
+            // "Remove preview" needs a preview to remove. "Show preview" always shows for a
+            // removed one: its preview is no longer loaded, so we cannot check for it.
+            const hidden = Boolean(message.hide_link_preview)
+            if (message.links?.trim() && (hidden || hasLinkPreview)) {
+                owner.push({
+                    id: "toggle-link-preview",
+                    label: hidden ? _("Show preview") : _("Remove preview"),
+                    icon: hidden ? Link2 : Link2Off,
+                    onSelect: () => {
+                        channelMessagesStore.messageEdited(message.channel_id, message.name, { hide_link_preview: hidden ? 0 : 1 })
+                        call.post("raven.api.preview_links.hide_link_preview", { message_id: message.name, hide: !hidden }).catch((e) => {
+                            channelMessagesStore.messageEdited(message.channel_id, message.name, { hide_link_preview: message.hide_link_preview })
+                            errorResponseToast(hidden ? _("Could not show the preview") : _("Could not remove the preview"), e)
+                        })
+                    },
+                })
+            }
             owner.push(deleteAction)
         }
 
@@ -518,5 +540,5 @@ export const useMessageActions = (
         }
 
         return { groups: [respond, pollActions, clipboard, fileActions, customActions, organize, owner].filter((group) => group.length > 0), isOwner }
-    }, [message, currentUser, setDialog, navigateFromDrawer, call, pinnedString, canInteract, isPoll, pollData, mutatePoll, includeFileActions, enabledActions, hideReadReceipts, timeFormat, markUnread])
+    }, [message, currentUser, setDialog, navigateFromDrawer, call, pinnedString, canInteract, isPoll, pollData, mutatePoll, includeFileActions, enabledActions, hideReadReceipts, timeFormat, markUnread, hasLinkPreview])
 }

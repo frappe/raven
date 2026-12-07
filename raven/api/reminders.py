@@ -74,6 +74,7 @@ def get_reminders() -> list[dict]:
 			message.bot.as_("message_bot"),
 			message.creation.as_("message_creation"),
 			message.file.as_("message_file"),
+			message.hide_link_preview.as_("message_hide_link_preview"),
 		)
 		.where(reminder.user == get_raven_user(frappe.session.user))
 		.orderby(reminder.remind_at)

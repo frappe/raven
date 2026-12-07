@@ -4,6 +4,7 @@ from frappe.query_builder import Order
 from frappe.query_builder.functions import Coalesce, Count
 
 from raven.api.raven_channel import get_peer_user_id_from_dm_users, is_channel_member
+from raven.api.search import MAX_PAGE_SIZE
 from raven.utils import (
 	create_members_added_system_message,
 	get_channel_members,
@@ -31,6 +32,47 @@ def get_thread_details(thread_id: str):
 		"members": get_channel_members(thread_id),
 		"message_count": get_thread_reply_count(thread_id),
 	}
+
+
+@frappe.whitelist(methods=["GET"])
+def get_channel_threads(
+	channel_id: str,
+	limit: int = 50,
+	cursor_creation: str | None = None,
+	cursor_id: str | None = None,
+	owner: str | None = None,
+):
+	"""A channel's thread roots, newest first. Pass the last row's creation and name for the next page."""
+	if bool(cursor_creation) != bool(cursor_id):
+		# Paging by creation alone skips rows that share a timestamp.
+		frappe.throw(_("Pass both cursor_creation and cursor_id"), frappe.ValidationError)
+	# Same single-channel access check the message stream uses.
+	if not frappe.has_permission(doctype="Raven Channel", doc=channel_id, ptype="read"):
+		frappe.throw(_("You do not have permission to access this channel"), frappe.PermissionError)
+
+	message = frappe.qb.DocType("Raven Message")
+	query = (
+		frappe.qb.from_(message)
+		.select(
+			message.name,
+			message.content,
+			message.owner.as_("author"),
+			message.creation,
+		)
+		.where((message.channel_id == channel_id) & (message.is_thread == 1))
+		.orderby(message.creation, order=Order.desc)
+		.orderby(message.name, order=Order.desc)
+		.limit(max(1, min(int(limit), MAX_PAGE_SIZE)))
+	)
+	if cursor_creation:
+		query = query.where(
+			(message.creation < cursor_creation)
+			| ((message.creation == cursor_creation) & (message.name < cursor_id))
+		)
+	if owner:
+		# A bot's message is stored under whoever triggered the bot, so leave those out.
+		query = query.where((message.owner == owner) & (message.is_bot_message == 0))
+	return query.run(as_dict=True)
 
 
 @frappe.whitelist(methods=["GET"])

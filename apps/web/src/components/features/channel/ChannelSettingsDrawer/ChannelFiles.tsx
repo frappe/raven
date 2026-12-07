@@ -1,7 +1,11 @@
 import { FileImage } from '@components/common/FileImage'
+import { RowButton } from '@components/common/RowButton'
+import { cn } from '@lib/utils'
+import { NoResults, NothingYet } from '@components/common/ResultsEmpty'
+import { SearchField } from '@components/common/SearchField'
 import { siteOrigin } from '@lib/site'
 import { UserAvatar } from '@components/features/message/UserAvatar'
-import { ArrowDownToLine, LayoutGridIcon, ListIcon, SearchIcon } from 'lucide-react'
+import { ArrowDownToLine, Files, LayoutGridIcon, ListIcon } from 'lucide-react'
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Virtuoso, VirtuosoGrid, type VirtuosoGridHandle, type VirtuosoHandle } from 'react-virtuoso'
 import { useDebounceValue } from 'usehooks-ts'
@@ -15,12 +19,12 @@ import { formatFileSize } from '@utils/fileUtils'
 import { Skeleton } from '@components/ui/skeleton'
 import _ from '@lib/translate'
 import ErrorBanner from '@components/ui/error-banner'
-import { Input } from '@components/ui/input'
 import { TabsButton, TabsButtonItem } from '@components/ui/tab-buttons'
 import { attachmentPreviewAtom, getAttachmentKind, type Attachment } from '@utils/attachmentPreview'
 import { getFileExtension } from '@lib/file'
-import { TAB_SCROLLER } from './tabPanel'
-import { InputGroup, InputGroupAddon } from '@components/ui/input-group'
+import { DRAWER_CARD, TAB_SCROLLER } from './tabPanel'
+import { DrawerFilterButton } from './DrawerFilterButton'
+import { ownerParam, type DrawerTabProps } from './drawerFilters'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@components/ui/tooltip'
 
 type FilesView = 'list' | 'grid'
@@ -40,18 +44,19 @@ const toAttachment = (file: ChannelFile): Attachment => ({
     creation: file.creation,
 })
 
-const ChannelFiles = ({ channelID }: { channelID: string }) => {
-    // Debounced at the INPUT (uncontrolled below): keystrokes render nothing;
-    // the tab re-renders once per settled query. The search hooks no longer
-    // debounce internally — this is the one debounce.
+const ChannelFiles = ({ channelID, filters, onFiltersChange }: DrawerTabProps) => {
+    // SearchField keeps its own text, so a keystroke re-renders only the field; the tab
+    // re-renders once per settled query. The search hooks don't debounce, so this is the one.
     const [searchQuery, setSearchQuery] = useDebounceValue('', 200)
     const [view, setView] = useState<FilesView>('grid')
+    const owner = ownerParam(filters.owner)
     // Paginated straight from MariaDB (20/page, keyset cursor) — NOT the search
     // index, which lags ~5 min behind uploads. search is a filename match.
     const { results, isLoading, error, hasMore, isLoadingMore, loadMore, mutate } = useChannelFilesInfinite(
         channelID,
         searchQuery,
         20,
+        owner,
     )
     const { members } = useChannelMembers(channelID)
 
@@ -129,7 +134,7 @@ const ChannelFiles = ({ channelID }: { channelID: string }) => {
             if (event.kind === 'created') {
                 if (event.messageType !== 'File' && event.messageType !== 'Image') return
                 scheduleRefresh()
-            } else {
+            } else if (event.kind === 'deleted') {
                 // Only refetch when the deleted message is a file we're showing
                 // — index ids carry the doctype prefix, the event id doesn't.
                 if (!idToIndexRef.current.has(`Raven Message:${event.messageID}`)) return
@@ -189,23 +194,15 @@ const ChannelFiles = ({ channelID }: { channelID: string }) => {
     return (
         // Flex column: the filter row stays pinned; only the list below scrolls.
         <div className="flex flex-1 min-h-0 flex-col gap-3">
-            {/* Search + view toggle */}
+            {/* Search, filters, view toggle */}
             <div className="flex shrink-0 items-center gap-2">
-                <InputGroup>
-                    <InputGroupAddon>
-                        <SearchIcon />
-                    </InputGroupAddon>
-                    <Input
-                        inputSize="sm"
-                        placeholder={_("Search...")}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                    />
-                </InputGroup>
+                <SearchField onChange={setSearchQuery} />
+                <DrawerFilterButton channelID={channelID} filters={filters} onChange={onFiltersChange} />
                 <TabsButton value={view} size="md" onValueChange={(value) => setView(value as FilesView)} aria-label={_("Files view")}>
-                    <TabsButtonItem value="grid" iconOnly aria-label={_("Grid view")} title={_("Grid view")}>
+                    <TabsButtonItem value="grid" iconOnly className="size-8.5 md:size-7" aria-label={_("Grid view")} title={_("Grid view")}>
                         <LayoutGridIcon />
                     </TabsButtonItem>
-                    <TabsButtonItem value="list" iconOnly aria-label={_("List view")} title={_("List view")}>
+                    <TabsButtonItem value="list" iconOnly className="size-8.5 md:size-7" aria-label={_("List view")} title={_("List view")}>
                         <ListIcon />
                     </TabsButtonItem>
                 </TabsButton>
@@ -216,7 +213,7 @@ const ChannelFiles = ({ channelID }: { channelID: string }) => {
                 instead of bringing their own scroller. */}
             <div ref={setScrollerEl} className={TAB_SCROLLER}>
                 {isLoading ? (view === 'grid' ? <FilesGridSkeleton /> : <FilesListSkeleton />) :
-                    files.length === 0 ? <div className="text-p-sm text-ink-gray-4 text-center py-8">{searchQuery ? _("No files found matching your search.") : _("No files shared in this channel yet.")}</div> :
+                    files.length === 0 ? (searchQuery || owner ? <NoResults title={_("No files found")} /> : <NothingYet icon={Files} title={_("No files shared in this channel yet")} />) :
                         scrollerEl && (view === 'grid' ? (
                             <VirtuosoGrid
                                 ref={gridRef}
@@ -279,22 +276,11 @@ const FileListRow = memo(({ file, member, index, onOpen }: {
     onOpen: (index: number) => void
 }) => {
     return (
-        // div + role="button" (same as LinkPreviewCard): the row holds a real
-        // <a> for download, and an anchor inside a <button> is invalid HTML.
         <div
             data-file-id={file.id}
-            className="group flex w-full cursor-pointer items-center gap-2 rounded-md border border-outline-gray-1 p-1.5 transition-colors hover:bg-surface-gray-1 outline-none"
-            tabIndex={0}
-            role="button"
-            onClick={() => onOpen(index)}
-            // target check: Enter on the download link bubbles here — only
-            // open the preview when the ROW itself has focus.
-            onKeyDown={(e) => {
-                if (e.target !== e.currentTarget) return
-                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(index) }
-            }}
-            aria-label={_("Preview {0}", [file.title])}
+            className={cn(DRAWER_CARD, "group relative flex w-full items-center gap-2 p-1.5 transition-colors hover:bg-surface-gray-1")}
         >
+            <RowButton label={_("Preview {0}", [file.title])} onClick={() => onOpen(index)} />
             {file.message_type === 'Image' && file.internal_link ? (
                 // Stored thumbnail, not the original — this is a 56px box.
                 // alt is empty on purpose: the row already announces the file
@@ -328,9 +314,8 @@ const FileListRow = memo(({ file, member, index, onOpen }: {
             <a
                 href={file.internal_link}
                 download
-                onClick={(event) => event.stopPropagation()}
                 aria-label={_("Download {0}", [file.title])}
-                className="hidden shrink-0 rounded p-1.5 text-ink-gray-4 transition-opacity hover:text-ink-gray-8 md:block md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
+                className="relative z-10 hidden shrink-0 rounded p-1.5 text-ink-gray-4 transition-opacity hover:text-ink-gray-8 md:block md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
             >
                 <ArrowDownToLine className="h-4 w-4" />
             </a>
@@ -360,7 +345,7 @@ const FileGridTile = memo(({ file, member, index, onOpen }: {
             // tile+caption (it shows when the closing lightbox restores focus
             // here); keyboard users still get an indicator — the thumbnail
             // border below picks up focus-visible.
-            className="group flex w-full min-w-0 flex-col gap-1 text-left outline-none"
+            className="group flex w-full min-w-0 flex-col gap-1 text-start outline-none"
         >
             <div className="relative aspect-square w-full overflow-hidden rounded-lg border border-outline-gray-1 bg-surface-gray-1 transition-colors group-hover:border-outline-gray-3 group-focus-visible:border-outline-gray-4">
                 {file.message_type === 'Image' ? (
@@ -386,7 +371,7 @@ const FileGridTile = memo(({ file, member, index, onOpen }: {
                 {member && (
                     <Tooltip>
                         <TooltipTrigger asChild>
-                            <span className="absolute -bottom-0.5 right-1">
+                            <span className="absolute -bottom-0.5 end-1">
                                 <UserAvatar
                                     user={member}
                                     size="xs"
@@ -439,7 +424,7 @@ const LIST_SKELETON_WIDTHS = ['w-2/5', 'w-3/5', 'w-1/3', 'w-1/2', 'w-2/5']
 const FilesListSkeleton = ({ rows }: { rows?: number }) => (
     <div className="space-y-2 pb-1" aria-hidden="true">
         {LIST_SKELETON_WIDTHS.slice(0, rows).map((width, index) => (
-            <div key={index} className="flex items-center gap-2 rounded-md border border-outline-gray-1 p-1.5">
+            <div key={index} className={cn(DRAWER_CARD, "flex items-center gap-2 p-1.5")}>
                 <Skeleton className="h-14 w-14 shrink-0 rounded-md" />
                 <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                     <Skeleton className={`h-3.5 ${width}`} />

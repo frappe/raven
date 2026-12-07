@@ -2,11 +2,10 @@ import { LogOut, Bell, SettingsIcon, Loader2, CreditCard } from "lucide-react"
 import { useLogout } from "@hooks/useLogout"
 import { UserAvatar } from "@components/features/message/UserAvatar"
 import { Button } from "@components/ui/button"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "@components/ui/dropdown-menu"
-import { availabilityOptions, useSetAvailability, type AvailabilityStatus } from "@hooks/useSetAvailability"
-import { getStatusIndicatorColor } from "@components/features/message/UserAvatar"
-import { cn } from "@lib/utils"
-import { CircleDot } from "lucide-react"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@components/ui/dropdown-menu"
+import type { AvailabilityStatus } from "@hooks/useSetAvailability"
+import { StatusSubMenu } from "./StatusSubMenu"
+import { AvailabilityEndTimeDialog } from "@components/features/profile/StatusEndTimeDialog"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@components/ui/tooltip"
 import _ from "@lib/translate"
 import useCurrentRavenUser from "@raven/lib/hooks/useCurrentRavenUser"
@@ -61,6 +60,10 @@ const NavUserMenu = () => {
 
     // Source of truth for "enabled on this device" is the stored FCM token (lib/push).
     const [pushOn, setPushOn] = useState<boolean>(() => isPushEnabled())
+    // Owned here, not by the status submenu, which closes with the menu. The dialog opens once
+    // the menu has refocused the avatar, so closing the dialog returns focus there.
+    const [pendingEndFor, setPendingEndFor] = useState<AvailabilityStatus | null>(null)
+    const [choosingEndFor, setChoosingEndFor] = useState<AvailabilityStatus | null>(null)
 
     const togglePush = (next: boolean) => {
         if (next) {
@@ -79,90 +82,70 @@ const NavUserMenu = () => {
     }
 
     return (
-        <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="sm" isIconButton>
-                    <Tooltip>
-                        <TooltipTrigger asChild>
+        <>
+            <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="sm" isIconButton>
+                        <Tooltip>
+                            <TooltipTrigger asChild>
+                                <UserAvatar user={userData} size="md" className="rounded-lg" showStatusIndicator={true} showBotIndicator={false} addColoredFallback={false} />
+                            </TooltipTrigger>
+                            <TooltipContent>
+                                <p>{_("Your Profile")}</p>
+                            </TooltipContent>
+                        </Tooltip>
+                    </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                    className="w-[--radix-dropdown-menu-trigger-width] min-w-56"
+                    side="right"
+                    align="end"
+                    sideOffset={12}
+                    collisionPadding={16}
+                    onCloseAutoFocus={() => {
+                        if (!pendingEndFor) return
+                        setChoosingEndFor(pendingEndFor)
+                        setPendingEndFor(null)
+                    }}
+                >
+                    <DropdownMenuLabel className="p-0 font-normal">
+                        <div className="flex items-center gap-2 p-1.5 text-start text-sm">
                             <UserAvatar user={userData} size="md" className="rounded-lg" showStatusIndicator={true} showBotIndicator={false} addColoredFallback={false} />
-                        </TooltipTrigger>
-                        <TooltipContent>
-                            <p>{_("Your Profile")}</p>
-                        </TooltipContent>
-                    </Tooltip>
-                </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
-                className="w-[--radix-dropdown-menu-trigger-width] min-w-56"
-                side="right"
-                align="end"
-                sideOffset={12}
-                collisionPadding={16}
-            >
-                <DropdownMenuLabel className="p-0 font-normal">
-                    <div className="flex items-center gap-2 p-1.5 text-left text-sm">
-                        <UserAvatar user={userData} size="md" className="rounded-lg" showStatusIndicator={true} showBotIndicator={false} addColoredFallback={false} />
-                        <div className="flex flex-col gap-0.5 text-left text-sm">
-                            <span className="truncate font-semibold text-ink-gray-8">{userData.full_name}</span>
-                            <span className="truncate text-xs text-ink-gray-5">{userData.email}</span>
+                            <div className="flex flex-col gap-0.5 text-start text-sm">
+                                <span className="truncate font-semibold text-ink-gray-8">{userData.full_name}</span>
+                                <span className="truncate text-xs text-ink-gray-5">{userData.email}</span>
+                            </div>
                         </div>
-                    </div>
-                </DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <StatusSubMenu />
-                <DropdownMenuItem onClick={() => setOpenSettingsDialog("profile")}>
-                    <SettingsIcon />
-                    <span>{_("Settings")}</span>
-                </DropdownMenuItem>
-                {canManageBilling && <DropdownMenuItem disabled={openingBilling} onClick={manageBilling}>
-                    <CreditCard />
-                    <span>{_("Manage Billing")}</span>
-                </DropdownMenuItem>}
-                {isPushAvailable && <DropdownMenuItem onClick={() => togglePush(!pushOn)}>
-                    <Bell />
-                    <span>{pushOn ? _("Disable Notifications") : _("Enable Notifications")}</span>
-                </DropdownMenuItem>}
-                <DropdownMenuSeparator />
-                {/* preventDefault keeps the menu open (spinner visible) while logout
-                    runs; success hard-redirects to /login, failure toasts. */}
-                <DropdownMenuItem
-                    variant="destructive"
-                    disabled={isLoggingOut}
-                    onSelect={(e) => { e.preventDefault(); logout() }}
-                >
-                    {isLoggingOut ? <Spinner /> : <LogOut />}
-                    <span>{isLoggingOut ? _("Logging out…") : _("Log out")}</span>
-                </DropdownMenuItem>
-            </DropdownMenuContent>
-        </DropdownMenu>
-    )
-}
-
-/** Quick availability switcher — the same options (and write path) as the
- *  profile form, one hover away from the avatar. */
-const StatusSubMenu = () => {
-    const { availability, setAvailability } = useSetAvailability()
-
-    return (
-        <DropdownMenuSub>
-            <DropdownMenuSubTrigger>
-                <CircleDot />
-                <span>{_("Status")}</span>
-            </DropdownMenuSubTrigger>
-            <DropdownMenuSubContent>
-                <DropdownMenuRadioGroup
-                    value={availability}
-                    onValueChange={(value) => setAvailability(value as AvailabilityStatus)}
-                >
-                    {availabilityOptions().map((option) => (
-                        <DropdownMenuRadioItem key={option.value} value={option.value}>
-                            <span className={cn("size-2 rounded-full", getStatusIndicatorColor(option.value))} />
-                            {option.label}
-                        </DropdownMenuRadioItem>
-                    ))}
-                </DropdownMenuRadioGroup>
-            </DropdownMenuSubContent>
-        </DropdownMenuSub>
+                    </DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <StatusSubMenu onChooseEnd={setPendingEndFor} />
+                    <DropdownMenuItem onClick={() => setOpenSettingsDialog("profile")}>
+                        <SettingsIcon />
+                        <span>{_("Settings")}</span>
+                    </DropdownMenuItem>
+                    {canManageBilling && <DropdownMenuItem disabled={openingBilling} onClick={manageBilling}>
+                        <CreditCard />
+                        <span>{_("Manage Billing")}</span>
+                    </DropdownMenuItem>}
+                    {isPushAvailable && <DropdownMenuItem onClick={() => togglePush(!pushOn)}>
+                        <Bell />
+                        <span>{pushOn ? _("Disable Notifications") : _("Enable Notifications")}</span>
+                    </DropdownMenuItem>}
+                    <DropdownMenuSeparator />
+                    {/* preventDefault keeps the menu open (spinner visible) while logout
+                        runs; success hard-redirects to /login, failure toasts. */}
+                    <DropdownMenuItem
+                        variant="destructive"
+                        disabled={isLoggingOut}
+                        onSelect={(e) => { e.preventDefault(); logout() }}
+                    >
+                        {isLoggingOut ? <Spinner /> : <LogOut />}
+                        <span>{isLoggingOut ? _("Logging out…") : _("Log out")}</span>
+                    </DropdownMenuItem>
+                </DropdownMenuContent>
+            </DropdownMenu>
+            <AvailabilityEndTimeDialog availability={choosingEndFor} onClose={() => setChoosingEndFor(null)} />
+        </>
     )
 }
 

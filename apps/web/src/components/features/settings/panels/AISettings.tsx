@@ -5,7 +5,7 @@ import { toast } from "sonner"
 import { Separator } from "@components/ui/separator"
 import { Alert, AlertDescription } from "@components/ui/alert"
 import { Button } from "@components/ui/button"
-import { DataField, SelectFormField, SwitchFormField } from "@components/ui/form-elements"
+import { DataField, SelectFormField, SwitchFormField, PasswordField } from "@components/ui/form-elements"
 import { SelectItem } from "@components/ui/select"
 import { AdminSettingsForm } from "./AdminSettingsForm"
 import type { RavenSettings } from "@raven/types/Raven/RavenSettings"
@@ -86,7 +86,7 @@ const AISettingsFields = () => {
                     />
                     {openaiEnabled && !canEditProviders ? <ProviderSetByAdmin /> : null}
                     {openaiEnabled && canEditProviders ? (
-                        <div className="flex flex-col gap-4 pl-1">
+                        <div className="flex flex-col gap-4 ps-1">
                             <DataField
                                 name="openai_organisation_id"
                                 label={_("OpenAI Organization ID")}
@@ -97,12 +97,12 @@ const AISettingsFields = () => {
                                 }}
                                 inputProps={{ placeholder: "org-************************", autoComplete: "off" }}
                             />
-                            <DataField
+                            <PasswordField
                                 name="openai_api_key"
                                 label={_("OpenAI API Key")}
                                 isRequired
                                 rules={{ required: _("Please add your OpenAI API Key") }}
-                                inputProps={{ type: "password", placeholder: "••••••••••••••••••••", autoComplete: "off" }}
+                                inputProps={{ placeholder: "••••••••••••••••••••", autoComplete: "off" }}
                             />
                             <DataField
                                 name="openai_project_id"
@@ -126,7 +126,7 @@ const AISettingsFields = () => {
                         formDescription={_("Use a self-hosted, OpenAI-compatible model.")}
                     />
                     {localEnabled && !canEditProviders ? (
-                        <div className="flex flex-col gap-4 pl-1">
+                        <div className="flex flex-col gap-4 ps-1">
                             <ProviderSetByAdmin />
                             {/* Tests the saved server. The server ignores any other URL for non-System Managers. */}
                             <Button type="button" variant="outline" size="sm" className="self-start" onClick={handleTestConnection} disabled={testing}>
@@ -140,7 +140,7 @@ const AISettingsFields = () => {
                         </div>
                     ) : null}
                     {localEnabled && canEditProviders ? (
-                        <div className="flex flex-col gap-4 pl-1">
+                        <div className="flex flex-col gap-4 ps-1">
                             <SelectFormField name="local_llm_provider" label={_("Provider")}>
                                 <SelectItem value="LM Studio">{_("LM Studio")}</SelectItem>
                                 <SelectItem value="Ollama">{_("Ollama")}</SelectItem>
@@ -166,11 +166,11 @@ const AISettingsFields = () => {
                                 </Button>
                             </div>
                             {localProvider === "OpenAI Compatible" ? (
-                                <DataField
+                                <PasswordField
                                     name="openai_compatible_api_key"
                                     label={_("API Key")}
                                     formDescription={_("Optional — only if your provider requires it.")}
-                                    inputProps={{ type: "password", placeholder: "••••••••••••••••••••", autoComplete: "off" }}
+                                    inputProps={{ placeholder: "••••••••••••••••••••", autoComplete: "off" }}
                                 />
                             ) : null}
                             {testResult && (

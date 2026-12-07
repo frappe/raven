@@ -6,6 +6,7 @@ import { EditableMessageBody, MessageContent } from "@components/features/messag
 import { BatchMediaGroups } from "@components/features/message/renderers/BatchMessageItem"
 import { DocumentLinkInline, DocumentLinkRenderer } from "@components/features/message/renderers/DocumentLinkRenderer"
 import RichTextRenderer from "@components/features/message/renderers/RichTextRenderer"
+import { LinkPreviewsOff } from "@components/features/message/renderers/linkPreviewsOff"
 import { useUser } from "@hooks/useUser"
 import { useMessageBatch } from "@hooks/useMessageBatch"
 import { channelMessagesStore } from "@stores/messages/store"
@@ -198,7 +199,10 @@ export const ThreadRootMessage = ({ threadID, parentID }: { threadID: string; pa
                                             </p>
                                         )}
                                         <div className="max-h-[2lh] overflow-hidden scroll-fade md:text-p-base text-p-lg text-ink-gray-7">
-                                            <RichTextRenderer html={previewHtml} />
+                                            {/* A removed preview stays removed here too, hover cards included. */}
+                                            <LinkPreviewsOff value={Boolean(captionMember?.hide_link_preview)}>
+                                                <RichTextRenderer html={previewHtml} />
+                                            </LinkPreviewsOff>
                                         </div>
                                     </>
                                 ) : isBatch || messageFile(message) || !linkedDocMember ? (
@@ -210,9 +214,9 @@ export const ThreadRootMessage = ({ threadID, parentID }: { threadID: string; pa
                                         {(isBatch || messageFile(message)) && (
                                             <Paperclip className="size-3.5 shrink-0 text-ink-gray-5" />
                                         )}
-                                        <span className="truncate">
+                                        <bdi className="truncate">
                                             {isBatch ? attachmentCountLabel(fileCount) : rootPreviewText(message)}
-                                        </span>
+                                        </bdi>
                                     </p>
                                 ) : null}
                             </div>
