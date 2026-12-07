@@ -245,6 +245,12 @@ class TestUserStats(IntegrationTestCase):
 		self.assertEqual(channel["type"], "Public")
 		self.assertTrue(channel["private"])
 
+	def test_orphan_thread_has_no_channel_name(self):
+		parent = self._message(self.channel, is_thread=1)
+		thread = self._channel(parent, is_thread=1)
+		frappe.db.delete("Raven Message", {"name": parent})
+		self.assertEqual(_display_channel(thread), {"channel_name": None, "in_direct_message": False})
+
 	def test_user_with_no_activity(self):
 		stats = build_user_stats(ME, YEAR)
 		self.assertEqual(stats["your_ravens"], 0)
@@ -385,8 +391,3 @@ class TestSiteStats(IntegrationTestCase):
 			with patch("raven.year_recap.site_stats.recap_today", return_value=date(YEAR, 12, 26)):
 				warm_site_stats()
 			enqueue.assert_called_once_with(YEAR)
-
-	def test_orphan_thread_has_no_channel_name(self):
-		root = self._thread(self.channel, replies=1)
-		frappe.db.delete("Raven Message", {"name": root})
-		self.assertEqual(_display_channel(root), {"channel_name": None, "in_direct_message": False})

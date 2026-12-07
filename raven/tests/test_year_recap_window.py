@@ -20,14 +20,7 @@ class TestYearRecapWindow(IntegrationTestCase):
 		self.assertEqual(recap_year(date(2027, 1, 5)), 2026)
 		self.assertEqual(recap_year(date(2027, 1, 6)), None)
 		self.assertEqual(recap_year(date(2026, 7, 1)), None)
-
-	def test_new_year_day_belongs_to_previous_year(self):
 		self.assertEqual(recap_year(date(2027, 1, 1)), 2026)
-
-	def test_staleness_boundaries(self):
-		self.assertFalse(is_stale(datetime(2026, 12, 27, 12), 2026, datetime(2026, 12, 28, 12)))
-		self.assertFalse(is_stale(datetime(2027, 1, 1), 2026, datetime(2027, 1, 1, 0, 30)))
-		self.assertTrue(is_stale(datetime(2026, 12, 31, 23, 59), 2026, datetime(2027, 1, 1)))
 
 	def test_year_bounds_cover_last_second(self):
 		start, end = year_bounds(2026)
@@ -41,6 +34,9 @@ class TestYearRecapWindow(IntegrationTestCase):
 		self.assertTrue(is_stale(datetime(2026, 12, 27, 11), 2026, now))
 		self.assertTrue(is_stale(datetime(2026, 12, 31, 23), 2026, datetime(2027, 1, 1, 0, 30)))
 		self.assertFalse(is_stale(datetime(2027, 1, 1, 0, 10), 2026, datetime(2027, 1, 1, 9)))
+		self.assertFalse(is_stale(datetime(2026, 12, 27, 12), 2026, datetime(2026, 12, 28, 12)))
+		self.assertFalse(is_stale(datetime(2027, 1, 1), 2026, datetime(2027, 1, 1, 0, 30)))
+		self.assertTrue(is_stale(datetime(2026, 12, 31, 23, 59), 2026, datetime(2027, 1, 1)))
 
 	def test_one_row_per_user_and_year(self):
 		frappe.get_doc("User", "test@example.com").add_roles("Raven User")

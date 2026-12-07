@@ -9,8 +9,7 @@ QUALIFY_THRESHOLD = 1000
 THREAD_LIMIT = 10
 PARTICIPANT_LIMIT = 3
 TITLE_LENGTH = 120
-COUNT_CACHE_SECONDS = 86400
-STATS_CACHE_SECONDS = 172800
+CACHE_SECONDS = 86400
 
 
 def cache_key(year: int) -> str:
@@ -38,7 +37,7 @@ def has_enough_ravens(year: int) -> bool:
 	if cached is not None:
 		return bool(cached)
 	enough = _threshold_row_exists(year_bounds(year))
-	frappe.cache.set_value(count_cache_key(year), int(enough), expires_in_sec=COUNT_CACHE_SECONDS)
+	frappe.cache.set_value(count_cache_key(year), int(enough), expires_in_sec=CACHE_SECONDS)
 	return enough
 
 
@@ -72,11 +71,11 @@ def enqueue_site_stats(year: int) -> None:
 	)
 
 
-def refresh_site_stats(year: int) -> dict:
+def refresh_site_stats(year: int) -> None:
 	"""Build the year's site stats and cache them."""
-	stats = {**build_site_stats(year), "computed_on": now_datetime().isoformat()}
-	frappe.cache.set_value(cache_key(year), stats, expires_in_sec=STATS_CACHE_SECONDS)
-	return stats
+	started = now_datetime()
+	stats = {**build_site_stats(year), "computed_on": started.isoformat()}
+	frappe.cache.set_value(cache_key(year), stats, expires_in_sec=CACHE_SECONDS)
 
 
 def warm_site_stats() -> None:
