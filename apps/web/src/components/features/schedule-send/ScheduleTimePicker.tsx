@@ -22,13 +22,20 @@ type ScheduleTimePickerProps = {
     /** Live pick updates (null while incomplete/past) — the dialog's preview pane follows these. */
     onPickChange?: (picked: Dayjs | null) => void
     busy?: boolean
+    /** Field label and confirm text; default to schedule-send's. */
+    label?: string
+    confirmLabel?: string
+    /** Width of the date + time pair; half the dialog by default, beside the preview pane. */
+    fieldsClassName?: string
+    /** For a message: show the working hours hint and the "Send without notification" checkbox. */
+    messageOptions?: boolean
 }
 
 /**
  * Date + time row for picking a future delivery time, seeded to today + the
  * next open slot. Pure content — the caller owns the overlay and the POST.
  */
-export const ScheduleTimePicker = ({ onConfirm, onCancel, onPickChange, busy }: ScheduleTimePickerProps) => {
+export const ScheduleTimePicker = ({ onConfirm, onCancel, onPickChange, busy, label, confirmLabel, fieldsClassName = "md:w-1/2", messageOptions = false }: ScheduleTimePickerProps) => {
     const isMobile = useIsMobile()
     const [sendSilently, setSendSilently] = useState(false)
     const timeFormat = useAtomValue(timeFormatAtom)
@@ -46,7 +53,7 @@ export const ScheduleTimePicker = ({ onConfirm, onCancel, onPickChange, busy }: 
     const [hours, minutes] = effectiveTime ? effectiveTime.split(":").map(Number) : [0, 0]
     const picked = effectiveTime ? dayjs(date).hour(hours).minute(minutes).second(0).millisecond(0) : null
     const pick = picked && picked.isAfter(dayjs()) ? picked : null
-    const quietHint = useScheduleQuietHint(pick)
+    const quietHint = useScheduleQuietHint(messageOptions ? pick : null)
 
     // Live pick for the preview pane — keyed on epoch ms, `pick` is rebuilt every render.
     const pickMs = pick ? pick.valueOf() : null
@@ -58,13 +65,13 @@ export const ScheduleTimePicker = ({ onConfirm, onCancel, onPickChange, busy }: 
         <div className="flex w-full flex-col gap-2">
             {/* Phones: the fields fill their row, so the hint shares the label's. */}
             <div className="flex items-center justify-between gap-3">
-                <Label>{_("Delivery time")}</Label>
-                {isMobile && <QuietHint hint={quietHint} />}
+                <Label>{label ?? _("Delivery time")}</Label>
+                {messageOptions && isMobile && <QuietHint hint={quietHint} />}
             </div>
             <div className="flex items-center gap-3">
                 {/* Grid, not flex — exact equal halves for the two fields. The pair
-                    spans half the dialog; mobile keeps full width for touch. */}
-                <div className="grid w-full grid-cols-2 items-center gap-3 md:w-1/2 md:shrink-0">
+                    spans half the dialog by default; mobile keeps full width for touch. */}
+                <div className={cn("grid w-full grid-cols-2 items-center gap-3 md:shrink-0", fieldsClassName)}>
                     <DatePickerPopover value={date} onChange={setDate} size={isMobile ? "lg" : "md"} />
                     <Select value={effectiveTime ?? undefined} onValueChange={setTime} disabled={availableOptions.length === 0}>
                         <SelectTrigger aria-label={_("Time")} inputSize={isMobile ? "lg" : "md"} className="w-full min-w-0">
@@ -87,9 +94,9 @@ export const ScheduleTimePicker = ({ onConfirm, onCancel, onPickChange, busy }: 
                     </Select>
                 </div>
                 {/* Desktop: beside the fields, so it adds no row. */}
-                {!isMobile && <QuietHint hint={quietHint} />}
+                {messageOptions && !isMobile && <QuietHint hint={quietHint} />}
             </div>
-            <SilentCheckbox checked={sendSilently} onCheckedChange={setSendSilently} className="pt-1" />
+            {messageOptions && <SilentCheckbox checked={sendSilently} onCheckedChange={setSendSilently} className="pt-1" />}
             {/* Standard footer; mobile buttons share the row edge-to-edge. */}
             <div className={isMobile ? "flex gap-2 pt-2 [&>*]:flex-1" : "flex justify-end gap-2 pt-2"}>
                 {onCancel && (
@@ -105,7 +112,7 @@ export const ScheduleTimePicker = ({ onConfirm, onCancel, onPickChange, busy }: 
                     disabled={!pick}
                     onClick={() => pick && onConfirm({ serverTime: toServerDatetime(pick), label: formatDateTimeLabel(pick, timeFormat), sendSilently })}
                 >
-                    {_("Schedule")}
+                    {confirmLabel ?? _("Schedule")}
                 </Button>
             </div>
         </div>

@@ -1,7 +1,9 @@
 import { useSetAtom } from "jotai"
 import { useNavigate } from "react-router-dom"
-import { BellOffIcon, MessageSquareTextIcon } from "lucide-react"
+import { BellOffIcon, MessageSquareTextIcon, XIcon } from "lucide-react"
+import { Button } from "@components/ui/button"
 import { MessageBody } from "@components/features/message/renderers/MessageContent"
+import RichTextRenderer from "@components/features/message/renderers/RichTextRenderer"
 import { RepliedMessagePreview } from "@components/features/message/renderers/RepliedMessagePreview"
 import { ChannelIcon } from "@components/common/ChannelIcon/ChannelIcon"
 import { UserAvatar } from "@components/features/message/UserAvatar"
@@ -104,7 +106,7 @@ export const ScheduledMessageDestination = ({ row, channel, workspace, dmChannel
             <>
                 <Dot />
                 <ChannelIcon type={channel.type} className="size-3.5 shrink-0 text-ink-gray-6" />
-                <span className="text-sm min-w-0 -ml-0.5">{channel.channel_name}</span>
+                <span className="text-sm min-w-0 -ms-0.5">{channel.channel_name}</span>
                 {workspaceLabel}
             </>
         )
@@ -129,7 +131,7 @@ export const ScheduledMessageBody = ({ row }: { row: ScheduledPayload }) => (
     <div className="flex flex-col gap-2">
         {row.reply_preview && (
             // ReplyMessage's quote look, without its jump-to-original click.
-            <div className="border-l-2 border-outline-gray-3 bg-surface-gray-1 pl-3 pr-2 py-2">
+            <div className="border-s-2 border-outline-gray-3 bg-surface-gray-1 ps-3 pe-2 py-2">
                 <RepliedMessagePreview details={row.reply_preview} />
             </div>
         )}
@@ -209,3 +211,29 @@ export const EditPayload = ({ row, edit, showFormatting }: EditPayloadProps) => 
         </div>
     </>
 )
+
+/** The GIF the message ends with, below the editor as it is below the text in the message. It can be removed. */
+export const EditGif = ({ edit }: { edit: ScheduledMessageEdit }) => {
+    if (!edit.gif) return null
+    return (
+        // The top padding leaves room for the button.
+        <div className="px-2 pt-2 pb-2">
+            <div className="relative w-fit max-w-full">
+                <RichTextRenderer html={edit.gif} />
+                {/* Sits on the GIF's corner, half outside it, so it shows on any GIF. */}
+                <Button
+                    type="button"
+                    variant="outline"
+                    size="xs"
+                    isIconButton
+                    title={_("Remove GIF")}
+                    aria-label={_("Remove GIF")}
+                    onClick={edit.dropGif}
+                    className="absolute -top-1.5 -end-1.5 rounded-full"
+                >
+                    <XIcon />
+                </Button>
+            </div>
+        </div>
+    )
+}

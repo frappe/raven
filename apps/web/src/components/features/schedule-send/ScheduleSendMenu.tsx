@@ -53,7 +53,7 @@ export const QuietSlotMark = ({ time }: { time: Dayjs }) => {
         <>
             <Icon className="size-3.5 text-ink-gray-5" aria-hidden />
             <span className="sr-only">
-                {hint === "auto" ? _("Outside working hours, sends without notification") : _("Outside working hours")}
+                {hint === "auto" ? _("Outside working hours, sends silently") : _("Outside working hours")}
             </span>
         </>
     )

@@ -50,6 +50,7 @@ export const ScheduleSendDialog = ({ open, onOpenChange, onConfirm, preview, bus
                             onCancel={() => onOpenChange(false)}
                             onPickChange={setPicked}
                             busy={busy}
+                            messageOptions
                         />
                     </div>
                 </DrawerContent>
@@ -70,6 +71,7 @@ export const ScheduleSendDialog = ({ open, onOpenChange, onConfirm, preview, bus
                         onCancel={() => onOpenChange(false)}
                         onPickChange={setPicked}
                         busy={busy}
+                        messageOptions
                     />
                 </div>
             </DialogContent>

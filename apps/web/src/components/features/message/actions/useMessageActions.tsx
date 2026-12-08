@@ -11,6 +11,9 @@ import {
     BookmarkMinus,
     Copy,
     Link,
+    Link2,
+    Link2Off,
+    MessageSquareDot,
     MessageSquareText,
     Edit3Icon,
     Eye,
@@ -34,12 +37,14 @@ import { isOptimistic } from "@stores/messages/types"
 import { channelStore } from "@stores/channels/store"
 import { useChannelPinnedString } from "@stores/channels/useChannelList"
 import { seedThreadMeta } from "@stores/threads/useThreadMeta"
+import { useMarkUnread } from "@stores/unread/useMarkUnread"
 import _ from "@lib/translate"
 import type { Message } from "@raven/types/common/Message"
 import { useUserCookieData } from "@hooks/useUserCookieData"
 import { hideReadReceiptsAtom, timeFormatAtom } from "@utils/preferences"
 import { errorResponseToast } from "@components/ui/error-banner"
 import type { PollData } from "../renderers/PollMessageContent"
+import { useHasLinkPreview } from "../renderers/LinkPreview"
 import { useEnabledMessageActions } from "@hooks/useEnabledMessageActions"
 import { formatDateTimeLabel, getReminderPresets, toServerDatetime } from "@lib/timeUtils"
 import { canManageChannel } from "@lib/permissions"
@@ -130,6 +135,7 @@ export const useMessageActions = (
     const includeFileActions = options?.includeFileActions ?? true
     const { name: currentUser } = useUserCookieData()
     const setDialog = useSetAtom(messageDialogAtom)
+    const markUnread = useMarkUnread()
     const navigateFromDrawer = useNavigateFromDrawer()
     const { call } = useContext(FrappeContext) as FrappeConfig
     // Pinned state lives on the channel, and pinning doesn't change the message object —
@@ -154,6 +160,7 @@ export const useMessageActions = (
     const hideReadReceipts = useAtomValue(hideReadReceiptsAtom)
     // Reminder preset labels and the confirmation toast follow the user's clock format.
     const timeFormat = useAtomValue(timeFormatAtom)
+    const hasLinkPreview = useHasLinkPreview(message?.links)
 
     return useMemo(() => {
         if (!message) return { groups: [], isOwner: false }
@@ -378,6 +385,25 @@ export const useMessageActions = (
                 },
             },
         )
+        // Mark unread from THIS message: the anchor and everything after it become
+        // unread. Not on your own or System messages: unread counts leave both out,
+        // so marking the latest one would show the channel as read.
+        // Channels + DMs only: both the channel-unread store and the sidebar badge
+        // are channel-keyed, so inside a thread this would visibly do nothing —
+        // same parentChannel gate as Create thread. Not gated on canInteract:
+        // read-state operation, valid in archived channels. It IS gated on having
+        // a member row (or being an Open channel, where the backend auto-creates
+        // the watermark): unread state lives on Raven Channel Member.last_visit,
+        // and for non-member Public/Private channels the server silently no-ops.
+        const countsAsUnread = message.owner !== currentUser && message.message_type !== "System"
+        if (countsAsUnread && parentChannel && (parentChannel.member_id || parentChannel.type === "Open")) {
+            organize.push({
+                id: "mark-unread",
+                label: _("Mark as unread"),
+                icon: MessageSquareDot,
+                onSelect: () => markUnread(message.channel_id, message.name),
+            })
+        }
         // Remind me: presets create one-tap; "Custom…" opens the dialog. Read access
         // only (server re-checks at delivery) — System notices aren't worth remembering.
         if (onServer && message.message_type !== "System") {
@@ -470,6 +496,24 @@ export const useMessageActions = (
                     onSelect: () => getDefaultStore().set(editingMessageAtom(editTarget.channel_id), editTarget.name),
                 })
             }
+            // Hides or restores the message's previews, card and hover, for every reader: so sender only.
+            // "Remove preview" needs a preview to remove. "Show preview" always shows for a
+            // removed one: its preview is no longer loaded, so we cannot check for it.
+            const hidden = Boolean(message.hide_link_preview)
+            if (message.links?.trim() && (hidden || hasLinkPreview)) {
+                owner.push({
+                    id: "toggle-link-preview",
+                    label: hidden ? _("Show preview") : _("Remove preview"),
+                    icon: hidden ? Link2 : Link2Off,
+                    onSelect: () => {
+                        channelMessagesStore.messageEdited(message.channel_id, message.name, { hide_link_preview: hidden ? 0 : 1 })
+                        call.post("raven.api.preview_links.hide_link_preview", { message_id: message.name, hide: !hidden }).catch((e) => {
+                            channelMessagesStore.messageEdited(message.channel_id, message.name, { hide_link_preview: message.hide_link_preview })
+                            errorResponseToast(hidden ? _("Could not show the preview") : _("Could not remove the preview"), e)
+                        })
+                    },
+                })
+            }
             owner.push(deleteAction)
         }
 
@@ -496,5 +540,5 @@ export const useMessageActions = (
         }
 
         return { groups: [respond, pollActions, clipboard, fileActions, customActions, organize, owner].filter((group) => group.length > 0), isOwner }
-    }, [message, currentUser, setDialog, navigateFromDrawer, call, pinnedString, canInteract, isPoll, pollData, mutatePoll, includeFileActions, enabledActions, hideReadReceipts, timeFormat])
+    }, [message, currentUser, setDialog, navigateFromDrawer, call, pinnedString, canInteract, isPoll, pollData, mutatePoll, includeFileActions, enabledActions, hideReadReceipts, timeFormat, markUnread, hasLinkPreview])
 }

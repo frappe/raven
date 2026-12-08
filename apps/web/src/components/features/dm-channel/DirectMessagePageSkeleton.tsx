@@ -11,7 +11,7 @@ import { chatStyleAtom } from "@utils/preferences"
  * real rows will render in (boot carries the preference, so it's known
  * before any data loads).
  */
-const MessageRowSkeleton = ({ index, leftRight }: { index: number; leftRight: boolean }) => {
+export const MessageRowSkeleton = ({ index, leftRight }: { index: number; leftRight: boolean }) => {
     if (leftRight && index % 3 === 1) {
         return (
             <div className="flex justify-end">

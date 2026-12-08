@@ -14,8 +14,10 @@ import RichTextRenderer, { isJumbomojiHtml, parseBodySegments } from "./RichText
 import { messageBubbleClass } from "./MessageRow"
 import { cn } from "@lib/utils"
 import { MessageLinkPreview } from "./LinkPreview"
+import { LinkPreviewsOff } from "./linkPreviewsOff"
 import { PollMessageContent } from "./PollMessageContent"
 import SearchTextRenderer from "./SearchTextRenderer"
+import { compactSnippet, isSearchSnippet } from "./searchSnippet"
 import { MessageReactionsRow } from "./MessageReactions"
 import { DocumentLinkRenderer } from "./DocumentLinkRenderer"
 import { getAttachmentKind } from "@utils/attachmentPreview"
@@ -29,20 +31,23 @@ import { Badge } from "@components/ui/badge"
 /**
  * Dispatch a message body string to the right renderer:
  *  - `message.text` is Tiptap HTML (begins with a block tag) → RichTextRenderer
- *  - sqlite FTS search snippets are plain text, optionally with `<mark>`
- *    highlights (which would begin with `<mark`) → SearchTextRenderer
+ *  - sqlite FTS search snippets (`snippet`) and plain stored text → SearchTextRenderer,
+ *    which escapes everything but `<mark>` highlights
  */
-export const MessageBody = ({ content, bubble = false }: { content?: string | null; bubble?: boolean }) => {
+export const MessageBody = ({ content, bubble = false, snippet = false }: { content?: string | null; bubble?: boolean; snippet?: boolean }) => {
     if (!content) return null
     const trimmed = content.trim()
     if (!trimmed) return null
-    // jumbomoji: emoji-only messages render big in the stream (not in compact
-    // contexts like notifications, which use RichTextRenderer directly).
-    if (trimmed.startsWith('<') && !trimmed.startsWith('<mark')) {
+    // A snippet is never HTML: it holds what the sender typed, which can look like markup.
+    if (!snippet && trimmed.startsWith('<')) {
         if (bubble) return <BubbledBody html={trimmed} />
+        // jumbomoji: emoji-only messages render big in the stream (not in compact
+        // contexts like notifications, which use RichTextRenderer directly).
         return <RichTextRenderer html={trimmed} jumbomoji />
     }
     if (bubble) return <div className={messageBubbleClass}><SearchTextRenderer content={trimmed} /></div>
+    // A results list wants the match at a glance, not the message's layout.
+    if (snippet) return <SearchTextRenderer content={compactSnippet(trimmed)} className="line-clamp-4" />
     return <SearchTextRenderer content={trimmed} />
 }
 
@@ -91,8 +96,13 @@ export const EditableMessageBody = ({ message, bubble = false }: { message: Mess
     )
     // The editor is never bubbled — it takes the full width while editing.
     if (isEditing) return <EditMessageComposer message={message} />
-    if (message.is_edited === 1 && message.text?.trim()) return <EditedMessageBody text={message.text} bubble={bubble} />
-    return <MessageBody content={message.text} bubble={bubble} />
+    const body = message.is_edited === 1 && message.text?.trim()
+        ? <EditedMessageBody text={message.text} bubble={bubble} />
+        : <MessageBody content={message.text} bubble={bubble} snippet={isSearchSnippet(message)} />
+    // A removed preview is removed for every reader, hover mode included.
+    // Some lists load messages without this field (search results). Those get no
+    // hover previews, because we cannot tell whether the sender removed them.
+    return <LinkPreviewsOff value={message.hide_link_preview !== 0}>{body}</LinkPreviewsOff>
 }
 
 /**

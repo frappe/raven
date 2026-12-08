@@ -1,7 +1,8 @@
 import { useFrappeGetDoc, useFrappeUpdateDoc, useSWRConfig } from "frappe-react-sdk"
 import { SAVE_TOAST_ID } from "@lib/toast"
 import useSaveHotkey from "@hooks/useSaveHotkey"
-import { FormProvider, useForm } from "react-hook-form"
+import { FormProvider } from "react-hook-form"
+import { useForm } from "@lib/form"
 import { toast } from "sonner"
 import { ArrowLeftIcon, LayoutPanelTopIcon, UsersIcon } from "lucide-react"
 import { Badge } from "@components/ui/badge"
@@ -107,7 +108,7 @@ const WorkspaceDetailContent = ({
                         ) : null
                     }
                 >
-                    <SettingsPanelTitle className="items-center h-auto -ml-2">
+                    <SettingsPanelTitle className="items-center h-auto -ms-2">
                         <Button
                             type="button" variant="ghost" size="sm" isIconButton
                             onClick={onBack} aria-label={_("Back to workspaces")}

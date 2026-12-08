@@ -13,6 +13,7 @@ import { getFileName } from "@raven/lib/utils/operations"
 import {
     EPHEMERAL_UPLOADS_PREFIX, preparingFilesAtom, uploadedFilesAtom, uploadingFilesAtom, useAttachFile, type UploadedFile,
 } from "@components/features/ChatInput/useFileInput"
+import { splitTrailingGif } from "@lib/klipy"
 import _ from "@lib/translate"
 import { fromServerDatetime, toServerDatetime, getAvailableTimeOptions } from "@lib/timeUtils"
 import type { ScheduledMessageRow } from "./ScheduledMessagesList"
@@ -83,6 +84,11 @@ export const useScheduledMessageEdit = (row: ScheduledMessageRow, { onDone, onCa
     const [replyDropped, setReplyDropped] = useState(false)
     const [docDropped, setDocDropped] = useState(false)
     const [sendSilently, setSendSilently] = useState(!!row.send_silently)
+    // The editor has no image node, so it only gets the text. A GIF that ends the
+    // message is kept apart and put back on save, unless the user removes it.
+    const [stored] = useState(() => splitTrailingGif(row.text ?? ""))
+    const [gifDropped, setGifDropped] = useState(false)
+    const gif = gifDropped ? "" : stored.gif
     const keepsDoc = !docDropped && !!row.link_doctype && !!row.link_document
 
     // Seed from the row's scheduled time (local tz), date normalized to midnight
@@ -136,7 +142,7 @@ export const useScheduledMessageEdit = (row: ScheduledMessageRow, { onDone, onCa
         cancelReplyRef: cancelRef,
         linkRef,
         filesRef,
-        content: row.text,
+        content: stored.body,
         // Keyboard stays closed until the user taps the editor on mobile (a sheet
         // opening with the keyboard up covers its own controls).
         autofocus: !isMobile,
@@ -150,14 +156,14 @@ export const useScheduledMessageEdit = (row: ScheduledMessageRow, { onDone, onCa
     }, [date, time])
 
     // Save needs a future time, settled uploads, and something to send: real text
-    // (whitespace slips past editor.isEmpty), a file or a kept document. Text is read
+    // (whitespace slips past editor.isEmpty), a GIF, a file or a kept document. Text is read
     // through useEditorState because typing doesn't re-render this hook.
     const pastPick = !picked.isAfter(dayjs())
     const hasText = useEditorState({
         editor,
         selector: ({ editor: e }) => !!e && !e.isEmpty && e.getText().trim().length > 0,
     })
-    const canSave = !!editor && !pastPick && !isUploading && !isPreparing && (hasText || uploadedFiles.length > 0 || keepsDoc)
+    const canSave = !!editor && !pastPick && !isUploading && !isPreparing && (hasText || !!gif || uploadedFiles.length > 0 || keepsDoc)
 
     const onSave = () => {
         // Enter calls this directly, bypassing the Save button's disabled state.
@@ -168,7 +174,7 @@ export const useScheduledMessageEdit = (row: ScheduledMessageRow, { onDone, onCa
         // The status write revives a Failed row back to Scheduled (a no-op for rows
         // already Scheduled) — the backend only allows editing Failed rows this way.
         updateDoc("Raven Scheduled Message", row.name, {
-            text: hasText ? editor.getHTML() : "",
+            text: (hasText ? editor.getHTML() : "") + gif,
             scheduled_time: toServerDatetime(picked),
             status: "Scheduled",
             send_silently: sendSilently ? 1 : 0,
@@ -194,6 +200,8 @@ export const useScheduledMessageEdit = (row: ScheduledMessageRow, { onDone, onCa
         dropReply: () => setReplyDropped(true),
         keepsDoc,
         dropDoc: () => setDocDropped(true),
+        gif,
+        dropGif: () => setGifDropped(true),
         sendSilently,
         setSendSilently,
         date,

@@ -131,7 +131,7 @@ export const ScheduledMessageCard = ({
                 on top (time · destination · kebab), message body below. */}
                     <div
                         className={cn(
-                            "overflow-hidden rounded-md border border-outline-gray-2 bg-surface-base text-left select-none",
+                            "overflow-hidden rounded-md border border-outline-gray-2 bg-surface-base text-start select-none",
                             // CSS :active, not state — a Virtuoso-recycled instance can't
                             // highlight the wrong row.
                             "active:border-outline-gray-3",

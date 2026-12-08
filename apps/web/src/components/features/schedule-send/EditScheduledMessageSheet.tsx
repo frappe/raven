@@ -9,7 +9,7 @@ import { TooltipProvider } from "@components/ui/tooltip"
 import _ from "@lib/translate"
 import { useScheduledMessageEdit } from "./useScheduledMessageEdit"
 import { useScheduleQuietHint } from "@hooks/useQuietHours"
-import { EditPayload } from "./ScheduledMessageParts"
+import { EditGif, EditPayload } from "./ScheduledMessageParts"
 import { QuietHint, SilentCheckbox } from "./ScheduleTimePicker"
 import { MobileComposerActions } from "@components/features/ChatInput/MobileComposerActions"
 import { DatePickerPopover } from "@components/features/reminders/DatePickerPopover"
@@ -46,7 +46,7 @@ export const EditScheduledMessageSheet = ({ row, open, onOpenChange, onDone }: E
                 {/* Title inside the px-4 body so it aligns with the fields (same as
                     the Create Channel sheet). */}
                 <div className="flex min-h-0 flex-col gap-5 px-4 pt-1 pb-2">
-                    <DrawerTitle className="shrink-0 text-left text-2xl-semibold text-ink-gray-9">
+                    <DrawerTitle className="shrink-0 text-start text-2xl-semibold text-ink-gray-9">
                         {_("Edit scheduled message")}
                     </DrawerTitle>
                     {/* Composer-style box: toolbar pinned on top, overflow-hidden clips
@@ -68,12 +68,13 @@ export const EditScheduledMessageSheet = ({ row, open, onOpenChange, onDone }: E
                                     </div>
                                 )}
                             </TooltipProvider>
-                            {/* The one scroller, holding the reply, document and files with the text so
+                            {/* The one scroller, holding the reply, document, files and GIF with the text so
                                 long content scrolls instead of being cut off. max-h-none neutralizes .tiptap's
                                 own max-h-[40vh] scroll (nested scrollers fight on touch); min-h-24 keeps a floor. */}
                             <div className="min-h-24 overflow-y-auto overscroll-contain [&_.tiptap]:max-h-none [&_.tiptap]:min-h-24">
                                 <EditPayload row={row} edit={edit} showFormatting />
                                 <EditorContent editor={editor} />
+                                <EditGif edit={edit} />
                             </div>
                             {/* The composer's mobile attach sheet: camera, photos and files, with native pickers in the iOS app. */}
                             <div className="shrink-0 px-1.5 pb-1.5">

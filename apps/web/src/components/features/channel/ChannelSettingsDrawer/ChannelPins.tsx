@@ -1,6 +1,6 @@
 import { useContext, useEffect, useMemo } from 'react'
 import { useSetAtom } from 'jotai'
-import { PinOff } from 'lucide-react'
+import { Pin, PinOff } from 'lucide-react'
 import { FrappeConfig, FrappeContext } from 'frappe-react-sdk'
 import { UserAvatar } from '@components/features/message/UserAvatar'
 import { usePinnedMessages } from '@hooks/usePinnedMessages'
@@ -18,7 +18,10 @@ import { parsePinnedIds } from '@stores/messages/selectors'
 import { channelStore } from '@stores/channels/store'
 import { subscribeToChannelListUpdated } from '@stores/channels/channelEvents'
 import _ from '@lib/translate'
-import { TAB_SCROLLER } from './tabPanel'
+import { DRAWER_CARD, TAB_SCROLLER } from './tabPanel'
+import { cn } from '@lib/utils'
+import { NothingYet } from '@components/common/ResultsEmpty'
+import { RowButton } from '@components/common/RowButton'
 import { Button } from '@components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@components/ui/tooltip'
 
@@ -79,33 +82,17 @@ const ChannelPins = ({ channelID }: { channelID: string }) => {
     }
 
     // No filters to pin, so the whole panel is the scroller (fade + safe-area
-    // padding inside the scroll — the drawer wrapper no longer scrolls).
+    // padding inside the scroll; the drawer wrapper doesn't scroll).
     return (
         <div className={TAB_SCROLLER}>
             {isLoading || !pins ? <PinsSkeleton /> :
-                pins.length === 0 ? <div className="text-sm text-ink-gray-4 text-center py-8">{_("No pinned messages in this channel yet.")}</div> :
+                pins.length === 0 ? <NothingYet icon={Pin} title={_("No pinned messages in this channel yet")} /> :
                     <div className="space-y-2">
                         {pins.map((message) => {
                             const member = membersByName.get(message.owner)
                             return (
-                                // div + role="button" (not a real <button>): the card holds
-                                // its own Unpin button, and a button inside a button is
-                                // invalid HTML. Enter/Space on the card jumps; the target
-                                // check keeps a click on Unpin from also jumping.
-                                <div
-                                    key={message.name}
-                                    role="button"
-                                    tabIndex={0}
-                                    onClick={() => jumpToMessage(message.name)}
-                                    onKeyDown={(event) => {
-                                        if (event.target !== event.currentTarget) return
-                                        if (event.key === 'Enter' || event.key === ' ') {
-                                            event.preventDefault()
-                                            jumpToMessage(message.name)
-                                        }
-                                    }}
-                                    aria-label={_("Jump to pinned message")}
-                                    className="group p-3 border border-outline-gray-1 rounded-md hover:bg-surface-gray-1 transition-colors cursor-pointer w-full text-left">
+                                <div key={message.name} className={cn(DRAWER_CARD, "group relative w-full p-3 transition-colors hover:bg-surface-gray-1")}>
+                                    <RowButton label={_("Jump to pinned message")} onClick={() => jumpToMessage(message.name)} />
                                     <div className="flex items-center gap-2 mb-1">
                                         {member && <>
                                             <UserAvatar
@@ -123,11 +110,8 @@ const ChannelPins = ({ channelID }: { channelID: string }) => {
                                                     <Button isIconButton
                                                         variant="ghost"
                                                         size="xs"
-                                                        className='md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 transition-opacity'
-                                                        onClick={(event) => {
-                                                            event.stopPropagation()
-                                                            handleUnpin(message.name)
-                                                        }}
+                                                        className='relative z-10 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 transition-opacity'
+                                                        onClick={() => handleUnpin(message.name)}
                                                     >
                                                         <PinOff />
                                                     </Button>
@@ -159,7 +143,7 @@ const PINS_SKELETON_WIDTHS = ['w-full', 'w-4/5', 'w-3/5']
 const PinsSkeleton = () => (
     <div className="px-1 space-y-2" aria-hidden="true">
         {PINS_SKELETON_WIDTHS.map((width, index) => (
-            <div key={index} className="rounded-lg border border-outline-gray-1 p-3">
+            <div key={index} className={cn(DRAWER_CARD, "p-3")}>
                 <div className="mb-1 flex items-center gap-2">
                     <Skeleton className="size-6 rounded-full" />
                     <Skeleton className="h-3.5 w-24" />

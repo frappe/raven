@@ -70,6 +70,11 @@ class RavenChannel(Document):
 		)
 
 		# delete all messages when channel is deleted
+		# frappe.db.delete skips each message's hooks, including the one that removes it from search.
+		# After commit: the link check runs after on_trash and can still fail the delete.
+		from raven.api.search import remove_channel_from_search
+
+		frappe.db.after_commit.add(lambda: remove_channel_from_search(self.name))
 		frappe.db.delete("Raven Message", {"channel_id": self.name})
 
 		# delete all reactions when channel is deleted
@@ -101,6 +106,10 @@ class RavenChannel(Document):
 		if self.is_thread and frappe.db.exists("Raven Message", {"name": self.name}):
 			message_channel_id = frappe.get_cached_value("Raven Message", self.name, "channel_id")
 			frappe.db.set_value("Raven Message", self.name, "is_thread", 0)
+			# set_value skips the message's hooks, so search would still list it as a thread.
+			from raven.api.search import reindex_message_in_search
+
+			frappe.db.after_commit.add(lambda: reindex_message_in_search(self.name))
 			# Update the message which used to be a thread
 			frappe.publish_realtime(
 				"message_edited",
@@ -159,12 +168,14 @@ class RavenChannel(Document):
 				unique_raven_users = list(set(raven_users))
 				self.add_members(unique_raven_users)
 			else:
+				# A thread made for a bot (incoming webhook) names its creator; Guest must not join.
+				creator = self.flags.get("creator") or frappe.session.user
 				# Can ignore permissions here because the user who creates the channel should be an admin of the channel
 				creator_member = frappe.get_doc(
 					{
 						"doctype": "Raven Channel Member",
 						"channel_id": self.name,
-						"user_id": frappe.session.user,
+						"user_id": creator,
 						"is_admin": 1,
 					}
 				)
@@ -173,7 +184,7 @@ class RavenChannel(Document):
 				creator_member.flags.ignore_system_message = True
 				creator_member.insert(ignore_permissions=True)
 
-				creator_name = frappe.get_cached_value("Raven User", frappe.session.user, "full_name")
+				creator_name = frappe.get_cached_value("Raven User", creator, "full_name")
 				if self.is_thread:
 					# Threads get their own creation message (not the channel one).
 					frappe.get_doc(
@@ -182,7 +193,7 @@ class RavenChannel(Document):
 							"channel_id": self.name,
 							"message_type": "System",
 							"text": f"{creator_name} created this thread.",
-							"json": frappe.as_json({"event": "thread_created", "user": frappe.session.user}),
+							"json": frappe.as_json({"event": "thread_created", "user": creator}),
 						}
 					).insert(ignore_permissions=True)
 				elif self.type != "Open":
@@ -197,7 +208,7 @@ class RavenChannel(Document):
 							"json": frappe.as_json(
 								{
 									"event": "channel_created",
-									"user": frappe.session.user,
+									"user": creator,
 									"channel_name": self.channel_name,
 								}
 							),

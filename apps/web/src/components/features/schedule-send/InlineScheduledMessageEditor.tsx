@@ -11,7 +11,7 @@ import { DatePickerPopover } from "@components/features/reminders/DatePickerPopo
 import { AddFileButton } from "@components/features/ChatInput/InputFiles"
 import { useScheduledMessageEdit } from "./useScheduledMessageEdit"
 import { useScheduleQuietHint } from "@hooks/useQuietHours"
-import { EditPayload } from "./ScheduledMessageParts"
+import { EditGif, EditPayload } from "./ScheduledMessageParts"
 import { QuietHint, SilentCheckbox } from "./ScheduleTimePicker"
 import type { ScheduledMessageRow } from "./ScheduledMessagesList"
 
@@ -51,6 +51,7 @@ export const InlineScheduledMessageEditor = ({ row, onDone, onCancel }: InlineSc
                     <div className={EDITOR_MIN_H}>
                         <EditorContent editor={editor} />
                     </div>
+                    <EditGif edit={edit} />
                     <div className="flex flex-col gap-2 px-1.5 pb-1.5">
                         {/* Delivery-time row: compact date popover + time Select + quiet-hours hint. */}
                         <div className="flex flex-wrap items-center gap-2">
@@ -83,7 +84,7 @@ export const InlineScheduledMessageEditor = ({ row, onDone, onCancel }: InlineSc
                         <SilentCheckbox checked={edit.sendSilently} onCheckedChange={edit.setSendSilently} className="px-1" />
                         <div className="flex items-center md:justify-start justify-end gap-2">
                             <AddFileButton channelID={edit.editKey} onAfterAttach={() => editor?.commands.focus()} />
-                            <span className="mr-auto px-1 text-xs text-ink-gray-4 hidden md:block">{_("Esc to cancel")}</span>
+                            <span className="me-auto px-1 text-xs text-ink-gray-4 hidden md:block">{_("Esc to cancel")}</span>
                             <Button type="button" variant="ghost" size="sm" onClick={onCancel}>
                                 {_("Cancel")}
                             </Button>

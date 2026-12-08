@@ -35,7 +35,7 @@ def usable_client_id(client_id: str | None) -> str | None:
 	return client_id
 
 
-@frappe.whitelist(allow_guest=True)
+@frappe.whitelist(allow_guest=True, methods=["GET", "POST"])  # nosemgrep: guest-whitelisted-method
 def get_client_id():
 	"""What the app needs before login: OAuth client, versions, site identity. Stored on the device."""
 	app_name = frappe.get_website_settings("app_name") or frappe.get_system_settings("app_name")
