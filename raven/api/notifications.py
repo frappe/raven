@@ -130,6 +130,8 @@ def _get_reaction_notifications(limit, start, unread_only):
 		.left_join(workspace_member)
 		.on((channel.workspace == workspace_member.workspace) & (workspace_member.user == user))
 		.where(message.owner == user)
+		# A bot message is owned by the user the bot posts as. Reactions to it are not theirs.
+		.where(message.is_bot_message == 0)
 		.where(reaction.owner != user)
 		.where(access_condition)
 		.groupby(
@@ -242,6 +244,8 @@ def get_unread_notification_message_ids():
 		.left_join(workspace_member)
 		.on((channel.workspace == workspace_member.workspace) & (workspace_member.user == user))
 		.where(message.owner == user)
+		# A bot message is owned by the user the bot posts as. Reactions to it are not theirs.
+		.where(message.is_bot_message == 0)
 		.where(reaction.owner != user)
 		.where(reaction.is_read == 0)
 		.where(access_condition)
