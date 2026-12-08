@@ -391,6 +391,8 @@ class RavenMessage(Document):
 				channel=channel_doc,
 				at_front=True,
 				job_name="handle_ai_thread_message",
+				# The job saves and reads this message, so it must not start before the message is committed.
+				enqueue_after_commit=True,
 			)
 
 			return
@@ -428,6 +430,7 @@ class RavenMessage(Document):
 			timeout=600,
 			job_name="handle_bot_dm",
 			at_front=True,
+			enqueue_after_commit=True,
 		)
 
 	def set_last_message_timestamp(self):
