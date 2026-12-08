@@ -118,6 +118,21 @@ class TestChannelFilesOwner(IntegrationTestCase):
 		rows = get_channel_files(self.channel, owner="test1@example.com")
 		self.assertEqual([row["id"] for row in rows], ["files-owner-1"])
 
+	def test_filters_by_file_extension(self):
+		frappe.db.set_value(
+			"Raven Message", "files-owner-0", "file", "/private/files/report.PDF?fid=abc"
+		)
+		frappe.db.set_value("Raven Message", "files-owner-1", "file", "/files/notes.pdf.txt")
+
+		rows = get_channel_files(self.channel, file_type='["pdf"]')
+		self.assertEqual([row["id"] for row in rows], ["files-owner-0"])
+		rows = get_channel_files(self.channel, file_type=["pdf", "png"])
+		self.assertEqual({row["id"] for row in rows}, {"files-owner-0", "files-owner-2"})
+
+	def test_file_extension_cannot_be_a_wildcard(self):
+		with self.assertRaises(frappe.ValidationError):
+			get_channel_files(self.channel, file_type=["%"])
+
 	def test_no_owner_lists_everyone(self):
 		self.assertEqual(len(get_channel_files(self.channel)), 3)
 

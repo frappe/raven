@@ -15,6 +15,8 @@ export const replyContext = (replyTo: Message | null): { linkedMessage?: string;
             file: (replyTo as typeof replyTo & { file?: string }).file ?? "",
             message_type: replyTo.message_type,
             owner: replyTo.owner,
+            is_bot_message: replyTo.is_bot_message ?? 0,
+            bot: replyTo.bot ?? null,
             creation: replyTo.creation,
         })
         : undefined,

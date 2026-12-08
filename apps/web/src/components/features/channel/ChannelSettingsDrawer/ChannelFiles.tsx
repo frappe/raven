@@ -50,6 +50,7 @@ const ChannelFiles = ({ channelID, filters, onFiltersChange }: DrawerTabProps) =
     const [searchQuery, setSearchQuery] = useDebounceValue('', 200)
     const [view, setView] = useState<FilesView>('grid')
     const owner = ownerParam(filters.owner)
+    const fileTypes = filters.file_type
     // Paginated straight from MariaDB (20/page, keyset cursor) — NOT the search
     // index, which lags ~5 min behind uploads. search is a filename match.
     const { results, isLoading, error, hasMore, isLoadingMore, loadMore, mutate } = useChannelFilesInfinite(
@@ -57,6 +58,7 @@ const ChannelFiles = ({ channelID, filters, onFiltersChange }: DrawerTabProps) =
         searchQuery,
         20,
         owner,
+        fileTypes,
     )
     const { members } = useChannelMembers(channelID)
 
@@ -197,7 +199,7 @@ const ChannelFiles = ({ channelID, filters, onFiltersChange }: DrawerTabProps) =
             {/* Search, filters, view toggle */}
             <div className="flex shrink-0 items-center gap-2">
                 <SearchField onChange={setSearchQuery} />
-                <DrawerFilterButton channelID={channelID} filters={filters} onChange={onFiltersChange} />
+                <DrawerFilterButton channelID={channelID} filters={filters} onChange={onFiltersChange} showFileTypeFilter />
                 <TabsButton value={view} size="md" onValueChange={(value) => setView(value as FilesView)} aria-label={_("Files view")}>
                     <TabsButtonItem value="grid" iconOnly className="size-8.5 md:size-7" aria-label={_("Grid view")} title={_("Grid view")}>
                         <LayoutGridIcon />
@@ -213,7 +215,7 @@ const ChannelFiles = ({ channelID, filters, onFiltersChange }: DrawerTabProps) =
                 instead of bringing their own scroller. */}
             <div ref={setScrollerEl} className={TAB_SCROLLER}>
                 {isLoading ? (view === 'grid' ? <FilesGridSkeleton /> : <FilesListSkeleton />) :
-                    files.length === 0 ? (searchQuery || owner ? <NoResults title={_("No files found")} /> : <NothingYet icon={Files} title={_("No files shared in this channel yet")} />) :
+                    files.length === 0 ? (searchQuery || owner || fileTypes?.length ? <NoResults title={_("No files found")} /> : <NothingYet icon={Files} title={_("No files shared in this channel yet")} />) :
                         scrollerEl && (view === 'grid' ? (
                             <VirtuosoGrid
                                 ref={gridRef}

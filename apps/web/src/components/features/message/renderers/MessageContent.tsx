@@ -83,8 +83,7 @@ const BubbledBody = ({ html }: { html: string }) => {
 /**
  * A message's text body that swaps to the inline editor while this message is the
  * channel's edit target (`editingMessageAtom`). Used for a standalone text/caption
- * message and for a batch's caption-bearing member, so editing works the same way
- * everywhere the body is shown.
+ * message and for a batch's caption-bearing member, in the message stream only.
  */
 export const EditableMessageBody = ({ message, bubble = false }: { message: Message; bubble?: boolean }) => {
     // Subscribe to a derived boolean (is THIS message being edited?) rather than the
@@ -98,6 +97,11 @@ export const EditableMessageBody = ({ message, bubble = false }: { message: Mess
     )
     // The editor is never bubbled — it takes the full width while editing.
     if (isEditing) return <EditMessageComposer message={message} />
+    return <ReadOnlyMessageBody message={message} bubble={bubble} />
+}
+
+/** A message's text body as it reads, never the editor. For every place outside the stream. */
+export const ReadOnlyMessageBody = ({ message, bubble = false }: { message: Message; bubble?: boolean }) => {
     const body = message.is_edited === 1 && message.text?.trim()
         ? <EditedMessageBody text={message.text} bubble={bubble} />
         : <MessageBody content={message.text} bubble={bubble} snippet={isSearchSnippet(message)} />
@@ -178,12 +182,15 @@ const MessageMedia = ({ message, fileUrl }: { message: Message; fileUrl: string 
  *  that render their own inline doc link or want no card. `showReactions` off
  *  when the caller renders the reactions row outside the content (Left-Right).
  *  `interactivePoll` off in list rows, where the row is the tap target and a
- *  click must open the row, not cast a vote.
+ *  click must open the row, not cast a vote. `editable` is on only in the
+ *  stream: a message being edited there must not show its editor in a list
+ *  row or at the top of its thread.
  *
  *  `bubble` turns on the iMessage layout: only TEXT gets a bubble; media,
  *  polls, cards, code blocks and GIFs render bare, stacked in a column that
  *  aligns "start" (others) or "end" (own messages). */
-export const MessageContent = ({ message, showLinkPreview = true, showLinkedDocument = true, showReactions = true, interactivePoll = true, bubble }: { message: Message, showLinkPreview?: boolean, showLinkedDocument?: boolean, showReactions?: boolean, interactivePoll?: boolean, bubble?: "start" | "end" }) => {
+export const MessageContent = ({ message, showLinkPreview = true, showLinkedDocument = true, showReactions = true, interactivePoll = true, editable = false, bubble }: { message: Message, showLinkPreview?: boolean, showLinkedDocument?: boolean, showReactions?: boolean, interactivePoll?: boolean, editable?: boolean, bubble?: "start" | "end" }) => {
+    const TextBody = editable ? EditableMessageBody : ReadOnlyMessageBody
     const messageFile = "file" in message ? (message.file as string | undefined) : undefined
 
     // String from fetches, OBJECT from realtime/ack payloads — the shared
@@ -228,12 +235,12 @@ export const MessageContent = ({ message, showLinkPreview = true, showLinkedDocu
                 <>
                     <MessageMedia message={message} fileUrl={messageFile} />
                     {/* Caption (editable inline). Hidden when empty unless being edited. */}
-                    {(message.text || undefined) && <EditableMessageBody message={message} bubble={!!bubble} />}
+                    {(message.text || undefined) && <TextBody message={message} bubble={!!bubble} />}
                 </>
             ) : (
                 // Render the HTML body (message.text), NOT message.content — the
                 // latter is the backend's derived plain-text (search/teasers).
-                <EditableMessageBody message={message} bubble={!!bubble} />
+                <TextBody message={message} bubble={!!bubble} />
             )}
 
             {/* Preview for the first link in the body (YouTube embed for now) */}

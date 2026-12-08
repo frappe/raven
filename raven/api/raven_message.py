@@ -1051,6 +1051,16 @@ def add_forwarded_message_to_channel(channel_id: str, forwarded_message: dict):
 	return "message forwarded"
 
 
+def get_quoted_author_name(details) -> str:
+	"""The name to show for a quoted message. A bot message is shown under the bot, not its owner."""
+	bot = details.get("is_bot_message") and details.get("bot")
+	if bot:
+		return frappe.get_cached_value("Raven User", bot, "full_name") or bot
+
+	owner = details.get("owner")
+	return (owner and frappe.get_cached_value("User", owner, "full_name")) or owner or ""
+
+
 def build_reply_blockquote(replied_message_details=None, linked_message: str | None = None) -> str:
 	"""
 	Build a Tiptap-compatible blockquote (HTML) from the message a reply points at,
@@ -1073,7 +1083,7 @@ def build_reply_blockquote(replied_message_details=None, linked_message: str | N
 		details = frappe.db.get_value(
 			"Raven Message",
 			linked_message,
-			["text", "content", "message_type", "owner"],
+			["text", "content", "message_type", "owner", "is_bot_message", "bot"],
 			as_dict=True,
 		)
 
@@ -1085,8 +1095,7 @@ def build_reply_blockquote(replied_message_details=None, linked_message: str | N
 	if not details:
 		return ""
 
-	owner = details.get("owner")
-	author = (owner and frappe.get_cached_value("User", owner, "full_name")) or owner or ""
+	author = get_quoted_author_name(details)
 
 	# Text replies keep their rich HTML body; for any other type (Image, File, Poll, ...)
 	# `content` holds the derived teaser (e.g. the file/image name).

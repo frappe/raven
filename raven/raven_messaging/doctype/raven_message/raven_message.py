@@ -326,7 +326,7 @@ class RavenMessage(Document):
 			details = frappe.db.get_value(
 				"Raven Message",
 				self.linked_message,
-				["content", "file", "message_type", "owner", "creation"],
+				["content", "file", "message_type", "owner", "is_bot_message", "bot", "creation"],
 				as_dict=True,
 			)
 			# Serialized HERE, not left as a dict for the DB layer to serialize:
@@ -341,6 +341,9 @@ class RavenMessage(Document):
 					"file": details.file,
 					"message_type": details.message_type,
 					"owner": details.owner,
+					# A bot message is shown under the bot, not under its owner.
+					"is_bot_message": details.is_bot_message,
+					"bot": details.bot,
 					"creation": datetime.datetime.strftime(details.creation, "%Y-%m-%d %H:%M:%S"),
 				}
 			)
@@ -380,15 +383,16 @@ class RavenMessage(Document):
 		is_ai_thread = channel_doc.is_ai_thread
 
 		if is_ai_thread:
-			from raven.ai.ai import handle_ai_thread_message
-
+			# A path, not the function: the web worker must not load the AI libraries.
 			frappe.enqueue(
-				method=handle_ai_thread_message,
+				method="raven.ai.ai.handle_ai_thread_message",
 				message=self,
 				timeout=600,
 				channel=channel_doc,
 				at_front=True,
 				job_name="handle_ai_thread_message",
+				# The job saves and reads this message, so it must not start before the message is committed.
+				enqueue_after_commit=True,
 			)
 
 			return
@@ -419,15 +423,14 @@ class RavenMessage(Document):
 		if not bot.is_ai_bot:
 			return
 
-		from raven.ai.ai import handle_bot_dm
-
 		frappe.enqueue(
-			method=handle_bot_dm,
+			method="raven.ai.ai.handle_bot_dm",
 			message=self,
 			bot=bot,
 			timeout=600,
 			job_name="handle_bot_dm",
 			at_front=True,
+			enqueue_after_commit=True,
 		)
 
 	def set_last_message_timestamp(self):

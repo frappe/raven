@@ -1,5 +1,5 @@
 import type { BillingTrial } from "@frappe/cloud-sdk/api"
-import { CircleAlert, CircleX, TriangleAlert, X } from "lucide-react"
+import { CircleAlert, CircleX, TriangleAlert } from "lucide-react"
 import { toast } from "sonner"
 import { Alert, AlertDescription, AlertTitle } from "@components/ui/alert"
 import { Button } from "@components/ui/button"
@@ -24,7 +24,6 @@ type TrialCardContent = {
     title: string
     description: string
     action: string
-    dismissible: boolean
 }
 
 const endsInTitle = (daysLeft: number) => {
@@ -43,7 +42,6 @@ const trialCardContent = (trial: BillingTrial): TrialCardContent => {
                 ? _("Your site will be deleted on {0}. Choose a plan to keep it.", [formatDate(trial.deletes_on, "D MMM")])
                 : _("Choose a plan to keep using your site."),
             action: _("Choose a plan"),
-            dismissible: false,
         }
     }
     if (trial.held) {
@@ -52,7 +50,6 @@ const trialCardContent = (trial: BillingTrial): TrialCardContent => {
             title: _("Your plan is over your spending limit"),
             description: _("Raise the limit or choose a smaller plan to end your trial."),
             action: _("Manage billing"),
-            dismissible: true,
         }
     }
     return {
@@ -60,7 +57,6 @@ const trialCardContent = (trial: BillingTrial): TrialCardContent => {
         title: endsInTitle(trial.days_left),
         description: _("Choose a plan to keep your site after the trial."),
         action: _("Choose a plan"),
-        dismissible: true,
     }
 }
 
@@ -69,14 +65,12 @@ type TrialCardProps = {
     onAction: () => void
     /** True while the billing dialog opens. */
     opening?: boolean
-    onDismiss?: () => void
 }
 
-/** A trial notice for the bottom of the sidebar: Frappe UI's SidebarCard, built on the alert. */
-export const TrialCard = ({ trial, onAction, opening, onDismiss }: TrialCardProps) => {
+/** A trial notice for the bottom of the sidebar: Frappe UI's SidebarCard, built on the alert. It has no dismiss button. */
+export const TrialCard = ({ trial, onAction, opening }: TrialCardProps) => {
     const content = trialCardContent(trial)
     const Icon = ICONS[content.theme]
-    const showDismiss = content.dismissible && onDismiss
 
     return (
         <Alert
@@ -87,7 +81,7 @@ export const TrialCard = ({ trial, onAction, opening, onDismiss }: TrialCardProp
             className="rounded-6 border-outline-gray-1 bg-surface-base p-3 has-[>svg]:gap-x-1.5"
         >
             <Icon aria-hidden />
-            <AlertTitle className={cn("text-p-sm-medium text-ink-gray-8", showDismiss && "pe-6")}>{content.title}</AlertTitle>
+            <AlertTitle className="text-p-sm-medium text-ink-gray-8">{content.title}</AlertTitle>
             <AlertDescription className="col-span-2 col-start-1 mt-1 text-p-xs text-ink-gray-6">
                 {content.description}
             </AlertDescription>
@@ -101,25 +95,13 @@ export const TrialCard = ({ trial, onAction, opening, onDismiss }: TrialCardProp
             >
                 {content.action}
             </Button>
-            {showDismiss && (
-                <Button
-                    variant="ghost"
-                    size="xs"
-                    isIconButton
-                    aria-label={_("Dismiss")}
-                    onClick={onDismiss}
-                    className="absolute end-1.5 top-1.5"
-                >
-                    <X />
-                </Button>
-            )}
         </Alert>
     )
 }
 
 /** The trial card at the bottom of the channel sidebar, when there is a trial to show. */
 export const SidebarTrialCard = () => {
-    const { trial, dismiss } = useTrialCard()
+    const trial = useTrialCard()
     const { opening, open } = useCloudSettings()
     if (!trial) return null
 
@@ -130,7 +112,7 @@ export const SidebarTrialCard = () => {
 
     return (
         <div className="shrink-0 p-2">
-            <TrialCard trial={trial} opening={opening} onAction={openBilling} onDismiss={dismiss} />
+            <TrialCard trial={trial} opening={opening} onAction={openBilling} />
         </div>
     )
 }

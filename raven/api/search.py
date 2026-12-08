@@ -5,13 +5,16 @@ import sqlite3
 import frappe
 from frappe import _
 from frappe.search.sqlite_search import SNIPPET_LENGTH, SQLiteSearch, SQLiteSearchIndexMissingError
-from pypika import Case, JoinType, Order
+from pypika import Case, Criterion, JoinType, Order
 
 from raven.api.document_link import get_preview_data
 from raven.api.raven_channel import get_channel_list
 
 # The most rows one search request returns.
 MAX_PAGE_SIZE = 100
+
+# The most file extensions one request can filter by. The web app's groups add up to 52.
+MAX_FILE_EXTENSIONS = 100
 
 # Frappe v16+ deletes a document's old row before indexing it again; v15 only inserts.
 INDEX_REPLACES_ROWS = int(frappe.__version__.split(".")[0]) >= 16
@@ -439,6 +442,21 @@ def channel_access_condition(perm_channel, perm_member, workspace_member, user):
 	)
 
 
+def get_file_extensions(file_type: list[str] | str | None) -> list[str]:
+	"""
+	The file extensions to filter by, from a list or its JSON.
+	Letters and digits only, so that none of them works as a LIKE wildcard.
+	"""
+	extensions = frappe.parse_json(file_type) if isinstance(file_type, str) else file_type
+	extensions = extensions or []
+	is_valid = isinstance(extensions, list) and all(
+		isinstance(extension, str) and extension.isalnum() for extension in extensions
+	)
+	if not is_valid or len(extensions) > MAX_FILE_EXTENSIONS:
+		frappe.throw(_("Invalid search filter: {0}").format("file_type"), frappe.ValidationError)
+	return extensions
+
+
 @frappe.whitelist(methods=["GET"])
 def get_channel_files(
 	channel_id: str,
@@ -447,6 +465,7 @@ def get_channel_files(
 	cursor_creation: str | None = None,
 	cursor_id: str | None = None,
 	owner: str | None = None,
+	file_type: list[str] | str | None = None,
 ):
 	"""List a channel's File/Image messages straight from MariaDB.
 
@@ -456,6 +475,7 @@ def get_channel_files(
 	Keyset pagination on (creation, name) DESC: pass the last row's creation and
 	name to get the next page — stable when new messages arrive between pages.
 	`search_text` is a filename LIKE (the field stores the file's path/URL).
+	`file_type` is a list of file extensions, like "pdf". A file matches any one of them.
 	"""
 	# Same single-channel access check the message stream uses.
 	if not frappe.has_permission(doctype="Raven Channel", doc=channel_id, ptype="read"):
@@ -495,6 +515,16 @@ def get_channel_files(
 	if owner:
 		# A bot's message is stored under whoever triggered the bot, so leave those out.
 		query = query.where((message.owner == owner) & (message.is_bot_message == 0))
+
+	extensions = get_file_extensions(file_type)
+	if extensions:
+		# The link of a private file can end in "?fid=...", after the extension.
+		query = query.where(
+			Criterion.any(
+				message.file.like(f"%.{extension}") | message.file.like(f"%.{extension}?%")
+				for extension in extensions
+			)
+		)
 
 	# Keyset cursor: rows strictly older than the cursor row. name breaks ties
 	# on identical creation timestamps so no row is skipped or repeated.

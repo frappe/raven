@@ -110,7 +110,17 @@ def _attach_render_data(rows):
 		for m in frappe.get_all(
 			"Raven Message",
 			filters={"name": ["in", list(message_names)]},
-			fields=["name", "channel_id", "content", "file", "message_type", "owner", "creation"],
+			fields=[
+				"name",
+				"channel_id",
+				"content",
+				"file",
+				"message_type",
+				"owner",
+				"is_bot_message",
+				"bot",
+				"creation",
+			],
 		):
 			messages[m.name] = m
 

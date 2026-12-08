@@ -22,6 +22,10 @@ describe("activeFilterCount", () => {
     it("counts sources as one filter however many are picked", () => {
         expect(activeFilterCount({ owner: "p", link_provider: ["github", "figma"] })).toBe(2)
     })
+
+    it("counts file types as one filter however many are picked", () => {
+        expect(activeFilterCount({ file_type: ["pdf", "image"] })).toBe(1)
+    })
 })
 
 describe("onLeaveTab", () => {
@@ -29,6 +33,15 @@ describe("onLeaveTab", () => {
 
     it("clears sources when leaving the links tab", () => {
         expect(onLeaveTab(filters, "files")).toEqual({ owner: "p" })
+    })
+
+    it("clears file types when leaving the files tab", () => {
+        expect(onLeaveTab({ owner: "p", file_type: ["pdf"] }, "links")).toEqual({ owner: "p" })
+    })
+
+    it("keeps file types on the files tab", () => {
+        const typed = { file_type: ["pdf"] }
+        expect(onLeaveTab(typed, "files")).toBe(typed)
     })
 
     it("keeps the same object when nothing changes, so no re-render", () => {

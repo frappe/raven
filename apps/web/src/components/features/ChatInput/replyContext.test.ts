@@ -15,8 +15,16 @@ describe("replyContext", () => {
         const { linkedMessage, repliedMessageDetails } = replyContext(message)
         expect(linkedMessage).toBe("m1")
         expect(JSON.parse(repliedMessageDetails!)).toEqual({
-            content: "hi", file: "/files/a.png", message_type: "Text", owner: "a@example.com", creation: "2026-11-04 10:00:00.000000",
+            content: "hi", file: "/files/a.png", message_type: "Text", owner: "a@example.com", is_bot_message: 0, bot: null,
+            creation: "2026-11-04 10:00:00.000000",
         })
+    })
+
+    it("carries the bot of a bot message, so the preview names the bot and not its owner", () => {
+        const message = {
+            name: "m3", content: "hi", message_type: "Text", owner: "a@example.com", is_bot_message: 1, bot: "helper-bot", creation: "c",
+        } as unknown as Message
+        expect(JSON.parse(replyContext(message).repliedMessageDetails!)).toMatchObject({ is_bot_message: 1, bot: "helper-bot" })
     })
 
     it("fills a missing content or file with an empty string", () => {

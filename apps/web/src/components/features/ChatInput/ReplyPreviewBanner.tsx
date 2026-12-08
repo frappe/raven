@@ -12,6 +12,8 @@ export const toReplyDetails = (message: Message): RepliedMessageDetails => ({
     file: (message as Message & { file?: string }).file ?? "",
     message_type: message.message_type,
     owner: message.owner,
+    is_bot_message: message.is_bot_message,
+    bot: message.bot,
     creation: message.creation,
 })
 
