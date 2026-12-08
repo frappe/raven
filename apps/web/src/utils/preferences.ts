@@ -33,6 +33,20 @@ export const timeFormatAtom = atomWithLazy<TimeFormat>(() => (window.frappe?.boo
  */
 export const hideReadReceiptsAtom = atomWithLazy<boolean>(() => Boolean(window.frappe?.boot?.raven_hide_read_receipts))
 
+/**
+ * Whether going to a workspace, or starting the app, reopens the last channel on its own.
+ * When off, nothing opens until the user picks a channel. Stored on Raven User as
+ * `open_channel_automatically`. Seeded from boot, since the redirects run before the
+ * profile has loaded. A server that does not send it counts as on.
+ */
+export const openChannelAutomaticallyAtom = atomWithLazy<boolean>(() => window.frappe?.boot?.raven_open_channel_automatically !== 0)
+
+/**
+ * The same for direct messages: whether going to them opens the most recent conversation.
+ * Stored on Raven User as `open_direct_message_automatically`.
+ */
+export const openDirectMessageAutomaticallyAtom = atomWithLazy<boolean>(() => window.frappe?.boot?.raven_open_direct_message_automatically !== 0)
+
 export type QuietHoursNudge = "Nudge" | "No Nudge" | "Auto Silent"
 
 /**

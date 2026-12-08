@@ -47,6 +47,8 @@ APP_READS = (
 	"raven_password_login",
 	"raven_logout_on_password_reset",
 	"raven_quiet_hours_nudge",
+	"raven_open_channel_automatically",
+	"raven_open_direct_message_automatically",
 	"quiet_hours",
 	"link_preview_blocked_domains",
 	"frappe_meet_hosted_urls",

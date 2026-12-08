@@ -3,6 +3,7 @@ import { useChannelList } from "@stores/channels/useChannelList"
 import { useUsersById } from "@hooks/useMessageRowLookups"
 import { useTotalUnread } from "@stores/unread/useChannelUnread"
 import { useUnreadThreadsCount } from "@stores/threads/useUnreadThreads"
+import { useWorkspaces } from "@hooks/useWorkspaces"
 import _ from "@lib/translate"
 
 /**
@@ -31,9 +32,11 @@ const DocumentTitle = () => {
 const useCurrentPageLabel = (): string | null => {
     const { channels, dmChannels } = useChannelList()
     const usersById = useUsersById()
+    const { workspaces } = useWorkspaces()
 
     // end: false so a channel stays matched while a thread drawer extends the URL
     const channelMatch = useMatch({ path: "/:workspaceID/:id", end: false })
+    const workspaceIndex = useMatch({ path: "/:workspaceID", end: true })
     const dmMatch = useMatch({ path: "/dm-channel/:id", end: false })
     const dmIndex = useMatch({ path: "/dm-channel", end: true })
     const notifications = useMatch({ path: "/notifications", end: false })
@@ -57,6 +60,11 @@ const useCurrentPageLabel = (): string | null => {
     if (channelMatch?.params.id) {
         const channel = channels.find((c) => c.name === channelMatch.params.id)
         return channel?.channel_name ?? null
+    }
+
+    // A workspace with no channel open: the page on a phone, or on desktop with automatic opening off.
+    if (workspaceIndex) {
+        return workspaces.find((workspace) => workspace.name === workspaceIndex.params.workspaceID)?.workspace_name ?? null
     }
 
     return null
