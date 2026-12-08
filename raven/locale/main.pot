@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Raven VERSION\n"
 "Report-Msgid-Bugs-To: support@frappe.io\n"
-"POT-Creation-Date: 2026-12-06 20:42+0553\n"
-"PO-Revision-Date: 2026-12-06 20:42+0553\n"
+"POT-Creation-Date: 2026-12-06 22:50+0553\n"
+"PO-Revision-Date: 2026-12-06 22:50+0553\n"
 "Last-Translator: support@frappe.io\n"
 "Language-Team: support@frappe.io\n"
 "MIME-Version: 1.0\n"
@@ -163,11 +163,11 @@ msgstr ""
 msgid "A channel with this name already exists in the target workspace"
 msgstr ""
 
-#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:286
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:297
 msgid "A channel with this name already exists in this workspace."
 msgstr ""
 
-#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:300
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:311
 msgid "A direct message can only be between two users."
 msgstr ""
 
@@ -196,7 +196,7 @@ msgstr ""
 msgid "A row blocks its whole domain. Tick Exact to block just that one URL - like \"frappe.io\" can be blocked without losing previews on \"frappe.io/blog\"."
 msgstr ""
 
-#: apps/web/src/components/features/schedule-send/ScheduledMessagesBanner.tsx:32
+#: apps/web/src/components/features/schedule-send/ScheduledMessagesBanner.tsx:31
 msgid "A scheduled message failed to send."
 msgstr ""
 
@@ -574,7 +574,7 @@ msgstr ""
 msgid "Advanced"
 msgstr ""
 
-#: apps/web/src/lib/timeUtils.ts:105
+#: apps/web/src/lib/timeUtils.ts:106
 msgid "Afternoon"
 msgstr ""
 
@@ -704,6 +704,11 @@ msgstr ""
 
 #: apps/web/src/components/features/settings/panels/Agents/AgentAITab.tsx:124
 msgid "An alternative to sampling with temperature, called nucleus sampling, where the model considers the results of the tokens with top_p probability mass. So 0.1 means only the tokens comprising the top 10% probability mass are considered.\\n\\nWe generally recommend altering this or temperature but not both."
+msgstr ""
+
+#: raven/api/scheduled_message.py:203
+#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.py:136
+msgid "An attached file is no longer available."
 msgstr ""
 
 #: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:223
@@ -882,11 +887,15 @@ msgstr ""
 msgid "Attach file to document"
 msgstr ""
 
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:136
+msgid "Attach files"
+msgstr ""
+
 #: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:154
 msgid "Attach files to document"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:128
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:136
 msgid "Attach files, polls and more"
 msgstr ""
 
@@ -1128,7 +1137,7 @@ msgstr ""
 msgid "CRON Expression"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:89
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:95
 msgid "Camera"
 msgstr ""
 
@@ -1176,11 +1185,11 @@ msgstr ""
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:163
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:152
 #: apps/web/src/components/features/reminders/RemindersList.tsx:601
-#: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:110
-#: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:81
-#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:88
-#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:284
-#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:300
+#: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:121
+#: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:88
+#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:104
+#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:275
+#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:291
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationDetailsTab.tsx:37
 #: apps/web/src/components/features/settings/panels/DocumentProcessors/DocumentProcessors.tsx:258
 #: apps/web/src/components/features/settings/panels/Emojis/DeleteEmojiDialog.tsx:60
@@ -1210,15 +1219,19 @@ msgstr ""
 msgid "Cancel Document"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/ReplyPreviewBanner.tsx:41
+#: apps/web/src/components/features/ChatInput/ReplyPreviewBanner.tsx:44
 msgid "Cancel reply"
+msgstr ""
+
+#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.py:131
+msgid "Cannot schedule an empty message"
 msgstr ""
 
 #: raven/raven_messaging/doctype/raven_poll_vote/raven_poll_vote.py:52
 msgid "Cannot select the same option multiple times."
 msgstr ""
 
-#: raven/api/raven_message.py:253
+#: raven/api/raven_message.py:283
 msgid "Cannot send an empty message"
 msgstr ""
 
@@ -1312,7 +1325,7 @@ msgstr ""
 #: raven/raven_integrations/doctype/raven_scheduler_event/raven_scheduler_event.json:66
 #: raven/raven_integrations/doctype/raven_webhook/raven_webhook.json:156
 #: raven/raven_integrations/doctype/raven_webhook/raven_webhook.json:162
-#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:21
+#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:26
 msgid "Channel"
 msgstr ""
 
@@ -1837,7 +1850,7 @@ msgstr ""
 msgid "Completed"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:127
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:135
 msgid "Composer actions"
 msgstr ""
 
@@ -2056,7 +2069,7 @@ msgstr ""
 
 #: apps/web/src/components/features/message/actions/dialogs/DeleteMessageDialog.tsx:82
 #: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:97
-#: apps/web/src/components/features/schedule-send/ScheduledMessagesList.tsx:115
+#: apps/web/src/components/features/schedule-send/ScheduledMessagesList.tsx:128
 msgid "Could not delete message"
 msgstr ""
 
@@ -2185,11 +2198,11 @@ msgstr ""
 msgid "Could not save message"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:289
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:319
 msgid "Could not schedule your message"
 msgstr ""
 
-#: apps/web/src/components/features/schedule-send/ScheduledMessagesList.tsx:106
+#: apps/web/src/components/features/schedule-send/ScheduledMessagesList.tsx:119
 msgid "Could not send message"
 msgstr ""
 
@@ -2239,7 +2252,7 @@ msgstr ""
 msgid "Could not update member"
 msgstr ""
 
-#: apps/web/src/components/features/schedule-send/useScheduledMessageEdit.ts:115
+#: apps/web/src/components/features/schedule-send/useScheduledMessageEdit.ts:185
 msgid "Could not update message"
 msgstr ""
 
@@ -2253,7 +2266,7 @@ msgstr ""
 
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:64
 #: apps/web/src/components/features/settings/panels/Preferences.tsx:58
-#: apps/web/src/hooks/useQuietHours.ts:65
+#: apps/web/src/hooks/useQuietHours.ts:66
 msgid "Could not update preference"
 msgstr ""
 
@@ -2285,7 +2298,7 @@ msgstr ""
 msgid "Could not update time format"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/useFileInput.ts:217
+#: apps/web/src/components/features/ChatInput/useFileInput.ts:230
 #, python-brace-format
 msgid "Could not upload {0}"
 msgstr ""
@@ -2603,8 +2616,8 @@ msgid "Custom Status Expires At"
 msgstr ""
 
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:435
-#: apps/web/src/components/features/schedule-send/ScheduleSendMenu.tsx:89
-#: apps/web/src/components/features/schedule-send/ScheduleSendSheet.tsx:138
+#: apps/web/src/components/features/schedule-send/ScheduleSendMenu.tsx:107
+#: apps/web/src/components/features/schedule-send/ScheduleSendSheet.tsx:143
 msgid "Custom date & time…"
 msgstr ""
 
@@ -2759,9 +2772,9 @@ msgstr ""
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:478
 #: apps/web/src/components/features/reminders/RemindersList.tsx:330
 #: apps/web/src/components/features/reminders/RemindersList.tsx:611
-#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:117
-#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:268
-#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:302
+#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:121
+#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:259
+#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:293
 #: apps/web/src/components/features/settings/panels/Agents/AgentFileSourcesTab.tsx:140
 #: apps/web/src/components/features/settings/panels/Agents/AgentFileSourcesTab.tsx:141
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationDetailsTab.tsx:38
@@ -2855,7 +2868,7 @@ msgstr ""
 msgid "Delete reminder?"
 msgstr ""
 
-#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:294
+#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:285
 msgid "Delete scheduled message?"
 msgstr ""
 
@@ -2883,6 +2896,10 @@ msgstr ""
 msgid "Deleted"
 msgstr ""
 
+#: apps/web/src/components/features/schedule-send/ScheduledMessageParts.tsx:48
+msgid "Deleted channel"
+msgstr ""
+
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/DeleteChannelButton.tsx:124
 #: apps/web/src/components/features/settings/panels/DocumentProcessors/DocumentProcessors.tsx:264
 #: apps/web/src/components/features/settings/panels/FileSources/FileSources.tsx:221
@@ -2899,13 +2916,13 @@ msgstr ""
 msgid "Deleting…"
 msgstr ""
 
-#: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:77
-#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:60
+#: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:87
+#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:68
 msgid "Delivery time"
 msgstr ""
 
-#: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:104
-#: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:75
+#: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:115
+#: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:80
 msgid "Delivery time is in the past"
 msgstr ""
 
@@ -3139,7 +3156,7 @@ msgid "DocTypes"
 msgstr ""
 
 #: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:132
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:96
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:103
 #: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:198
 msgid "Document"
 msgstr ""
@@ -3319,8 +3336,8 @@ msgstr ""
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:243
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:494
 #: apps/web/src/components/features/reminders/RemindersList.tsx:319
-#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:116
-#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:254
+#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:119
+#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:243
 #: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableBuilder.tsx:178
 #: apps/web/src/components/features/settings/panels/Functions/VariableBuilder.tsx:164
 msgid "Edit"
@@ -3360,7 +3377,7 @@ msgid "Edit last message"
 msgstr ""
 
 #: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:78
-#: apps/web/src/components/features/schedule-send/useScheduledMessageEdit.ts:85
+#: apps/web/src/components/features/schedule-send/useScheduledMessageEdit.ts:143
 msgid "Edit message..."
 msgstr ""
 
@@ -3374,7 +3391,7 @@ msgstr ""
 msgid "Edit reminder"
 msgstr ""
 
-#: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:46
+#: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:50
 msgid "Edit scheduled message"
 msgstr ""
 
@@ -3596,7 +3613,7 @@ msgid "Environment"
 msgstr ""
 
 #. Label of the error (Small Text) field in DocType 'Raven Scheduled Message'
-#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:58
+#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:93
 msgid "Error"
 msgstr ""
 
@@ -3648,11 +3665,11 @@ msgid "Error while evaluating Raven Notification {0}. Please fix your template."
 msgstr ""
 
 #: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:138
-#: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:79
+#: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:86
 msgid "Esc to cancel"
 msgstr ""
 
-#: apps/web/src/lib/timeUtils.ts:106
+#: apps/web/src/lib/timeUtils.ts:107
 msgid "Evening"
 msgstr ""
 
@@ -3732,9 +3749,9 @@ msgstr ""
 
 #. Option for the 'Status' (Select) field in DocType 'Raven Link Preview'
 #. Option for the 'Status' (Select) field in DocType 'Raven Scheduled Message'
-#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:197
+#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:186
 #: raven/raven_messaging/doctype/raven_link_preview/raven_link_preview.json:77
-#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:46
+#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:80
 msgid "Failed"
 msgstr ""
 
@@ -3918,7 +3935,9 @@ msgid "File Search"
 msgstr ""
 
 #. Label of the file_size (Int) field in DocType 'Raven Message'
+#. Label of the file_size (Int) field in DocType 'Raven Scheduled Message File'
 #: raven/raven_messaging/doctype/raven_message/raven_message.json:225
+#: raven/raven_messaging/doctype/raven_scheduled_message_file/raven_scheduled_message_file.json:25
 msgid "File Size"
 msgstr ""
 
@@ -3938,6 +3957,11 @@ msgstr ""
 #. Label of the file_type (Data) field in DocType 'Raven AI File Source'
 #: raven/raven_ai/doctype/raven_ai_file_source/raven_ai_file_source.json:36
 msgid "File Type"
+msgstr ""
+
+#. Label of the file_url (Data) field in DocType 'Raven Scheduled Message File'
+#: raven/raven_messaging/doctype/raven_scheduled_message_file/raven_scheduled_message_file.json:18
+msgid "File URL"
 msgstr ""
 
 #: apps/web/src/components/features/message/actions/fileActions.ts:84
@@ -3967,12 +3991,14 @@ msgstr ""
 msgid "File uploads"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:94
+#. Label of the files (Table) field in DocType 'Raven Scheduled Message'
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:100
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:103
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:89
 #: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:122
 #: apps/web/src/components/features/search/SearchTabsBar.tsx:9
 #: apps/web/src/components/features/settings/panels/Agents/AgentForm.tsx:52
+#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:62
 msgid "Files"
 msgstr ""
 
@@ -4083,8 +4109,8 @@ msgstr ""
 msgid "Format JSON"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:534
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:545
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:567
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:578
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:148
 msgid "Formatting"
 msgstr ""
@@ -4244,7 +4270,7 @@ msgstr ""
 msgid "Functions"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:97
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:105
 #: apps/web/src/components/features/ChatInput/gifs/GifPicker.tsx:37
 #: apps/web/src/components/features/ChatInput/gifs/GifPickerButton.tsx:37
 #: apps/web/src/components/features/ChatInput/gifs/GifPickerButton.tsx:42
@@ -4467,6 +4493,11 @@ msgstr ""
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookForm.tsx:26
 #: raven/raven_integrations/doctype/raven_webhook/raven_webhook.json:121
 msgid "Headers"
+msgstr ""
+
+#. Label of the height (Int) field in DocType 'Raven Scheduled Message File'
+#: raven/raven_messaging/doctype/raven_scheduled_message_file/raven_scheduled_message_file.json:37
+msgid "Height"
 msgstr ""
 
 #. Label of the helper_text (Data) field in DocType 'Raven Message Action
@@ -5240,8 +5271,16 @@ msgid "Link Doctype"
 msgstr ""
 
 #. Label of the link_document (Dynamic Link) field in DocType 'Raven Message'
+#. Label of the link_document (Dynamic Link) field in DocType 'Raven Scheduled
+#. Message'
 #: raven/raven_messaging/doctype/raven_message/raven_message.json:127
+#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:56
 msgid "Link Document"
+msgstr ""
+
+#. Label of the link_doctype (Link) field in DocType 'Raven Scheduled Message'
+#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:50
+msgid "Link Document Type"
 msgstr ""
 
 #. Option for the 'Link Previews' (Select) field in DocType 'Raven User'
@@ -5295,6 +5334,7 @@ msgid "Linked Document"
 msgstr ""
 
 #: raven/raven_messaging/doctype/raven_message/raven_message.py:296
+#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.py:144
 msgid "Linked message should be in the same channel"
 msgstr ""
 
@@ -5615,7 +5655,7 @@ msgstr ""
 #: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:40
 #: apps/web/src/components/features/message/renderers/UserProfileHoverCard.tsx:156
 #: apps/web/src/components/features/reminders/RemindersList.tsx:122
-#: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:51
+#: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:55
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageForm.tsx:134
 #: apps/web/src/pages/notifications/NotificationItem.tsx:354
 #: apps/web/src/utils/messageUtils.ts:119 raven/public/js/timeline_button.js:80
@@ -5710,7 +5750,7 @@ msgstr ""
 msgid "Message actions"
 msgstr ""
 
-#: apps/web/src/components/features/schedule-send/ScheduledMessagesList.tsx:112
+#: apps/web/src/components/features/schedule-send/ScheduledMessagesList.tsx:125
 msgid "Message deleted"
 msgstr ""
 
@@ -5731,8 +5771,8 @@ msgid "Message is required."
 msgstr ""
 
 #: apps/web/src/pages/message/MessagePermalink.tsx:76
-#: raven/api/raven_message.py:353 raven/api/raven_message.py:643
-#: raven/api/raven_message.py:917
+#: raven/api/raven_message.py:383 raven/api/raven_message.py:673
+#: raven/api/raven_message.py:947
 msgid "Message not found"
 msgstr ""
 
@@ -5744,12 +5784,12 @@ msgstr ""
 msgid "Message reactions"
 msgstr ""
 
-#: apps/web/src/components/features/schedule-send/ScheduledMessagesBanner.tsx:34
+#: apps/web/src/components/features/schedule-send/ScheduledMessagesBanner.tsx:33
 #, python-brace-format
 msgid "Message scheduled for {0}."
 msgstr ""
 
-#: apps/web/src/components/features/schedule-send/ScheduledMessagesList.tsx:103
+#: apps/web/src/components/features/schedule-send/ScheduledMessagesList.tsx:116
 #: raven/public/js/timeline_button.js:169
 msgid "Message sent"
 msgstr ""
@@ -5826,7 +5866,7 @@ msgstr ""
 msgid "Monthly"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:122
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:130
 #: apps/web/src/components/features/message/actions/MessageHoverToolbar.tsx:193
 #: apps/web/src/components/features/message/actions/MessageHoverToolbar.tsx:199
 #: apps/web/src/components/features/message/actions/MessageHoverToolbar.tsx:206
@@ -5839,7 +5879,7 @@ msgstr ""
 msgid "More reactions"
 msgstr ""
 
-#: apps/web/src/lib/timeUtils.ts:104
+#: apps/web/src/lib/timeUtils.ts:105
 msgid "Morning"
 msgstr ""
 
@@ -6125,7 +6165,7 @@ msgstr ""
 msgid "No fields match your search."
 msgstr ""
 
-#: raven/api/raven_message.py:1112
+#: raven/api/raven_message.py:1142
 msgid "No file found on this message"
 msgstr ""
 
@@ -6138,7 +6178,7 @@ msgstr ""
 msgid "No files found"
 msgstr ""
 
-#: raven/api/raven_message.py:1190
+#: raven/api/raven_message.py:1220
 msgid "No files found on these messages"
 msgstr ""
 
@@ -6258,7 +6298,7 @@ msgstr ""
 msgid "No saved messages"
 msgstr ""
 
-#: apps/web/src/components/features/schedule-send/ScheduledMessagesList.tsx:127
+#: apps/web/src/components/features/schedule-send/ScheduledMessagesList.tsx:140
 msgid "No scheduled messages"
 msgstr ""
 
@@ -6280,7 +6320,7 @@ msgid "No threads yet"
 msgstr ""
 
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:123
-#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:71
+#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:83
 msgid "No times left today"
 msgstr ""
 
@@ -6352,7 +6392,7 @@ msgstr ""
 msgid "Nothing in progress"
 msgstr ""
 
-#: raven/api/raven_message.py:974
+#: raven/api/raven_message.py:1004
 msgid "Nothing to forward"
 msgstr ""
 
@@ -6766,6 +6806,16 @@ msgstr ""
 msgid "Other sites"
 msgstr ""
 
+#: apps/web/src/components/features/schedule-send/ScheduleSendMenu.tsx:56
+#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:141
+msgid "Outside working hours"
+msgstr ""
+
+#: apps/web/src/components/features/schedule-send/ScheduleSendMenu.tsx:56
+#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:140
+msgid "Outside working hours, sends silently"
+msgstr ""
+
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:196
 msgid "Owner"
 msgstr ""
@@ -6898,7 +6948,7 @@ msgstr ""
 msgid "Photo updated"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:93
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:99
 msgid "Photos"
 msgstr ""
 
@@ -6910,7 +6960,7 @@ msgstr ""
 msgid "Pick a date to close the poll on"
 msgstr ""
 
-#: apps/web/src/components/features/schedule-send/ScheduleSendDialog.tsx:97
+#: apps/web/src/components/features/schedule-send/ScheduleSendDialog.tsx:99
 msgid "Pick a delivery time"
 msgstr ""
 
@@ -7088,7 +7138,7 @@ msgstr ""
 #. Vote'
 #. Label of the poll_id (Link) field in DocType 'Raven Poll Vote'
 #: apps/web/src/components/common/MessageResultBlock/pollPreviewHtml.ts:13
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:95
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:102
 #: apps/web/src/components/features/message/ChatContentView.tsx:184
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:141
 #: apps/web/src/components/features/reminders/RemindersList.tsx:119
@@ -7211,6 +7261,7 @@ msgstr ""
 
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:283
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:343
+#: apps/web/src/components/features/schedule-send/ScheduledMessageParts.tsx:170
 #, python-brace-format
 msgid "Preview {0}"
 msgstr ""
@@ -7455,7 +7506,7 @@ msgstr ""
 msgid "Quiet hours"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/SendButton.tsx:172
+#: apps/web/src/components/features/ChatInput/SendButton.tsx:175
 msgid "Quiet hours - sending silently"
 msgstr ""
 
@@ -7682,8 +7733,13 @@ msgid "Raven Reminder"
 msgstr ""
 
 #. Name of a DocType
-#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:67
+#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:102
 msgid "Raven Scheduled Message"
+msgstr ""
+
+#. Name of a DocType
+#: raven/raven_messaging/doctype/raven_scheduled_message_file/raven_scheduled_message_file.json:47
+msgid "Raven Scheduled Message File"
 msgstr ""
 
 #. Name of a DocType
@@ -7716,7 +7772,7 @@ msgstr ""
 #: raven/raven_messaging/doctype/raven_message_reaction/raven_message_reaction.json:89
 #: raven/raven_messaging/doctype/raven_poll/raven_poll.json:125
 #: raven/raven_messaging/doctype/raven_poll_vote/raven_poll_vote.json:83
-#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:76
+#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:111
 msgid "Raven User"
 msgstr ""
 
@@ -7828,7 +7884,7 @@ msgstr ""
 msgid "Read receipts"
 msgstr ""
 
-#: raven/api/raven_message.py:651
+#: raven/api/raven_message.py:681
 msgid "Read receipts are not available for anonymous polls."
 msgstr ""
 
@@ -8121,6 +8177,12 @@ msgstr ""
 msgid "Reply"
 msgstr ""
 
+#. Label of the linked_message (Link) field in DocType 'Raven Scheduled
+#. Message'
+#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:44
+msgid "Reply To"
+msgstr ""
+
 #: apps/web/src/components/features/message/renderers/RepliedMessagePreview.tsx:36
 #, python-brace-format
 msgid "Replying to {0}"
@@ -8164,7 +8226,7 @@ msgstr ""
 msgid "Requires Write Permissions"
 msgstr ""
 
-#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.py:50
+#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.py:102
 msgid "Reschedule this message to edit it."
 msgstr ""
 
@@ -8234,8 +8296,8 @@ msgstr ""
 #: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:143
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:152
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:162
-#: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:113
-#: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:84
+#: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:124
+#: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:91
 #: apps/web/src/components/features/settings/panels/AdminSettingsForm.tsx:97
 #: apps/web/src/components/features/settings/panels/Emojis/AddEmojiDialog.tsx:48
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:181
@@ -8310,12 +8372,12 @@ msgstr ""
 msgid "Saving…"
 msgstr ""
 
-#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:99
+#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:115
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageListView.tsx:87
 msgid "Schedule"
 msgstr ""
 
-#: apps/web/src/components/features/schedule-send/ScheduledMessagesList.tsx:128
+#: apps/web/src/components/features/schedule-send/ScheduledMessagesList.tsx:141
 msgid "Schedule a message from any channel's send menu."
 msgstr ""
 
@@ -8324,8 +8386,8 @@ msgid "Schedule a reminder"
 msgstr ""
 
 #: apps/web/src/components/features/schedule-send/ScheduleSendDialog.tsx:44
-#: apps/web/src/components/features/schedule-send/ScheduleSendDialog.tsx:64
-#: apps/web/src/components/features/schedule-send/ScheduleSendMenu.tsx:72
+#: apps/web/src/components/features/schedule-send/ScheduleSendDialog.tsx:65
+#: apps/web/src/components/features/schedule-send/ScheduleSendMenu.tsx:90
 #: apps/web/src/components/features/schedule-send/ScheduleSendSheet.tsx:89
 msgid "Schedule message"
 msgstr ""
@@ -8335,7 +8397,7 @@ msgid "Schedule messages and reminders to be sent to you at a specific date and 
 msgstr ""
 
 #. Option for the 'Status' (Select) field in DocType 'Raven Scheduled Message'
-#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:46
+#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:80
 msgid "Scheduled"
 msgstr ""
 
@@ -8352,18 +8414,18 @@ msgstr ""
 
 #. Label of the scheduled_time (Datetime) field in DocType 'Raven Scheduled
 #. Message'
-#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:35
+#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:69
 msgid "Scheduled Time"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:285
-#: apps/web/src/components/features/schedule-send/ScheduleSendDialog.tsx:97
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:315
+#: apps/web/src/components/features/schedule-send/ScheduleSendDialog.tsx:99
 #, python-brace-format
 msgid "Scheduled for {0}"
 msgstr ""
 
-#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:165
-#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:218
+#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:154
+#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:205
 msgid "Scheduled message actions"
 msgstr ""
 
@@ -8379,7 +8441,7 @@ msgstr ""
 msgid "Scheduled messages run as server scripts. Ask your site administrator to set server_script_enabled in the site config and restart the site."
 msgstr ""
 
-#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.py:65
+#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.py:117
 msgid "Scheduled time must be in the future."
 msgstr ""
 
@@ -8387,6 +8449,11 @@ msgstr ""
 #. Event'
 #: raven/raven_integrations/doctype/raven_scheduler_event/raven_scheduler_event.json:87
 msgid "Scheduler Event ID"
+msgstr ""
+
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:547
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:597
+msgid "Scheduling..."
 msgstr ""
 
 #: apps/web/src/App.tsx:79
@@ -8781,7 +8848,7 @@ msgstr ""
 msgid "Self Message"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/SendButton.tsx:178
+#: apps/web/src/components/features/ChatInput/SendButton.tsx:181
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:111
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:116
 #: raven/public/js/timeline_button.js:84
@@ -8805,6 +8872,12 @@ msgstr ""
 msgid "Send Message"
 msgstr ""
 
+#. Label of the send_silently (Check) field in DocType 'Raven Scheduled
+#. Message'
+#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:39
+msgid "Send Silently"
+msgstr ""
+
 #: raven/public/js/timeline_button.js:38 raven/public/js/timeline_button.js:54
 #: raven/public/js/timeline_button.js:71
 msgid "Send a Raven"
@@ -8814,18 +8887,18 @@ msgstr ""
 msgid "Send invites"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/SendButton.tsx:143
-#: apps/web/src/components/features/ChatInput/SendButton.tsx:171
+#: apps/web/src/components/features/ChatInput/SendButton.tsx:146
+#: apps/web/src/components/features/ChatInput/SendButton.tsx:174
 #: apps/web/src/components/features/settings/panels/Preferences.tsx:248
 msgid "Send message"
 msgstr ""
 
-#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:278
+#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:269
 msgid "Send message now?"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/SendButton.tsx:143
-#: apps/web/src/components/features/ChatInput/SendButton.tsx:171
+#: apps/web/src/components/features/ChatInput/SendButton.tsx:146
+#: apps/web/src/components/features/ChatInput/SendButton.tsx:174
 msgid "Send message silently"
 msgstr ""
 
@@ -8833,9 +8906,9 @@ msgstr ""
 msgid "Send messages to channels or users based on document activity in your ERP system. Keep your team informed about important changes in real-time with rich document previews."
 msgstr ""
 
-#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:115
-#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:232
-#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:286
+#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:118
+#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:221
+#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:277
 msgid "Send now"
 msgstr ""
 
@@ -8843,7 +8916,7 @@ msgstr ""
 msgid "Send now, send silently, or schedule the message"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/SendButton.tsx:192
+#: apps/web/src/components/features/ChatInput/SendButton.tsx:195
 #: apps/web/src/components/features/schedule-send/ScheduleSendSheet.tsx:57
 msgid "Send options"
 msgstr ""
@@ -8870,13 +8943,14 @@ msgstr ""
 msgid "Send to"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/SendButton.tsx:74
-#: apps/web/src/components/features/ChatInput/SendButton.tsx:105
+#: apps/web/src/components/features/ChatInput/SendButton.tsx:77
+#: apps/web/src/components/features/ChatInput/SendButton.tsx:108
 msgid "Send with notification"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/SendButton.tsx:81
-#: apps/web/src/components/features/ChatInput/SendButton.tsx:110
+#: apps/web/src/components/features/ChatInput/SendButton.tsx:84
+#: apps/web/src/components/features/ChatInput/SendButton.tsx:113
+#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:128
 msgid "Send without notification"
 msgstr ""
 
@@ -8914,17 +8988,21 @@ msgstr ""
 msgid "Sending a message with a document link"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/SendButton.tsx:169
+#: apps/web/src/components/features/ChatInput/SendButton.tsx:172
 msgid "Sending..."
 msgstr ""
 
+#: apps/web/src/components/features/schedule-send/ScheduledMessageParts.tsx:29
+msgid "Sends without notification"
+msgstr ""
+
 #. Option for the 'Status' (Select) field in DocType 'Raven Scheduled Message'
-#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:46
+#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:80
 msgid "Sent"
 msgstr ""
 
 #. Label of the sent_message (Link) field in DocType 'Raven Scheduled Message'
-#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:51
+#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:86
 msgid "Sent Message"
 msgstr ""
 
@@ -9067,7 +9145,7 @@ msgstr ""
 #: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:129
 #: apps/web/src/components/features/settings/panels/Preferences.tsx:56
 #: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:184
-#: apps/web/src/hooks/useQuietHours.ts:62
+#: apps/web/src/hooks/useQuietHours.ts:63
 msgid "Settings updated"
 msgstr ""
 
@@ -9243,11 +9321,11 @@ msgstr ""
 msgid "Some examples:"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:361
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:386
 msgid "Some files failed to upload. Remove them and send again."
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:341
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:372
 msgid "Some files failed to upload. Remove them and try again."
 msgstr ""
 
@@ -9377,7 +9455,7 @@ msgstr ""
 #: apps/web/src/components/features/settings/panels/Users/Users.tsx:176
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookListView.tsx:53
 #: raven/raven_messaging/doctype/raven_link_preview/raven_link_preview.json:76
-#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:45
+#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:79
 msgid "Status"
 msgstr ""
 
@@ -9557,7 +9635,7 @@ msgstr ""
 #: raven/raven_messaging/doctype/raven_message_reaction/raven_message_reaction.json:78
 #: raven/raven_messaging/doctype/raven_poll/raven_poll.json:116
 #: raven/raven_messaging/doctype/raven_poll_vote/raven_poll_vote.json:70
-#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:84
+#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:119
 msgid "System Manager"
 msgstr ""
 
@@ -9592,7 +9670,7 @@ msgstr ""
 #. Label of the text (Long Text) field in DocType 'Raven Scheduled Message'
 #: raven/raven_messaging/doctype/raven_message/raven_message.json:58
 #: raven/raven_messaging/doctype/raven_message/raven_message.json:74
-#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:28
+#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.json:33
 msgid "Text"
 msgstr ""
 
@@ -9622,6 +9700,10 @@ msgstr ""
 
 #: raven/api/raven_channel.py:362
 msgid "The channel is already in this workspace"
+msgstr ""
+
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:69
+msgid "The channel was deleted."
 msgstr ""
 
 #: raven/raven_bot/doctype/raven_bot/raven_bot.py:248
@@ -9711,8 +9793,20 @@ msgstr ""
 msgid "The full name of the user"
 msgstr ""
 
+#: raven/api/scheduled_message.py:209
+msgid "The linked document is no longer available."
+msgstr ""
+
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationDetailsTab.tsx:74
 msgid "The message to send. Use Jinja tags to embed document data, e.g. {{ doc.employee_name }}"
+msgstr ""
+
+#: apps/web/src/components/features/ChatInput/ReplyPreviewBanner.tsx:40
+msgid "The message you replied to is unavailable."
+msgstr ""
+
+#: raven/api/scheduled_message.py:201
+msgid "The message you replied to was deleted."
 msgstr ""
 
 #: apps/web/src/components/features/settings/panels/Agents/AgentModelFields.tsx:128
@@ -9760,7 +9854,7 @@ msgstr ""
 msgid "The site is in maintenance mode. Try again in a few minutes."
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:422
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:447
 msgid "The site is in read-only mode right now. Please wait while the site is being updated."
 msgstr ""
 
@@ -9775,6 +9869,10 @@ msgstr ""
 
 #: apps/web/src/components/features/message/ThreadDrawer.tsx:220
 msgid "The thread and all its replies will be permanently deleted for everyone. This can't be undone."
+msgstr ""
+
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:69
+msgid "The thread was deleted."
 msgstr ""
 
 #: raven/api/raven_channel.py:198
@@ -9911,11 +10009,11 @@ msgstr ""
 msgid "This is used to describe what this variable is used for. A better description will help the AI Bot perform better."
 msgstr ""
 
-#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.py:48
+#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.py:100
 msgid "This message has already been sent and cannot be edited."
 msgstr ""
 
-#: raven/api/scheduled_message.py:52
+#: raven/api/scheduled_message.py:140
 msgid "This message has already been sent."
 msgstr ""
 
@@ -9928,7 +10026,7 @@ msgstr ""
 msgid "This message starts a thread"
 msgstr ""
 
-#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:280
+#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:271
 #, python-brace-format
 msgid "This message will be sent to {0} immediately."
 msgstr ""
@@ -10003,7 +10101,7 @@ msgstr ""
 msgid "This reminder has already been delivered."
 msgstr ""
 
-#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:296
+#: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:287
 msgid "This scheduled message will be permanently deleted."
 msgstr ""
 
@@ -10073,6 +10171,7 @@ msgstr ""
 
 #: apps/web/src/components/features/message/ThreadHeader.tsx:58
 #: apps/web/src/components/features/message/renderers/RavenLinkPreview.tsx:211
+#: apps/web/src/components/features/schedule-send/ScheduledMessageParts.tsx:64
 msgid "Thread"
 msgstr ""
 
@@ -10085,8 +10184,18 @@ msgstr ""
 msgid "Thread deleted"
 msgstr ""
 
+#: apps/web/src/components/features/schedule-send/ScheduledMessageParts.tsx:63
+#, python-brace-format
+msgid "Thread in {0}"
+msgstr ""
+
 #: apps/web/src/components/features/message/ThreadHeader.tsx:84
 msgid "Thread settings"
+msgstr ""
+
+#: apps/web/src/components/features/schedule-send/ScheduledMessageParts.tsx:64
+#, python-brace-format
+msgid "Thread with {0}"
 msgstr ""
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:123
@@ -10125,9 +10234,9 @@ msgstr ""
 #. Option for the 'Type' (Select) field in DocType 'Raven Message Action
 #. Fields'
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:117
-#: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:82
-#: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:54
-#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:65
+#: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:94
+#: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:59
+#: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:77
 #: raven/raven_integrations/doctype/raven_message_action_fields/raven_message_action_fields.json:55
 msgid "Time"
 msgstr ""
@@ -10177,8 +10286,8 @@ msgid "Title of the message action dialog."
 msgstr ""
 
 #: apps/web/src/components/features/message/renderers/DocumentLinkRenderer.tsx:650
-#: apps/web/src/components/features/schedule-send/ScheduledMessagesList.tsx:37
-#: apps/web/src/lib/statusExpiry.ts:17 apps/web/src/lib/timeUtils.ts:117
+#: apps/web/src/components/features/schedule-send/ScheduledMessagesList.tsx:50
+#: apps/web/src/lib/statusExpiry.ts:17 apps/web/src/lib/timeUtils.ts:118
 msgid "Today"
 msgstr ""
 
@@ -10211,8 +10320,8 @@ msgid "Toggled when you double-tap a message"
 msgstr ""
 
 #: apps/web/src/components/features/message/renderers/DocumentLinkRenderer.tsx:651
-#: apps/web/src/components/features/schedule-send/ScheduledMessagesList.tsx:38
-#: apps/web/src/lib/timeUtils.ts:118
+#: apps/web/src/components/features/schedule-send/ScheduledMessagesList.tsx:51
+#: apps/web/src/lib/timeUtils.ts:119
 msgid "Tomorrow"
 msgstr ""
 
@@ -10360,7 +10469,7 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:153
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:163
 msgid "Type a message..."
 msgstr ""
 
@@ -10793,7 +10902,7 @@ msgstr ""
 msgid "Variables you can use — click to copy."
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:92
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:98
 #: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:22
 msgid "Video"
 msgstr ""
@@ -10801,7 +10910,7 @@ msgstr ""
 #: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:133
 #: apps/web/src/components/features/message/actions/dialogs/ForwardMessageDialog.tsx:401
 #: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:126
-#: apps/web/src/components/features/schedule-send/ScheduledMessagesBanner.tsx:53
+#: apps/web/src/components/features/schedule-send/ScheduledMessagesBanner.tsx:52
 msgid "View"
 msgstr ""
 
@@ -11099,6 +11208,11 @@ msgstr ""
 msgid "Who reacted to this message"
 msgstr ""
 
+#. Label of the width (Int) field in DocType 'Raven Scheduled Message File'
+#: raven/raven_messaging/doctype/raven_scheduled_message_file/raven_scheduled_message_file.json:31
+msgid "Width"
+msgstr ""
+
 #. Option for the 'Provider' (Select) field in DocType 'Raven Link Preview'
 #. Option for the 'Provider' (Select) field in DocType 'Raven Message Links'
 #: raven/raven_messaging/doctype/raven_link_preview/raven_link_preview.json:68
@@ -11353,7 +11467,7 @@ msgstr ""
 msgid "You can only send files that you uploaded."
 msgstr ""
 
-#: raven/api/scheduled_message.py:50
+#: raven/api/scheduled_message.py:138
 msgid "You can only send your own scheduled messages."
 msgstr ""
 
@@ -11401,7 +11515,7 @@ msgstr ""
 msgid "You cannot access Raven."
 msgstr ""
 
-#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:238
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:249
 msgid "You cannot change the name of a direct message channel"
 msgstr ""
 
@@ -11414,7 +11528,7 @@ msgstr ""
 msgid "You cannot include Jinja tags without enabling dynamic instructions."
 msgstr ""
 
-#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.py:56
+#: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.py:108
 msgid "You cannot schedule a message in a channel you are not a member of."
 msgstr ""
 
@@ -11462,11 +11576,11 @@ msgstr ""
 msgid "You do not have the \"Raven User\" role. Please contact your system administrator."
 msgstr ""
 
-#: raven/api/raven_message.py:1090 raven/api/raven_message.py:1169
+#: raven/api/raven_message.py:1120 raven/api/raven_message.py:1199
 msgid "You don't have permission to access this message"
 msgstr ""
 
-#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:261
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:272
 msgid "You don't have permission to archive/unarchive this channel"
 msgstr ""
 
@@ -11475,19 +11589,19 @@ msgstr ""
 msgid "You don't have permission to assign admins to this channel. Please ask another admin to do this."
 msgstr ""
 
-#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:278
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:289
 msgid "You don't have permission to modify this channel"
 msgstr ""
 
-#: raven/api/raven_message.py:401
+#: raven/api/raven_message.py:431
 msgid "You don't have permission to save this message"
 msgstr ""
 
-#: raven/api/raven_message.py:379
+#: raven/api/raven_message.py:409
 msgid "You don't have permission to view this channel"
 msgstr ""
 
-#: raven/api/raven_message.py:358 raven/api/raven_message.py:920
+#: raven/api/raven_message.py:388 raven/api/raven_message.py:950
 msgid "You don't have permission to view this message"
 msgstr ""
 
@@ -11495,7 +11609,7 @@ msgstr ""
 msgid "You have already voted in this poll."
 msgstr ""
 
-#: raven/api/raven_message.py:658
+#: raven/api/raven_message.py:688
 msgid "You have hidden your read receipts, so you can't view read receipts either."
 msgstr ""
 
@@ -11563,7 +11677,7 @@ msgstr ""
 msgid "You need to provide a default value for required parameters that are not asked by the AI."
 msgstr ""
 
-#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:245
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:256
 msgid "You need to specify a workspace for this channel"
 msgstr ""
 
@@ -11982,7 +12096,7 @@ msgstr ""
 msgid "{0} attachments"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/useFileInput.ts:127
+#: apps/web/src/components/features/ChatInput/useFileInput.ts:140
 #, python-brace-format
 msgid "{0} can't be uploaded. Allowed file types: {1}."
 msgstr ""
@@ -12067,7 +12181,7 @@ msgstr ""
 msgid "{0} is required"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/useFileInput.ts:123
+#: apps/web/src/components/features/ChatInput/useFileInput.ts:136
 #, python-brace-format
 msgid "{0} is too large. The maximum file size allowed is {1}."
 msgstr ""
@@ -12128,12 +12242,12 @@ msgstr ""
 msgid "{0} members selected"
 msgstr ""
 
-#: apps/web/src/components/features/schedule-send/ScheduledMessagesBanner.tsx:36
+#: apps/web/src/components/features/schedule-send/ScheduledMessagesBanner.tsx:35
 #, python-brace-format
 msgid "{0} messages scheduled, next on {1}."
 msgstr ""
 
-#: apps/web/src/components/features/schedule-send/ScheduledMessagesBanner.tsx:37
+#: apps/web/src/components/features/schedule-send/ScheduledMessagesBanner.tsx:36
 #, python-brace-format
 msgid "{0} messages scheduled."
 msgstr ""
@@ -12188,7 +12302,7 @@ msgstr ""
 msgid "{0} replies"
 msgstr ""
 
-#: apps/web/src/components/features/schedule-send/ScheduledMessagesBanner.tsx:32
+#: apps/web/src/components/features/schedule-send/ScheduledMessagesBanner.tsx:31
 #, python-brace-format
 msgid "{0} scheduled messages failed to send."
 msgstr ""
