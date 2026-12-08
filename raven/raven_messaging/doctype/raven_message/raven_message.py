@@ -380,10 +380,9 @@ class RavenMessage(Document):
 		is_ai_thread = channel_doc.is_ai_thread
 
 		if is_ai_thread:
-			from raven.ai.ai import handle_ai_thread_message
-
+			# A path, not the function: the web worker must not load the AI libraries.
 			frappe.enqueue(
-				method=handle_ai_thread_message,
+				method="raven.ai.ai.handle_ai_thread_message",
 				message=self,
 				timeout=600,
 				channel=channel_doc,
@@ -419,10 +418,8 @@ class RavenMessage(Document):
 		if not bot.is_ai_bot:
 			return
 
-		from raven.ai.ai import handle_bot_dm
-
 		frappe.enqueue(
-			method=handle_bot_dm,
+			method="raven.ai.ai.handle_bot_dm",
 			message=self,
 			bot=bot,
 			timeout=600,
