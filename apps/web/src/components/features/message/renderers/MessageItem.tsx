@@ -92,7 +92,7 @@ export const MessageItem = ({ message, onInView }: { message: Message; onInView?
             footer={showThread && isOwn ? <MessageThreadPill threadID={message.name} channelID={message.channel_id} align="end" /> : undefined}
             statusIcon={isOwn ? <FailedSendIndicator message={message} /> : undefined}
         >
-            <MessageContent message={message} showReactions={!isLeftRight} bubble={isLeftRight ? (isOwn ? "end" : "start") : undefined} />
+            <MessageContent message={message} editable showReactions={!isLeftRight} bubble={isLeftRight ? (isOwn ? "end" : "start") : undefined} />
             <OptimisticStatus message={message} />
         </MessageSenderLayout>
 
