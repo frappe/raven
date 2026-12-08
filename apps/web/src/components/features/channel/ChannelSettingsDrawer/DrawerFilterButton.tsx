@@ -12,6 +12,8 @@ interface DrawerFilterButtonProps {
     channelID: string
     filters: DrawerFilters
     onChange: (next: DrawerFilters) => void
+    /** Files only. */
+    showFileTypeFilter?: boolean
     /** Links only. */
     showProviderFilter?: boolean
 }
@@ -19,19 +21,20 @@ interface DrawerFilterButtonProps {
 const noop = () => {}
 
 /** A drawer tab's filters: the search page's panels, scoped to this channel. */
-export const DrawerFilterButton = ({ channelID, filters, onChange, showProviderFilter }: DrawerFilterButtonProps) => {
+export const DrawerFilterButton = ({ channelID, filters, onChange, showFileTypeFilter, showProviderFilter }: DrawerFilterButtonProps) => {
     const isMobile = useIsMobile()
     const count = activeFilterCount(filters)
 
     // The fixed channel_id also makes the panels list this channel's members.
     const panelProps = {
-        filters: { channel_id: channelID, owner: filters.owner, link_provider: filters.link_provider },
+        filters: { channel_id: channelID, owner: filters.owner, file_type: filters.file_type, link_provider: filters.link_provider },
         channels: [],
         dmChannels: [],
         onChannelChange: noop,
-        onFileTypeChange: noop,
+        onFileTypeChange: (value: string[]) => onChange({ ...filters, file_type: value }),
         onUserChange: (value: string) => onChange({ ...filters, owner: ownerParam(value) }),
         onProviderChange: (value: string[]) => onChange({ ...filters, link_provider: value }),
+        showFileTypeFilter,
         showProviderFilter,
         hideChannelFilter: true,
         excludeBots: true,
