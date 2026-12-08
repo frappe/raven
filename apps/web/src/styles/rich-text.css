@@ -440,8 +440,9 @@
 }
 
 /* Images & emoji. */
+/* 100%: a phone's message column is narrower than 24rem. */
 .tiptap img {
-  @apply my-1 h-auto max-w-96 rounded-md;
+  @apply my-1 h-auto max-w-[min(24rem,100%)] rounded-md;
 }
 
 /* Lifts the 384px cap above: GIFs take photo bounds (480px) from their inline
