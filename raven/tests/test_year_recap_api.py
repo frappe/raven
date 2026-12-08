@@ -5,7 +5,13 @@ import frappe
 from frappe.tests import IntegrationTestCase
 from frappe.utils import add_days, now_datetime
 
-from raven.api.year_recap import _store, _user_stats, get_year_recap, will_have_recap
+from raven.api.year_recap import (
+	_store,
+	_user_stats,
+	get_year_recap,
+	mark_year_recap_viewed,
+	will_have_recap,
+)
 from raven.tests import test_year_recap_stats as stats
 from raven.year_recap import site_stats
 from raven.year_recap.user_stats import build_user_stats
@@ -19,7 +25,7 @@ FUTURE_JANUARY = date(YEAR + 1, 1, 6)
 
 
 def _site(qualifies=True, threads=()):
-	return {"total_ravens": 5000, "qualifies": qualifies, "threads": list(threads)}
+	return {"total_messages": 5000, "qualifies": qualifies, "threads": list(threads)}
 
 
 class TestYearRecapApi(IntegrationTestCase):
@@ -61,7 +67,7 @@ class TestYearRecapApi(IntegrationTestCase):
 			result = get_year_recap()
 		self.assertTrue(result["available"])
 		self.assertFalse(result["qualifies"])
-		self.assertNotIn("allies", result)
+		self.assertNotIn("people", result)
 		self.assertEqual(self._rows(), [])
 
 	def test_api_reuses_fresh_row(self):
@@ -71,7 +77,7 @@ class TestYearRecapApi(IntegrationTestCase):
 				result = get_year_recap()
 		build.assert_not_called()
 		self.assertEqual(len(self._rows()), 1)
-		self.assertIn("allies", result)
+		self.assertIn("people", result)
 
 	def test_api_refreshes_stale_row(self):
 		with self._site_returns():
@@ -160,23 +166,67 @@ class TestYearRecapApi(IntegrationTestCase):
 		frappe.db.delete("Raven Message", {"name": root})
 		self.assertEqual(self._visible(threads), [])
 
+	def _viewed(self, user="test@example.com"):
+		return frappe.db.get_value("Raven Year Recap", {"year": YEAR, "user": user}, "viewed")
+
+	def test_recap_starts_unviewed(self):
+		with self._site_returns():
+			self.assertIs(get_year_recap()["viewed"], False)
+
+	def test_marking_viewed_sticks(self):
+		with self._site_returns():
+			get_year_recap()
+			mark_year_recap_viewed()
+			self.assertIs(get_year_recap()["viewed"], True)
+		self.assertEqual(self._viewed(), 1)
+
+	def test_recompute_keeps_viewed(self):
+		with self._site_returns():
+			get_year_recap()
+			mark_year_recap_viewed()
+			frappe.db.set_value(
+				"Raven Year Recap", self._rows()[0].name, "computed_on", add_days(now_datetime(), -2)
+			)
+			self.assertIs(get_year_recap()["viewed"], True)
+
+	def test_marking_viewed_touches_only_my_row(self):
+		with self._site_returns():
+			frappe.set_user(PLAIN_USER)
+			get_year_recap()
+			frappe.set_user("test@example.com")
+			get_year_recap()
+			mark_year_recap_viewed()
+			frappe.set_user(PLAIN_USER)
+			self.assertIs(get_year_recap()["viewed"], False)
+
+	def test_marking_viewed_without_a_row_is_quiet(self):
+		mark_year_recap_viewed()
+		self.assertEqual(self._rows(), [])
+
+	def test_marking_viewed_outside_the_window_is_quiet(self):
+		with self._site_returns():
+			get_year_recap()
+		with patch("raven.api.year_recap.recap_today", return_value=FUTURE_JANUARY):
+			mark_year_recap_viewed()
+		self.assertEqual(self._viewed(), 0)
+
 	def test_store_survives_existing_row(self):
 		with self._site_returns():
 			get_year_recap()
 		filters = {"year": YEAR, "user": "test@example.com"}
-		_store(None, filters, {"allies": []}, now_datetime())
+		_store(None, filters, {"people": []}, now_datetime())
 		self.assertEqual(len(self._rows()), 1)
 
 	def test_store_survives_timestamp_mismatch(self):
 		with patch("frappe.model.document.Document.save", side_effect=frappe.TimestampMismatchError):
 			stats_value = _user_stats(YEAR)
-		self.assertIn("allies", stats_value)
+		self.assertIn("people", stats_value)
 
 	def test_api_runs_without_ignore_permissions(self):
 		frappe.set_user(PLAIN_USER)
 		with self._site_returns():
 			result = get_year_recap()
-		self.assertIn("allies", result)
+		self.assertIn("people", result)
 		self.assertEqual(
 			frappe.db.get_value("Raven Year Recap", self._rows(PLAIN_USER)[0].name, "owner"), PLAIN_USER
 		)

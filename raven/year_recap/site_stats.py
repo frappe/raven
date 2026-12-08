@@ -19,9 +19,9 @@ def cache_key(year: int) -> str:
 def build_site_stats(year: int) -> dict:
 	"""Site-wide recap numbers for a calendar year."""
 	window = year_bounds(year)
-	total = count_ravens(window)
+	total = count_messages(window)
 	return {
-		"total_ravens": total,
+		"total_messages": total,
 		"qualifies": total >= QUALIFY_THRESHOLD,
 		"threads": busiest_threads(window),
 	}
@@ -31,7 +31,7 @@ def count_cache_key(year: int) -> str:
 	return f"raven:year_recap:count:{year}"
 
 
-def has_enough_ravens(year: int) -> bool:
+def has_enough_messages(year: int) -> bool:
 	"""Whether the year has QUALIFY_THRESHOLD human messages, cached for a day."""
 	cached = frappe.cache.get_value(count_cache_key(year))
 	if cached is not None:
@@ -96,7 +96,7 @@ def _fresh(cached: dict | None, year: int) -> dict | None:
 	return None
 
 
-def count_ravens(window) -> int:
+def count_messages(window) -> int:
 	"""Human messages in the window across every channel."""
 	message = DocType("Raven Message")
 	query = frappe.qb.from_(message).select(Count(message.name))

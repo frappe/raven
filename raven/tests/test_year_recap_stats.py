@@ -8,7 +8,7 @@ from raven.year_recap import site_stats
 from raven.year_recap.site_stats import (
 	build_site_stats,
 	get_site_stats,
-	has_enough_ravens,
+	has_enough_messages,
 	warm_site_stats,
 )
 from raven.year_recap.user_stats import _display_channel, build_user_stats
@@ -16,8 +16,8 @@ from raven.year_recap.user_stats import _display_channel, build_user_stats
 EXTRA_TEST_RECORD_DEPENDENCIES = ["User", "Raven User"]
 
 ME = "test@example.com"
-ALLY_A = "test1@example.com"
-ALLY_B = "test2@example.com"
+PERSON_A = "test1@example.com"
+PERSON_B = "test2@example.com"
 BOT = "test3@example.com"
 # A year no other test writes to, so leftover site data cannot leak into counts.
 YEAR = 2031
@@ -28,7 +28,7 @@ class TestUserStats(IntegrationTestCase):
 		# Inserting messages would write them into the site's search index; a rollback can't undo that.
 		self.no_indexing = patch("frappe.search.sqlite_search.update_doc_index")
 		self.no_indexing.start()
-		for user in (ME, ALLY_A, ALLY_B, BOT):
+		for user in (ME, PERSON_A, PERSON_B, BOT):
 			frappe.get_doc("User", user).add_roles("Raven User")
 		frappe.set_user("Administrator")
 		self.workspace = frappe.get_doc(
@@ -116,114 +116,119 @@ class TestUserStats(IntegrationTestCase):
 			self._message(self.channel)
 		self._message(self.channel, is_bot_message=1)
 		self._message(self.channel, message_type="System")
-		self.assertEqual(build_user_stats(ME, YEAR)["your_ravens"], 3)
+		self.assertEqual(build_user_stats(ME, YEAR)["your_messages"], 3)
 
 	def test_last_second_of_year_counts(self):
 		self._message(self.channel, creation="2031-12-31 23:59:59")
 		self._message(self.channel, creation="2032-01-01 00:00:00")
-		self.assertEqual(build_user_stats(ME, YEAR)["your_ravens"], 1)
+		self.assertEqual(build_user_stats(ME, YEAR)["your_messages"], 1)
 
-	def test_allies_both_directions_and_order(self):
-		dm_b = self._dm(ME, ALLY_B)
-		dm_a = self._dm(ME, ALLY_A)
-		for owner in (ALLY_A, ALLY_A, ALLY_A, ME, ME):
+	def test_people_both_directions_and_order(self):
+		dm_b = self._dm(ME, PERSON_B)
+		dm_a = self._dm(ME, PERSON_A)
+		for owner in (PERSON_A, PERSON_A, PERSON_A, ME, ME):
 			self._message(dm_a, owner=owner)
-		for owner in (ME, ALLY_B):
+		for owner in (ME, PERSON_B):
 			self._message(dm_b, owner=owner)
 		self._message(self._dm(ME, ME, is_self_message=1))
 		self._message(self._dm(ME, BOT), owner=BOT)
 		frappe.db.set_value("Raven User", BOT, "type", "Bot")
-		allies = build_user_stats(ME, YEAR)["allies"]
-		self.assertEqual([ally["user"] for ally in allies], [ALLY_A, ALLY_B])
-		self.assertEqual([ally["count"] for ally in allies], [5, 2])
+		people = build_user_stats(ME, YEAR)["people"]
+		self.assertEqual([person["user"] for person in people], [PERSON_A, PERSON_B])
+		self.assertEqual([person["count"] for person in people], [5, 2])
 
-	def test_allies_tie_goes_to_most_recent_activity(self):
-		dm_a = self._dm(ME, ALLY_A)
-		dm_b = self._dm(ME, ALLY_B)
+	def test_person_carries_their_dm_channel(self):
+		dm = self._dm(ME, PERSON_A)
+		self._message(dm)
+		self.assertEqual(build_user_stats(ME, YEAR)["people"][0]["channel"], dm)
+
+	def test_people_tie_goes_to_most_recent_activity(self):
+		dm_a = self._dm(ME, PERSON_A)
+		dm_b = self._dm(ME, PERSON_B)
 		for dm in (dm_a, dm_b):
 			self._message(dm)
 		frappe.db.set_value("Raven Channel", dm_a, "last_message_timestamp", "2031-01-01 10:00:00")
 		frappe.db.set_value("Raven Channel", dm_b, "last_message_timestamp", "2031-06-01 10:00:00")
-		allies = build_user_stats(ME, YEAR)["allies"]
-		self.assertEqual([ally["user"] for ally in allies], [ALLY_B, ALLY_A])
+		people = build_user_stats(ME, YEAR)["people"]
+		self.assertEqual([person["user"] for person in people], [PERSON_B, PERSON_A])
 
-	def test_cheered_tie_goes_to_newer_message(self):
+	def test_most_reacted_tie_goes_to_newer_message(self):
 		older = self._message(self.channel, creation="2031-03-01 10:00:00")
 		newer = self._message(self.channel, creation="2031-04-01 10:00:00")
 		for message in (older, newer):
-			self._react(message, "🎉", owner=ALLY_A)
-		self.assertEqual(build_user_stats(ME, YEAR)["cheered"]["message"], newer)
+			self._react(message, "🎉", owner=PERSON_A)
+		self.assertEqual(build_user_stats(ME, YEAR)["most_reacted"]["message"], newer)
 
-	def test_cheered_message_in_a_dm_has_no_channel_name(self):
-		message = self._message(self._dm(ME, ALLY_A))
-		self._react(message, "🎉", owner=ALLY_A)
-		cheered = build_user_stats(ME, YEAR)["cheered"]
-		self.assertIsNone(cheered["channel_name"])
-		self.assertTrue(cheered["in_direct_message"])
+	def test_most_reacted_message_in_a_dm_has_no_channel_name(self):
+		message = self._message(self._dm(ME, PERSON_A))
+		self._react(message, "🎉", owner=PERSON_A)
+		most_reacted = build_user_stats(ME, YEAR)["most_reacted"]
+		self.assertIsNone(most_reacted["channel_name"])
+		self.assertTrue(most_reacted["in_direct_message"])
 
-	def test_cheered_reply_in_a_dm_thread_has_no_channel_name(self):
-		parent = self._message(self._dm(ME, ALLY_A), owner=ALLY_A, is_thread=1)
+	def test_most_reacted_reply_in_a_dm_thread_has_no_channel_name(self):
+		parent = self._message(self._dm(ME, PERSON_A), owner=PERSON_A, is_thread=1)
 		reply = self._message(self._channel(parent, is_thread=1), text="reply")
-		self._react(reply, "🎉", owner=ALLY_A)
-		cheered = build_user_stats(ME, YEAR)["cheered"]
-		self.assertEqual(cheered["message"], reply)
-		self.assertIsNone(cheered["channel_name"])
-		self.assertTrue(cheered["in_direct_message"])
+		self._react(reply, "🎉", owner=PERSON_A)
+		most_reacted = build_user_stats(ME, YEAR)["most_reacted"]
+		self.assertEqual(most_reacted["message"], reply)
+		self.assertIsNone(most_reacted["channel_name"])
+		self.assertTrue(most_reacted["in_direct_message"])
 
-	def test_cheered_channel_message_is_not_in_a_dm(self):
-		self._react(self._message(self.channel), "🎉", owner=ALLY_A)
-		self.assertFalse(build_user_stats(ME, YEAR)["cheered"]["in_direct_message"])
+	def test_most_reacted_channel_message_is_not_in_a_dm(self):
+		self._react(self._message(self.channel), "🎉", owner=PERSON_A)
+		self.assertFalse(build_user_stats(ME, YEAR)["most_reacted"]["in_direct_message"])
 
 	def test_channel_counts_thread_replies_and_reactions(self):
-		parent = self._message(self.channel, owner=ALLY_A, is_thread=1)
+		parent = self._message(self.channel, owner=PERSON_A, is_thread=1)
 		thread = self._channel(parent, is_thread=1)
 		self._message(thread, text="reply")
 		other = self._channel("recap-other")
-		self._message(other, owner=ALLY_A)
-		self._react(self._message(self.channel, owner=ALLY_A), owner=ME)
+		self._message(other, owner=PERSON_A)
+		self._react(self._message(self.channel, owner=PERSON_A), owner=ME)
 		stats = build_user_stats(ME, YEAR)
 		self.assertEqual(stats["channel"]["name"], self.channel)
 		self.assertEqual(stats["channel"]["count"], 2)
 		self.assertFalse(stats["channel"]["private"])
 		self.assertEqual([row["name"] for row in stats["channels"]], [self.channel])
 
-	def test_cheered_reactions_top_three_and_custom_flag(self):
+	def test_most_reacted_reactions_top_three_and_custom_flag(self):
 		message = self._message(self.channel, text="cheer me")
 		self._message(self.channel, text="quiet")
 		for emoji, owners in {
-			"🎉": (ME, ALLY_A, ALLY_B, BOT),
-			"👍": (ALLY_A, ALLY_B, BOT),
-			"/files/party.png": (ALLY_A, ALLY_B),
+			"🎉": (ME, PERSON_A, PERSON_B, BOT),
+			"👍": (PERSON_A, PERSON_B, BOT),
+			"/files/party.png": (PERSON_A, PERSON_B),
 			"😀": (ME,),
 		}.items():
 			for owner in owners:
 				self._react(message, emoji, owner=owner, is_custom=int(emoji.startswith("/")))
-		cheered = build_user_stats(ME, YEAR)["cheered"]
-		self.assertEqual(cheered["message"], message)
-		self.assertEqual(cheered["count"], 10)
-		self.assertEqual([row["count"] for row in cheered["reactions"]], [4, 3, 2])
-		self.assertEqual(len(cheered["reactions"]), 3)
-		custom = [row for row in cheered["reactions"] if row["emoji"].startswith("/")]
+		most_reacted = build_user_stats(ME, YEAR)["most_reacted"]
+		self.assertEqual(most_reacted["message"], message)
+		self.assertEqual(most_reacted["count"], 10)
+		self.assertEqual([row["count"] for row in most_reacted["reactions"]], [4, 3, 2])
+		self.assertEqual(len(most_reacted["reactions"]), 3)
+		custom = [row for row in most_reacted["reactions"] if row["emoji"].startswith("/")]
 		self.assertTrue(all(row["is_custom"] == 1 for row in custom))
 
-	def test_cheered_ignores_system_messages_and_self_notes(self):
+	def test_most_reacted_ignores_system_messages_and_self_notes(self):
 		system = self._message(self.channel, message_type="System")
 		note = self._message(self._dm(ME, ME, is_self_message=1))
 		real = self._message(self.channel)
 		for message in (system, note):
-			self._react(message, "🎉", owner=ALLY_A)
-			self._react(message, "👍", owner=ALLY_B)
-		self._react(real, "🎉", owner=ALLY_A)
-		self.assertEqual(build_user_stats(ME, YEAR)["cheered"]["message"], real)
+			self._react(message, "🎉", owner=PERSON_A)
+			self._react(message, "👍", owner=PERSON_B)
+		self._react(real, "🎉", owner=PERSON_A)
+		self.assertEqual(build_user_stats(ME, YEAR)["most_reacted"]["message"], real)
 
-	def test_cheered_thread_reply_shows_parent_channel_name(self):
-		parent = self._message(self.channel, owner=ALLY_A, is_thread=1)
+	def test_most_reacted_thread_reply_shows_parent_channel_name(self):
+		parent = self._message(self.channel, owner=PERSON_A, is_thread=1)
 		thread = self._channel(parent, is_thread=1)
 		reply = self._message(thread, text="reply")
-		self._react(reply, "🎉", owner=ALLY_A)
-		cheered = build_user_stats(ME, YEAR)["cheered"]
-		self.assertEqual(cheered["message"], reply)
-		self.assertEqual(cheered["channel_name"], "recap-main")
+		self._react(reply, "🎉", owner=PERSON_A)
+		most_reacted = build_user_stats(ME, YEAR)["most_reacted"]
+		self.assertEqual(most_reacted["message"], reply)
+		self.assertEqual(most_reacted["channel_name"], "recap-main")
 
 	def test_orphan_thread_is_not_a_top_channel(self):
 		thread = self._channel("ghost-parent", is_thread=1)
@@ -253,11 +258,11 @@ class TestUserStats(IntegrationTestCase):
 
 	def test_user_with_no_activity(self):
 		stats = build_user_stats(ME, YEAR)
-		self.assertEqual(stats["your_ravens"], 0)
-		self.assertEqual(stats["allies"], [])
+		self.assertEqual(stats["your_messages"], 0)
+		self.assertEqual(stats["people"], [])
 		self.assertIsNone(stats["channel"])
 		self.assertEqual(stats["channels"], [])
-		self.assertIsNone(stats["cheered"])
+		self.assertIsNone(stats["most_reacted"])
 
 
 class TestSiteStats(IntegrationTestCase):
@@ -292,29 +297,29 @@ class TestSiteStats(IntegrationTestCase):
 		return root
 
 	def test_total_counts_everything_human(self):
-		dm = self._dm(ME, ALLY_A)
+		dm = self._dm(ME, PERSON_A)
 		private = self._channel("recap-private", type="Private")
 		for channel in (self.channel, dm, private):
 			self._message(channel)
 		self._message(self.channel, is_bot_message=1)
 		self._message(self.channel, message_type="System")
 		self._message(self.channel, creation="2030-12-31 23:59:59")
-		self.assertEqual(build_site_stats(YEAR)["total_ravens"], 3)
+		self.assertEqual(build_site_stats(YEAR)["total_messages"], 3)
 
 	def test_qualifies_threshold(self):
 		for total, expected in ((999, False), (1000, True)):
-			with patch("raven.year_recap.site_stats.count_ravens", return_value=total):
+			with patch("raven.year_recap.site_stats.count_messages", return_value=total):
 				self.assertEqual(build_site_stats(YEAR)["qualifies"], expected)
 
 	def test_threads_shape_and_ordering(self):
 		small = self._thread(self.channel, replies=1)
-		big = self._thread(self.channel, replies=3, reply_owner=ALLY_A)
+		big = self._thread(self.channel, replies=3, reply_owner=PERSON_A)
 		threads = build_site_stats(YEAR)["threads"]
 		self.assertEqual([row["thread"] for row in threads], [big, small])
 		self.assertEqual(threads[0]["replies"], 3)
 		self.assertEqual(threads[0]["channel_name"], "recap-main")
 		self.assertEqual(threads[0]["workspace"], self.workspace.name)
-		self.assertEqual([p["user"] for p in threads[0]["participants"]], [ALLY_A])
+		self.assertEqual([p["user"] for p in threads[0]["participants"]], [PERSON_A])
 
 	def test_threads_ignore_bot_replies_and_other_years(self):
 		root = self._thread(self.channel, replies=1)
@@ -325,7 +330,7 @@ class TestSiteStats(IntegrationTestCase):
 	def test_threads_exclude_private_channel_private_workspace_and_dm(self):
 		public = self._thread(self.channel)
 		self._thread(self._channel("recap-private", type="Private"))
-		self._thread(self._dm(ME, ALLY_A))
+		self._thread(self._dm(ME, PERSON_A))
 		private_workspace = frappe.get_doc(
 			{"doctype": "Raven Workspace", "workspace_name": "Recap Hidden", "type": "Private"}
 		).insert()
@@ -345,20 +350,20 @@ class TestSiteStats(IntegrationTestCase):
 	def test_warm_cache_is_returned_without_enqueue(self):
 		site_stats.refresh_site_stats(YEAR)
 		with patch("frappe.enqueue") as enqueue:
-			self.assertEqual(get_site_stats(YEAR)["total_ravens"], 0)
+			self.assertEqual(get_site_stats(YEAR)["total_messages"], 0)
 		enqueue.assert_not_called()
 
-	def test_has_enough_ravens_at_threshold_and_cached(self):
+	def test_has_enough_messages_at_threshold_and_cached(self):
 		frappe.cache.delete_value(site_stats.count_cache_key(YEAR))
 		with patch.object(site_stats, "QUALIFY_THRESHOLD", 3):
 			for _ in range(2):
 				self._message(self.channel)
-			self.assertFalse(has_enough_ravens(YEAR))
+			self.assertFalse(has_enough_messages(YEAR))
 			self._message(self.channel)
 			# Cached False still counts as a hit.
-			self.assertFalse(has_enough_ravens(YEAR))
+			self.assertFalse(has_enough_messages(YEAR))
 			frappe.cache.delete_value(site_stats.count_cache_key(YEAR))
-			self.assertTrue(has_enough_ravens(YEAR))
+			self.assertTrue(has_enough_messages(YEAR))
 			self.assertEqual(frappe.cache.get_value(site_stats.count_cache_key(YEAR)), 1)
 		frappe.cache.delete_value(site_stats.count_cache_key(YEAR))
 
@@ -371,13 +376,13 @@ class TestSiteStats(IntegrationTestCase):
 
 	def test_participants_are_the_most_active_repliers(self):
 		root = self._thread(self.channel, replies=0)
-		users = (ALLY_B,) * 4 + (ALLY_A,) * 3 + (ME, ME)
+		users = (PERSON_B,) * 4 + (PERSON_A,) * 3 + (ME, ME)
 		for owner in users:
 			self._message(root, owner=owner)
 		self._message(root, owner=BOT)
 		self._message(root, owner=BOT, is_bot_message=1)
 		participants = build_site_stats(YEAR)["threads"][0]["participants"]
-		self.assertEqual([p["user"] for p in participants], [ALLY_B, ALLY_A, ME])
+		self.assertEqual([p["user"] for p in participants], [PERSON_B, PERSON_A, ME])
 
 	def test_no_thread_activity_returns_no_threads(self):
 		self._message(self.channel)
