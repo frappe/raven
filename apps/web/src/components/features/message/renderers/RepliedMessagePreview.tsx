@@ -6,6 +6,7 @@ import { FileImage } from "@components/common/FileImage"
 import { getFileExtension, getFileName } from "@raven/lib/utils/operations"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@components/ui/hover-card"
 import _ from "@lib/translate"
+import { getMessageAuthorId } from "@utils/messageUtils"
 
 /**
  * The snapshot of a replied-to message (matches the backend's replied_message_details
@@ -17,6 +18,9 @@ export interface RepliedMessageDetails {
     file: string
     message_type: RavenMessage["message_type"]
     owner: string
+    /** Set when the message was sent by a bot. Replies saved before these were stored do not have them. */
+    is_bot_message?: 0 | 1 | null
+    bot?: string | null
     creation: string
 }
 
@@ -28,7 +32,7 @@ export interface RepliedMessageDetails {
  * / card / click target / ✕).
  */
 export const RepliedMessagePreview = ({ details }: { details: RepliedMessageDetails }) => {
-    const user = useUser(details.owner)
+    const user = useUser(getMessageAuthorId(details, details.owner))
 
     return (
         <div className="flex flex-col gap-1">

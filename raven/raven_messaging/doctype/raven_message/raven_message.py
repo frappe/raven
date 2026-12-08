@@ -326,7 +326,7 @@ class RavenMessage(Document):
 			details = frappe.db.get_value(
 				"Raven Message",
 				self.linked_message,
-				["content", "file", "message_type", "owner", "creation"],
+				["content", "file", "message_type", "owner", "is_bot_message", "bot", "creation"],
 				as_dict=True,
 			)
 			# Serialized HERE, not left as a dict for the DB layer to serialize:
@@ -341,6 +341,9 @@ class RavenMessage(Document):
 					"file": details.file,
 					"message_type": details.message_type,
 					"owner": details.owner,
+					# A bot message is shown under the bot, not under its owner.
+					"is_bot_message": details.is_bot_message,
+					"bot": details.bot,
 					"creation": datetime.datetime.strftime(details.creation, "%Y-%m-%d %H:%M:%S"),
 				}
 			)
