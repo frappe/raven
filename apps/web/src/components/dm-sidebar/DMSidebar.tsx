@@ -7,6 +7,7 @@ import { useCreateDM } from "@hooks/useCreateDM"
 import { Skeleton } from "@components/ui/skeleton"
 import { Badge } from "@components/ui/badge"
 import { UserAvatar } from "@components/features/message/UserAvatar"
+import { WorkFromHomeIcon } from "@components/common/WorkFromHomeBadge"
 import { useUsersById } from "@hooks/useMessageRowLookups"
 import { db, type UserData } from "@db"
 import { cn } from "@lib/utils"
@@ -420,17 +421,20 @@ function DMRowShell({
             </div>
             <div className="flex-1 min-w-0">
                 <div className={cn("flex justify-between items-center gap-2", hasPreviewLine && "mb-0.5")}>
-                    <span
-                        className={cn(
-                            // leading-snug: the type scale's 1.15 line-height is too tight to
-                            // contain descenders (g/y/p) once `truncate` clips overflow — Safari
-                            // cuts them on some DPIs. A looser single-line height fixes it.
-                            "truncate text-lg md:text-sm leading-snug text-ink-gray-8",
-                            unread > 0 && !muted ? "font-semibold" : "font-normal"
-                        )}
-                    >
-                        {name}
-                    </span>
+                    <div className="flex min-w-0 items-center gap-1.5">
+                        <span
+                            className={cn(
+                                // leading-snug: the type scale's 1.15 line-height is too tight to
+                                // contain descenders (g/y/p) once `truncate` clips overflow — Safari
+                                // cuts them on some DPIs. A looser single-line height fixes it.
+                                "truncate text-lg md:text-sm leading-snug text-ink-gray-8",
+                                unread > 0 && !muted ? "font-semibold" : "font-normal"
+                            )}
+                        >
+                            {name}
+                        </span>
+                        <WorkFromHomeIcon userID={user.name} />
+                    </div>
                     <div className="flex shrink-0 items-center gap-2">
                         {date && (
                             <span className="text-sm md:text-2xs text-ink-gray-4">
