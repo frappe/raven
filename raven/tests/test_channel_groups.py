@@ -1,8 +1,8 @@
 import frappe
-from frappe.tests.utils import FrappeTestCase
+from frappe.tests import IntegrationTestCase
 
 
-class TestChannelGroups(FrappeTestCase):
+class TestChannelGroups(IntegrationTestCase):
 	def setUp(self):
 		self.user_a = frappe.get_doc("Raven User", {"user": "Administrator"})
 

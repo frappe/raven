@@ -1,8 +1,9 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { SearchField } from '@components/common/SearchField'
 import { Outlet, useMatch, useNavigate, useSearchParams } from 'react-router-dom'
 import { useDebounceValue } from 'usehooks-ts'
 import { useEscHotkey } from '@hooks/useEscHotkey'
-import { ListFilter, Search as SearchIcon, X } from 'lucide-react'
+import { ListFilter, Search as SearchIcon } from 'lucide-react'
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import { Drawer, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger } from '@components/ui/drawer'
 
@@ -28,25 +29,19 @@ import { SearchFilters } from '@components/features/search/types'
 
 import { useChannelList } from "@stores/channels/useChannelList"
 import { useUsers } from '@hooks/useUsers'
-import { Input } from '@components/ui/input'
 import { Button } from '@components/ui/button'
 import { useIsMobile } from '@hooks/use-mobile'
 import { useLayerInAnimation } from "@hooks/useLayerInAnimation"
 import { cn } from '@lib/utils'
 import _ from '@lib/translate'
-import { InputGroup, InputGroupAddon, InputGroupButton } from '@components/ui/input-group'
 
 export default function Search() {
     // All search state lives in URL params so links like /search?q=foo&channel=general work.
     const [searchParams, setSearchParams] = useSearchParams()
     const searchValue = searchParams.get('q') ?? ''
 
-    // The ONE debounce for all result tabs (the search hooks don't debounce
-    // internally anymore). The URL is the source of truth and updates per
-    // keystroke by design (deep-linkable state), so this page re-renders per
-    // keystroke regardless — the debounce here is about not FETCHING per
-    // keystroke. Synced from the URL value via effect because useDebounceValue
-    // doesn't track its initial value.
+    // The one debounce for every result tab: the URL updates per keystroke (deep links), fetches
+    // don't. Synced by effect because useDebounceValue ignores later initial values.
     const [debouncedQuery, setDebouncedQuery] = useDebounceValue(searchValue, 200)
     useEffect(() => {
         setDebouncedQuery(searchValue)
@@ -70,8 +65,8 @@ export default function Search() {
     const isMobile = useIsMobile()
 
     // How many filter CONTROLS are active — the dot on the filter button.
-    // A deep link that arrives with filters needs no auto-open anymore:
-    // the badge row below the tabs already explains the results.
+    // A deep link with filters leaves the panel closed: the badge row below
+    // the tabs already explains the results.
     const activeFilterCount =
         (channelFromURL ? 1 : 0) +
         (userFromURL ? 1 : 0) +
@@ -120,6 +115,9 @@ export default function Search() {
         file_type: fileTypeFromURL,
         link_provider: linkProviderFromURL,
     }
+
+    // A new search remounts its result tab, which refetches the first page (see useSqliteSearch).
+    const searchKey = JSON.stringify(filters)
 
     const { channels, dmChannels } = useChannelList()
     const users = useUsers()
@@ -185,13 +183,14 @@ export default function Search() {
         <Button
             variant="subtle"
             size="md"
-            aria-label={_('Filters')}
-            className="relative shrink-0"
+            // The label replaces the button's content, so it carries the count the dot shows.
+            aria-label={activeFilterCount > 0 ? _('Filters, {0} on', [String(activeFilterCount)]) : _('Filters')}
+            className="relative h-9 md:h-8 shrink-0"
         >
             <ListFilter />
             {_("Filters")}
             {activeFilterCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-surface-gray-10 px-1 text-[10px] leading-none text-ink-gray-1">
+                <span className="absolute -top-1.5 -end-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-surface-gray-10 px-1 text-[10px] leading-none text-ink-gray-1">
                     {activeFilterCount}
                 </span>
             )}
@@ -214,30 +213,7 @@ export default function Search() {
 
     const searchInput = (
         <div className="flex items-center gap-2">
-            <InputGroup className='pr-0.5'>
-                <InputGroupAddon>
-                    <SearchIcon className="h-4 w-4 text-ink-gray-4 pointer-events-none" />
-                </InputGroupAddon>
-                <Input
-                    value={searchValue}
-                    onChange={(e) => setSearchValue(e.target.value)}
-                    placeholder={_('Type to search')}
-                    // className="pl-9 pr-9 h-9 md:h-8 text-xl md:text-base"
-                    autoFocus={!isMobile}
-                />
-                {searchValue && <InputGroupAddon align="inline-end">
-                    <InputGroupButton
-                        variant="ghost"
-                        size="icon-xs"
-                        isIconButton
-                        onClick={() => setSearchValue('')}
-                        aria-label={_('Clear search')}
-                        className="rounded-full"
-                    >
-                        <X />
-                    </InputGroupButton>
-                </InputGroupAddon>}
-            </InputGroup>
+            <SearchField value={searchValue} onChange={setSearchValue} autoFocus={!isMobile} />
             {/* Filters live behind this button — no filter row on the page.
                 The active-filter badges below the tabs stay as the persistent
                 trace of what's on; the dot here just says "something is".
@@ -247,7 +223,7 @@ export default function Search() {
                 <Drawer>
                     <DrawerTrigger asChild>{filterButton}</DrawerTrigger>
                     <DrawerContent className="max-h-[85dvh]">
-                        <DrawerTitle className="px-4 pb-3 pt-1 text-left text-2xl-semibold text-ink-gray-9">
+                        <DrawerTitle className="px-4 pb-3 pt-1 text-start text-2xl-semibold text-ink-gray-9">
                             {_('Filters')}
                         </DrawerTitle>
 <DrawerDescription className="sr-only">{_("Narrow results by person, channel, type or source")}</DrawerDescription>
@@ -330,15 +306,15 @@ export default function Search() {
                         <div className="mx-auto w-full h-full">
                             {hasActiveSearch && (
                                 <>
-                                    {activeTab === 'messages' && <SearchMessageResults searchValue={filters.query} filters={filters} onSelect={onSelect} selectedID={selectedMessageID} />}
+                                    {activeTab === 'messages' && <SearchMessageResults key={searchKey} searchValue={filters.query} filters={filters} onSelect={onSelect} selectedID={selectedMessageID} />}
                                     {/* Tab switches are plain state updates (not router
                                         transitions), so a first visit to a lazy tab shows
                                         this skeleton while its chunk loads — same rows the
                                         results themselves show while fetching. */}
                                     <Suspense fallback={<MessageListSkeleton />}>
-                                        {activeTab === 'files' && <SearchFileResults searchValue={filters.query} filters={filters} onSelect={onSelect} selectedID={selectedMessageID} />}
+                                        {activeTab === 'files' && <SearchFileResults key={searchKey} searchValue={filters.query} filters={filters} onSelect={onSelect} selectedID={selectedMessageID} />}
                                         {activeTab === 'links' && <SearchLinkResults searchValue={filters.query} filters={filters} onSelect={onSelect} selectedID={selectedMessageID} />}
-                                        {activeTab === 'polls' && <SearchPollResults searchValue={filters.query} filters={filters} onSelect={onSelect} selectedID={selectedMessageID} />}
+                                        {activeTab === 'polls' && <SearchPollResults key={searchKey} searchValue={filters.query} filters={filters} onSelect={onSelect} selectedID={selectedMessageID} />}
                                     </Suspense>
                                 </>
                             )}

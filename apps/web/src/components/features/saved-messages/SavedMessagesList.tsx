@@ -44,6 +44,8 @@ type SavedMessageRow = {
     thumbnail_height?: number
     is_bot_message?: 0 | 1
     bot?: string
+    /** 1 when the sender removed the message's link preview. Missing on an older server. */
+    hide_link_preview?: 0 | 1
     /** Real channel the message (or its thread root) belongs to. */
     parent_channel_id?: string
 }
@@ -66,6 +68,7 @@ function savedRowToMessage(r: SavedMessageRow): Message {
         is_forwarded: 0,
         is_thread: 0,
         is_pinned: 0,
+        hide_link_preview: r.hide_link_preview,
     }
 
     if (messageType === 'File' || messageType === 'Image') {

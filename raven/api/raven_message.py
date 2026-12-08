@@ -19,6 +19,11 @@ def send_message(
 	json_content: dict | str | None = None,
 	send_silently: bool = False,
 ):
+	"""Send a text message to a channel, DM or thread.
+
+	`text` is HTML. Set `is_reply` and `linked_message` to quote a message.
+	`send_silently` sends no notifications.
+	"""
 	if is_reply:
 		doc = frappe.get_doc(
 			{
@@ -222,9 +227,9 @@ def send_message_with_attachments(
 	`send_silently` suppresses notifications for the whole batch (the flag is set on
 	every message before insert).
 
-	Returns the created messages in order. The client reconciles its optimistic
-	insert against this response — the ack, not the realtime echo, is authoritative
-	for the sender.
+	Returns the created messages in order. The client replaces its optimistic
+	placeholders with whichever arrives first: this response or the realtime
+	broadcast (sent after commit).
 
 	`client_id` is a client-generated id used as the batch id AND the idempotency
 	key: a retried send (same client_id) returns the already-created messages
@@ -236,11 +241,11 @@ def send_message_with_attachments(
 
 	content = content or ""
 	has_text = bool(frappe.utils.strip_html_tags(content).strip())
-	# A custom emoji is an inline <img> with no text, so strip_html_tags leaves it
-	# empty — but a message that is only a custom emoji is NOT empty. (Standard emojis
+	# A custom emoji or a GIF is an <img> with no text, so strip_html_tags leaves it
+	# empty — but a message that is only one of them is NOT empty. (Standard emojis
 	# are unicode text and already count as has_text.)
-	has_custom_emoji = 'data-type="customEmoji"' in content
-	has_body = has_text or has_custom_emoji
+	has_image_body = 'data-type="customEmoji"' in content or 'data-type="gif"' in content
+	has_body = has_text or has_image_body
 
 	has_linked_document = bool(link_doctype and link_document)
 
@@ -418,6 +423,7 @@ def save_message(message_id: str, add: str | bool = False):
 
 @frappe.whitelist()
 def get_pinned_messages(channel_id: str):
+	"""Pinned messages of a channel."""
 
 	# check if the user has permission to view the channel
 	frappe.has_permission("Raven Channel", doc=channel_id, ptype="read", throw=True)
@@ -509,6 +515,7 @@ def get_saved_messages(
 			raven_message.thumbnail_height,
 			raven_message.is_bot_message,
 			raven_message.bot,
+			raven_message.hide_link_preview,
 			parent_channel.as_("parent_channel_id"),
 		)
 		# _liked_by is a JSON array of quoted user ids — quoting the pattern stops

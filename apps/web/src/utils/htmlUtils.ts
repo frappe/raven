@@ -21,6 +21,9 @@ function trimNodes(nodes: ChildNode[]) {
     }
 }
 
+/** Schemes safe to keep on an <a href>. Everything else (javascript:, data:) is dropped. */
+export const SAFE_HREF = /^(https?:|mailto:|tel:|\/|#)/i
+
 /** Escape text for interpolation into an HTML string. Attribute-safe — quotes
  *  included, so it also covers `href="${…}"`-style interpolation. */
 export function escapeHtml(raw: string): string {

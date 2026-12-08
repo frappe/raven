@@ -28,8 +28,8 @@ describe("scoreFilterRow", () => {
         expect(subsequence).toBeGreaterThan(0)
     })
 
-    it("no longer surfaces the long name that used to outrank an exact match", () => {
-        // cmdk's default put this above the channel actually called "general"
+    it("scores an exact name above a long name that only shares scattered letters", () => {
+        // cmdk's default scorer ranks this name above the channel called "general"
         expect(score("general", "long-ahh-channel-name-lol-edited-loooool")).toBe(0)
         expect(score("general", "general")).toBe(1)
     })

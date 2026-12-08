@@ -2,10 +2,10 @@
 # See license.txt
 
 import frappe
-from frappe.tests.utils import FrappeTestCase
+from frappe.tests import IntegrationTestCase
 
 
-class TestRavenPoll(FrappeTestCase):
+class TestRavenPoll(IntegrationTestCase):
 	# 1. Only the poll creator is allowed to view the poll in the Raven Poll list view.
 
 	# 2. Only the poll creator is allowed to edit the poll.
