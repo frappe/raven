@@ -1,0 +1,61 @@
+import { afterEach, beforeEach, describe, expect, it } from "vitest"
+import { sheetIds } from "./sheets"
+import { recapUpdates } from "./sheets/updates"
+import { shouldPoll } from "@hooks/useYearRecap"
+import type { RecapData, RecapPerson, YearRecap } from "./types"
+
+beforeEach(() => { ;(globalThis as any).window = {} })
+afterEach(() => { delete (globalThis as any).window })
+
+const person = (user: string, last_activity: string, count = 1): RecapPerson => ({
+    user, full_name: user, first_name: user, channel: "dm", image: null, last_activity, count,
+})
+
+const fullRecap: RecapData = {
+    available: true,
+    year: 2026,
+    qualifies: true,
+    total_messages: 1200,
+    threads: [{ thread: "t1", title: "Launch", channel_name: "#design", workspace: "w", replies: 4, participants: [] }],
+    your_messages: 300,
+    people: [person("meera@example.com", "2026-12-01 10:00:00.000000"), person("priya@example.com", "2026-12-02 10:00:00.000000")],
+    channel: { name: "c1", channel_name: "design", type: "Open", private: false, count: 10 },
+    channels: [{ name: "c1", channel_name: "design", type: "Open", private: false, count: 10 }],
+    most_reacted: { message: "m1", text: "Shipped", channel_name: "#design", in_direct_message: false, count: 3, reactions: [] },
+    images: { count: 104, recent: [] },
+    links: { count: 5, sites: [], others: 0 },
+    viewed: false,
+}
+
+describe("sheetIds", () => {
+    it("lists the sheets for a qualifying recap", () => {
+        expect(sheetIds(fullRecap)).toEqual(["cover", "total", "updates"])
+    })
+    it("shows the quiet sheet when the user does not qualify", () => {
+        expect(sheetIds({ ...fullRecap, qualifies: false })).toEqual(["cover", "quiet"])
+    })
+    it("omits updates for a year without any", () => {
+        expect(sheetIds({ ...fullRecap, year: 2025 })).toEqual(["cover", "total"])
+    })
+})
+
+describe("recapUpdates", () => {
+    it("has six updates for 2026 and none for other years", () => {
+        const updates = recapUpdates(2026)
+        expect(updates).toHaveLength(6)
+        expect(updates[0].title).toBe("Raven v3")
+        expect(updates[5].title).toBe("Reminders")
+        expect(recapUpdates(2025)).toEqual([])
+    })
+})
+
+describe("shouldPoll", () => {
+    const pending: YearRecap = { available: true, pending: true, year: 2026 }
+    it("polls only a pending recap under 20 attempts", () => {
+        expect(shouldPoll(pending, 0)).toBe(true)
+        expect(shouldPoll(pending, 19)).toBe(true)
+        expect(shouldPoll(pending, 20)).toBe(false)
+        expect(shouldPoll(fullRecap, 0)).toBe(false)
+        expect(shouldPoll(undefined, 0)).toBe(false)
+    })
+})
