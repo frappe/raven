@@ -39,6 +39,8 @@
   "link_previews",
   "hide_read_receipts",
   "quiet_hours_nudge",
+  "open_channel_automatically",
+  "open_direct_message_automatically",
   "onboarded"
  ],
  "fields": [
@@ -240,6 +242,20 @@
    "options": "No Nudge\nNudge\nAuto Silent"
   },
   {
+   "default": "1",
+   "description": "When you go to a workspace or start Raven, the last channel you were in opens. When off, nothing opens until you pick a channel.",
+   "fieldname": "open_channel_automatically",
+   "fieldtype": "Check",
+   "label": "Open a channel automatically"
+  },
+  {
+   "default": "1",
+   "description": "When you go to your direct messages, the most recent conversation opens. When off, nothing opens until you pick one.",
+   "fieldname": "open_direct_message_automatically",
+   "fieldtype": "Check",
+   "label": "Open a direct message automatically"
+  },
+  {
    "default": "0",
    "description": "Set once the user finishes the profile step in the web app",
    "fieldname": "onboarded",
@@ -251,7 +267,7 @@
  "grid_page_length": 50,
  "image_field": "user_image",
  "links": [],
- "modified": "2026-12-08 12:00:00.000000",
+ "modified": "2026-12-08 15:11:47.000000",
  "modified_by": "Administrator",
  "module": "Raven",
  "name": "Raven User",

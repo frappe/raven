@@ -25,6 +25,7 @@ import { lazy, Suspense, useContext, useEffect } from "react"
 import AppShell from "@components/layout/AppShell"
 import { useAtomValue } from "jotai"
 import { lastChannelAtom, lastWorkspaceAtom } from "@utils/lastVisitedAtoms"
+import { openChannelAutomaticallyAtom } from "@utils/preferences"
 import { useIsMobile } from "@hooks/use-mobile"
 import { useWorkspaces } from "@hooks/useWorkspaces"
 import WorkspaceLayout from "@pages/workspace/WorkspaceLayout"
@@ -56,13 +57,14 @@ const IndexRedirect = () => {
   const lastWorkspace = useAtomValue(lastWorkspaceAtom)
   const lastChannel = useAtomValue(lastChannelAtom)
   const isMobile = useIsMobile()
+  const openAutomatically = useAtomValue(openChannelAutomaticallyAtom)
   const { workspaces, isLoading, error } = useWorkspaces()
 
   // Decide only on a list the fetch proved: a failed fetch also leaves it empty,
   // and that must not read as "in no workspace".
   if (isLoading || (error && workspaces.length === 0)) return null
 
-  const target = getIndexTarget({ lastWorkspace, lastChannel, workspaces, isMobile })
+  const target = getIndexTarget({ lastWorkspace, lastChannel, workspaces, reopenChannel: !isMobile && openAutomatically })
   return target ? <Navigate to={target} replace /> : <NoWorkspace />
 }
 
