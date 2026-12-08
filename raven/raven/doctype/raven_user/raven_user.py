@@ -85,7 +85,8 @@ class RavenUser(Document):
 			self.first_name = self.full_name.split(" ")[0]
 
 	def validate(self):
-		if self.type == "Bot" and not self.bot:
+		# A deleted bot's user stays, disabled, for its messages.
+		if self.type == "Bot" and self.enabled and not self.bot:
 			frappe.throw(_("Bot is mandatory"))
 
 		if self.type == "User" and not self.user:
@@ -154,19 +155,7 @@ class RavenUser(Document):
 		"""
 		Remove the Raven User from all channels
 		"""
-		# Delete all non-admin channel memberships.
-		frappe.db.delete("Raven Channel Member", {"user_id": self.user, "is_admin": 0})
-
-		# Admin channel memberships need to be deleted manually since admins will be transferred
-		channel_members = frappe.get_all(
-			"Raven Channel Member", filters={"user_id": self.user, "is_admin": 1}
-		)
-		for channel_member in channel_members:
-			frappe.delete_doc("Raven Channel Member", channel_member.name, ignore_permissions=True)
-		# Workspace memberships link this doc; left behind they block the delete.
-		workspace_members = frappe.get_all("Raven Workspace Member", filters={"user": self.name})
-		for workspace_member in workspace_members:
-			frappe.delete_doc("Raven Workspace Member", workspace_member.name, ignore_permissions=True)
+		self.leave_channels_and_workspaces()
 		# Raven Reminder.user links this doc by name (not the frappe user id)
 		frappe.db.delete("Raven Reminder", {"user": self.name})
 		# Scheduled messages are owned by the frappe user. Left behind, the sweep would
@@ -177,6 +166,33 @@ class RavenUser(Document):
 			)
 
 			delete_scheduled_messages({"owner": self.user})
+
+	def leave_channels_and_workspaces(self):
+		# Delete all non-admin channel memberships.
+		member_filters = {"user_id": self.name, "is_admin": 0}
+		channel_ids = frappe.get_all("Raven Channel Member", filters=member_filters, pluck="channel_id")
+		frappe.db.delete("Raven Channel Member", member_filters)
+		# The bulk delete skips each member's hooks, so their channels' member caches go here.
+		delete_member_caches(channel_ids, [])
+
+		# Admin channel memberships need to be deleted manually since admins will be transferred
+		channel_members = frappe.get_all(
+			"Raven Channel Member", filters={"user_id": self.name, "is_admin": 1}
+		)
+		for channel_member in channel_members:
+			frappe.delete_doc("Raven Channel Member", channel_member.name, ignore_permissions=True)
+		# Workspace memberships link this doc; left behind they block the delete.
+		workspace_members = frappe.get_all("Raven Workspace Member", filters={"user": self.name})
+		for workspace_member in workspace_members:
+			frappe.delete_doc("Raven Workspace Member", workspace_member.name, ignore_permissions=True)
+
+	def disable_deleted_bot(self):
+		"""The bot's messages still link this user, so it is disabled, not deleted."""
+		self.bot = None
+		self.enabled = 0
+		# Only bot deletion and its patch call this, not a user's request.
+		self.save(ignore_permissions=True)
+		self.leave_channels_and_workspaces()
 
 	def after_delete(self):
 		"""
