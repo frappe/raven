@@ -64,6 +64,8 @@ const BubbledBody = ({ html }: { html: string }) => {
                         "tiptap max-w-full min-w-0",
                         segment.jumbo && "tiptap--jumbomoji",
                         !segment.standalone && messageBubbleClass,
+                        // This box sizes to a GIF's natural width, not the img's capped width; cap the box too.
+                        segment.standalone && "has-[>p>img]:max-w-[min(24rem,100%)]",
                     )}
                 >
                     {segment.node}
