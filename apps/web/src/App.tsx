@@ -46,6 +46,7 @@ const Later = lazy(() => import("@pages/later/Later"))
 const MobileProfile = lazy(() => import("@pages/profile/Profile"))
 const Search = lazy(() => import("@pages/search/Search"))
 const ScheduledMessages = lazy(() => import("@pages/scheduled-messages/ScheduledMessages"))
+const RecapPage = lazy(() => import("@components/features/recap/RecapPage"))
 
 /**
  * Home ("/") redirect, evaluated at RENDER time — module-scope reads froze
@@ -120,6 +121,8 @@ const router = createBrowserRouter(
         <Route path=":channelID/:messageID" element={<NotificationChatRoute />} />
       </Route>
       <Route path="scheduled-messages" element={<Suspense key="scheduled-messages" fallback={<ScheduledMessagesSkeleton />}><ScheduledMessages /></Suspense>} />
+      {/* The recap covers the app; its fallback is the cover sheet's plain surface. */}
+      <Route path="recap" element={<Suspense key="recap" fallback={<div className="fixed inset-0 z-50 bg-surface-gray-1 dark:bg-surface-base" />}><RecapPage /></Suspense>} />
       {/* Fallback = the page's silhouette WITH the real tab bar: the footer
           lives inside this lazy chunk, so a null fallback blanked the whole
           screen (footer included) for the duration of the load. */}

@@ -1,0 +1,82 @@
+/* Per-sheet styles. Everything stays scoped to .recap and sized by --u.
+   Ambient motion is finite: it ends within five seconds of a sheet going live. */
+
+/* Odometer: each digit is a strip that rolls a full turn on to its digit and lands with a little overshoot. */
+.recap .od { display: inline-flex; align-items: flex-end; }
+.recap .od-col { display: block; height: 1.08em; overflow: hidden; }
+.recap .od-strip { display: block; transform: translate3d(0, 0, 0); }
+.recap .od-strip > span { display: block; height: 1.08em; line-height: 1.08; text-align: center; }
+.recap .od-sep { display: block; height: 1.08em; line-height: 1.08; opacity: 0; }
+.recap .sheet.live .od-strip { transform: translate3d(0, calc(var(--to) * -1.08em), 0); transition: transform var(--spring-roll-t) var(--spring-roll) calc(var(--od, 200ms) + var(--i) * 85ms); }
+.recap .sheet.live .od-sep { opacity: 1; transition: opacity 400ms ease-out calc(var(--od, 200ms) + 500ms); }
+
+/* Raised card */
+.recap .card { background: var(--card); color: var(--card-ink); border-radius: calc(16 * var(--u)); box-shadow: var(--elev); }
+
+/* Cover: a fanned deck of cards. */
+.recap .deck-wrap { display: flex; justify-content: center; }
+.recap .deck { position: relative; width: calc(300 * var(--u)); height: calc(196 * var(--u)); --mw: calc(118 * var(--u)); --mh: calc(158 * var(--u)); }
+.recap[data-frame="desktop"] .deck { width: calc(480 * var(--u)); height: calc(330 * var(--u)); --mw: calc(196 * var(--u)); --mh: calc(262 * var(--u)); }
+.recap .sheet.live .deck { animation: recap-float 3.2s ease-in-out 1.6s forwards; }
+@keyframes recap-float { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, calc(-7 * var(--u)), 0); } }
+.recap .mini { position: absolute; left: 50%; bottom: 0; width: var(--mw); height: var(--mh); margin-left: calc(var(--mw) / -2); border-radius: calc(var(--mw) * 0.13); background: var(--tint); color: var(--accent); box-shadow: var(--elev);
+  display: grid; place-items: center; transform-origin: 50% 165%; opacity: 0; transform: translate3d(0, calc(46 * var(--u)), 0) rotate(0deg) scale(0.9); }
+/* 2.5 centres a fan of six cards. */
+.recap .sheet.live .mini { opacity: 1; transform: rotate(calc((var(--k) - 2.5) * 11.5deg));
+  transition: opacity 260ms ease-out calc(var(--k) * 60ms + 150ms), transform var(--spring-bouncy-t) var(--spring-bouncy) calc(var(--k) * 60ms + 330ms); }
+.recap .mini .corner { position: absolute; left: 7%; top: 6%; width: 23%; height: calc(var(--mw) * 0.24); display: grid; place-items: center; }
+.recap .mini .big { opacity: 0.2; transform: scale(2.6); display: grid; place-items: center; }
+.recap .mini b { font-size: max(12px, calc(var(--mw) * 0.125)); font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
+.recap .mini .hashmark { font-size: calc(var(--mw) * 0.23); font-weight: 500; line-height: 1; }
+.recap .mini .emo { font-size: calc(var(--mw) * 0.19); line-height: 1; }
+.recap .mini svg { width: calc(var(--mw) * 0.21); height: calc(var(--mw) * 0.21); }
+.recap .mini .pair { display: flex; }
+.recap .mini .pair i { width: calc(var(--mw) * 0.14); height: calc(var(--mw) * 0.14); border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 calc(var(--mw) * 0.014) var(--tint); }
+.recap .mini .pair i + i { margin-left: calc(var(--mw) * -0.045); background: var(--soft); }
+.recap .mini .lines { display: grid; gap: calc(var(--mw) * 0.035); width: calc(var(--mw) * 0.2); }
+.recap .mini .lines i { height: calc(var(--mw) * 0.035); border-radius: 99px; background: var(--accent); }
+.recap .mini .lines i:nth-child(2) { width: 72%; opacity: 0.6; }
+.recap .mini .lines i:nth-child(3) { width: 46%; opacity: 0.35; }
+.recap .hint { display: flex; align-items: center; gap: calc(8 * var(--u)); font-size: var(--fs-ui); color: var(--ink-2); margin-top: calc(14 * var(--u)); }
+.recap .hint svg { width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
+.recap .sheet.live .hint svg { animation: recap-nudge 1.5s ease-in-out 3; }
+.recap[data-frame="phone"] .hint { position: absolute; left: 0; right: 0; bottom: calc(26 * var(--u) + var(--inset-bottom, 0px)); justify-content: center; margin: 0; }
+@keyframes recap-nudge { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(var(--nx, 0), var(--ny, 0), 0); } }
+.recap[data-frame="phone"] .hint svg { --ny: calc(4 * var(--u)); }
+.recap[data-frame="desktop"] .hint svg { --nx: calc(4 * var(--u)); }
+
+/* Total: a stream of messages that drifts up and comes to rest, the viewer's rows picked out. */
+.recap .stream { position: relative; height: calc(214 * var(--u)); overflow: hidden; }
+.recap[data-frame="desktop"] .stream { height: calc(400 * var(--u)); }
+.recap .stream::before, .recap .stream::after { content: ""; position: absolute; left: 0; right: 0; height: 26%; z-index: 2; pointer-events: none; }
+.recap .stream::before { top: 0; background: linear-gradient(var(--card), transparent); }
+.recap .stream::after { bottom: 0; background: linear-gradient(transparent, var(--card)); }
+/* Rests with the viewer's row clear of both fades, on either frame. */
+.recap .stream-list { transform: translate3d(0, calc(-140 * var(--u)), 0); }
+.recap .sheet.live .stream-list { animation: recap-stream 4s ease-out 0.8s backwards; }
+@keyframes recap-stream { from { transform: translate3d(0, 0, 0); } }
+.recap .srow { display: flex; align-items: center; gap: calc(11 * var(--u)); padding: calc(9 * var(--u)) calc(16 * var(--u)); }
+.recap .srow .av { --av: calc(30 * var(--u)); flex: none; width: var(--av); height: var(--av); border-radius: 50%; background: var(--skeleton); }
+.recap[data-frame="desktop"] .srow .av { --av: calc(34 * var(--u)); }
+.recap .srow .bars { flex: 1; display: grid; gap: calc(6 * var(--u)); }
+.recap .srow .bars i { height: calc(8 * var(--u)); border-radius: 99px; background: var(--skeleton); width: var(--w); }
+.recap .srow.mine .av { background: var(--accent); }
+.recap .srow.mine .bars i { background: var(--ink-3); }
+
+/* What's new */
+.recap .features { display: grid; gap: calc(15 * var(--u)); margin: 0; padding: 0; list-style: none; }
+.recap .feature { display: flex; gap: calc(14 * var(--u)); align-items: center; opacity: 0; transform: translate3d(calc(26 * var(--u)), 0, 0); }
+:where(:root[dir="rtl"]) .recap .feature { transform: translate3d(calc(-26 * var(--u)), 0, 0); }
+.recap .sheet.live .feature { opacity: 1; transform: none; transition: opacity 420ms ease-out calc(var(--k) * 110ms + 500ms), transform var(--spring-soft-t) var(--spring-soft) calc(var(--k) * 110ms + 500ms); }
+.recap .f-icon { flex: none; width: calc(46 * var(--u)); height: calc(46 * var(--u)); border-radius: calc(13 * var(--u)); background: var(--card); box-shadow: var(--elev-sm); color: var(--accent); display: grid; place-items: center; }
+.recap .f-icon svg { width: 48%; height: 48%; }
+.recap :is(.f-title, .f-note) { display: block; }
+.recap .f-title { font-size: calc(var(--fs-ui) * 1.06); font-weight: 600; }
+.recap .f-note { font-size: var(--fs-ui); font-weight: 420; line-height: 1.4; color: var(--ink-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .recap :is(.feature, .mini) { transform: none !important; }
+  .recap .sheet.live .mini { transform: rotate(calc((var(--k) - 2.5) * 11.5deg)) !important; transition: opacity 260ms ease-out calc(var(--k) * 60ms + 150ms); }
+  .recap .sheet.live .od-strip { transition: none; }
+  .recap .sheet.live :is(.deck, .hint svg, .stream-list) { animation: none; }
+}
