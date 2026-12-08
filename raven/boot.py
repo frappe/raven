@@ -50,10 +50,26 @@ def boot_session(bootinfo):
 		and frappe.session.user != "Guest"
 		and frappe.db.exists("Raven User", frappe.session.user)
 	):
-		chat_style, time_format, hide_read_receipts, quiet_hours_nudge, onboarded = frappe.db.get_value(
+		(
+			chat_style,
+			time_format,
+			hide_read_receipts,
+			quiet_hours_nudge,
+			open_channel_automatically,
+			open_direct_message_automatically,
+			onboarded,
+		) = frappe.db.get_value(
 			"Raven User",
 			frappe.session.user,
-			["chat_style", "time_format", "hide_read_receipts", "quiet_hours_nudge", "onboarded"],
+			[
+				"chat_style",
+				"time_format",
+				"hide_read_receipts",
+				"quiet_hours_nudge",
+				"open_channel_automatically",
+				"open_direct_message_automatically",
+				"onboarded",
+			],
 		)
 		if raven_settings.klipy_api_key:
 			# KLIPY expects every client to hold the key; it is not a secret.
@@ -64,6 +80,8 @@ def boot_session(bootinfo):
 		time_format = "12-hour"
 		hide_read_receipts = 0
 		quiet_hours_nudge = "Nudge"
+		open_channel_automatically = 1
+		open_direct_message_automatically = 1
 		# No Raven User: nothing to set up in the web app.
 		onboarded = 1
 
@@ -74,6 +92,8 @@ def boot_session(bootinfo):
 	bootinfo.raven_time_format = time_format if time_format else "12-hour"
 	bootinfo.raven_hide_read_receipts = 1 if hide_read_receipts else 0
 	bootinfo.raven_quiet_hours_nudge = quiet_hours_nudge if quiet_hours_nudge else "Nudge"
+	bootinfo.raven_open_channel_automatically = 1 if open_channel_automatically else 0
+	bootinfo.raven_open_direct_message_automatically = 1 if open_direct_message_automatically else 0
 	bootinfo.raven_onboarded = 1 if onboarded else 0
 	# For "Change password"; System Settings is already cached for the request.
 	bootinfo.raven_logout_on_password_reset = cint(

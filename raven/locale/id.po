@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Raven VERSION\n"
 "Report-Msgid-Bugs-To: support@frappe.io\n"
-"POT-Creation-Date: 2026-12-06 22:50+0553\n"
+"POT-Creation-Date: 2026-12-08 13:56+0553\n"
 "PO-Revision-Date: 2026-10-31 19:17+0553\n"
 "Last-Translator: support@frappe.io\n"
 "Language: id\n"
@@ -100,7 +100,7 @@ msgid "12 Hour (e.g. 2:00 PM)"
 msgstr "12 Jam (mis. 2:00 PM)"
 
 #. Option for the 'Time Format' (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:214
+#: raven/raven/doctype/raven_user/raven_user.json:216
 msgid "12-hour"
 msgstr "12 jam"
 
@@ -114,7 +114,7 @@ msgid "24 Hour (e.g. 14:00)"
 msgstr "24 Jam (mis. 14:00)"
 
 #. Option for the 'Time Format' (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:214
+#: raven/raven/doctype/raven_user/raven_user.json:216
 msgid "24-hour"
 msgstr "24 jam"
 
@@ -138,7 +138,7 @@ msgstr ""
 "</pre>"
 
 #. Content of the 'html_xuuw' (HTML) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:88
+#: raven/raven/doctype/raven_user/raven_user.json:90
 msgid "<p>To disable the user from accessing Raven, go to \"Users\" and remove the \"Raven User\" role.</p>"
 msgstr "<p>Untuk menonaktifkan akses pengguna ke Raven, buka \"Users\" dan hapus peran \"Raven User\".</p>"
 
@@ -234,7 +234,7 @@ msgstr "Agen AI dapat menggunakan file sebagai sumber data untuk mendapat kontek
 msgid "AI Instruction Templates"
 msgstr "Templat Instruksi AI"
 
-#: raven/ai/openai_client.py:14
+#: raven/ai/openai_client.py:15
 msgid "AI Integration is not enabled"
 msgstr "Integrasi AI belum diaktifkan"
 
@@ -339,7 +339,7 @@ msgstr "Prosesor Aktif ({0})"
 #: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:52
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:146
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:44
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:233
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:231
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookDataTable.tsx:71
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookHeaders.tsx:22
 #: apps/web/src/components/features/settings/panels/ai/InstructionField.tsx:281
@@ -457,7 +457,7 @@ msgstr "Tambah anggota"
 msgid "Add members to your workspace."
 msgstr "Tambahkan anggota ke ruang kerja Anda."
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:253
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:254
 msgid "Add option"
 msgstr "Tambah opsi"
 
@@ -666,7 +666,7 @@ msgstr "Izinkan Agen Menulis Dokumen"
 msgid "Allow Bot to Write Documents"
 msgstr "Izinkan Bot Menulis Dokumen"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:272
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:273
 msgid "Allow multiple choices"
 msgstr "Izinkan banyak pilihan"
 
@@ -683,8 +683,8 @@ msgstr "Abjad"
 #. Option for the 'Sort channels by' (Select) field in DocType 'Raven User'
 #. Option for the 'Sort By' (Select) field in DocType 'Raven Channel Groups'
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:143
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:170
-#: raven/raven/doctype/raven_user/raven_user.json:220
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:225
+#: raven/raven/doctype/raven_user/raven_user.json:222
 #: raven/raven_channel_management/doctype/raven_channel_groups/raven_channel_groups.json:25
 msgid "Alphabetical Order"
 msgstr "Urutan Abjad"
@@ -698,7 +698,7 @@ msgid "Already on this site"
 msgstr "Sudah ada di situs ini"
 
 #: apps/web/src/components/features/ChatInput/QuietHoursBanner.tsx:166
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:199
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:254
 msgid "Always send silently"
 msgstr "Selalu kirim tanpa suara"
 
@@ -717,12 +717,12 @@ msgstr ""
 msgid "An alternative to sampling with temperature, called nucleus sampling, where the model considers the results of the tokens with top_p probability mass. So 0.1 means only the tokens comprising the top 10% probability mass are considered.\\n\\nWe generally recommend altering this or temperature but not both."
 msgstr "Alternatif untuk sampling dengan temperature, disebut nucleus sampling, di mana model mempertimbangkan hasil token dengan massa probabilitas top_p. Jadi 0.1 berarti hanya token yang membentuk 10% massa probabilitas teratas yang dipertimbangkan.\\n\\nKami umumnya menyarankan untuk mengubah ini atau temperature, tetapi tidak keduanya."
 
-#: raven/api/scheduled_message.py:203
+#: raven/api/scheduled_message.py:213
 #: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.py:136
 msgid "An attached file is no longer available."
 msgstr "Salah satu file terlampir sudah tidak tersedia."
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:223
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:221
 msgid "An invite will be sent on their email."
 msgstr "Undangan akan dikirim ke email mereka."
 
@@ -730,11 +730,11 @@ msgstr "Undangan akan dikirim ke email mereka."
 msgid "Anonymous"
 msgstr "Anonim"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:322
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:323
 msgid "Anonymous poll"
 msgstr "Polling anonim"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:303
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:304
 #: apps/web/src/components/features/search/SearchFiltersSheet.tsx:306
 msgid "Any"
 msgstr "Apa saja"
@@ -860,7 +860,7 @@ msgstr "Ajukan pertanyaan dan tambahkan opsi untuk dipilih orang lain."
 msgid "Ask an admin to add you to a workspace."
 msgstr "Minta admin untuk menambahkan Anda ke ruang kerja."
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:146
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:147
 msgid "At least 2 options are required"
 msgstr "Minimal 2 opsi diperlukan"
 
@@ -889,8 +889,8 @@ msgstr "Lampirkan File ke Dokumen"
 msgid "Attach document from other apps"
 msgstr "Lampirkan dokumen dari aplikasi lain"
 
-#: apps/web/src/components/features/ChatInput/InputFiles.tsx:198
-#: apps/web/src/components/features/ChatInput/InputFiles.tsx:202
+#: apps/web/src/components/features/ChatInput/InputFiles.tsx:201
+#: apps/web/src/components/features/ChatInput/InputFiles.tsx:205
 msgid "Attach file"
 msgstr "Lampirkan file"
 
@@ -938,7 +938,7 @@ msgid "Auto Fill Options"
 msgstr "Isi Opsi Otomatis"
 
 #. Option for the 'Quiet Hours Nudge' (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:240
+#: raven/raven/doctype/raven_user/raven_user.json:242
 msgid "Auto Silent"
 msgstr "Senyap Otomatis"
 
@@ -964,24 +964,24 @@ msgstr "Ketersediaan"
 
 #. Label of the availability_expires_at (Datetime) field in DocType 'Raven
 #. User'
-#: raven/raven/doctype/raven_user/raven_user.json:136
+#: raven/raven/doctype/raven_user/raven_user.json:138
 msgid "Availability Expires At"
 msgstr "Ketersediaan Berakhir Pada"
 
 #. Label of the availability_status (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:130
+#: raven/raven/doctype/raven_user/raven_user.json:132
 msgid "Availability Status"
 msgstr "Status Ketersediaan"
 
 #. Option for the 'Availability Status' (Select) field in DocType 'Raven User'
 #: apps/web/src/hooks/useSetAvailability.ts:14
-#: raven/raven/doctype/raven_user/raven_user.json:131
+#: raven/raven/doctype/raven_user/raven_user.json:133
 msgid "Available"
 msgstr "Tersedia"
 
 #. Option for the 'Availability Status' (Select) field in DocType 'Raven User'
 #: apps/web/src/hooks/useSetAvailability.ts:15
-#: raven/raven/doctype/raven_user/raven_user.json:131
+#: raven/raven/doctype/raven_user/raven_user.json:133
 msgid "Away"
 msgstr "Tidak di tempat"
 
@@ -1074,8 +1074,8 @@ msgstr "Boolean"
 #: apps/web/src/components/features/cmdk/UserList.tsx:170
 #: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:158
 #: apps/web/src/components/features/message/renderers/UserProfileHoverCard.tsx:100
-#: raven/raven/doctype/raven_user/raven_user.json:96
-#: raven/raven/doctype/raven_user/raven_user.json:105
+#: raven/raven/doctype/raven_user/raven_user.json:98
+#: raven/raven/doctype/raven_user/raven_user.json:107
 #: raven/raven_integrations/doctype/raven_incoming_webhook/raven_incoming_webhook.json:31
 #: raven/raven_integrations/doctype/raven_scheduler_event/raven_scheduler_event.json:52
 #: raven/raven_messaging/doctype/raven_message/raven_message.json:141
@@ -1096,7 +1096,7 @@ msgstr "Nama Bot"
 msgid "Bot account"
 msgstr "Akun bot"
 
-#: raven/raven/doctype/raven_user/raven_user.py:89
+#: raven/raven/doctype/raven_user/raven_user.py:91
 msgid "Bot is mandatory"
 msgstr "Bot wajib diisi"
 
@@ -1173,7 +1173,7 @@ msgstr "Hanya bisa bergabung lewat undangan?"
 #: apps/web/src/components/common/DownloadToast.tsx:20
 #: apps/web/src/components/common/UploadDocDialog.tsx:143
 #: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:141
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:377
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:378
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/AddChannelMembers.tsx:147
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/AddChannelMembers.tsx:198
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ArchiveChannelButton.tsx:135
@@ -1196,8 +1196,8 @@ msgstr "Hanya bisa bergabung lewat undangan?"
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:163
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:152
 #: apps/web/src/components/features/reminders/RemindersList.tsx:601
-#: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:121
-#: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:88
+#: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:122
+#: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:89
 #: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:104
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:275
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:291
@@ -1208,9 +1208,9 @@ msgstr "Hanya bisa bergabung lewat undangan?"
 #: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:206
 #: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:298
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:224
-#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:242
+#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:243
 #: apps/web/src/components/features/settings/panels/RecordActionsMenu.tsx:74
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:229
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:227
 #: apps/web/src/components/features/settings/panels/Users/DisableUserDialog.tsx:46
 #: apps/web/src/components/features/settings/panels/Users/ManageAccessDialog.tsx:113
 #: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:130
@@ -1230,7 +1230,7 @@ msgstr ""
 msgid "Cancel Document"
 msgstr "Batalkan Dokumen"
 
-#: apps/web/src/components/features/ChatInput/ReplyPreviewBanner.tsx:44
+#: apps/web/src/components/features/ChatInput/ReplyPreviewBanner.tsx:46
 msgid "Cancel reply"
 msgstr "Batalkan balasan"
 
@@ -1367,7 +1367,7 @@ msgid "Channel Group"
 msgstr "Grup Kanal"
 
 #. Label of the channel_groups (Table) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:181
+#: raven/raven/doctype/raven_user/raven_user.json:183
 msgid "Channel Groups"
 msgstr "Grup Kanal"
 
@@ -1522,7 +1522,7 @@ msgstr "Kanal {0} dipulihkan"
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:132
 #: apps/web/src/components/features/settings/panels/Channels/Channels.tsx:140
 #: apps/web/src/pages/share/ShareTarget.tsx:168
-#: raven/raven/doctype/raven_user/raven_user.json:176
+#: raven/raven/doctype/raven_user/raven_user.json:178
 #: raven/raven/workspace/raven/raven.json:107
 msgid "Channels"
 msgstr "Kanal"
@@ -1539,7 +1539,7 @@ msgstr "Kanal adalah tempat tim Anda berbincang."
 msgid "Channels in this workspace will show up here."
 msgstr "Kanal di ruang kerja ini akan muncul di sini."
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:120
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:175
 msgid "Channels with no activity in the last 30 days will be hidden from the sidebar automatically."
 msgstr "Kanal tanpa aktivitas dalam 30 hari terakhir akan otomatis disembunyikan dari bilah samping."
 
@@ -1552,7 +1552,7 @@ msgid "Chat Layout"
 msgstr "Tata Letak Obrolan"
 
 #. Label of the chat_style (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:161
+#: raven/raven/doctype/raven_user/raven_user.json:163
 msgid "Chat Style"
 msgstr "Gaya Obrolan"
 
@@ -1585,7 +1585,7 @@ msgstr "Mencentang ini akan mengizinkan bot membuat/memperbarui/menghapus dokume
 
 #. Description of the 'Only show channels with recent activity' (Check) field
 #. in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:197
+#: raven/raven/doctype/raven_user/raven_user.json:199
 msgid "Checking this will remove channels without any activity in the last 30 days from the sidebar. "
 msgstr "Mencentang ini akan menghapus kanal tanpa aktivitas dalam 30 hari terakhir dari bilah samping. "
 
@@ -1613,7 +1613,11 @@ msgstr "Child table {0} tidak ditemukan di {1}"
 msgid "Choose"
 msgstr "Pilih"
 
-#: apps/web/src/pages/dm-channel/DirectMessages.tsx:26
+#: apps/web/src/components/workspace-switcher/WorkspaceRedirect.tsx:71
+msgid "Choose a channel from the sidebar to start chatting."
+msgstr "Pilih kanal dari bilah samping untuk mulai mengobrol."
+
+#: apps/web/src/pages/dm-channel/DirectMessages.tsx:20
 msgid "Choose a direct message from the sidebar to start chatting."
 msgstr "Pilih pesan langsung dari bilah samping untuk mulai mengobrol."
 
@@ -1626,16 +1630,16 @@ msgstr "Pilih dokumen dari sistem untuk dikirim bersama pesan Anda."
 msgid "Choose a name and type for your channel, then add members."
 msgstr "Pilih nama dan jenis kanal Anda, lalu tambahkan anggota."
 
-#: apps/web/src/components/channel-sidebar/TrialCard.tsx:45
-#: apps/web/src/components/channel-sidebar/TrialCard.tsx:62
+#: apps/web/src/components/channel-sidebar/TrialCard.tsx:44
+#: apps/web/src/components/channel-sidebar/TrialCard.tsx:59
 msgid "Choose a plan"
 msgstr "Pilih paket"
 
-#: apps/web/src/components/channel-sidebar/TrialCard.tsx:44
+#: apps/web/src/components/channel-sidebar/TrialCard.tsx:43
 msgid "Choose a plan to keep using your site."
 msgstr "Pilih paket agar dapat terus menggunakan situs Anda."
 
-#: apps/web/src/components/channel-sidebar/TrialCard.tsx:61
+#: apps/web/src/components/channel-sidebar/TrialCard.tsx:58
 msgid "Choose a plan to keep your site after the trial."
 msgstr "Pilih paket agar situs Anda tetap aktif setelah masa uji coba."
 
@@ -1655,7 +1659,7 @@ msgstr "Pilih tanggal dan waktu…"
 msgid "Choose how long it lasts"
 msgstr "Pilih berapa lama berlaku"
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:159
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:214
 msgid "Choose how to sort channels in the sidebar."
 msgstr "Pilih cara mengurutkan kanal di bilah samping."
 
@@ -1663,7 +1667,7 @@ msgstr "Pilih cara mengurutkan kanal di bilah samping."
 msgid "Choose how you appear to others"
 msgstr "Pilih bagaimana Anda tampil bagi orang lain"
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:188
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:243
 #, python-brace-format
 msgid "Choose what Raven should do when you message someone outside working hours ({0}). Silent messages don't ping anyone - they'll see it when they're back."
 msgstr "Pilih apa yang harus dilakukan Raven saat Anda mengirim pesan kepada seseorang di luar jam kerja ({0}). Pesan senyap tidak memberi notifikasi - mereka akan melihatnya saat kembali."
@@ -1676,7 +1680,7 @@ msgstr "Pilih tujuan untuk meneruskan pesan ini."
 msgid "Choose whether to display times in 12-hour or 24-hour format."
 msgstr "Pilih apakah waktu ditampilkan dalam format 12 jam atau 24 jam."
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:238
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:293
 msgid "Choose whether to send a message or start a new line when pressing the Enter key."
 msgstr "Pilih apakah menekan tombol Enter akan mengirim pesan atau membuat baris baru."
 
@@ -1723,7 +1727,7 @@ msgstr "Hapus pencarian"
 msgid "Clear status after"
 msgstr "Hapus status setelah"
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:302
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:357
 msgid "Click to apply these emojis as your quick reactions"
 msgstr "Klik untuk menjadikan emoji ini sebagai reaksi cepat Anda"
 
@@ -1774,7 +1778,7 @@ msgstr "Tutup kanal dari pesan baru dan sembunyikan dari daftar Anda"
 msgid "Close the open thread, drawer or panel. In the message box, cancel the reply."
 msgstr "Tutup utas, laci, atau panel yang terbuka. Di kotak pesan, batalkan balasan."
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:338
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:339
 msgid "Close this poll automatically"
 msgstr "Tutup polling ini secara otomatis"
 
@@ -1899,7 +1903,7 @@ msgstr ""
 #: apps/web/src/components/features/settings/panels/DocumentPreviews.tsx:53
 #: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:73
 #: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:102
-#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:75
+#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:76
 msgid "Configure"
 msgstr "Konfigurasi"
 
@@ -1914,7 +1918,7 @@ msgid "Configure alerts to be sent to users or channels when documents are updat
 msgstr "Konfigurasikan peringatan yang dikirim ke pengguna atau kanal saat dokumen diperbarui di sistem."
 
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:101
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:74
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:85
 msgid "Configure behavior and preferences."
 msgstr "Konfigurasikan perilaku dan preferensi."
 
@@ -1951,13 +1955,13 @@ msgstr "Menghubungkan…"
 msgid "Connection successful!"
 msgstr "Koneksi berhasil!"
 
-#: raven/raven_bot/doctype/raven_bot/raven_bot.py:182
+#: raven/raven_bot/doctype/raven_bot/raven_bot.py:184
 #, python-brace-format
 msgid "Connection to OpenAI API failed. Please check your Organization ID and API Key for any extra spaces. Error: {0}"
 msgstr "Koneksi ke OpenAI API gagal. Periksa Organization ID dan API Key Anda dari spasi berlebih. Galat: {0}"
 
 #. Label of the contact_number (Data) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:193
+#: raven/raven/doctype/raven_user/raven_user.json:195
 msgid "Contact Number"
 msgstr "Nomor Kontak"
 
@@ -2070,7 +2074,7 @@ msgstr "Tidak dapat menyalin tautan"
 msgid "Could not create a DM channel"
 msgstr "Tidak dapat membuat kanal DM"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:173
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:174
 msgid "Could not create poll"
 msgstr "Tidak dapat membuat polling"
 
@@ -2167,7 +2171,7 @@ msgstr "Tidak dapat memindahkan kanal"
 msgid "Could not mute"
 msgstr "Tidak dapat membisukan"
 
-#: apps/web/src/components/channel-sidebar/TrialCard.tsx:128
+#: apps/web/src/components/channel-sidebar/TrialCard.tsx:110
 #: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:57
 msgid "Could not open Cloud Settings"
 msgstr "Tidak dapat membuka Cloud Settings"
@@ -2209,7 +2213,7 @@ msgstr "Tidak dapat menjalankan aksi ini"
 msgid "Could not save message"
 msgstr "Tidak dapat menyimpan pesan"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:319
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:326
 msgid "Could not schedule your message"
 msgstr "Tidak dapat menjadwalkan pesan Anda"
 
@@ -2263,7 +2267,7 @@ msgstr "Tidak dapat memperbarui gaya pratinjau tautan"
 msgid "Could not update member"
 msgstr "Tidak dapat memperbarui anggota"
 
-#: apps/web/src/components/features/schedule-send/useScheduledMessageEdit.ts:185
+#: apps/web/src/components/features/schedule-send/useScheduledMessageEdit.ts:191
 msgid "Could not update message"
 msgstr "Tidak dapat memperbarui pesan"
 
@@ -2276,7 +2280,7 @@ msgid "Could not update photo"
 msgstr "Tidak dapat memperbarui foto"
 
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:64
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:58
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:69
 #: apps/web/src/hooks/useQuietHours.ts:66
 msgid "Could not update preference"
 msgstr "Tidak dapat memperbarui preferensi"
@@ -2293,7 +2297,7 @@ msgstr "Tidak dapat memperbarui reaksi"
 #: apps/web/src/components/features/settings/panels/AdminSettingsForm.tsx:85
 #: apps/web/src/components/features/settings/panels/FileUploadsAdminSection.tsx:111
 #: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:129
-#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:184
+#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:185
 msgid "Could not update settings"
 msgstr "Tidak dapat memperbarui pengaturan"
 
@@ -2396,7 +2400,7 @@ msgstr "Buat {0} Baru"
 
 #: apps/web/src/components/features/ChatInput/CreatePollDialog.tsx:50
 #: apps/web/src/components/features/ChatInput/CreatePollDialog.tsx:85
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:380
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:381
 msgid "Create Poll"
 msgstr "Buat Polling"
 
@@ -2553,7 +2557,7 @@ msgstr "Dibuat oleh {0} pada {1}"
 msgid "Creating"
 msgstr "Membuat"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:379
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:380
 #: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:303
 msgid "Creating..."
 msgstr "Membuat..."
@@ -2616,13 +2620,13 @@ msgid "Custom Function Path"
 msgstr "Path Fungsi Khusus"
 
 #. Label of the custom_status (Data) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:141
+#: raven/raven/doctype/raven_user/raven_user.json:143
 msgid "Custom Status"
 msgstr "Status Khusus"
 
 #. Label of the custom_status_expires_at (Datetime) field in DocType 'Raven
 #. User'
-#: raven/raven/doctype/raven_user/raven_user.json:146
+#: raven/raven/doctype/raven_user/raven_user.json:148
 msgid "Custom Status Expires At"
 msgstr "Status Kustom Berakhir Pada"
 
@@ -2907,7 +2911,7 @@ msgstr "Hapus {0}?"
 msgid "Deleted"
 msgstr ""
 
-#: apps/web/src/components/features/schedule-send/ScheduledMessageParts.tsx:48
+#: apps/web/src/components/features/schedule-send/ScheduledMessageParts.tsx:50
 msgid "Deleted channel"
 msgstr "Kanal dihapus"
 
@@ -2927,13 +2931,13 @@ msgstr ""
 msgid "Deleting…"
 msgstr "Menghapus…"
 
-#: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:87
+#: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:88
 #: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:68
 msgid "Delivery time"
 msgstr "Waktu pengiriman"
 
-#: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:115
-#: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:80
+#: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:116
+#: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:81
 msgid "Delivery time is in the past"
 msgstr "Waktu pengiriman sudah lewat"
 
@@ -3033,7 +3037,7 @@ msgid "Direct Message"
 msgstr "Pesan Langsung"
 
 #: apps/web/src/components/common/filters/ChannelFilter.tsx:117
-#: apps/web/src/components/dm-sidebar/DMSidebar.tsx:148
+#: apps/web/src/components/dm-sidebar/DMSidebar.tsx:149
 #: apps/web/src/components/features/cmdk/CommandMenu.tsx:249
 #: apps/web/src/components/features/message/actions/dialogs/ForwardMessageDialog.tsx:148
 #: apps/web/src/components/features/setup/preview/PreviewDMSidebar.tsx:63
@@ -3102,7 +3106,6 @@ msgstr ""
 msgid "Discard changes"
 msgstr "Buang perubahan"
 
-#: apps/web/src/components/channel-sidebar/TrialCard.tsx:109
 #: apps/web/src/components/features/ChatInput/QuietHoursBanner.tsx:186
 msgid "Dismiss"
 msgstr ""
@@ -3133,12 +3136,12 @@ msgstr "Jangan lampirkan dokumen bersama pesan"
 
 #. Option for the 'Availability Status' (Select) field in DocType 'Raven User'
 #: apps/web/src/hooks/useSetAvailability.ts:16
-#: raven/raven/doctype/raven_user/raven_user.json:131
+#: raven/raven/doctype/raven_user/raven_user.json:133
 msgid "Do not disturb"
 msgstr "Jangan ganggu"
 
 #: apps/web/src/components/features/ChatInput/QuietHoursBanner.tsx:167
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:200
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:255
 msgid "Do nothing"
 msgstr "Jangan lakukan apa pun"
 
@@ -3286,13 +3289,13 @@ msgstr ""
 msgid "Download all ({0})"
 msgstr "Unduh semua ({0})"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:317
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:319
 #, python-brace-format
 msgid "Download {0}"
 msgstr "Unduh {0}"
 
 #: apps/web/src/components/channel-sidebar/ChannelSidebar.tsx:505
-#: apps/web/src/components/dm-sidebar/DMSidebar.tsx:459
+#: apps/web/src/components/dm-sidebar/DMSidebar.tsx:463
 msgid "Draft"
 msgstr ""
 
@@ -3387,7 +3390,7 @@ msgid "Edit last message"
 msgstr "Edit pesan terakhir"
 
 #: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:78
-#: apps/web/src/components/features/schedule-send/useScheduledMessageEdit.ts:143
+#: apps/web/src/components/features/schedule-send/useScheduledMessageEdit.ts:149
 msgid "Edit message..."
 msgstr "Edit pesan..."
 
@@ -3520,7 +3523,7 @@ msgstr ""
 msgid "Enable Security?"
 msgstr "Aktifkan Keamanan?"
 
-#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:204
+#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:205
 msgid "Enable quiet hours"
 msgstr "Aktifkan jam tenang"
 
@@ -3553,7 +3556,7 @@ msgstr "Aktifkan ini jika Anda ingin bot dapat membaca dan memindai file PDF.\\n
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:63
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageListView.tsx:79
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookListView.tsx:57
-#: raven/raven/doctype/raven_user/raven_user.json:82
+#: raven/raven/doctype/raven_user/raven_user.json:84
 #: raven/raven_integrations/doctype/raven_document_notification/raven_document_notification.json:38
 #: raven/raven_integrations/doctype/raven_message_action/raven_message_action.json:65
 #: raven/raven_integrations/doctype/raven_webhook/raven_webhook.json:45
@@ -3574,11 +3577,11 @@ msgstr "Mengaktifkan…"
 msgid "End Date"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:352
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:353
 msgid "End date"
 msgstr "Tanggal selesai"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:364
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:365
 msgid "End time"
 msgstr "Waktu selesai"
 
@@ -3608,7 +3611,7 @@ msgstr "Masukkan waktu yang valid."
 msgid "Enter a whole number of MB, or leave it empty for the site default."
 msgstr "Masukkan bilangan bulat dalam MB, atau kosongkan untuk memakai bawaan situs."
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:236
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:291
 msgid "Enter key behaviour"
 msgstr "Perilaku tombol Enter"
 
@@ -3659,7 +3662,7 @@ msgstr "Galat saat memuat pemroses: {0}"
 msgid "Error loading variables in the builder. Please check your JSON structure."
 msgstr "Galat saat memuat variabel di pembuat. Periksa struktur JSON Anda."
 
-#: raven/api/reactions.py:77
+#: raven/api/reactions.py:68
 #, python-brace-format
 msgid "Error reacting to message {0}"
 msgstr "Galat saat memberi reaksi pada pesan {0}"
@@ -3668,7 +3671,7 @@ msgstr "Galat saat memberi reaksi pada pesan {0}"
 msgid "Error sending message"
 msgstr "Galat saat mengirim pesan"
 
-#: apps/web/src/components/features/ChatInput/InputFiles.tsx:163
+#: apps/web/src/components/features/ChatInput/InputFiles.tsx:166
 msgid "Error uploading file. Remove and try again."
 msgstr "Galat saat mengunggah file. Hapus lalu coba lagi."
 
@@ -3678,7 +3681,7 @@ msgid "Error while evaluating Raven Notification {0}. Please fix your template."
 msgstr "Galat saat mengevaluasi Notifikasi Raven {0}. Perbaiki templat Anda."
 
 #: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:138
-#: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:86
+#: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:87
 msgid "Esc to cancel"
 msgstr "Esc untuk membatalkan"
 
@@ -4000,7 +4003,7 @@ msgstr "Ukuran file tidak boleh melebihi {0}MB"
 msgid "File type"
 msgstr "Jenis file"
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:218
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:273
 msgid "File uploads"
 msgstr "Unggahan file"
 
@@ -4019,7 +4022,7 @@ msgstr ""
 msgid "Files like manuals, sheets etc can be added to the AI agent as instructions."
 msgstr "File seperti manual, lembar kerja, dll. dapat ditambahkan ke agen AI sebagai instruksi."
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:201
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:203
 msgid "Files view"
 msgstr "Tampilan file"
 
@@ -4031,19 +4034,19 @@ msgstr "Filter dan Urutkan"
 msgid "Filter members"
 msgstr "Filter anggota"
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:115
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:170
 msgid "Filtering & sorting"
 msgstr "Filter & urutan"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/DrawerFilterButton.tsx:47
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/DrawerFilterButton.tsx:66
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/DrawerFilterButton.tsx:50
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/DrawerFilterButton.tsx:69
 #: apps/web/src/pages/search/Search.tsx:187
 #: apps/web/src/pages/search/Search.tsx:191
 #: apps/web/src/pages/search/Search.tsx:227
 msgid "Filters"
 msgstr ""
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/DrawerFilterButton.tsx:47
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/DrawerFilterButton.tsx:50
 #: apps/web/src/pages/search/Search.tsx:187
 #, python-brace-format
 msgid "Filters, {0} on"
@@ -4071,7 +4074,7 @@ msgstr "Setelah Frappe HR, kini Raven. Mantap!"
 
 #. Label of the first_name (Data) field in DocType 'Raven User'
 #: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:182
-#: raven/raven/doctype/raven_user/raven_user.json:70
+#: raven/raven/doctype/raven_user/raven_user.json:72
 msgid "First Name"
 msgstr ""
 
@@ -4122,8 +4125,8 @@ msgstr "Progres formulir"
 msgid "Format JSON"
 msgstr "Format JSON"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:567
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:578
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:574
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:585
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:148
 msgid "Formatting"
 msgstr "Pemformatan"
@@ -4143,7 +4146,7 @@ msgstr "Teruskan pesan"
 msgid "Forward to {0}"
 msgstr "Teruskan ke {0}"
 
-#: apps/web/src/components/features/message/renderers/MessageContent.tsx:144
+#: apps/web/src/components/features/message/renderers/MessageContent.tsx:150
 msgid "Forwarded"
 msgstr "Diteruskan"
 
@@ -4219,7 +4222,7 @@ msgid "From the KLIPY Partner Panel (partner.klipy.com). Turns on GIFs."
 msgstr "Dari KLIPY Partner Panel (partner.klipy.com). Mengaktifkan GIF."
 
 #. Label of the full_name (Data) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:62
+#: raven/raven/doctype/raven_user/raven_user.json:64
 msgid "Full Name"
 msgstr ""
 
@@ -4450,7 +4453,7 @@ msgstr "Google Vision dan Document AI"
 msgid "Grid"
 msgstr "Kisi"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:202
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:204
 msgid "Grid view"
 msgstr "Tampilan grid"
 
@@ -4472,12 +4475,12 @@ msgstr "Nama grup"
 msgid "Group name is required"
 msgstr "Nama grup wajib diisi"
 
-#: raven/raven/doctype/raven_user/raven_user.py:140
+#: raven/raven/doctype/raven_user/raven_user.py:142
 #, python-brace-format
 msgid "Group name {0} is already used."
 msgstr "Nama grup {0} sudah digunakan."
 
-#: raven/raven/doctype/raven_user/raven_user.py:138
+#: raven/raven/doctype/raven_user/raven_user.py:140
 #, python-brace-format
 msgid "Group name {0} is reserved."
 msgstr "Nama grup {0} sudah dicadangkan."
@@ -4491,7 +4494,7 @@ msgid "Group options"
 msgstr "Opsi grup"
 
 #. Label of the grouped_channels (Table) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:187
+#: raven/raven/doctype/raven_user/raven_user.json:189
 msgid "Grouped Channels"
 msgstr "Kanal yang Dikelompokkan"
 
@@ -4536,7 +4539,7 @@ msgid "Hidden from your sidebar - your preferences only show channels you have j
 msgstr "Disembunyikan dari bilah samping Anda - preferensi Anda hanya menampilkan kanal yang Anda ikuti."
 
 #. Label of the hide_read_receipts (Check) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:233
+#: raven/raven/doctype/raven_user/raven_user.json:235
 msgid "Hide Read Receipts"
 msgstr "Sembunyikan Tanda Dibaca"
 
@@ -4557,7 +4560,7 @@ msgstr "Sembunyikan pratinjau tautan"
 msgid "Hide password"
 msgstr "Sembunyikan kata sandi"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:323
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:324
 msgid "Hide voter identities from other participants"
 msgstr "Sembunyikan identitas pemilih dari peserta lain"
 
@@ -4575,7 +4578,7 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:293
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:294
 msgid "How many options each person can select"
 msgstr "Jumlah opsi yang dapat dipilih setiap orang"
 
@@ -4816,14 +4819,14 @@ msgstr "JSON tidak valid di params"
 msgid "Invalid recipient variable type: {0}"
 msgstr "Jenis variabel penerima tidak valid: {0}"
 
-#: raven/api/search.py:400
+#: raven/api/search.py:403 raven/api/search.py:456
 #, python-brace-format
 msgid "Invalid search filter: {0}"
 msgstr "Filter pencarian tidak valid: {0}"
 
 #. Option for the 'Availability Status' (Select) field in DocType 'Raven User'
 #: apps/web/src/hooks/useSetAvailability.ts:17
-#: raven/raven/doctype/raven_user/raven_user.json:131
+#: raven/raven/doctype/raven_user/raven_user.json:133
 msgid "Invisible"
 msgstr "Tak terlihat"
 
@@ -5148,7 +5151,7 @@ msgid "Largest file anyone can upload on this site, in MB. Leave it empty to use
 msgstr "File terbesar yang dapat diunggah siapa saja di situs ini, dalam MB. Kosongkan untuk memakai bawaan situs."
 
 #. Label of the last_mention_viewed_on (Datetime) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:171
+#: raven/raven/doctype/raven_user/raven_user.json:173
 msgid "Last Mention Viewed On"
 msgstr "Sebutan Terakhir Dilihat Pada"
 
@@ -5172,20 +5175,16 @@ msgstr "Waktu Pesan Terakhir"
 msgid "Last Name"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:194
-msgid "Last Name is required"
-msgstr "Nama Belakang wajib diisi"
-
 #. Label of the last_visit (Datetime) field in DocType 'Raven Channel Member'
 #: raven/raven_channel_management/doctype/raven_channel_member/raven_channel_member.json:55
 msgid "Last Visit"
 msgstr "Kunjungan Terakhir"
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:195
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:193
 msgid "Last name must be less than 140 characters"
 msgstr "Nama belakang harus kurang dari 140 karakter"
 
-#: apps/web/src/App.tsx:80 apps/web/src/components/layout/AppUpdateAlert.tsx:86
+#: apps/web/src/App.tsx:82 apps/web/src/components/layout/AppUpdateAlert.tsx:86
 #: apps/web/src/components/layout/DocumentTitle.tsx:47
 #: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:222
 #: apps/web/src/pages/later/Later.tsx:108
@@ -5245,7 +5244,7 @@ msgstr "Keluar…"
 
 #. Option for the 'Chat Style' (Select) field in DocType 'Raven User'
 #: apps/web/src/components/features/settings/panels/Appearance.tsx:298
-#: raven/raven/doctype/raven_user/raven_user.json:162
+#: raven/raven/doctype/raven_user/raven_user.json:164
 msgid "Left-Right"
 msgstr "Kiri-Kanan"
 
@@ -5297,12 +5296,12 @@ msgid "Link Document Type"
 msgstr ""
 
 #. Option for the 'Link Previews' (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:227
+#: raven/raven/doctype/raven_user/raven_user.json:229
 msgid "Link Hover"
 msgstr "Arahkan Kursor ke Tautan"
 
 #. Label of the link_previews (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:226
+#: raven/raven/doctype/raven_user/raven_user.json:228
 msgid "Link Previews"
 msgstr "Pratinjau Tautan"
 
@@ -5319,7 +5318,7 @@ msgid "Link preview style updated"
 msgstr "Gaya pratinjau tautan diperbarui"
 
 #: apps/web/src/components/features/settings/panels/Appearance.tsx:369
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:214
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:269
 msgid "Link previews"
 msgstr "Pratinjau tautan"
 
@@ -5374,7 +5373,7 @@ msgstr "Tabel Tautan"
 msgid "Links matching these never show previews. Applies to everyone."
 msgstr "Tautan yang cocok dengan ini tidak akan pernah menampilkan pratinjau. Berlaku untuk semua orang."
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:205
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:207
 msgid "List view"
 msgstr "Tampilan daftar"
 
@@ -5514,7 +5513,7 @@ msgstr "Kelola Ruang Kerja"
 msgid "Manage access"
 msgstr "Kelola akses"
 
-#: apps/web/src/components/channel-sidebar/TrialCard.tsx:54
+#: apps/web/src/components/channel-sidebar/TrialCard.tsx:52
 msgid "Manage billing"
 msgstr "Kelola tagihan"
 
@@ -5557,7 +5556,7 @@ msgstr "Pilihan Maksimum"
 msgid "Max file size"
 msgstr "Ukuran file maksimum"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:292
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:293
 msgid "Maximum choices"
 msgstr "Pilihan maksimum"
 
@@ -5817,12 +5816,12 @@ msgstr ""
 msgid "Messages you've scheduled to send later."
 msgstr "Pesan yang Anda jadwalkan untuk dikirim nanti."
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:83
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:94
 msgid "Messaging"
 msgstr "Perpesanan"
 
 #: apps/web/src/components/features/ChatInput/QuietHoursBanner.tsx:155
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:186
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:241
 msgid "Messaging after hours"
 msgstr "Mengirim pesan di luar jam kerja"
 
@@ -6014,11 +6013,12 @@ msgstr "Seri Penamaan"
 msgid "Narrow results by person, channel, type or source"
 msgstr "Persempit hasil menurut orang, kanal, jenis, atau sumber"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/DrawerFilterButton.tsx:68
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/DrawerFilterButton.tsx:71
 msgid "Narrow this channel's results by person or source"
 msgstr "Persempit hasil kanal ini menurut orang atau sumber"
 
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:44
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:127
 msgid "Navigation"
 msgstr "Navigasi"
 
@@ -6110,7 +6110,7 @@ msgid "No Google Project ID is set. Please set a Project ID in Raven Settings"
 msgstr "Google Project ID belum diatur. Atur Project ID di Raven Settings"
 
 #. Option for the 'Quiet Hours Nudge' (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:240
+#: raven/raven/doctype/raven_user/raven_user.json:242
 msgid "No Nudge"
 msgstr "Tanpa Saran"
 
@@ -6149,7 +6149,7 @@ msgstr "Tidak ada pengingat yang selesai"
 msgid "No conversations found"
 msgstr "Percakapan tidak ditemukan"
 
-#: apps/web/src/components/dm-sidebar/DMSidebar.tsx:176
+#: apps/web/src/components/dm-sidebar/DMSidebar.tsx:177
 msgid "No conversations yet"
 msgstr "Belum ada percakapan"
 
@@ -6178,7 +6178,7 @@ msgstr "Tidak ada field yang dipilih untuk pratinjau, jadi semua field wajib dar
 msgid "No fields match your search."
 msgstr "Tidak ada field yang cocok dengan pencarian Anda."
 
-#: raven/api/raven_message.py:1142
+#: raven/api/raven_message.py:1151
 msgid "No file found on this message"
 msgstr "Tidak ada file di pesan ini"
 
@@ -6186,16 +6186,16 @@ msgstr "Tidak ada file di pesan ini"
 msgid "No files attached yet. Upload a file or select one from your file sources."
 msgstr "Belum ada file yang dilampirkan. Unggah file atau pilih dari sumber file Anda."
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:216
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:218
 #: apps/web/src/components/features/search/results/SearchFileResults.tsx:51
 msgid "No files found"
 msgstr "File tidak ditemukan"
 
-#: raven/api/raven_message.py:1220
+#: raven/api/raven_message.py:1229
 msgid "No files found on these messages"
 msgstr "Tidak ada file di pesan-pesan ini"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:216
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:218
 msgid "No files shared in this channel yet"
 msgstr "Belum ada file yang dibagikan di kanal ini"
 
@@ -6463,7 +6463,7 @@ msgid "Now,"
 msgstr "Sekarang,"
 
 #. Option for the 'Quiet Hours Nudge' (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:240
+#: raven/raven/doctype/raven_user/raven_user.json:242
 msgid "Nudge"
 msgstr "Saran"
 
@@ -6539,7 +6539,7 @@ msgid "On which days?"
 msgstr "Pada hari apa saja?"
 
 #. Label of the onboarded (Check) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:248
+#: raven/raven/doctype/raven_user/raven_user.json:264
 msgid "Onboarded"
 msgstr "Sudah Bergabung"
 
@@ -6582,18 +6582,18 @@ msgid "Only lowercase letters, numbers, and underscores allowed"
 msgstr "Hanya huruf kecil, angka, dan garis bawah yang diizinkan"
 
 #. Label of the filter_joined_channels (Check) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:207
+#: raven/raven/doctype/raven_user/raven_user.json:209
 msgid "Only show channels I have joined"
 msgstr "Hanya tampilkan kanal yang saya ikuti"
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:137
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:192
 msgid "Only show channels that I have joined"
 msgstr "Hanya tampilkan kanal yang telah saya ikuti"
 
 #. Label of the filter_recent_activity (Check) field in DocType 'Raven User'
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:109
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:119
-#: raven/raven/doctype/raven_user/raven_user.json:200
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:174
+#: raven/raven/doctype/raven_user/raven_user.json:202
 msgid "Only show channels with recent activity"
 msgstr "Hanya tampilkan kanal dengan aktivitas terbaru"
 
@@ -6621,6 +6621,20 @@ msgstr ""
 #: apps/web/src/components/features/settings/panels/Agents/AgentEditorView.tsx:51
 msgid "Open Chat"
 msgstr "Buka Obrolan"
+
+#. Label of the open_channel_automatically (Check) field in DocType 'Raven
+#. User'
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:131
+#: raven/raven/doctype/raven_user/raven_user.json:249
+msgid "Open a channel automatically"
+msgstr "Buka kanal secara otomatis"
+
+#. Label of the open_direct_message_automatically (Check) field in DocType
+#. 'Raven User'
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:151
+#: raven/raven/doctype/raven_user/raven_user.json:256
+msgid "Open a direct message automatically"
+msgstr "Buka pesan langsung secara otomatis"
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:128
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:132
@@ -6735,8 +6749,8 @@ msgstr "ID Vector Store OpenAI"
 msgid "Option"
 msgstr "Opsi"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:216
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:222
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:217
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:223
 #, python-brace-format
 msgid "Option {0}"
 msgstr "Opsi {0}"
@@ -6773,7 +6787,7 @@ msgstr "Opsional: notifikasi hanya dikirim jika ekspresi ini bernilai benar."
 #. Label of the options (Small Text) field in DocType 'Raven Message Action
 #. Fields'
 #. Label of the options (Table) field in DocType 'Raven Poll'
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:202
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:203
 #: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:193
 #: apps/web/src/components/features/settings/panels/Functions/VariableDialog.tsx:128
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:164
@@ -6866,7 +6880,7 @@ msgstr "Params"
 msgid "Participating"
 msgstr "Ikut Serta"
 
-#: raven/api/search.py:322 raven/api/search.py:465 raven/api/threads.py:48
+#: raven/api/search.py:325 raven/api/search.py:485 raven/api/threads.py:48
 msgid "Pass both cursor_creation and cursor_id"
 msgstr "Kirim cursor_creation dan cursor_id sekaligus"
 
@@ -6969,7 +6983,7 @@ msgstr "Foto"
 msgid "Pick a Create/Update document type or Custom Function on the Details tab to define variables."
 msgstr "Pilih jenis dokumen Buat/Perbarui atau Fungsi Khusus di tab Detail untuk menentukan variabel."
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:357
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:358
 msgid "Pick a date to close the poll on"
 msgstr "Pilih tanggal untuk menutup polling"
 
@@ -7006,12 +7020,12 @@ msgid "Pin"
 msgstr "Sematkan"
 
 #: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:181
-#: apps/web/src/components/features/message/renderers/MessageContent.tsx:143
+#: apps/web/src/components/features/message/renderers/MessageContent.tsx:149
 msgid "Pinned"
 msgstr ""
 
 #. Label of the pinned_channels (Table) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:118
+#: raven/raven/doctype/raven_user/raven_user.json:120
 msgid "Pinned Channels"
 msgstr "Kanal yang Disematkan"
 
@@ -7029,7 +7043,7 @@ msgid "Pinned Messages String"
 msgstr "String Pesan yang Disematkan"
 
 #. Label of the pinned_workspaces (Table) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:124
+#: raven/raven/doctype/raven_user/raven_user.json:126
 msgid "Pinned Workspaces"
 msgstr "Ruang Kerja yang Disematkan"
 
@@ -7094,7 +7108,7 @@ msgstr "Masukkan Push Notification Server URL"
 msgid "Please map the companies to the workspace before enabling this feature."
 msgstr "Petakan perusahaan ke ruang kerja sebelum mengaktifkan fitur ini."
 
-#: raven/raven_bot/doctype/raven_bot/raven_bot.py:59
+#: raven/raven_bot/doctype/raven_bot/raven_bot.py:58
 msgid "Please provide an instruction for this AI Agent."
 msgstr "Berikan instruksi untuk Agen AI ini."
 
@@ -7103,7 +7117,7 @@ msgstr "Berikan instruksi untuk Agen AI ini."
 msgid "Please select a DocType for this function."
 msgstr "Pilih DocType untuk fungsi ini."
 
-#: raven/raven_bot/doctype/raven_bot/raven_bot.py:62
+#: raven/raven_bot/doctype/raven_bot/raven_bot.py:61
 msgid "Please select a Document Processor for this bot."
 msgstr "Pilih Pemroses Dokumen untuk bot ini."
 
@@ -7190,7 +7204,7 @@ msgstr "Pertanyaan Polling"
 
 #. Label of the section_break_poll_settings (Section Break) field in DocType
 #. 'Raven Poll'
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:264
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:265
 #: raven/raven_messaging/doctype/raven_poll/raven_poll.json:51
 msgid "Poll Settings"
 msgstr "Pengaturan Polling"
@@ -7205,7 +7219,7 @@ msgstr "Suara Polling"
 msgid "Poll details and votes"
 msgstr "Detail dan suara polling"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:194
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:195
 msgid "Poll question is required"
 msgstr "Pertanyaan polling wajib diisi"
 
@@ -7222,9 +7236,9 @@ msgstr "Polling"
 #: apps/web/src/components/features/cmdk/SettingsList.tsx:20
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:104
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:98
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:73
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:84
 #: apps/web/src/pages/profile/Profile.tsx:145
-#: raven/raven/doctype/raven_user/raven_user.json:156
+#: raven/raven/doctype/raven_user/raven_user.json:158
 msgid "Preferences"
 msgstr "Preferensi"
 
@@ -7232,11 +7246,11 @@ msgstr "Preferensi"
 msgid "Presentations"
 msgstr "Presentasi"
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:239
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:294
 msgid "Pressing Enter will add a new line. Use Ctrl / ⌘ + Enter to send your message."
 msgstr "Menekan Enter akan menambah baris baru. Gunakan Ctrl / ⌘ + Enter untuk mengirim pesan."
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:239
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:294
 msgid "Pressing Enter will immediately send your message. Use Shift+Enter to add a new line."
 msgstr "Menekan Enter akan langsung mengirim pesan. Gunakan Shift+Enter untuk menambah baris baru."
 
@@ -7250,7 +7264,7 @@ msgid "Preview"
 msgstr ""
 
 #. Option for the 'Link Previews' (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:227
+#: raven/raven/doctype/raven_user/raven_user.json:229
 msgid "Preview Card"
 msgstr "Kartu Pratinjau"
 
@@ -7272,9 +7286,9 @@ msgstr "Pratinjau {0} ini dengan format cetak, kop surat, dan bahasa, lalu unduh
 msgid "Preview this {0} with a print format, letterhead and language, then print it or download it as a PDF."
 msgstr "Pratinjau {0} ini dengan format cetak, kop surat, dan bahasa, lalu cetak atau unduh sebagai PDF."
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:283
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:343
-#: apps/web/src/components/features/schedule-send/ScheduledMessageParts.tsx:170
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:285
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:345
+#: apps/web/src/components/features/schedule-send/ScheduledMessageParts.tsx:172
 #, python-brace-format
 msgid "Preview {0}"
 msgstr "Pratinjau {0}"
@@ -7410,7 +7424,7 @@ msgstr ""
 msgid "Public channels that you have not joined will be hidden"
 msgstr "Kanal publik yang belum Anda ikuti akan disembunyikan"
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:139
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:194
 msgid "Public channels that you have not joined will be hidden from the sidebar."
 msgstr "Kanal publik yang belum Anda ikuti akan disembunyikan dari bilah samping."
 
@@ -7481,12 +7495,12 @@ msgid "Push notifications enabled"
 msgstr "Notifikasi push diaktifkan"
 
 #. Label of the question (Small Text) field in DocType 'Raven Poll'
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:192
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:193
 #: raven/raven_messaging/doctype/raven_poll/raven_poll.json:33
 msgid "Question"
 msgstr "Pertanyaan"
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:281
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:336
 msgid "Quick emojis"
 msgstr "Emoji cepat"
 
@@ -7510,12 +7524,12 @@ msgid "Quiet Hours"
 msgstr "Jam Tenang"
 
 #. Label of the quiet_hours_nudge (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:239
+#: raven/raven/doctype/raven_user/raven_user.json:241
 msgid "Quiet Hours Nudge"
 msgstr "Saran Jam Tenang"
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:180
-#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:195
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:235
+#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:196
 msgid "Quiet hours"
 msgstr "Jam tenang"
 
@@ -7532,7 +7546,7 @@ msgstr "Opsi jam tenang"
 msgid "Quote"
 msgstr "Kutip"
 
-#: apps/web/src/components/channel-sidebar/TrialCard.tsx:53
+#: apps/web/src/components/channel-sidebar/TrialCard.tsx:51
 msgid "Raise the limit or choose a smaller plan to end your trial."
 msgstr "Naikkan batas atau pilih paket yang lebih kecil untuk mengakhiri masa uji coba Anda."
 
@@ -7772,8 +7786,8 @@ msgstr "Pengaturan Raven"
 #. Label of the raven_user (Link) field in DocType 'Raven Bot'
 #: raven/raven/doctype/raven_push_token/raven_push_token.json:82
 #: raven/raven/doctype/raven_reminder/raven_reminder.json:98
-#: raven/raven/doctype/raven_user/raven_user.json:257
-#: raven/raven/doctype/raven_user/raven_user.json:281
+#: raven/raven/doctype/raven_user/raven_user.json:273
+#: raven/raven/doctype/raven_user/raven_user.json:297
 #: raven/raven/doctype/raven_workspace/raven_workspace.json:109
 #: raven/raven/doctype/raven_workspace_member/raven_workspace_member.json:74
 #: raven/raven_bot/doctype/raven_bot/raven_bot.json:83
@@ -7821,7 +7835,7 @@ msgstr "Ruang Kerja Raven"
 msgid "Raven Workspace Member"
 msgstr "Anggota Ruang Kerja Raven"
 
-#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:198
+#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:199
 msgid "Raven can nudge users to send messages silently outside work hours."
 msgstr "Raven dapat menyarankan pengguna untuk mengirim pesan tanpa suara di luar jam kerja."
 
@@ -7893,7 +7907,7 @@ msgstr ""
 msgid "Read by"
 msgstr "Dibaca oleh"
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:87
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:98
 msgid "Read receipts"
 msgstr "Tanda dibaca"
 
@@ -7918,8 +7932,8 @@ msgstr "Terbaru"
 #. Option for the 'Sort channels by' (Select) field in DocType 'Raven User'
 #. Option for the 'Sort By' (Select) field in DocType 'Raven Channel Groups'
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:142
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:168
-#: raven/raven/doctype/raven_user/raven_user.json:220
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:223
+#: raven/raven/doctype/raven_user/raven_user.json:222
 #: raven/raven_channel_management/doctype/raven_channel_groups/raven_channel_groups.json:25
 msgid "Recent Activity"
 msgstr "Aktivitas Terbaru"
@@ -8058,6 +8072,8 @@ msgstr "Hapus Admin"
 
 #: apps/web/src/components/features/ChatInput/gifs/StagedGifBanner.tsx:31
 #: apps/web/src/components/features/ChatInput/gifs/StagedGifBanner.tsx:32
+#: apps/web/src/components/features/schedule-send/ScheduledMessageParts.tsx:229
+#: apps/web/src/components/features/schedule-send/ScheduledMessageParts.tsx:230
 msgid "Remove GIF"
 msgstr "Hapus GIF"
 
@@ -8082,7 +8098,7 @@ msgstr "Hapus dokumen"
 msgid "Remove field"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/InputFiles.tsx:151
+#: apps/web/src/components/features/ChatInput/InputFiles.tsx:153
 msgid "Remove file"
 msgstr "Hapus file"
 
@@ -8110,7 +8126,7 @@ msgstr "Hapus logo"
 msgid "Remove mapping"
 msgstr "Hapus pemetaan"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:243
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:244
 #, python-brace-format
 msgid "Remove option {0}"
 msgstr "Hapus opsi {0}"
@@ -8195,7 +8211,7 @@ msgstr ""
 msgid "Reply To"
 msgstr "Balasan untuk"
 
-#: apps/web/src/components/features/message/renderers/RepliedMessagePreview.tsx:36
+#: apps/web/src/components/features/message/renderers/RepliedMessagePreview.tsx:40
 #, python-brace-format
 msgid "Replying to {0}"
 msgstr "Membalas {0}"
@@ -8308,8 +8324,8 @@ msgstr ""
 #: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:143
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:152
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:162
-#: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:124
-#: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:91
+#: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:125
+#: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:92
 #: apps/web/src/components/features/settings/panels/AdminSettingsForm.tsx:97
 #: apps/web/src/components/features/settings/panels/Emojis/AddEmojiDialog.tsx:48
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:181
@@ -8317,7 +8333,7 @@ msgstr ""
 #: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:301
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:44
 #: apps/web/src/components/features/settings/panels/Profile.tsx:127
-#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:245
+#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:246
 #: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:197
 #: apps/web/src/components/features/settings/panels/Users/ManageAccessDialog.tsx:116
 #: apps/web/src/components/features/settings/panels/Workspaces/AddWorkspaceDialog.tsx:133
@@ -8380,7 +8396,7 @@ msgstr ""
 
 #: apps/web/src/components/features/settings/panels/AdminSettingsForm.tsx:75
 #: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:129
-#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:184
+#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:185
 msgid "Saving…"
 msgstr "Menyimpan…"
 
@@ -8413,7 +8429,7 @@ msgstr "Jadwalkan pesan dan pengingat untuk dikirim kepada Anda pada tanggal dan
 msgid "Scheduled"
 msgstr ""
 
-#: apps/web/src/App.tsx:81
+#: apps/web/src/App.tsx:83
 #: apps/web/src/components/features/schedule-send/ScheduledMessagesDialog.tsx:46
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:198
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageListView.tsx:107
@@ -8430,7 +8446,7 @@ msgstr "Pesan Terjadwal"
 msgid "Scheduled Time"
 msgstr "Waktu Terjadwal"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:315
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:322
 #: apps/web/src/components/features/schedule-send/ScheduleSendDialog.tsx:99
 #, python-brace-format
 msgid "Scheduled for {0}"
@@ -8463,12 +8479,12 @@ msgstr "Waktu terjadwal harus di masa mendatang."
 msgid "Scheduler Event ID"
 msgstr "ID Event Penjadwal"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:547
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:597
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:554
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:604
 msgid "Scheduling..."
 msgstr "Menjadwalkan..."
 
-#: apps/web/src/App.tsx:79
+#: apps/web/src/App.tsx:81
 #: apps/web/src/components/common/LinkFieldComboBox/LinkFieldCombobox.tsx:368
 #: apps/web/src/components/common/filters/FilterCombobox.tsx:258
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/ChannelMembersList.tsx:48
@@ -8554,7 +8570,7 @@ msgstr "Cari emoji"
 msgid "Search fields"
 msgstr ""
 
-#: apps/web/src/components/dm-sidebar/DMSidebar.tsx:177
+#: apps/web/src/components/dm-sidebar/DMSidebar.tsx:178
 msgid "Search for a user and start a conversation."
 msgstr "Cari pengguna dan mulai percakapan."
 
@@ -8683,6 +8699,7 @@ msgstr "Pilih Trigger Event di tab Umum untuk memilih field payload."
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationRecipientsTab.tsx:140
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageForm.tsx:58
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookConditionForm.tsx:100
+#: apps/web/src/components/workspace-switcher/WorkspaceRedirect.tsx:70
 msgid "Select a channel"
 msgstr "Pilih kanal"
 
@@ -8690,7 +8707,7 @@ msgstr "Pilih kanal"
 msgid "Select a channel type"
 msgstr "Pilih jenis kanal"
 
-#: apps/web/src/pages/dm-channel/DirectMessages.tsx:24
+#: apps/web/src/pages/dm-channel/DirectMessages.tsx:19
 msgid "Select a conversation"
 msgstr "Pilih percakapan"
 
@@ -8806,7 +8823,7 @@ msgstr "Pilih gaya pratinjau tautan"
 msgid "Select members to add"
 msgstr "Pilih anggota untuk ditambahkan"
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:194
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:249
 msgid "Select quiet hours behavior"
 msgstr "Pilih perilaku jam tenang"
 
@@ -8815,7 +8832,7 @@ msgid "Select row"
 msgstr "Pilih baris"
 
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:139
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:165
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:220
 msgid "Select sort order"
 msgstr "Pilih urutan"
 
@@ -8875,7 +8892,7 @@ msgstr ""
 msgid "Send Alert On"
 msgstr ""
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:233
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:231
 msgid "Send Invite"
 msgstr "Kirim Undangan"
 
@@ -8901,7 +8918,7 @@ msgstr "Kirim undangan"
 
 #: apps/web/src/components/features/ChatInput/SendButton.tsx:146
 #: apps/web/src/components/features/ChatInput/SendButton.tsx:174
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:248
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:303
 msgid "Send message"
 msgstr "Kirim pesan"
 
@@ -8980,7 +8997,7 @@ msgstr ""
 msgid "Sender is required"
 msgstr "Pengirim wajib diisi"
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:232
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:230
 msgid "Sending Invite..."
 msgstr "Mengirim Undangan..."
 
@@ -9004,7 +9021,7 @@ msgstr "Mengirim pesan dengan tautan dokumen"
 msgid "Sending..."
 msgstr "Mengirim..."
 
-#: apps/web/src/components/features/schedule-send/ScheduledMessageParts.tsx:29
+#: apps/web/src/components/features/schedule-send/ScheduledMessageParts.tsx:31
 msgid "Sends without notification"
 msgstr "Dikirim tanpa notifikasi"
 
@@ -9102,7 +9119,7 @@ msgstr "Atur pengingat dari aksi pesan — Ingatkan saya — atau ubah pencarian
 msgid "Set availability"
 msgstr "Atur ketersediaan"
 
-#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:152
+#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:153
 msgid "Set both start and end times"
 msgstr "Atur waktu mulai dan waktu selesai"
 
@@ -9113,7 +9130,7 @@ msgid "Set once the first admin finishes or skips the setup flow"
 msgstr "Diatur setelah admin pertama menyelesaikan atau melewati alur penyiapan"
 
 #. Description of the 'Onboarded' (Check) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:244
+#: raven/raven/doctype/raven_user/raven_user.json:260
 msgid "Set once the user finishes the profile step in the web app"
 msgstr "Diatur setelah pengguna menyelesaikan langkah profil di aplikasi web"
 
@@ -9134,11 +9151,11 @@ msgstr "Siapkan profil Anda"
 msgid "Set up your workspace"
 msgstr "Siapkan ruang kerja Anda"
 
-#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:92
+#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:93
 msgid "Set working hours for your organization, so Raven can nudge users to send messages silently during off-work hours."
 msgstr "Atur jam kerja organisasi Anda, agar Raven dapat menyarankan pengguna mengirim pesan tanpa suara di luar jam kerja."
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:283
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:338
 msgid "Set your favorite emojis for quick reactions."
 msgstr "Atur emoji favorit Anda untuk reaksi cepat."
 
@@ -9155,8 +9172,8 @@ msgstr ""
 #: apps/web/src/components/features/settings/panels/AdminSettingsForm.tsx:80
 #: apps/web/src/components/features/settings/panels/FileUploadsAdminSection.tsx:106
 #: apps/web/src/components/features/settings/panels/LinkSettingsAdminSection.tsx:129
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:56
-#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:184
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:67
+#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:185
 #: apps/web/src/hooks/useQuietHours.ts:63
 msgid "Settings updated"
 msgstr "Pengaturan diperbarui"
@@ -9193,7 +9210,7 @@ msgstr "Bagikan ke"
 msgid "Share to…"
 msgstr "Bagikan ke…"
 
-#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:385
+#: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelFiles.tsx:387
 #, python-brace-format
 msgid "Shared {0}"
 msgstr "Membagikan {0}"
@@ -9281,7 +9298,7 @@ msgstr "Masuk ke situs tim Anda."
 
 #. Option for the 'Chat Style' (Select) field in DocType 'Raven User'
 #: apps/web/src/components/features/settings/panels/Appearance.tsx:297
-#: raven/raven/doctype/raven_user/raven_user.json:162
+#: raven/raven/doctype/raven_user/raven_user.json:164
 msgid "Simple"
 msgstr "Sederhana"
 
@@ -9333,11 +9350,11 @@ msgstr "Sosial"
 msgid "Some examples:"
 msgstr "Beberapa contoh:"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:386
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:393
 msgid "Some files failed to upload. Remove them and send again."
 msgstr "Beberapa file gagal diunggah. Hapus file tersebut lalu kirim lagi."
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:372
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:379
 msgid "Some files failed to upload. Remove them and try again."
 msgstr "Beberapa file gagal diunggah. Hapus file tersebut lalu coba lagi."
 
@@ -9353,8 +9370,8 @@ msgstr "Urutkan Menurut"
 #. Label of the sort_channels_by (Select) field in DocType 'Raven User'
 #: apps/web/src/components/features/channel/CustomizeSidebar/PreviewGroupHeader.tsx:102
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:132
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:157
-#: raven/raven/doctype/raven_user/raven_user.json:219
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:212
+#: raven/raven/doctype/raven_user/raven_user.json:221
 msgid "Sort channels by"
 msgstr "Urutkan kanal menurut"
 
@@ -9420,7 +9437,7 @@ msgstr ""
 msgid "Star"
 msgstr "Bintang"
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:249
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:304
 msgid "Start a new line"
 msgstr "Mulai baris baru"
 
@@ -9429,7 +9446,7 @@ msgstr "Mulai baris baru"
 msgid "Start a new line without sending."
 msgstr "Mulai baris baru tanpa mengirim."
 
-#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:164
+#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:165
 msgid "Start and end times cannot be the same"
 msgstr "Waktu mulai dan waktu selesai tidak boleh sama"
 
@@ -9489,7 +9506,7 @@ msgstr "Status diatur ke {0} hingga {1}"
 msgid "Stay in the Loop"
 msgstr "Tetap Terhubung"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:339
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:340
 msgid "Stop accepting votes at a chosen date and time"
 msgstr "Berhenti menerima suara pada tanggal dan waktu yang dipilih"
 
@@ -9540,7 +9557,7 @@ msgid "Success Message"
 msgstr "Pesan Berhasil"
 
 #: apps/web/src/components/features/ChatInput/QuietHoursBanner.tsx:165
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:198
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:253
 msgid "Suggest sending silently"
 msgstr "Sarankan kirim tanpa suara"
 
@@ -9548,7 +9565,7 @@ msgstr "Sarankan kirim tanpa suara"
 msgid "Suggested"
 msgstr "Disarankan"
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:287
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:342
 msgid "Suggested based on your recent usage"
 msgstr "Disarankan berdasarkan penggunaan terbaru Anda"
 
@@ -9626,7 +9643,7 @@ msgstr ""
 #: raven/raven/doctype/raven_push_token/raven_push_token.json:69
 #: raven/raven/doctype/raven_reminder/raven_reminder.json:87
 #: raven/raven/doctype/raven_settings/raven_settings.json:359
-#: raven/raven/doctype/raven_user/raven_user.json:269
+#: raven/raven/doctype/raven_user/raven_user.json:285
 #: raven/raven/doctype/raven_workspace/raven_workspace.json:86
 #: raven/raven/doctype/raven_workspace_member/raven_workspace_member.json:62
 #: raven/raven_ai/doctype/raven_ai_file_source/raven_ai_file_source.json:69
@@ -9718,7 +9735,7 @@ msgstr "Kanal ini sudah ada di ruang kerja ini"
 msgid "The channel was deleted."
 msgstr "Kanal telah dihapus."
 
-#: raven/raven_bot/doctype/raven_bot/raven_bot.py:248
+#: raven/raven_bot/doctype/raven_bot/raven_bot.py:250
 #, python-brace-format
 msgid "The code interpreter tool is not available for the model {0}, hence it has been disabled."
 msgstr "Alat code interpreter tidak tersedia untuk model {0}, sehingga dinonaktifkan."
@@ -9755,11 +9772,11 @@ msgstr "Dokumen yang ingin diolah oleh fungsi ini."
 msgid "The email of the user"
 msgstr "Email pengguna"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:358
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:359
 msgid "The end date must be in the future"
 msgstr "Tanggal selesai harus di masa mendatang"
 
-#: raven/raven_bot/doctype/raven_bot/raven_bot.py:256
+#: raven/raven_bot/doctype/raven_bot/raven_bot.py:258
 #, python-brace-format
 msgid "The file search tool is not available for the model {0}, hence it has been disabled."
 msgstr "Alat pencarian file tidak tersedia untuk model {0}, sehingga dinonaktifkan."
@@ -9805,7 +9822,7 @@ msgstr "Orang berikut tidak ada di kanal ini: {0}"
 msgid "The full name of the user"
 msgstr "Nama lengkap pengguna"
 
-#: raven/api/scheduled_message.py:209
+#: raven/api/scheduled_message.py:219
 msgid "The linked document is no longer available."
 msgstr "Dokumen tertaut sudah tidak tersedia."
 
@@ -9813,11 +9830,11 @@ msgstr "Dokumen tertaut sudah tidak tersedia."
 msgid "The message to send. Use Jinja tags to embed document data, e.g. {{ doc.employee_name }}"
 msgstr "Pesan yang akan dikirim. Gunakan tag Jinja untuk menyisipkan data dokumen, mis. {{ doc.employee_name }}"
 
-#: apps/web/src/components/features/ChatInput/ReplyPreviewBanner.tsx:40
+#: apps/web/src/components/features/ChatInput/ReplyPreviewBanner.tsx:42
 msgid "The message you replied to is unavailable."
 msgstr "Pesan yang Anda balas tidak tersedia."
 
-#: raven/api/scheduled_message.py:201
+#: raven/api/scheduled_message.py:211
 msgid "The message you replied to was deleted."
 msgstr "Pesan yang Anda balas telah dihapus."
 
@@ -9866,7 +9883,7 @@ msgstr "Situs merespons dengan galat. Coba lagi sebentar lagi."
 msgid "The site is in maintenance mode. Try again in a few minutes."
 msgstr "Situs sedang dalam mode pemeliharaan. Coba lagi dalam beberapa menit."
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:447
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:454
 msgid "The site is in read-only mode right now. Please wait while the site is being updated."
 msgstr "Situs sedang dalam mode baca-saja. Harap tunggu selagi situs diperbarui."
 
@@ -10025,7 +10042,7 @@ msgstr "Ini digunakan untuk menjelaskan kegunaan variabel ini. Deskripsi yang le
 msgid "This message has already been sent and cannot be edited."
 msgstr "Pesan ini sudah terkirim dan tidak dapat diedit."
 
-#: raven/api/scheduled_message.py:140
+#: raven/api/scheduled_message.py:150
 msgid "This message has already been sent."
 msgstr "Pesan ini sudah terkirim."
 
@@ -10142,7 +10159,7 @@ msgstr "Situs ini mengirim notifikasi push melalui Frappe Cloud."
 msgid "This thread is archived. You can't send new messages."
 msgstr "Utas ini diarsipkan. Anda tidak dapat mengirim pesan baru."
 
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:222
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:220
 msgid "This user already exists in Frappe. Add them to Raven?"
 msgstr "Pengguna ini sudah ada di Frappe. Tambahkan ke Raven?"
 
@@ -10183,7 +10200,7 @@ msgstr "Ini akan menghapus pemroses dari proyek Google Cloud Anda secara permane
 
 #: apps/web/src/components/features/message/ThreadHeader.tsx:58
 #: apps/web/src/components/features/message/renderers/RavenLinkPreview.tsx:211
-#: apps/web/src/components/features/schedule-send/ScheduledMessageParts.tsx:64
+#: apps/web/src/components/features/schedule-send/ScheduledMessageParts.tsx:66
 msgid "Thread"
 msgstr "Utas"
 
@@ -10196,7 +10213,7 @@ msgstr "Bot Utas"
 msgid "Thread deleted"
 msgstr "Utas dihapus"
 
-#: apps/web/src/components/features/schedule-send/ScheduledMessageParts.tsx:63
+#: apps/web/src/components/features/schedule-send/ScheduledMessageParts.tsx:65
 #, python-brace-format
 msgid "Thread in {0}"
 msgstr "Utas di {0}"
@@ -10205,7 +10222,7 @@ msgstr "Utas di {0}"
 msgid "Thread settings"
 msgstr "Pengaturan utas"
 
-#: apps/web/src/components/features/schedule-send/ScheduledMessageParts.tsx:64
+#: apps/web/src/components/features/schedule-send/ScheduledMessageParts.tsx:66
 #, python-brace-format
 msgid "Thread with {0}"
 msgstr "Utas dengan {0}"
@@ -10246,15 +10263,15 @@ msgstr "Tiket berhasil dibuat."
 #. Option for the 'Type' (Select) field in DocType 'Raven Message Action
 #. Fields'
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:117
-#: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:94
-#: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:59
+#: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:95
+#: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:60
 #: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:77
 #: raven/raven_integrations/doctype/raven_message_action_fields/raven_message_action_fields.json:55
 msgid "Time"
 msgstr ""
 
 #. Label of the time_format (Select) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:213
+#: raven/raven/doctype/raven_user/raven_user.json:215
 msgid "Time Format"
 msgstr ""
 
@@ -10276,7 +10293,7 @@ msgstr "Waktu wajib diisi."
 msgid "Times are in the site timezone, {0}."
 msgstr "Waktu mengikuti zona waktu situs, {0}."
 
-#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:237
+#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:238
 #, python-brace-format
 msgid "Times are in {0}. An end before the start means an overnight shift."
 msgstr "Waktu dalam {0}. Waktu selesai sebelum waktu mulai berarti sif malam."
@@ -10451,7 +10468,7 @@ msgstr "Ubah blok saat ini menjadi kutipan."
 
 #. Description of the 'Only show channels I have joined' (Check) field in
 #. DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:204
+#: raven/raven/doctype/raven_user/raven_user.json:206
 msgid "Turning this on will remove any public channels where you have not joined from the sidebar."
 msgstr "Mengaktifkan ini akan menghapus kanal publik yang belum Anda ikuti dari bilah samping."
 
@@ -10471,7 +10488,7 @@ msgstr "Mengaktifkan ini akan menghapus kanal publik yang belum Anda ikuti dari 
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:132
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:52
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceListView.tsx:37
-#: raven/raven/doctype/raven_user/raven_user.json:95
+#: raven/raven/doctype/raven_user/raven_user.json:97
 #: raven/raven/doctype/raven_workspace/raven_workspace.json:23
 #: raven/raven_ai/doctype/raven_ai_function/raven_ai_function.json:52
 #: raven/raven_ai/doctype/raven_ai_function_params/raven_ai_function_params.json:61
@@ -10481,7 +10498,7 @@ msgstr "Mengaktifkan ini akan menghapus kanal publik yang belum Anda ikuti dari 
 msgid "Type"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:163
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:166
 msgid "Type a message..."
 msgstr "Ketik pesan..."
 
@@ -10582,8 +10599,8 @@ msgid "Unread only"
 msgstr "Hanya yang belum dibaca"
 
 #. Option for the 'Sort channels by' (Select) field in DocType 'Raven User'
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:169
-#: raven/raven/doctype/raven_user/raven_user.json:220
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:224
+#: raven/raven/doctype/raven_user/raven_user.json:222
 msgid "Unreads First"
 msgstr "Belum Dibaca Dulu"
 
@@ -10755,7 +10772,7 @@ msgid "Use these to add custom actions - like creating an issue/task from a mess
 msgstr "Gunakan ini untuk menambahkan aksi khusus - seperti membuat isu/tugas dari pesan."
 
 #: apps/web/src/components/features/profile/PreferencesDrawer.tsx:214
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:293
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:348
 msgid "Use your most-used emojis as quick reactions"
 msgstr "Gunakan emoji yang paling sering Anda pakai sebagai reaksi cepat"
 
@@ -10791,8 +10808,8 @@ msgstr "Berguna untuk mengekstrak informasi dari dokumen sebelum mengirimnya ke 
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookConditionForm.tsx:108
 #: raven/raven/doctype/raven_push_token/raven_push_token.json:20
 #: raven/raven/doctype/raven_reminder/raven_reminder.json:22
-#: raven/raven/doctype/raven_user/raven_user.json:49
-#: raven/raven/doctype/raven_user/raven_user.json:96
+#: raven/raven/doctype/raven_user/raven_user.json:51
+#: raven/raven/doctype/raven_user/raven_user.json:98
 #: raven/raven/doctype/raven_workspace_member/raven_workspace_member.json:19
 #: raven/raven_channel_management/doctype/raven_channel_member/raven_channel_member.json:39
 #: raven/raven_integrations/doctype/raven_document_notification_recipients/raven_document_notification_recipients.json:19
@@ -10814,13 +10831,13 @@ msgid "User Deleted"
 msgstr "Pengguna Dihapus"
 
 #. Label of the user_image (Attach Image) field in DocType 'Raven User'
-#: raven/raven/doctype/raven_user/raven_user.json:76
+#: raven/raven/doctype/raven_user/raven_user.json:78
 msgid "User Image"
 msgstr ""
 
 #. Label of the user_status_section (Section Break) field in DocType 'Raven
 #. User'
-#: raven/raven/doctype/raven_user/raven_user.json:151
+#: raven/raven/doctype/raven_user/raven_user.json:153
 msgid "User Status"
 msgstr "Status Pengguna"
 
@@ -10840,7 +10857,7 @@ msgstr "Pengguna diubah"
 msgid "User is already a member of the workspace"
 msgstr "Pengguna sudah menjadi anggota ruang kerja"
 
-#: raven/raven/doctype/raven_user/raven_user.py:92
+#: raven/raven/doctype/raven_user/raven_user.py:94
 msgid "User is mandatory"
 msgstr "Pengguna wajib diisi"
 
@@ -11002,7 +11019,7 @@ msgstr "Pemutar video Vimeo"
 msgid "Vote Selection"
 msgstr "Pilihan Suara"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:273
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:274
 msgid "Voters can select more than one option"
 msgstr "Pemilih dapat memilih lebih dari satu opsi"
 
@@ -11153,7 +11170,7 @@ msgstr "Temperature sampling yang digunakan, antara 0 dan 2. Nilai lebih tinggi 
 msgid "What shows up in your Notifications tab"
 msgstr "Yang muncul di tab Notifikasi Anda"
 
-#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:195
+#: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:196
 msgid "What would you like to ask?"
 msgstr "Apa yang ingin Anda tanyakan?"
 
@@ -11175,13 +11192,27 @@ msgstr "Saat gambar atau PDF diunggah ke agen, Raven akan otomatis memanggil Goo
 msgid "When images or PDFs are uploaded to the agent, Raven will automatically call Google Cloud APIs to process the document and send its results to the agent for better context."
 msgstr "Saat gambar atau PDF diunggah ke agen, Raven akan otomatis memanggil Google Cloud API untuk memproses dokumen dan mengirim hasilnya ke agen untuk konteks yang lebih baik."
 
-#: apps/web/src/components/features/settings/panels/Preferences.tsx:89
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:100
 msgid "When off, others won't see when you've read messages - and you won't be able to view read receipts on messages either."
 msgstr "Jika dimatikan, orang lain tidak akan melihat kapan Anda membaca pesan - dan Anda juga tidak dapat melihat tanda dibaca di pesan."
 
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/DeleteChannelButton.tsx:88
 msgid "When you delete a channel, all messages from this channel will be removed immediately."
 msgstr "Saat Anda menghapus kanal, semua pesan dari kanal ini akan langsung dihapus."
+
+#. Description of the 'Open a channel automatically' (Check) field in DocType
+#. 'Raven User'
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:133
+#: raven/raven/doctype/raven_user/raven_user.json:246
+msgid "When you go to a workspace or start Raven, the last channel you were in opens. When off, nothing opens until you pick a channel."
+msgstr "Saat Anda membuka ruang kerja atau memulai Raven, kanal terakhir yang Anda buka akan terbuka. Jika dinonaktifkan, tidak ada yang terbuka sampai Anda memilih kanal."
+
+#. Description of the 'Open a direct message automatically' (Check) field in
+#. DocType 'Raven User'
+#: apps/web/src/components/features/settings/panels/Preferences.tsx:153
+#: raven/raven/doctype/raven_user/raven_user.json:253
+msgid "When you go to your direct messages, the most recent conversation opens. When off, nothing opens until you pick one."
+msgstr "Saat Anda membuka pesan langsung, percakapan terbaru akan terbuka. Jika dinonaktifkan, tidak ada yang terbuka sampai Anda memilih salah satu."
 
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/LeaveChannelButton.tsx:71
 msgid "When you leave this channel, you’ll no longer be able to see any of its messages. To rejoin, you’ll need to be invited."
@@ -11255,19 +11286,20 @@ msgstr "Akhir Jam Kerja"
 msgid "Working Hours Start"
 msgstr "Mulai Jam Kerja"
 
-#: apps/web/src/components/common/WorkFromHomeBadge.tsx:14
+#: apps/web/src/components/common/WorkFromHomeBadge.tsx:15
+#: apps/web/src/components/common/WorkFromHomeBadge.tsx:26
 msgid "Working from home"
 msgstr "Bekerja dari rumah"
 
-#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:88
+#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:89
 msgid "Working hours"
 msgstr "Jam kerja"
 
-#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:228
+#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:229
 msgid "Working hours end"
 msgstr "Akhir jam kerja"
 
-#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:217
+#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:218
 msgid "Working hours start"
 msgstr "Mulai jam kerja"
 
@@ -11342,7 +11374,7 @@ msgstr "Nama ruang kerja diganti"
 #: apps/web/src/components/features/cmdk/SettingsList.tsx:21
 #: apps/web/src/components/features/header/HomeWorkspacesDrawer.tsx:76
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:124
-#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:206
+#: apps/web/src/components/features/settings/panels/Users/AddUserDialog.tsx:204
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceListView.tsx:70
 #: raven/raven/workspace/raven/raven.json:87
 msgid "Workspaces"
@@ -11479,7 +11511,7 @@ msgstr "Kini Anda dapat mengundang anggota ke {0}"
 msgid "You can only send files that you uploaded."
 msgstr "Anda hanya dapat mengirim file yang Anda unggah."
 
-#: raven/api/scheduled_message.py:138
+#: raven/api/scheduled_message.py:148
 msgid "You can only send your own scheduled messages."
 msgstr "Anda hanya dapat mengirim pesan terjadwal milik Anda sendiri."
 
@@ -11564,7 +11596,7 @@ msgstr "Anda tidak memiliki akses ke pengingat ini."
 
 #: raven/api/chat_stream.py:159 raven/api/chat_stream.py:292
 #: raven/api/chat_stream.py:419 raven/api/raven_poll.py:45
-#: raven/api/search.py:462 raven/api/threads.py:51
+#: raven/api/search.py:482 raven/api/threads.py:51
 msgid "You do not have permission to access this channel"
 msgstr "Anda tidak memiliki izin untuk mengakses kanal ini"
 
@@ -11588,7 +11620,7 @@ msgstr "Anda tidak memiliki izin untuk membaca utas ini."
 msgid "You do not have the \"Raven User\" role. Please contact your system administrator."
 msgstr "Anda tidak memiliki peran \"Raven User\". Hubungi administrator sistem Anda."
 
-#: raven/api/raven_message.py:1120 raven/api/raven_message.py:1199
+#: raven/api/raven_message.py:1129 raven/api/raven_message.py:1208
 msgid "You don't have permission to access this message"
 msgstr "Anda tidak memiliki izin untuk mengakses pesan ini"
 
@@ -11791,30 +11823,30 @@ msgstr "Detail akun Anda tidak dapat dimuat. Coba lagi sebentar lagi."
 msgid "Your browser provides these. Raven keeps every channel and page in the history, so they work as you would expect."
 msgstr "Ini disediakan oleh browser Anda. Raven menyimpan setiap kanal dan halaman dalam riwayat, jadi semuanya berfungsi seperti yang Anda harapkan."
 
-#: apps/web/src/components/channel-sidebar/TrialCard.tsx:52
+#: apps/web/src/components/channel-sidebar/TrialCard.tsx:50
 msgid "Your plan is over your spending limit"
 msgstr "Paket Anda melebihi batas pengeluaran"
 
-#: apps/web/src/components/channel-sidebar/TrialCard.tsx:43
+#: apps/web/src/components/channel-sidebar/TrialCard.tsx:42
 #, python-brace-format
 msgctxt "D MMM"
 msgid "Your site will be deleted on {0}. Choose a plan to keep it."
 msgstr "Situs Anda akan dihapus pada {0}. Pilih paket untuk mempertahankannya."
 
-#: apps/web/src/components/channel-sidebar/TrialCard.tsx:33
+#: apps/web/src/components/channel-sidebar/TrialCard.tsx:32
 #, python-brace-format
 msgid "Your trial ends in {0} days"
 msgstr "Masa uji coba Anda berakhir dalam {0} hari"
 
-#: apps/web/src/components/channel-sidebar/TrialCard.tsx:31
+#: apps/web/src/components/channel-sidebar/TrialCard.tsx:30
 msgid "Your trial ends today"
 msgstr "Masa uji coba Anda berakhir hari ini"
 
-#: apps/web/src/components/channel-sidebar/TrialCard.tsx:32
+#: apps/web/src/components/channel-sidebar/TrialCard.tsx:31
 msgid "Your trial ends tomorrow"
 msgstr "Masa uji coba Anda berakhir besok"
 
-#: apps/web/src/components/channel-sidebar/TrialCard.tsx:41
+#: apps/web/src/components/channel-sidebar/TrialCard.tsx:40
 msgid "Your trial has ended"
 msgstr "Masa uji coba Anda telah berakhir"
 
@@ -11884,7 +11916,7 @@ msgstr "mis. pesta, rayakan, joget"
 msgid "e.g. party_parrot"
 msgstr "mis. party_parrot"
 
-#: apps/web/src/components/features/message/renderers/MessageContent.tsx:118
+#: apps/web/src/components/features/message/renderers/MessageContent.tsx:124
 msgid "edited"
 msgstr "diedit"
 
@@ -11979,7 +12011,7 @@ msgstr "string"
 msgid "thread"
 msgstr "utas"
 
-#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:225
+#: apps/web/src/components/features/settings/panels/QuietHoursAdminSection.tsx:226
 msgid "to"
 msgstr "sampai"
 
@@ -12168,7 +12200,7 @@ msgstr "{0} telah diaktifkan"
 msgid "{0} is no longer an admin."
 msgstr "{0} bukan admin lagi."
 
-#: raven/raven/doctype/raven_user/raven_user.py:115
+#: raven/raven/doctype/raven_user/raven_user.py:117
 #, python-brace-format
 msgid "{0} is not a valid date and time."
 msgstr "{0} bukan tanggal dan waktu yang valid."
