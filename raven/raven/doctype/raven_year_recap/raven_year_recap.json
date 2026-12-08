@@ -10,7 +10,8 @@
   "year",
   "user",
   "data",
-  "computed_on"
+  "computed_on",
+  "viewed"
  ],
  "fields": [
   {
@@ -37,11 +38,17 @@
    "fieldname": "computed_on",
    "fieldtype": "Datetime",
    "label": "Computed On"
+  },
+  {
+   "default": "0",
+   "fieldname": "viewed",
+   "fieldtype": "Check",
+   "label": "Viewed"
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-07 20:00:00.000000",
+ "modified": "2026-12-08 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Raven",
  "name": "Raven Year Recap",

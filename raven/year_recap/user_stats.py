@@ -4,9 +4,10 @@ import frappe
 from frappe.query_builder import DocType
 from frappe.query_builder.functions import Count, Max
 
+from raven.year_recap.shared_stats import shared_images, shared_links
 from raven.year_recap.window import human_messages, year_bounds
 
-ALLY_LIMIT = 4
+PEOPLE_LIMIT = 4
 CHANNEL_LIMIT = 5
 REACTION_LIMIT = 3
 PREVIEW_LENGTH = 280
@@ -18,15 +19,17 @@ def build_user_stats(user: str, year: int) -> dict:
 	messages = _messages_by_channel(user, window)
 	channels = _top_channels(user, window, messages)
 	return {
-		"your_ravens": sum(messages.values()),
-		"allies": _allies(user, window),
+		"your_messages": sum(messages.values()),
+		"people": _people(user, window),
 		"channel": channels[0] if channels else None,
 		"channels": channels[:CHANNEL_LIMIT],
-		"cheered": _cheered(user, window),
+		"most_reacted": _most_reacted(user, window),
+		"images": shared_images(user, window),
+		"links": shared_links(user, window),
 	}
 
 
-def _allies(user: str, window) -> list[dict]:
+def _people(user: str, window) -> list[dict]:
 	partners = _dm_partners(user)
 	if not partners:
 		return []
@@ -38,14 +41,14 @@ def _allies(user: str, window) -> list[dict]:
 		.groupby(message.channel_id)
 	)
 	rows = human_messages(query, message, window).run()
-	allies = [{**partners[channel], "count": count} for channel, count in rows]
-	return sorted(allies, key=_ally_rank)[:ALLY_LIMIT]
+	people = [{**partners[channel], "channel": channel, "count": count} for channel, count in rows]
+	return sorted(people, key=_person_rank)[:PEOPLE_LIMIT]
 
 
-def _ally_rank(ally: dict) -> tuple:
+def _person_rank(person: dict) -> tuple:
 	"""Most messages first, then most recent activity, then user id."""
-	activity = ally["last_activity"]
-	return (-ally["count"], -activity.timestamp() if activity else float("inf"), ally["user"])
+	activity = person["last_activity"]
+	return (-person["count"], -activity.timestamp() if activity else float("inf"), person["user"])
 
 
 def _dm_partners(user: str) -> dict[str, dict]:
@@ -177,7 +180,7 @@ def _channel_details(names: list[str]) -> dict[str, dict]:
 	}
 
 
-def _cheered(user: str, window) -> dict | None:
+def _most_reacted(user: str, window) -> dict | None:
 	message = DocType("Raven Message")
 	reaction = DocType("Raven Message Reaction")
 	channel = DocType("Raven Channel")
