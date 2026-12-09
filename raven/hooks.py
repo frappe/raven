@@ -208,6 +208,8 @@ default_log_clearing_doctypes = {
 # -------
 
 before_tests = "raven.tests.before_tests"
+# Raven tests still find users by email. Frappe 17 gives new users random IDs.
+email_as_user_id_in_tests = True
 
 # Overriding Methods
 # ------------------------------
