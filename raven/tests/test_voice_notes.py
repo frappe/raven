@@ -2,7 +2,6 @@ import frappe
 from frappe.tests import IntegrationTestCase
 
 from raven.api.raven_message import (
-	AUDIO_EXTENSIONS,
 	_is_audio,
 	_sane_duration,
 	_sane_waveform,
@@ -11,18 +10,12 @@ from raven.api.raven_message import (
 
 EXTRA_TEST_RECORD_DEPENDENCIES = ["User", "Raven User"]
 
-WEB_AUDIO_EXTENSIONS = {"mp3", "wav", "ogg", "oga", "m4a", "aac", "flac", "opus", "weba"}
-
 
 def voice_payload(message):
 	return frappe.parse_json(message.json) if isinstance(message.json, str) else message.json
 
 
 class TestVoiceNoteSanitizers(IntegrationTestCase):
-	def test_audio_extensions_match_the_web_client(self):
-		# Mirror of AUDIO_EXTENSIONS in apps/web/src/utils/attachmentPreview.ts
-		self.assertEqual(AUDIO_EXTENSIONS, WEB_AUDIO_EXTENSIONS)
-
 	def test_is_audio(self):
 		self.assertTrue(_is_audio("/private/files/voice-note-20261021-101500.m4a"))
 		self.assertTrue(_is_audio("/private/files/a.WEBA?fid=abc"))

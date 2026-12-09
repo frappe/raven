@@ -5,8 +5,8 @@ import { useIsMobile } from "@hooks/use-mobile"
 import { cn } from "@lib/utils"
 import { TICK_MS, type RecordingMeter as Meter } from "./recordingMeterStore"
 
-// VoiceWaveform's bars: 3px wide, 1px apart on mobile and 2px on desktop.
-const BAR_WIDTH_PX = 3
+// VoiceWaveform's bars: 2px wide, 1px apart on mobile and 2px on desktop.
+const BAR_WIDTH_PX = 2
 
 /** Dot, timer and live levels: the only part of the recorder that re-renders on each tick. */
 export const RecordingMeter = ({ meter, live, compact }: { meter: Meter; live: boolean; compact: boolean }) => {
@@ -51,17 +51,19 @@ export const RecordingMeter = ({ meter, live, compact }: { meter: Meter; live: b
             <span className="shrink-0 text-base md:text-sm tabular-nums text-ink-gray-8">{formatTime(elapsed / 1000)}</span>
             <div
                 ref={barsRef}
+                // Newest bar on the right in every language, like the waveform it becomes.
+                dir="ltr"
                 // Compact: the review waveform's width, so the recorder stays small in a wide composer.
-                className={cn("relative h-6 min-w-0 overflow-hidden", compact ? "w-60 shrink" : "flex-1")}
+                className={cn("relative h-6 min-w-0 overflow-hidden", compact ? "w-48 shrink" : "flex-1")}
                 aria-hidden
             >
                 {/* Newest on the right; the oldest slides out past the left edge */}
                 <div ref={stripRef} className="absolute inset-y-0 right-0 flex items-center gap-px will-change-transform md:gap-0.5">
                     {Array.from({ length: emptySlots }, (_, index) => (
-                        <span key={`empty-${index}`} className="w-[3px] shrink-0" />
+                        <span key={`empty-${index}`} className="w-0.5 shrink-0" />
                     ))}
                     {shown.map((height, index) => (
-                        <span key={firstTick + index} className="w-[3px] shrink-0 rounded-full bg-surface-gray-4" style={{ height: `${Math.max(12, height)}%` }} />
+                        <span key={firstTick + index} className="w-0.5 shrink-0 rounded-full bg-surface-gray-6" style={{ height: `${Math.max(8, height)}%` }} />
                     ))}
                 </div>
             </div>

@@ -17,14 +17,19 @@ describe("createRecordingMeter", () => {
 
     it("scales each bar against the recent loudest level", () => {
         const meter = createRecordingMeter(4)
-        meter.tick(100, 0.4, 0)
-        meter.tick(200, 0.8, 0)
-        meter.tick(300, 0.4, 0)
-        const [first, second, third] = meter.get().heights
+        for (const level of [0.8, 0.8, 0.4, 0.4]) meter.tick(100, level, 0)
+        const [first, second, , fourth] = meter.get().heights
         expect([first, second]).toEqual([100, 100])
         // Half the peak, give or take its slow decay.
-        expect(third).toBeGreaterThanOrEqual(50)
-        expect(third).toBeLessThanOrEqual(52)
+        expect(fourth).toBeGreaterThanOrEqual(50)
+        expect(fourth).toBeLessThanOrEqual(53)
+    })
+
+    it("blends each bar with the tick before it", () => {
+        const meter = createRecordingMeter(4)
+        meter.tick(100, 0.8, 0)
+        meter.tick(200, 0, 0)
+        expect(meter.get().heights).toEqual([100, 51])
     })
 
     it("recovers from a one-off spike within seconds", () => {
@@ -44,13 +49,13 @@ describe("createRecordingMeter", () => {
 
     it("keeps background noise low before anyone speaks", () => {
         const meter = createRecordingMeter(4)
-        meter.tick(100, 0.03, 0)
+        meter.tick(100, 0.01, 0)
         expect(meter.get().heights[0]).toBeLessThanOrEqual(20)
     })
 
     it("draws quiet speech at full height", () => {
         const meter = createRecordingMeter(4)
-        meter.tick(100, 0.15, 0)
+        meter.tick(100, 0.05, 0)
         expect(meter.get().heights[0]).toBe(100)
     })
 

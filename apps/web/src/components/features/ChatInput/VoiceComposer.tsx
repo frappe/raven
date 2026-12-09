@@ -1,6 +1,6 @@
 import { useCallback, useImperativeHandle, useRef, type ReactNode, type Ref } from "react"
 import { createPortal } from "react-dom"
-import { Square, Trash2 } from "lucide-react"
+import { SendHorizontalIcon, Square, Trash2 } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@components/ui/button"
 import { EDITOR_MIN_H } from "@components/features/editor/useRavenEditor"
@@ -134,12 +134,48 @@ export const VoiceComposer = (props: VoiceComposerProps) => {
 
     const buttonSize = isMobile ? "lg" : "sm"
 
+    const stopButton = (
+        <DesktopTooltip label={_("Stop recording")}>
+            <Button
+                // A tap before the mic is live does nothing.
+                variant={inline ? "ghost" : "solid"}
+                size={buttonSize}
+                isIconButton
+                type="button"
+                className={isMobile ? "rounded-full" : undefined}
+                aria-label={_("Stop recording")}
+                onClick={stopRecording}
+            >
+                <Square />
+            </Button>
+        </DesktopTooltip>
+    )
+
+    // Mobile's own Send; it also retries a failed upload. On desktop the composer's Send button sends.
+    const sendButton = (
+        <Button
+            variant="solid"
+            size={buttonSize}
+            isIconButton
+            type="button"
+            className="rounded-full"
+            aria-label={draft?.upload.status === "failed" ? _("Retry upload") : _("Send voice note")}
+            onClick={() => sendVoice()}
+            loading={sending}
+        >
+            {/* The composer's mobile Send icon */}
+            <SendHorizontalIcon />
+        </Button>
+    )
+
     const controls = (
         <div
             className={cn(
                 "flex items-center gap-2",
-                // Desktop: the toolbar's side padding; top-aligned like the editor's first line.
-                inline && "px-1 pt-2",
+                // Desktop: one pill around the whole recorder, as wide as its content, where the editor's first line was.
+                inline && "ms-2 mt-2 w-fit rounded-lg bg-surface-gray-2 p-1",
+                // Room after the time, which has no button padding of its own.
+                inline && draft && "pe-2",
                 // Mobile row: the input row's paddings, so Discard and Stop land where + and the mic were;
                 // the home-indicator inset replaces the bottom padding (as on the input row), not adds to it.
                 !inline && "ps-1 pe-2 py-2 max-md:standalone:pb-[max(var(--inset-bottom),0.75rem)] md:px-2 md:py-1.5",
@@ -150,31 +186,11 @@ export const VoiceComposer = (props: VoiceComposerProps) => {
                     <Trash2 />
                 </Button>
             </DesktopTooltip>
-            {draft ? (
-                <VoiceReviewRow
-                    draft={draft}
-                    sending={sending}
-                    onSend={inline ? undefined : () => sendVoice()}
-                />
-            ) : (
-                <>
-                    <RecordingMeter meter={meter} live={live} compact={inline} />
-                    <DesktopTooltip label={_("Stop recording")}>
-                        <Button
-                            // A tap before the mic is live does nothing.
-                            variant={inline ? "subtle" : "solid"}
-                            size={buttonSize}
-                            isIconButton
-                            type="button"
-                            className={isMobile ? "rounded-full" : undefined}
-                            aria-label={_("Stop recording")}
-                            onClick={stopRecording}
-                        >
-                            <Square />
-                        </Button>
-                    </DesktopTooltip>
-                </>
-            )}
+            {/* Mobile: the clip sits in a pill shaped like the text field, between Discard and Stop or Send. */}
+            <div className={cn("flex min-w-0 items-center gap-2", !inline && "h-10 flex-1 rounded-full bg-surface-gray-2 px-3")}>
+                {draft ? <VoiceReviewRow draft={draft} /> : <RecordingMeter meter={meter} live={live} compact={inline} />}
+            </div>
+            {draft ? !inline && sendButton : stopButton}
         </div>
     )
 

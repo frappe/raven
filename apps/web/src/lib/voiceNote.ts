@@ -5,23 +5,30 @@ const MAX_WAVEFORM_BARS = 64
 /** A voice note's payload, stored in the message's `json`. */
 export type VoiceNoteMeta = { duration: number; waveform: number[] }
 
-/** Peak per bucket, scaled so the loudest bucket is 100. */
-export const downsamplePeaks = (samples: ArrayLike<number>, bars = WAVEFORM_BARS): number[] => {
-    const peaks = new Array<number>(bars).fill(0)
-    if (samples.length === 0) return peaks
-    for (let i = 0; i < bars; i++) {
-        // start < length for every i, so end never runs past the samples
-        const start = Math.floor((i * samples.length) / bars)
-        const end = Math.max(start + 1, Math.floor(((i + 1) * samples.length) / bars))
-        let peak = 0
-        for (let j = start; j < end; j++) {
-            const magnitude = Math.abs(samples[j])
-            if (magnitude > peak) peak = magnitude
-        }
-        peaks[i] = peak
-    }
-    const loudest = Math.max(...peaks)
-    return loudest === 0 ? peaks.map(() => 0) : peaks.map((peak) => Math.round((peak / loudest) * 100))
+/** Loudness (RMS) of each of `bars` equal stretches of the samples. */
+const stretchLoudness = (samples: ArrayLike<number>, bars: number): number[] =>
+    Array.from({ length: bars }, (_, bar) => {
+        // start < length for every bar, so end never runs past the samples
+        const start = Math.floor((bar * samples.length) / bars)
+        const end = Math.max(start + 1, Math.floor(((bar + 1) * samples.length) / bars))
+        let energy = 0
+        for (let index = start; index < end; index++) energy += samples[index] * samples[index]
+        return Math.sqrt(energy / (end - start))
+    })
+
+/** Each bar takes a quarter from each neighbour, so the outline rises and falls instead of jumping. */
+const blendNeighbours = (levels: number[]): number[] =>
+    levels.map((level, index) => ((levels[index - 1] ?? level) + 2 * level + (levels[index + 1] ?? level)) / 4)
+
+/**
+ * A clip's waveform: loudness per bar, scaled so the loudest bar is 100.
+ * Loudness and not the peak: nearly every stretch of speech has one loud sample, so peaks draw a flat block.
+ */
+export const waveformBars = (samples: ArrayLike<number>, bars = WAVEFORM_BARS): number[] => {
+    if (samples.length === 0) return new Array<number>(bars).fill(0)
+    const levels = blendNeighbours(stretchLoudness(samples, bars))
+    const loudest = Math.max(...levels)
+    return levels.map((level) => (loudest === 0 ? 0 : Math.round((level / loudest) * 100)))
 }
 
 /** A voice note's `json` (object, or string from a fetch); null unless it has a usable duration. */
