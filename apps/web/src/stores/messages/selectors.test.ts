@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import type { Message } from "@raven/types/common/Message"
 import { applyInitialPage, removeOptimisticBatch, upsertMessage, upsertMessages } from "./reducers"
-import { selectCurrentMessage, selectStreamBlocks } from "./selectors"
+import { selectCurrentMessage, selectIsMissingMessage, selectStreamBlocks } from "./selectors"
 import { initialChannelState } from "./types"
 
 const msg = (name: string, creation: string, overrides: Partial<Message> = {}): Message => {
@@ -235,5 +235,28 @@ describe("selectCurrentMessage", () => {
         const discarded = removeOptimisticBatch(upsertMessage(stateOf([]), placeholder), "b1")
         expect(selectCurrentMessage(discarded, placeholder)).toBeUndefined()
         expect(selectCurrentMessage(stateOf([]), msg("a", "2026-06-10 08:00:00.000000"))).toBeUndefined()
+    })
+})
+
+describe("selectIsMissingMessage", () => {
+    const state = stateOf([msg("m1", "2026-01-01 10:00:00.000000"), msg("m2", "2026-01-01 10:05:00.000000")])
+
+    it("is false when the window holds a message at or after the timestamp", () => {
+        expect(selectIsMissingMessage(state, "2026-01-01 10:05:00.000000")).toBe(false)
+        expect(selectIsMissingMessage(state, "2026-01-01 10:01:00.000000")).toBe(false)
+    })
+
+    it("is true when the newest server message is older than the timestamp", () => {
+        expect(selectIsMissingMessage(state, "2026-01-01 10:06:00.000000")).toBe(true)
+    })
+
+    it("skips messages still being sent", () => {
+        const sending = msg("tmp", "2026-01-01 10:07:00.000000", { _status: "sending" } as Partial<Message>)
+        expect(selectIsMissingMessage(upsertMessage(state, sending), "2026-01-01 10:06:00.000000")).toBe(true)
+    })
+
+    it("is false for a window that is not loaded or is behind the live edge", () => {
+        expect(selectIsMissingMessage(initialChannelState, "2026-01-01 10:06:00.000000")).toBe(false)
+        expect(selectIsMissingMessage({ ...state, hasNewerMessages: true }, "2026-01-01 10:06:00.000000")).toBe(false)
     })
 })

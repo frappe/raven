@@ -12,6 +12,7 @@ import { useUnreadSync } from "@stores/unread/useUnreadSync"
 import { useUnreadRealtime } from "@stores/unread/useUnreadRealtime"
 import { useMessageRoomSubscriptions } from "@stores/messages/useMessageRoomSubscriptions"
 import { useMessagesRealtime } from "@stores/messages/useMessagesRealtime"
+import { useMissedMessageRecovery } from "@stores/messages/useMissedMessageRecovery"
 import { useLinkPreviewsRealtime } from "@stores/linkPreviews/useLinkPreview"
 import { useConnectionFreshness } from "@hooks/useConnectionFreshness"
 import { useOnlineStatus } from "@stores/connectionState"
@@ -90,6 +91,8 @@ const AppListeners = ({ children }: { children: React.ReactNode }) => {
     useMessageRoomSubscriptions()
     // Dispatches those live message events into the message store
     useMessagesRealtime()
+    // Rejoins a channel room and refetches when a message never arrived on it
+    useMissedMessageRecovery()
     // Patches freshly fetched link previews into the link preview store
     useLinkPreviewsRealtime()
     // Health-checks the socket on focus and force-reconnects a dead one (e.g. after a
