@@ -2,10 +2,11 @@ import { useCallback, useMemo, useState, useSyncExternalStore } from "react"
 import { ChevronDown, ChevronUp, Paperclip } from "lucide-react"
 import { Button } from "@components/ui/button"
 import { UserAvatar } from "@components/features/message/UserAvatar"
-import { EditableMessageBody, MessageContent } from "@components/features/message/renderers/MessageContent"
+import { MessageContent, ReadOnlyMessageBody } from "@components/features/message/renderers/MessageContent"
 import { BatchMediaGroups } from "@components/features/message/renderers/BatchMessageItem"
 import { DocumentLinkInline, DocumentLinkRenderer } from "@components/features/message/renderers/DocumentLinkRenderer"
 import RichTextRenderer from "@components/features/message/renderers/RichTextRenderer"
+import { LinkPreviewsOff } from "@components/features/message/renderers/linkPreviewsOff"
 import { useUser } from "@hooks/useUser"
 import { useMessageBatch } from "@hooks/useMessageBatch"
 import { channelMessagesStore } from "@stores/messages/store"
@@ -122,12 +123,12 @@ export const ThreadRootMessage = ({ threadID, parentID }: { threadID: string; pa
                         {expanded ? (
                             isBatch ? (
                                 // The whole batch: media grouped like the stream's batch
-                                // row, then the one caption. EditableMessageBody (text
+                                // row, then the one caption. ReadOnlyMessageBody (text
                                 // only) — the caption member's own file is already in
                                 // the media groups above.
                                 <div className="space-y-2">
                                     <BatchMediaGroups messages={members} />
-                                    {captionMember && <EditableMessageBody message={captionMember} />}
+                                    {captionMember && <ReadOnlyMessageBody message={captionMember} />}
                                     {linkedDocMember && (
                                         <DocumentLinkRenderer
                                             doctype={linkedDocMember.link_doctype!}
@@ -198,7 +199,10 @@ export const ThreadRootMessage = ({ threadID, parentID }: { threadID: string; pa
                                             </p>
                                         )}
                                         <div className="max-h-[2lh] overflow-hidden scroll-fade md:text-p-base text-p-lg text-ink-gray-7">
-                                            <RichTextRenderer html={previewHtml} />
+                                            {/* A removed preview stays removed here too, hover cards included. */}
+                                            <LinkPreviewsOff value={Boolean(captionMember?.hide_link_preview)}>
+                                                <RichTextRenderer html={previewHtml} />
+                                            </LinkPreviewsOff>
                                         </div>
                                     </>
                                 ) : isBatch || messageFile(message) || !linkedDocMember ? (
@@ -210,9 +214,9 @@ export const ThreadRootMessage = ({ threadID, parentID }: { threadID: string; pa
                                         {(isBatch || messageFile(message)) && (
                                             <Paperclip className="size-3.5 shrink-0 text-ink-gray-5" />
                                         )}
-                                        <span className="truncate">
+                                        <bdi className="truncate">
                                             {isBatch ? attachmentCountLabel(fileCount) : rootPreviewText(message)}
-                                        </span>
+                                        </bdi>
                                     </p>
                                 ) : null}
                             </div>

@@ -2,14 +2,14 @@
 # See license.txt
 
 import frappe
-from frappe.tests.utils import FrappeTestCase
+from frappe.tests import IntegrationTestCase
 
 from raven.api.raven_channel import create_direct_message_channel
 
 EXTRA_TEST_RECORD_DEPENDENCIES = ["User", "Raven User", "Raven Workspace"]
 
 
-class TestRavenChannel(FrappeTestCase):
+class TestRavenChannel(IntegrationTestCase):
 	def setUp(self):
 		frappe.get_doc("User", "test1@example.com").add_roles("Raven User")
 		frappe.get_doc("User", "test3@example.com").add_roles("Raven User")

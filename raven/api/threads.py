@@ -5,6 +5,7 @@ from frappe.query_builder.functions import Coalesce, Count
 
 from raven.api.raven_channel import get_peer_user_id_from_dm_users, is_channel_member
 from raven.api.raven_message import attach_voice_payloads
+from raven.api.search import MAX_PAGE_SIZE
 from raven.utils import (
 	create_members_added_system_message,
 	get_channel_members,
@@ -32,6 +33,47 @@ def get_thread_details(thread_id: str):
 		"members": get_channel_members(thread_id),
 		"message_count": get_thread_reply_count(thread_id),
 	}
+
+
+@frappe.whitelist(methods=["GET"])
+def get_channel_threads(
+	channel_id: str,
+	limit: int = 50,
+	cursor_creation: str | None = None,
+	cursor_id: str | None = None,
+	owner: str | None = None,
+):
+	"""A channel's thread roots, newest first. Pass the last row's creation and name for the next page."""
+	if bool(cursor_creation) != bool(cursor_id):
+		# Paging by creation alone skips rows that share a timestamp.
+		frappe.throw(_("Pass both cursor_creation and cursor_id"), frappe.ValidationError)
+	# Same single-channel access check the message stream uses.
+	if not frappe.has_permission(doctype="Raven Channel", doc=channel_id, ptype="read"):
+		frappe.throw(_("You do not have permission to access this channel"), frappe.PermissionError)
+
+	message = frappe.qb.DocType("Raven Message")
+	query = (
+		frappe.qb.from_(message)
+		.select(
+			message.name,
+			message.content,
+			message.owner.as_("author"),
+			message.creation,
+		)
+		.where((message.channel_id == channel_id) & (message.is_thread == 1))
+		.orderby(message.creation, order=Order.desc)
+		.orderby(message.name, order=Order.desc)
+		.limit(max(1, min(int(limit), MAX_PAGE_SIZE)))
+	)
+	if cursor_creation:
+		query = query.where(
+			(message.creation < cursor_creation)
+			| ((message.creation == cursor_creation) & (message.name < cursor_id))
+		)
+	if owner:
+		# A bot's message is stored under whoever triggered the bot, so leave those out.
+		query = query.where((message.owner == owner) & (message.is_bot_message == 0))
+	return query.run(as_dict=True)
 
 
 @frappe.whitelist(methods=["GET"])
@@ -279,9 +321,15 @@ def create_thread(message_id: str):
 	The thread will be created with this user as the first participant.
 	(If the user is not the sender of the message, the sender will be added as the second participant)
 	"""
+	return make_thread(frappe.get_doc("Raven Message", message_id), creator=frappe.session.user)
 
-	thread_message = frappe.get_doc("Raven Message", message_id)
 
+def make_thread(thread_message, creator: str, ignore_permissions: bool = False):
+	"""
+	Convert a message to a thread with `creator` (a Raven User) as its first participant and admin.
+	`create_thread` passes the session user; an incoming webhook passes its bot, so Guest never joins.
+	"""
+	message_id = thread_message.name
 	channel_doc = frappe.get_cached_doc("Raven Channel", thread_message.channel_id)
 
 	# Convert the message to a thread
@@ -295,24 +343,26 @@ def create_thread(message_id: str):
 			"is_dm_thread": channel_doc.is_direct_message,
 			"description": thread_message.content,
 		}
-	).insert()
+	)
+	thread_channel.flags.creator = creator
+	thread_channel.insert(ignore_permissions=ignore_permissions)
 
 	users_added_to_thread = []
 
 	# Add the author of the original message as a participant. For a bot message that is
 	# the bot: its owner is whoever ran the code, or Guest for an incoming webhook.
-	creator = thread_message.owner
+	author = thread_message.owner
 	if thread_message.is_bot_message and thread_message.bot:
-		creator = frappe.get_cached_value("Raven Bot", thread_message.bot, "raven_user")
+		author = frappe.get_cached_value("Raven Bot", thread_message.bot, "raven_user")
 
-	if creator != frappe.session.user:
-		creator_member = frappe.get_doc(
-			{"doctype": "Raven Channel Member", "channel_id": thread_channel.name, "user_id": creator}
+	if author != creator:
+		author_member = frappe.get_doc(
+			{"doctype": "Raven Channel Member", "channel_id": thread_channel.name, "user_id": author}
 		)
 		# One combined system message for everyone added is sent below.
-		creator_member.flags.ignore_system_message = True
-		creator_member.insert(ignore_permissions=True)
-		users_added_to_thread.append(creator)
+		author_member.flags.ignore_system_message = True
+		author_member.insert(ignore_permissions=True)
+		users_added_to_thread.append(author)
 
 	else:
 		# By now, the creator of the thread and the creator of the original message should be added as participants
@@ -322,7 +372,7 @@ def create_thread(message_id: str):
 
 		if channel_doc.is_direct_message == 1 and not channel_doc.is_self_message:
 			# Get the peer of the DM channel (from dm_user fields — no member lookup)
-			peer_user_id = get_peer_user_id_from_dm_users(channel_doc)
+			peer_user_id = get_peer_user_id_from_dm_users(channel_doc, relative_to=creator)
 
 			if peer_user_id:
 				peer_member = frappe.get_doc(

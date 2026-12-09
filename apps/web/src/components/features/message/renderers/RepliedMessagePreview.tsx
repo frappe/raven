@@ -7,6 +7,7 @@ import { getFileExtension, getFileName } from "@raven/lib/utils/operations"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@components/ui/hover-card"
 import _ from "@lib/translate"
 import { voiceNoteLabel } from "./voiceNoteLabel"
+import { getMessageAuthorId } from "@utils/messageUtils"
 
 /**
  * The snapshot of a replied-to message (matches the backend's replied_message_details
@@ -18,6 +19,9 @@ export interface RepliedMessageDetails {
     file: string
     message_type: RavenMessage["message_type"]
     owner: string
+    /** Set when the message was sent by a bot. Replies saved before these were stored do not have them. */
+    is_bot_message?: 0 | 1 | null
+    bot?: string | null
     creation: string
     /** Voice notes only: `{ duration, waveform }`. */
     json?: unknown
@@ -31,7 +35,7 @@ export interface RepliedMessageDetails {
  * / card / click target / ✕).
  */
 export const RepliedMessagePreview = ({ details }: { details: RepliedMessageDetails }) => {
-    const user = useUser(details.owner)
+    const user = useUser(getMessageAuthorId(details, details.owner))
 
     return (
         <div className="flex flex-col gap-1">
@@ -42,7 +46,7 @@ export const RepliedMessagePreview = ({ details }: { details: RepliedMessageDeta
                 {details.message_type === "Poll" && (
                     <span className="flex items-center gap-1">
                         <ChartColumnIcon className="h-3.5 w-3.5" />
-                        <span className="line-clamp-1 md:text-p-base text-p-lg">Poll: {details.content.split("\n")[0]}</span>
+                        <span className="line-clamp-1 md:text-p-base text-p-lg">Poll: <bdi>{details.content.split("\n")[0]}</bdi></span>
                     </span>
                 )}
 
@@ -78,7 +82,7 @@ export const RepliedMessagePreview = ({ details }: { details: RepliedMessageDeta
                     and `content` holds that same teaser (file name / poll question), so
                     keying this off the type avoids printing it twice. */}
                 {details.message_type === "Text" && details.content && (
-                    <span className="md:line-clamp-2 line-clamp-1 md:text-p-base text-p-lg">{details.content}</span>
+                    <bdi className="md:line-clamp-2 line-clamp-1 md:text-p-base text-p-lg">{details.content}</bdi>
                 )}
             </div>
         </div>

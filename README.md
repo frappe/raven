@@ -6,7 +6,7 @@
 
 <h1>Raven</h1>
 
-**A simple chat app for teams**
+**Chat app for teams. Open source, Slack alternative.**
 
 [![GitHub release](https://img.shields.io/github/v/release/frappe/raven)](https://github.com/frappe/raven/releases)
 [![CI](https://github.com/frappe/raven/actions/workflows/ci.yml/badge.svg)](https://github.com/frappe/raven/actions/workflows/ci.yml)

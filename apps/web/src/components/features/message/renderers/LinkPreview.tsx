@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactElement } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactElement } from "react"
 import { Play, Link2, Video } from "lucide-react"
 import { cn } from "@lib/utils"
 import { useTheme } from "@components/theme-provider"
@@ -11,6 +11,7 @@ import { matchRavenLink, RavenLinkCard } from "./RavenLinkPreview"
 import { MessageLinkPreviewCard } from "./LinkPreviewCard"
 import { useHasBeenInView } from "@hooks/useHasBeenInView"
 import { useLinkPreview } from "@stores/linkPreviews/useLinkPreview"
+import { linkPreviewStore, type LinkPreviewEntry } from "@stores/linkPreviews/store"
 
 import { BRAND, BrandIcon, type BrandSpec } from "./BrandIcons"
 
@@ -60,6 +61,38 @@ export const MessageLinkPreview = ({ message }: { message: Message }) => {
 
 /** First non-empty line — the only link that gets a preview (Slack behaviour). */
 const firstLink = (links?: string) => links?.split("\n").map((l) => l.trim()).find(Boolean)
+
+const allLinks = (links?: string): string[] => links?.split("\n").map((l) => l.trim()).filter(Boolean) ?? []
+
+/** The card and the hover card both need a fetched preview with a title. */
+const isFetchedPreview = (preview?: LinkPreviewEntry): boolean => preview?.status === "Fetched" && Boolean(preview.title)
+
+/** Embeds (YouTube, Spotify, a Raven link) are built from the link alone. Only the first link gets one. */
+const hasEmbed = (href: string): boolean => !isBlockedPreviewDomain(href) && PROVIDERS.some((render) => render(href) !== null)
+
+/**
+ * Whether the message has a preview a reader can see: an embed for its first link,
+ * or a fetched preview for any of its links. The sender's "Remove preview" action
+ * shows only then.
+ *
+ * It reads what the store already holds and fetches nothing. The stream loads the
+ * first link of every message, so that one is known. A later link counts once
+ * someone hovered it.
+ */
+export const useHasLinkPreview = (links?: string): boolean => {
+    const urls = useMemo(() => allLinks(links), [links])
+    const subscribe = useCallback(
+        (onChange: () => void) => {
+            const unsubscribes = urls.map((url) => linkPreviewStore.subscribe(url, onChange))
+            return () => unsubscribes.forEach((unsubscribe) => unsubscribe())
+        },
+        [urls],
+    )
+    const getSnapshot = () => urls.some((url) => isFetchedPreview(linkPreviewStore.get(url)))
+    // The third argument lets the hook run outside a browser, which the tests do.
+    const hasFetchedPreview = useSyncExternalStore(subscribe, getSnapshot, getSnapshot)
+    return hasFetchedPreview || (urls.length > 0 && hasEmbed(urls[0]))
+}
 
 /**
  * Shared box for provider embeds: media-root (so the Left-Right layout mirrors
@@ -248,7 +281,7 @@ const YouTubeEmbed = ({ videoID, square, href }: { videoID?: string; square?: bo
                         <Play className="size-6 fill-white text-white" />
                     </span>
                     {title && (
-                        <span className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-black-800 to-transparent p-2 pb-6 text-left">
+                        <span className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-black-800 to-transparent p-2 pb-6 text-start">
                             <p className="line-clamp-1 text-p-sm font-medium text-white">{title}</p>
                         </span>
                     )}
@@ -290,9 +323,10 @@ const matchSpotify = (href: string): { kind: SpotifyKind; id: string } | null =>
 /* --------------------------- Apple Music/Podcasts --------------------------- */
 
 /** music.apple.com / podcasts.apple.com → their embed.* hosts + embeddable kinds. */
-const APPLE_HOSTS: Record<string, { embedHost: string; kinds: string[]; title: string; brand: BrandSpec }> = {
-    "music.apple.com": { embedHost: "embed.music.apple.com", kinds: ["album", "playlist", "song"], title: "Apple Music player", brand: BRAND.appleMusic },
-    "podcasts.apple.com": { embedHost: "embed.podcasts.apple.com", kinds: ["podcast"], title: "Apple Podcasts player", brand: BRAND.applePodcasts },
+// title is a function so it is translated when used, not when the module loads.
+const APPLE_HOSTS: Record<string, { embedHost: string; kinds: string[]; title: () => string; brand: BrandSpec }> = {
+    "music.apple.com": { embedHost: "embed.music.apple.com", kinds: ["album", "playlist", "song"], title: () => _("Apple Music player"), brand: BRAND.appleMusic },
+    "podcasts.apple.com": { embedHost: "embed.podcasts.apple.com", kinds: ["podcast"], title: () => _("Apple Podcasts player"), brand: BRAND.applePodcasts },
 }
 
 /**
@@ -318,7 +352,7 @@ const matchApple = (href: string): { src: string; compact: boolean; title: strin
         return {
             src: `https://${config.embedHost}${url.pathname}${itemParam}`,
             compact: kind === "song" || !!itemParam,
-            title: config.title,
+            title: config.title(),
             brand: config.brand,
         }
     } catch {
@@ -660,7 +694,7 @@ const PROVIDERS: Array<(href: string) => ReactElement | null> = [
         return apple ? (
             <EmbedFrame
                 src={apple.src}
-                title={_(apple.title)}
+                title={apple.title}
                 className={apple.compact ? "h-[175px]" : "h-[450px]"}
                 allow={APPLE_ALLOW}
                 sandbox={APPLE_SANDBOX}

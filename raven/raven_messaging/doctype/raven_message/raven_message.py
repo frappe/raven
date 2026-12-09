@@ -13,6 +13,7 @@ from pytz import timezone, utc
 from raven.api.raven_channel import get_peer_user_id_from_dm_users
 from raven.links import detect_provider, normalize_url
 from raven.notification import (
+	get_muted_members_to_notify,
 	send_notification_for_message,
 	send_notification_to_topic,
 	send_notification_to_user,
@@ -167,8 +168,10 @@ class RavenMessage(Document):
 		text_content = soup.get_text(" ", strip=True)
 
 		# A GIF-only message has no text; give the DM list + notifications a preview.
+		# KLIPY GIFs carry data-type="gif"; Tenor GIFs are known by their host.
 		if not text_content and any(
-			"media.tenor.com" in (img.get("src") or "") for img in soup.find_all("img")
+			img.get("data-type") == "gif" or "media.tenor.com" in (img.get("src") or "")
+			for img in soup.find_all("img")
 		):
 			text_content = "Sent a GIF"
 
@@ -201,21 +204,31 @@ class RavenMessage(Document):
 		"""
 		Extract all user mentions from the HTML content
 		"""
-		# On an edit, a mention that survives keeps its is_read and gets no new
-		# realtime ping — rebuilding the rows from scratch re-notified users who
-		# had already viewed the mention. A mention removed and added back later
-		# is a fresh row again.
+		# On an edit, a surviving mention keeps its row (name + is_read) and gets
+		# no realtime ping. The notifications feed keys rows by that name.
+		# Frappe stamps child rows before this runs, and an update writes the row
+		# as it is. So a kept row carries its owner and creation over as well.
 		before = self.get_doc_before_save()
-		previous = {mention.user: mention.is_read for mention in before.mentions} if before else {}
+		previous = (
+			{
+				m.user: {"name": m.name, "is_read": m.is_read, "owner": m.owner, "creation": m.creation}
+				for m in before.mentions
+			}
+			if before
+			else {}
+		)
+		modified = {"modified": self.modified, "modified_by": self.modified_by}
 
 		self.mentions = []
 		unique_mentions = set()
 		for d in soup.find_all("span", attrs={"data-type": "userMention"}):
 			mention_id = d.get("data-id")
 			if mention_id and mention_id not in unique_mentions:
-				self.append("mentions", {"user": mention_id, "is_read": previous.get(mention_id, 0)})
+				kept = previous.get(mention_id, {})
+				self.append("mentions", {"user": mention_id, "is_read": 0, **modified, **kept})
 
-				if mention_id not in previous:
+				# The owner's own mentions never notify (the queries exclude them).
+				if mention_id not in previous and mention_id != self.owner:
 					frappe.publish_realtime(
 						"raven_mention",
 						{
@@ -313,7 +326,7 @@ class RavenMessage(Document):
 			details = frappe.db.get_value(
 				"Raven Message",
 				self.linked_message,
-				["content", "file", "message_type", "owner", "creation"],
+				["content", "file", "message_type", "owner", "is_bot_message", "bot", "creation"],
 				as_dict=True,
 			)
 			# Serialized HERE, not left as a dict for the DB layer to serialize:
@@ -327,6 +340,9 @@ class RavenMessage(Document):
 				"file": details.file,
 				"message_type": details.message_type,
 				"owner": details.owner,
+				# A bot message is shown under the bot, not under its owner.
+				"is_bot_message": details.is_bot_message,
+				"bot": details.bot,
 				"creation": datetime.datetime.strftime(details.creation, "%Y-%m-%d %H:%M:%S"),
 			}
 			# A voice note's preview shows its length. Fetched only then: a text message's
@@ -370,15 +386,16 @@ class RavenMessage(Document):
 		is_ai_thread = channel_doc.is_ai_thread
 
 		if is_ai_thread:
-			from raven.ai.ai import handle_ai_thread_message
-
+			# A path, not the function: the web worker must not load the AI libraries.
 			frappe.enqueue(
-				method=handle_ai_thread_message,
+				method="raven.ai.ai.handle_ai_thread_message",
 				message=self,
 				timeout=600,
 				channel=channel_doc,
 				at_front=True,
 				job_name="handle_ai_thread_message",
+				# The job saves and reads this message, so it must not start before the message is committed.
+				enqueue_after_commit=True,
 			)
 
 			return
@@ -409,15 +426,14 @@ class RavenMessage(Document):
 		if not bot.is_ai_bot:
 			return
 
-		from raven.ai.ai import handle_bot_dm
-
 		frappe.enqueue(
-			method=handle_bot_dm,
+			method="raven.ai.ai.handle_bot_dm",
 			message=self,
 			bot=bot,
 			timeout=600,
 			job_name="handle_bot_dm",
 			at_front=True,
+			enqueue_after_commit=True,
 		)
 
 	def set_last_message_timestamp(self):
@@ -741,14 +757,21 @@ class RavenMessage(Document):
 		"""
 		The message is sent on a DM channel. Get the other user in the channel and send a push notification
 		"""
-		peer_raven_user = frappe.db.get_value(
+		peer = frappe.db.get_value(
 			"Raven Channel Member",
 			{"channel_id": self.channel_id, "user_id": ("!=", self.owner)},
-			"user_id",
+			["user_id", "muted"],
+			as_dict=True,
 		)
 
-		if not peer_raven_user:
+		if not peer:
 			return
+
+		# Someone who muted this conversation only hears about a reply or a mention.
+		if peer.muted and peer.user_id not in get_muted_members_to_notify(self):
+			return
+
+		peer_raven_user = peer.user_id
 
 		peer_raven_user_doc = frappe.get_cached_doc("Raven User", peer_raven_user)
 
@@ -810,23 +833,30 @@ class RavenMessage(Document):
 		if self.message_type == "Text":
 			content = truncate_notification_content(content)
 
-		send_notification_to_topic(
-			channel_id=self.channel_id,
-			user_image_path=owner_image,
-			title=title,
-			message=truncated_message,
-			data={
-				"message_id": self.name,
-				"channel_id": self.channel_id,
-				"raven_message_type": self.message_type,
-				"channel_type": "Channel",
-				"content": content,
-				"from_user": self.owner,
-				"type": "New message",
-				"is_thread": "1" if is_thread else "0",
-				"creation": get_milliseconds_since_epoch(self.creation),
-			},
-		)
+		data = {
+			"message_id": self.name,
+			"channel_id": self.channel_id,
+			"raven_message_type": self.message_type,
+			"channel_type": "Channel",
+			"content": content,
+			"from_user": self.owner,
+			"type": "New message",
+			"is_thread": "1" if is_thread else "0",
+			"creation": get_milliseconds_since_epoch(self.creation),
+		}
+		push = {
+			"user_image_path": owner_image,
+			"title": title,
+			"message": truncated_message,
+			"data": data,
+		}
+
+		send_notification_to_topic(channel_id=self.channel_id, **push)
+
+		# A member who muted the channel is not on its topic.
+		# A reply or a mention still reaches them, one by one.
+		for member in get_muted_members_to_notify(self):
+			send_notification_to_user(user_id=frappe.get_cached_value("Raven User", member, "user"), **push)
 
 	def after_delete(self):
 		frappe.publish_realtime(
@@ -952,18 +982,11 @@ class RavenMessage(Document):
 				doctype="Raven Channel",
 				# Adding this to automatically add the room for the event via Frappe
 				docname=self.channel_id,
+				after_commit=bool(self.flags.publish_after_commit),
 			)
 		else:
-			after_commit = False
-			if self.message_type in ("File", "Image", "Voice"):
-				# Attachment messages wait for the file to be uploaded
-				after_commit = True
-				if not self.file:
-					return
-
-			if self.message_type == "Poll" or (self.link_doctype and self.link_document):
-				# If the message is a poll, then we need to wait for the poll to be created
-				after_commit = True
+			if self.message_type in ("File", "Image", "Voice") and not self.file:
+				return
 
 			frappe.publish_realtime(
 				"message_created",
@@ -1014,7 +1037,9 @@ class RavenMessage(Document):
 				doctype="Raven Channel",
 				# Adding this to automatically add the room for the event via Frappe
 				docname=self.channel_id,
-				after_commit=after_commit,
+				# Clients take this event as proof the message is saved, so never
+				# send it for a transaction that can still roll back.
+				after_commit=True,
 			)
 
 			# If this is a new messagge (only applicable for files in on_update), then handle the AI message
@@ -1029,8 +1054,12 @@ class RavenMessage(Document):
 		# Reminders anchored on this message; send_reminder's missing-source guard covers the race.
 		frappe.db.delete("Raven Reminder", {"message": self.name})
 
-		# sent_message links back here and would otherwise block this delete
-		frappe.db.delete("Raven Scheduled Message", {"sent_message": self.name})
+		# A Sent row is a log of this message; drop it with the message
+		from raven.raven_messaging.doctype.raven_scheduled_message.raven_scheduled_message import (
+			delete_scheduled_messages,
+		)
+
+		delete_scheduled_messages({"sent_message": self.name})
 
 		# The deleted message may be sitting in clients' unread-notification badges:
 		# a mention of someone, or reactions on the owner's message. Those id sets

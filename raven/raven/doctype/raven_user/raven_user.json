@@ -26,7 +26,9 @@
   "grouped_channels",
   "user_status_section",
   "availability_status",
+  "availability_expires_at",
   "custom_status",
+  "custom_status_expires_at",
   "chat_style_section",
   "chat_style",
   "filter_recent_activity",
@@ -37,6 +39,8 @@
   "link_previews",
   "hide_read_receipts",
   "quiet_hours_nudge",
+  "open_channel_automatically",
+  "open_direct_message_automatically",
   "onboarded"
  ],
  "fields": [
@@ -129,9 +133,19 @@
    "options": "\nAvailable\nAway\nDo not disturb\nInvisible"
   },
   {
+   "fieldname": "availability_expires_at",
+   "fieldtype": "Datetime",
+   "label": "Availability Expires At"
+  },
+  {
    "fieldname": "custom_status",
    "fieldtype": "Data",
    "label": "Custom Status"
+  },
+  {
+   "fieldname": "custom_status_expires_at",
+   "fieldtype": "Datetime",
+   "label": "Custom Status Expires At"
   },
   {
    "fieldname": "user_status_section",
@@ -228,6 +242,20 @@
    "options": "No Nudge\nNudge\nAuto Silent"
   },
   {
+   "default": "1",
+   "description": "When you go to a workspace or start Raven, the last channel you were in opens. When off, nothing opens until you pick a channel.",
+   "fieldname": "open_channel_automatically",
+   "fieldtype": "Check",
+   "label": "Open a channel automatically"
+  },
+  {
+   "default": "1",
+   "description": "When you go to your direct messages, the most recent conversation opens. When off, nothing opens until you pick one.",
+   "fieldname": "open_direct_message_automatically",
+   "fieldtype": "Check",
+   "label": "Open a direct message automatically"
+  },
+  {
    "default": "0",
    "description": "Set once the user finishes the profile step in the web app",
    "fieldname": "onboarded",
@@ -239,7 +267,7 @@
  "grid_page_length": 50,
  "image_field": "user_image",
  "links": [],
- "modified": "2026-10-22 12:00:00.000000",
+ "modified": "2026-12-08 13:58:00.000000",
  "modified_by": "Administrator",
  "module": "Raven",
  "name": "Raven User",

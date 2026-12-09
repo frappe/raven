@@ -1,12 +1,13 @@
 import frappe
 from frappe import _
-from openai import OpenAI
 
 
 def get_open_ai_client():
 	"""
 	Get the OpenAI client
 	"""
+	# Imported here so that a worker loads the openai library only when it talks to OpenAI.
+	from openai import OpenAI
 
 	raven_settings = frappe.get_cached_doc("Raven Settings")
 

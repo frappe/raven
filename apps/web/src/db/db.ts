@@ -3,7 +3,7 @@ import { siteKey } from "@lib/site"
 import { Dexie, type EntityTable } from "dexie"
 import type { VoiceNoteMeta } from "@lib/voiceNote"
 
-export type UserData = Pick<RavenUser, 'name' | 'full_name' | 'user_image' | 'first_name' | 'enabled' | 'type' | 'availability_status' | 'custom_status' | 'contact_number'>
+export type UserData = Pick<RavenUser, 'name' | 'full_name' | 'user_image' | 'first_name' | 'enabled' | 'type' | 'availability_status' | 'availability_expires_at' | 'custom_status' | 'custom_status_expires_at' | 'contact_number'>
 
 /** An already-uploaded attachment going out with a send (its stable URL + size).
  *  A voice note's metadata rides along so a retried send stays a Voice message. */

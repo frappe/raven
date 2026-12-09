@@ -11,7 +11,7 @@ import { enqueueSend, type OutgoingFile } from "@stores/messages/messageSender"
 import { voicePlaybackStore } from "@stores/voicePlayback/store"
 import { replyToMessageAtom } from "@utils/channelAtoms"
 import { hapticTick } from "@utils/haptics"
-import { buildReplySnapshot } from "@utils/replySnapshot"
+import { replyContext } from "./replyContext"
 import type { VoiceComposerHandle, VoiceSendOptions } from "./VoiceComposer"
 
 /** The composer's side of a voice note: opening the recorder (tap or hold), closing it, sending the note. */
@@ -71,8 +71,7 @@ export const useVoiceRecording = ({ channelID, editor, quietSendMode, stopTyping
             owner: currentUser,
             content: "",
             files: [file],
-            linkedMessage: replyTo?.name,
-            repliedMessageDetails: buildReplySnapshot(replyTo),
+            ...replyContext(replyTo),
             sendSilently: options?.sendSilently ?? (quietSendMode === "auto" ? true : undefined),
         })
         if (replyTo) setReplyTo(null)

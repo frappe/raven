@@ -1,6 +1,7 @@
 import frappe
 import frappe.utils
 from frappe import _
+from frappe.rate_limiter import rate_limit
 from frappe.twofactor import two_factor_is_enabled
 from frappe.utils.html_utils import get_icon_html
 from frappe.utils.oauth import get_oauth2_authorize_url, get_oauth_keys
@@ -9,7 +10,8 @@ from frappe.utils.password import get_decrypted_password
 no_cache = True
 
 
-@frappe.whitelist(allow_guest=True)
+@frappe.whitelist(allow_guest=True, methods=["GET"])  # nosemgrep: guest-whitelisted-method
+@rate_limit(limit=60, seconds=60)
 def get_context():
 
 	redirect_to = frappe.local.request.args.get("redirect-to")

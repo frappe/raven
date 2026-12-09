@@ -2,7 +2,7 @@
 # See license.txt
 
 import frappe
-from frappe.tests.utils import FrappeTestCase
+from frappe.tests import IntegrationTestCase
 
 EXTRA_TEST_RECORD_DEPENDENCIES = ["Raven Workspace"]
 
@@ -16,7 +16,7 @@ def content_of(html):
 	return message.content
 
 
-class TestRavenMessage(FrappeTestCase):
+class TestRavenMessage(IntegrationTestCase):
 	def test_custom_emoji_shortcode_in_text(self):
 		self.assertEqual(content_of(f"<p>hi {EMOJI.format('party')} there</p>"), "hi :party: there")
 		self.assertEqual(content_of(f"<p>{EMOJI.format('what?')}</p>"), ":what?:")
@@ -38,7 +38,14 @@ class TestRavenMessage(FrappeTestCase):
 	def test_gif_only_message(self):
 		self.assertEqual(content_of('<p><img src="https://media.tenor.com/a.gif"></p>'), "Sent a GIF")
 
-	def test_editing_keeps_read_state_of_unchanged_mentions(self):
+	def test_klipy_gif_only_message(self):
+		html = '<p><img data-type="gif" src="https://static.klipy.com/ii/abc" alt="Hello"></p>'
+		self.assertEqual(content_of(html), "Sent a GIF")
+
+	def test_plain_image_is_not_a_gif(self):
+		self.assertNotEqual(content_of('<p><img src="https://example.com/a.png"></p>'), "Sent a GIF")
+
+	def test_editing_keeps_row_and_read_state_of_unchanged_mentions(self):
 		channel = frappe.get_doc(
 			{
 				"doctype": "Raven Channel",
@@ -58,6 +65,8 @@ class TestRavenMessage(FrappeTestCase):
 			}
 		).insert()
 
+		original_row = message.mentions[0].name
+		created_at = frappe.db.get_value("Raven Mention", original_row, "creation")
 		# The user viewed the mention, then the message gets edited.
 		frappe.db.set_value("Raven Mention", message.mentions[0].name, "is_read", 1)
 		message.reload()
@@ -69,3 +78,7 @@ class TestRavenMessage(FrappeTestCase):
 		read_by_user = {mention.user: mention.is_read for mention in message.mentions}
 		self.assertEqual(read_by_user["test@example.com"], 1)
 		self.assertEqual(read_by_user["test1@example.com"], 0)
+		# The notifications feed keys rows by name, so an edit keeps it.
+		self.assertIn(original_row, [mention.name for mention in message.mentions])
+		# The kept row is updated, not inserted: its creation must survive that.
+		self.assertEqual(frappe.db.get_value("Raven Mention", original_row, "creation"), created_at)

@@ -21,6 +21,11 @@ def send_message(
 	json_content: dict | str | None = None,
 	send_silently: bool = False,
 ):
+	"""Send a text message to a channel, DM or thread.
+
+	`text` is HTML. Set `is_reply` and `linked_message` to quote a message.
+	`send_silently` sends no notifications.
+	"""
 	if is_reply:
 		doc = frappe.get_doc(
 			{
@@ -237,8 +242,8 @@ def _create_batch_idempotent(
 	return _create_batch(channel_id, client_id, specs, send_silently)
 
 
-def validate_files_uploaded_by_user(file_urls: list[str]):
-	"""Throw unless the current user uploaded every one of these files.
+def validate_files_uploaded_by_user(file_urls: list[str], user: str | None = None):
+	"""Throw unless `user` (default: the current user) uploaded every one of these files.
 
 	Without this, a user could send someone else's private file. On insert,
 	older Frappe versions attach any unattached File with that URL to the
@@ -248,11 +253,22 @@ def validate_files_uploaded_by_user(file_urls: list[str]):
 		return
 	uploaded = frappe.get_all(
 		"File",
-		filters={"file_url": ["in", file_urls], "owner": frappe.session.user},
+		filters={"file_url": ["in", file_urls], "owner": user or frappe.session.user},
 		pluck="file_url",
 	)
 	if set(file_urls) - set(uploaded):
 		frappe.throw(_("You can only send files that you uploaded."), frappe.PermissionError)
+
+
+def message_has_body(content: str | None) -> bool:
+	"""Whether HTML content has anything to show: text, a custom emoji or a GIF.
+
+	A custom emoji or a GIF is an <img> with no text, so strip_html_tags leaves it
+	empty. Standard emojis are unicode text and already count as text.
+	"""
+	content = content or ""
+	has_text = bool(frappe.utils.strip_html_tags(content).strip())
+	return has_text or 'data-type="customEmoji"' in content or 'data-type="gif"' in content
 
 
 @frappe.whitelist(methods=["POST"])
@@ -285,9 +301,9 @@ def send_message_with_attachments(
 	`send_silently` suppresses notifications for the whole batch (the flag is set on
 	every message before insert).
 
-	Returns the created messages in order. The client reconciles its optimistic
-	insert against this response — the ack, not the realtime echo, is authoritative
-	for the sender.
+	Returns the created messages in order. The client replaces its optimistic
+	placeholders with whichever arrives first: this response or the realtime
+	broadcast (sent after commit).
 
 	`client_id` is a client-generated id used as the batch id AND the idempotency
 	key: a retried send (same client_id) returns the already-created messages
@@ -295,15 +311,34 @@ def send_message_with_attachments(
 	"""
 	if isinstance(files, str):
 		files = frappe.parse_json(files)
-	files = files or []
 
+	return create_message_batch(
+		channel_id,
+		content,
+		files,
+		client_id=client_id,
+		linked_message=linked_message if is_reply else None,
+		send_silently=send_silently,
+		link_doctype=link_doctype,
+		link_document=link_document,
+	)
+
+
+def create_message_batch(
+	channel_id: str,
+	content: str | None,
+	files: list[dict] | None,
+	client_id: str | None = None,
+	linked_message: str | None = None,
+	send_silently: bool = False,
+	link_doctype: str | None = None,
+	link_document: str | int | None = None,
+):
+	"""The send itself, shared by the composer endpoint and scheduled delivery.
+	A set `linked_message` makes the batch a reply."""
+	files = files or []
 	content = content or ""
-	has_text = bool(frappe.utils.strip_html_tags(content).strip())
-	# A custom emoji is an inline <img> with no text, so strip_html_tags leaves it
-	# empty — but a message that is only a custom emoji is NOT empty. (Standard emojis
-	# are unicode text and already count as has_text.)
-	has_custom_emoji = 'data-type="customEmoji"' in content
-	has_body = has_text or has_custom_emoji
+	has_body = message_has_body(content)
 
 	has_linked_document = bool(link_doctype and link_document)
 
@@ -358,7 +393,7 @@ def send_message_with_attachments(
 	# The reply attaches to the LAST message of the batch — the caption when there
 	# is text, otherwise the final attachment. (A files-only reply must still carry
 	# the reply)
-	if is_reply and linked_message and specs:
+	if linked_message and specs:
 		specs[-1]["is_reply"] = True
 		specs[-1]["linked_message"] = linked_message
 
@@ -488,6 +523,7 @@ def save_message(message_id: str, add: str | bool = False):
 
 @frappe.whitelist()
 def get_pinned_messages(channel_id: str):
+	"""Pinned messages of a channel."""
 
 	# check if the user has permission to view the channel
 	frappe.has_permission("Raven Channel", doc=channel_id, ptype="read", throw=True)
@@ -581,6 +617,7 @@ def get_saved_messages(
 			raven_message.thumbnail_height,
 			raven_message.is_bot_message,
 			raven_message.bot,
+			raven_message.hide_link_preview,
 			parent_channel.as_("parent_channel_id"),
 		)
 		# _liked_by is a JSON array of quoted user ids — quoting the pattern stops
@@ -1088,6 +1125,16 @@ def add_forwarded_message_to_channel(channel_id: str, forwarded_message: dict):
 	return "message forwarded"
 
 
+def get_quoted_author_name(details) -> str:
+	"""The name to show for a quoted message. A bot message is shown under the bot, not its owner."""
+	bot = details.get("is_bot_message") and details.get("bot")
+	if bot:
+		return frappe.get_cached_value("Raven User", bot, "full_name") or bot
+
+	owner = details.get("owner")
+	return (owner and frappe.get_cached_value("User", owner, "full_name")) or owner or ""
+
+
 def build_reply_blockquote(replied_message_details=None, linked_message: str | None = None) -> str:
 	"""
 	Build a Tiptap-compatible blockquote (HTML) from the message a reply points at,
@@ -1110,7 +1157,7 @@ def build_reply_blockquote(replied_message_details=None, linked_message: str | N
 		details = frappe.db.get_value(
 			"Raven Message",
 			linked_message,
-			["text", "content", "message_type", "owner"],
+			["text", "content", "message_type", "owner", "is_bot_message", "bot"],
 			as_dict=True,
 		)
 
@@ -1122,8 +1169,7 @@ def build_reply_blockquote(replied_message_details=None, linked_message: str | N
 	if not details:
 		return ""
 
-	owner = details.get("owner")
-	author = (owner and frappe.get_cached_value("User", owner, "full_name")) or owner or ""
+	author = get_quoted_author_name(details)
 
 	# Text replies keep their rich HTML body; for any other type (Image, File, Poll, ...)
 	# `content` holds the derived teaser (e.g. the file/image name).

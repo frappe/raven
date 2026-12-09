@@ -6,7 +6,6 @@ import json
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from openai import APIConnectionError
 
 from raven.ai.openai_client import (
 	code_interpreter_file_types,
@@ -149,6 +148,9 @@ class RavenBot(Document):
 		# Check again to ensure we're not creating for Local LLM
 		if self.model_provider == "Local LLM":
 			return
+
+		# Imported here so that reading a bot does not load the openai library.
+		from openai import APIConnectionError
 
 		client = get_open_ai_client()
 

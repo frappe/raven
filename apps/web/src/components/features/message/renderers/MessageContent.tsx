@@ -15,8 +15,10 @@ import RichTextRenderer, { isJumbomojiHtml, parseBodySegments } from "./RichText
 import { messageBubbleClass } from "./MessageRow"
 import { cn } from "@lib/utils"
 import { MessageLinkPreview } from "./LinkPreview"
+import { LinkPreviewsOff } from "./linkPreviewsOff"
 import { PollMessageContent } from "./PollMessageContent"
 import SearchTextRenderer from "./SearchTextRenderer"
+import { compactSnippet, isSearchSnippet } from "./searchSnippet"
 import { MessageReactionsRow } from "./MessageReactions"
 import { DocumentLinkRenderer } from "./DocumentLinkRenderer"
 import { getAttachmentKind } from "@utils/attachmentPreview"
@@ -30,20 +32,23 @@ import { Badge } from "@components/ui/badge"
 /**
  * Dispatch a message body string to the right renderer:
  *  - `message.text` is Tiptap HTML (begins with a block tag) → RichTextRenderer
- *  - sqlite FTS search snippets are plain text, optionally with `<mark>`
- *    highlights (which would begin with `<mark`) → SearchTextRenderer
+ *  - sqlite FTS search snippets (`snippet`) and plain stored text → SearchTextRenderer,
+ *    which escapes everything but `<mark>` highlights
  */
-export const MessageBody = ({ content, bubble = false }: { content?: string | null; bubble?: boolean }) => {
+export const MessageBody = ({ content, bubble = false, snippet = false }: { content?: string | null; bubble?: boolean; snippet?: boolean }) => {
     if (!content) return null
     const trimmed = content.trim()
     if (!trimmed) return null
-    // jumbomoji: emoji-only messages render big in the stream (not in compact
-    // contexts like notifications, which use RichTextRenderer directly).
-    if (trimmed.startsWith('<') && !trimmed.startsWith('<mark')) {
+    // A snippet is never HTML: it holds what the sender typed, which can look like markup.
+    if (!snippet && trimmed.startsWith('<')) {
         if (bubble) return <BubbledBody html={trimmed} />
+        // jumbomoji: emoji-only messages render big in the stream (not in compact
+        // contexts like notifications, which use RichTextRenderer directly).
         return <RichTextRenderer html={trimmed} jumbomoji />
     }
     if (bubble) return <div className={messageBubbleClass}><SearchTextRenderer content={trimmed} /></div>
+    // A results list wants the match at a glance, not the message's layout.
+    if (snippet) return <SearchTextRenderer content={compactSnippet(trimmed)} className="line-clamp-4" />
     return <SearchTextRenderer content={trimmed} />
 }
 
@@ -65,6 +70,8 @@ const BubbledBody = ({ html }: { html: string }) => {
                         "tiptap max-w-full min-w-0",
                         segment.jumbo && "tiptap--jumbomoji",
                         !segment.standalone && messageBubbleClass,
+                        // This box sizes to a GIF's natural width, not the img's capped width; cap the box too.
+                        segment.standalone && "has-[>p>img]:max-w-[min(24rem,100%)]",
                     )}
                 >
                     {segment.node}
@@ -77,8 +84,7 @@ const BubbledBody = ({ html }: { html: string }) => {
 /**
  * A message's text body that swaps to the inline editor while this message is the
  * channel's edit target (`editingMessageAtom`). Used for a standalone text/caption
- * message and for a batch's caption-bearing member, so editing works the same way
- * everywhere the body is shown.
+ * message and for a batch's caption-bearing member, in the message stream only.
  */
 export const EditableMessageBody = ({ message, bubble = false }: { message: Message; bubble?: boolean }) => {
     // Subscribe to a derived boolean (is THIS message being edited?) rather than the
@@ -92,8 +98,18 @@ export const EditableMessageBody = ({ message, bubble = false }: { message: Mess
     )
     // The editor is never bubbled — it takes the full width while editing.
     if (isEditing) return <EditMessageComposer message={message} />
-    if (message.is_edited === 1 && message.text?.trim()) return <EditedMessageBody text={message.text} bubble={bubble} />
-    return <MessageBody content={message.text} bubble={bubble} />
+    return <ReadOnlyMessageBody message={message} bubble={bubble} />
+}
+
+/** A message's text body as it reads, never the editor. For every place outside the stream. */
+export const ReadOnlyMessageBody = ({ message, bubble = false }: { message: Message; bubble?: boolean }) => {
+    const body = message.is_edited === 1 && message.text?.trim()
+        ? <EditedMessageBody text={message.text} bubble={bubble} />
+        : <MessageBody content={message.text} bubble={bubble} snippet={isSearchSnippet(message)} />
+    // A removed preview is removed for every reader, hover mode included.
+    // Some lists load messages without this field (search results). Those get no
+    // hover previews, because we cannot tell whether the sender removed them.
+    return <LinkPreviewsOff value={message.hide_link_preview !== 0}>{body}</LinkPreviewsOff>
 }
 
 /**
@@ -167,12 +183,15 @@ const MessageMedia = ({ message, fileUrl }: { message: Message; fileUrl: string 
  *  that render their own inline doc link or want no card. `showReactions` off
  *  when the caller renders the reactions row outside the content (Left-Right).
  *  `interactivePoll` off in list rows, where the row is the tap target and a
- *  click must open the row, not cast a vote.
+ *  click must open the row, not cast a vote. `editable` is on only in the
+ *  stream: a message being edited there must not show its editor in a list
+ *  row or at the top of its thread.
  *
  *  `bubble` turns on the iMessage layout: only TEXT gets a bubble; media,
  *  polls, cards, code blocks and GIFs render bare, stacked in a column that
  *  aligns "start" (others) or "end" (own messages). */
-export const MessageContent = ({ message, showLinkPreview = true, showLinkedDocument = true, showReactions = true, interactivePoll = true, bubble }: { message: Message, showLinkPreview?: boolean, showLinkedDocument?: boolean, showReactions?: boolean, interactivePoll?: boolean, bubble?: "start" | "end" }) => {
+export const MessageContent = ({ message, showLinkPreview = true, showLinkedDocument = true, showReactions = true, interactivePoll = true, editable = false, bubble }: { message: Message, showLinkPreview?: boolean, showLinkedDocument?: boolean, showReactions?: boolean, interactivePoll?: boolean, editable?: boolean, bubble?: "start" | "end" }) => {
+    const TextBody = editable ? EditableMessageBody : ReadOnlyMessageBody
     const messageFile = "file" in message ? (message.file as string | undefined) : undefined
 
     // String from fetches, OBJECT from realtime/ack payloads — the shared
@@ -219,12 +238,12 @@ export const MessageContent = ({ message, showLinkPreview = true, showLinkedDocu
                 <>
                     <MessageMedia message={message} fileUrl={messageFile} />
                     {/* Caption (editable inline). Hidden when empty unless being edited. */}
-                    {(message.text || undefined) && <EditableMessageBody message={message} bubble={!!bubble} />}
+                    {(message.text || undefined) && <TextBody message={message} bubble={!!bubble} />}
                 </>
             ) : (
                 // Render the HTML body (message.text), NOT message.content — the
                 // latter is the backend's derived plain-text (search/teasers).
-                <EditableMessageBody message={message} bubble={!!bubble} />
+                <TextBody message={message} bubble={!!bubble} />
             )}
 
             {/* Preview for the first link in the body (YouTube embed for now) */}

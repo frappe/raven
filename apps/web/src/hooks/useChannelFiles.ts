@@ -1,6 +1,7 @@
 import { FrappeConfig, FrappeContext, useSWRInfinite } from "frappe-react-sdk"
 import { useCallback, useContext, useMemo } from "react"
 import { getFileName } from "@raven/lib/utils/operations"
+import { expandFileTypeGroups } from "@components/common/filters/fileTypeOptions"
 
 /** A channel File/Image message, as the Files tab renders it. Shaped like the
  *  old SqliteSearch row so the tab's rendering/preview code is unchanged;
@@ -31,6 +32,9 @@ type FilePageKey = {
     api: "raven.api.search.get_channel_files"
     channel_id: string
     search_text: string
+    owner?: string
+    /** File extensions as JSON: a GET parameter cannot carry a list. */
+    file_type?: string
     limit: number
     cursor_creation?: string
     cursor_id?: string
@@ -47,15 +51,20 @@ type FilePageKey = {
  *
  * Keyset cursor on (creation, id) — each page asks for rows older than the
  * last row of the previous page, stable when new messages arrive mid-session.
- * `search` is a filename substring match.
+ * `search` is a filename substring match. `fileTypes` are file type group ids
+ * like "pdf"; the server gets their extensions.
  */
 export const useChannelFilesInfinite = (
     channelID: string,
     search?: string,
     pageSize: number = 20,
+    owner?: string,
+    fileTypes?: string[],
 ) => {
     const { call } = useContext(FrappeContext) as FrappeConfig
     const searchText = search ?? ""
+    // A string, so the page key below only changes when the selection does.
+    const fileType = fileTypes?.length ? JSON.stringify(expandFileTypeGroups(fileTypes)) : undefined
 
     const getKey = useCallback(
         (pageIndex: number, previousPageData: ChannelFileRow[] | null): FilePageKey | null => {
@@ -66,12 +75,14 @@ export const useChannelFilesInfinite = (
                 api: "raven.api.search.get_channel_files",
                 channel_id: channelID,
                 search_text: searchText,
+                owner,
+                file_type: fileType,
                 limit: pageSize,
                 cursor_creation: last?.creation,
                 cursor_id: last?.id,
             }
         },
-        [channelID, searchText, pageSize],
+        [channelID, searchText, owner, fileType, pageSize],
     )
 
     const { data, error, isLoading, size, setSize, mutate } = useSWRInfinite<ChannelFileRow[]>(
@@ -81,6 +92,8 @@ export const useChannelFilesInfinite = (
                 .get<{ message: ChannelFileRow[] }>(key.api, {
                     channel_id: key.channel_id,
                     search_text: key.search_text,
+                    owner: key.owner,
+                    file_type: key.file_type,
                     limit: key.limit,
                     cursor_creation: key.cursor_creation,
                     cursor_id: key.cursor_id,
