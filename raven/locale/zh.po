@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Raven VERSION\n"
 "Report-Msgid-Bugs-To: support@frappe.io\n"
-"POT-Creation-Date: 2026-12-08 13:56+0553\n"
+"POT-Creation-Date: 2026-12-08 15:20+0553\n"
 "PO-Revision-Date: 2026-10-31 19:17+0553\n"
 "Last-Translator: support@frappe.io\n"
 "Language: zh\n"
@@ -316,7 +316,7 @@ msgstr ""
 msgid "Actions for this message"
 msgstr "此消息的操作"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:517
+#: apps/web/src/components/features/reminders/RemindersList.tsx:523
 msgid "Actions for this reminder"
 msgstr "此提醒的操作"
 
@@ -898,7 +898,7 @@ msgstr "附加文件"
 msgid "Attach file to document"
 msgstr "将文件附加到单据"
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:136
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:162
 msgid "Attach files"
 msgstr "添加附件"
 
@@ -906,7 +906,7 @@ msgstr "添加附件"
 msgid "Attach files to document"
 msgstr "将文件附加到单据"
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:136
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:162
 msgid "Attach files, polls and more"
 msgstr "附加文件、投票等"
 
@@ -929,7 +929,7 @@ msgstr ""
 msgid "Attendance and Leaves"
 msgstr "考勤与休假"
 
-#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:23
+#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:24
 msgid "Audio"
 msgstr "音频"
 
@@ -1148,7 +1148,7 @@ msgstr "无序列表"
 msgid "CRON Expression"
 msgstr "CRON 表达式"
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:95
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:110
 msgid "Camera"
 msgstr ""
 
@@ -1195,7 +1195,7 @@ msgstr "仅限邀请加入？"
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:151
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:163
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:152
-#: apps/web/src/components/features/reminders/RemindersList.tsx:601
+#: apps/web/src/components/features/reminders/RemindersList.tsx:607
 #: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:122
 #: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:89
 #: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:104
@@ -1242,7 +1242,7 @@ msgstr "无法定时发送空消息"
 msgid "Cannot select the same option multiple times."
 msgstr "不能多次选择同一个选项。"
 
-#: raven/api/raven_message.py:283
+#: raven/api/raven_message.py:346
 msgid "Cannot send an empty message"
 msgstr "不能发送空消息"
 
@@ -1441,7 +1441,7 @@ msgid "Channel description"
 msgstr "频道描述"
 
 #: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:232
-#: apps/web/src/components/features/message/ChatContentView.tsx:201
+#: apps/web/src/components/features/message/ChatContentView.tsx:202
 msgid "Channel details"
 msgstr "频道详情"
 
@@ -1450,7 +1450,7 @@ msgstr "频道详情"
 msgid "Channel in {0}"
 msgstr "{0} 中的频道"
 
-#: apps/web/src/components/features/message/ChatContentView.tsx:202
+#: apps/web/src/components/features/message/ChatContentView.tsx:203
 msgid "Channel information and settings"
 msgstr "频道信息和设置"
 
@@ -1865,7 +1865,7 @@ msgstr "必须填写公司"
 msgid "Completed"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:135
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:161
 msgid "Composer actions"
 msgstr "输入框操作"
 
@@ -2088,7 +2088,7 @@ msgstr "无法创建话题"
 msgid "Could not delete message"
 msgstr "无法删除消息"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:242
+#: apps/web/src/components/features/reminders/RemindersList.tsx:248
 msgid "Could not delete the reminder"
 msgstr "无法删除提醒"
 
@@ -2213,7 +2213,7 @@ msgstr "无法运行此操作"
 msgid "Could not save message"
 msgstr "无法收藏消息"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:326
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:335
 msgid "Could not schedule your message"
 msgstr "无法定时发送你的消息"
 
@@ -2225,7 +2225,7 @@ msgstr "无法发送消息"
 msgid "Could not send reset email"
 msgstr "无法发送重置邮件"
 
-#: apps/web/src/stores/messages/messageSender.ts:254
+#: apps/web/src/stores/messages/messageSender.ts:258
 msgid "Could not send your message"
 msgstr "无法发送你的消息"
 
@@ -2238,9 +2238,13 @@ msgstr "无法设置提醒"
 msgid "Could not show the preview"
 msgstr "无法显示预览"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:256
+#: apps/web/src/components/features/reminders/RemindersList.tsx:262
 msgid "Could not snooze the reminder"
 msgstr "无法稍后提醒"
+
+#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:92
+msgid "Could not start recording"
+msgstr "无法开始录音"
 
 #: apps/web/src/components/common/ChannelRowActions.tsx:129
 msgid "Could not unmute"
@@ -2313,6 +2317,10 @@ msgstr "无法更新提醒"
 msgid "Could not update time format"
 msgstr "无法更新时间格式"
 
+#: apps/web/src/components/features/ChatInput/useVoiceDraft.ts:109
+msgid "Could not upload the voice note"
+msgstr "无法上传语音消息"
+
 #: apps/web/src/components/features/ChatInput/useFileInput.ts:230
 #, python-brace-format
 msgid "Could not upload {0}"
@@ -2338,6 +2346,11 @@ msgstr "无法加载话题"
 #: apps/web/src/native/SitePicker.tsx:222
 msgid "Couldn't open site"
 msgstr "无法打开站点"
+
+#: apps/web/src/components/features/message/renderers/MessageVoiceNote.tsx:36
+#: apps/web/src/components/features/message/renderers/MessageVoiceNote.tsx:37
+msgid "Couldn't play. Tap to retry"
+msgstr "无法播放。点按重试"
 
 #: apps/web/src/components/features/setup/steps/TeamStep.tsx:97
 msgid "Couldn't send this invite"
@@ -2785,8 +2798,8 @@ msgstr "如果不让 AI 填写此字段，则必须填写默认值"
 #: apps/web/src/components/features/channel/CustomizeSidebar/PreviewGroupHeader.tsx:134
 #: apps/web/src/components/features/message/actions/dialogs/DeleteMessageDialog.tsx:128
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:478
-#: apps/web/src/components/features/reminders/RemindersList.tsx:330
-#: apps/web/src/components/features/reminders/RemindersList.tsx:611
+#: apps/web/src/components/features/reminders/RemindersList.tsx:336
+#: apps/web/src/components/features/reminders/RemindersList.tsx:617
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:121
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:259
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:293
@@ -2879,7 +2892,7 @@ msgstr "删除表情"
 msgid "Delete message?"
 msgstr "要删除消息吗？"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:574
+#: apps/web/src/components/features/reminders/RemindersList.tsx:580
 msgid "Delete reminder?"
 msgstr "要删除提醒吗？"
 
@@ -3031,7 +3044,7 @@ msgstr "对话框属性"
 #: apps/web/src/components/common/filters/ChannelFilter.tsx:101
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationRecipientsTab.tsx:83
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookConditionForm.tsx:125
-#: apps/web/src/components/layout/DocumentTitle.tsx:53
+#: apps/web/src/components/layout/DocumentTitle.tsx:56
 #: raven/public/js/timeline_button.js:66
 msgid "Direct Message"
 msgstr "私信"
@@ -3041,7 +3054,7 @@ msgstr "私信"
 #: apps/web/src/components/features/cmdk/CommandMenu.tsx:249
 #: apps/web/src/components/features/message/actions/dialogs/ForwardMessageDialog.tsx:148
 #: apps/web/src/components/features/setup/preview/PreviewDMSidebar.tsx:63
-#: apps/web/src/components/layout/DocumentTitle.tsx:55
+#: apps/web/src/components/layout/DocumentTitle.tsx:58
 #: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:195
 msgid "Direct Messages"
 msgstr "私信"
@@ -3097,6 +3110,7 @@ msgstr ""
 msgid "Disabling"
 msgstr "正在停用"
 
+#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:148
 #: apps/web/src/components/features/message/renderers/OptimisticStatus.tsx:71
 #: raven/public/js/timeline_button.js:89
 msgid "Discard"
@@ -3105,6 +3119,10 @@ msgstr ""
 #: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:106
 msgid "Discard changes"
 msgstr "放弃更改"
+
+#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:149
+msgid "Discard voice note"
+msgstr "放弃语音消息"
 
 #: apps/web/src/components/features/ChatInput/QuietHoursBanner.tsx:186
 msgid "Dismiss"
@@ -3170,7 +3188,7 @@ msgid "DocTypes"
 msgstr "DocType"
 
 #: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:132
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:103
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:129
 #: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:198
 msgid "Document"
 msgstr ""
@@ -3315,7 +3333,7 @@ msgstr "拖放文件以上传"
 msgid "Drop some files here, or click to select files"
 msgstr "将文件拖放到此处，或点击选择多个文件"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:164
+#: apps/web/src/components/features/reminders/RemindersList.tsx:169
 msgid "Due"
 msgstr "到期"
 
@@ -3348,7 +3366,7 @@ msgstr "动态指令允许你在给机器人的指令中嵌入 Jinja 标签。�
 
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:243
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:494
-#: apps/web/src/components/features/reminders/RemindersList.tsx:319
+#: apps/web/src/components/features/reminders/RemindersList.tsx:325
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:119
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:243
 #: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableBuilder.tsx:178
@@ -3930,7 +3948,7 @@ msgstr "Figma"
 #. Label of the file (Attach) field in DocType 'Raven AI File Source'
 #. Label of the file (Attach) field in DocType 'Raven Message'
 #. Option for the 'Message Type' (Select) field in DocType 'Raven Message'
-#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:25
+#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:26
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:195
 #: apps/web/src/utils/messageUtils.ts:108
 #: raven/raven_ai/doctype/raven_ai_bot_files/raven_ai_bot_files.json:16
@@ -4008,7 +4026,7 @@ msgid "File uploads"
 msgstr "文件上传"
 
 #. Label of the files (Table) field in DocType 'Raven Scheduled Message'
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:100
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:115
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:103
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:89
 #: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:122
@@ -4125,8 +4143,8 @@ msgstr "表单进度"
 msgid "Format JSON"
 msgstr "格式化 JSON"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:574
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:585
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:627
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:638
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:148
 msgid "Formatting"
 msgstr "格式"
@@ -4146,7 +4164,7 @@ msgstr "转发消息"
 msgid "Forward to {0}"
 msgstr "转发给 {0}"
 
-#: apps/web/src/components/features/message/renderers/MessageContent.tsx:150
+#: apps/web/src/components/features/message/renderers/MessageContent.tsx:151
 msgid "Forwarded"
 msgstr "已转发"
 
@@ -4286,7 +4304,7 @@ msgstr "未找到函数 {0}。"
 msgid "Functions"
 msgstr "函数"
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:105
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:131
 #: apps/web/src/components/features/ChatInput/gifs/GifPicker.tsx:37
 #: apps/web/src/components/features/ChatInput/gifs/GifPickerButton.tsx:37
 #: apps/web/src/components/features/ChatInput/gifs/GifPickerButton.tsx:42
@@ -4675,7 +4693,7 @@ msgstr "如果想让此变量有默认值，只需添加一个选项。"
 #. Label of the image (Attach Image) field in DocType 'Raven Custom Emoji'
 #. Label of the image (Small Text) field in DocType 'Raven Link Preview'
 #. Option for the 'Message Type' (Select) field in DocType 'Raven Message'
-#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:21
+#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:22
 #: raven/raven_bot/doctype/raven_bot/raven_bot.json:53
 #: raven/raven_messaging/doctype/raven_custom_emoji/raven_custom_emoji.json:17
 #: raven/raven_messaging/doctype/raven_link_preview/raven_link_preview.json:42
@@ -5185,7 +5203,7 @@ msgid "Last name must be less than 140 characters"
 msgstr "姓氏必须少于 140 个字符"
 
 #: apps/web/src/App.tsx:82 apps/web/src/components/layout/AppUpdateAlert.tsx:86
-#: apps/web/src/components/layout/DocumentTitle.tsx:47
+#: apps/web/src/components/layout/DocumentTitle.tsx:50
 #: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:222
 #: apps/web/src/pages/later/Later.tsx:108
 #: apps/web/src/pages/profile/Profile.tsx:152
@@ -5664,13 +5682,13 @@ msgstr "提及你的消息和对你消息的表情回应会显示在这里。"
 #. Label of the message (Link) field in DocType 'Raven Message Reaction'
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/ChannelMembersList.tsx:187
 #: apps/web/src/components/features/message/ThreadRootMessage.tsx:61
-#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:40
+#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:41
 #: apps/web/src/components/features/message/renderers/UserProfileHoverCard.tsx:156
-#: apps/web/src/components/features/reminders/RemindersList.tsx:122
+#: apps/web/src/components/features/reminders/RemindersList.tsx:127
 #: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:55
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageForm.tsx:134
 #: apps/web/src/pages/notifications/NotificationItem.tsx:354
-#: apps/web/src/utils/messageUtils.ts:119 raven/public/js/timeline_button.js:80
+#: apps/web/src/utils/messageUtils.ts:121 raven/public/js/timeline_button.js:80
 #: raven/raven/doctype/raven_reminder/raven_reminder.json:31
 #: raven/raven_integrations/doctype/raven_document_notification/raven_document_notification.json:101
 #: raven/raven_messaging/doctype/raven_message_reaction/raven_message_reaction.json:30
@@ -5783,8 +5801,8 @@ msgid "Message is required."
 msgstr "必须填写消息。"
 
 #: apps/web/src/pages/message/MessagePermalink.tsx:76
-#: raven/api/raven_message.py:383 raven/api/raven_message.py:673
-#: raven/api/raven_message.py:947
+#: raven/api/raven_message.py:453 raven/api/raven_message.py:745
+#: raven/api/raven_message.py:1019
 msgid "Message not found"
 msgstr "未找到消息"
 
@@ -5829,6 +5847,14 @@ msgstr "非工作时间发消息"
 #: raven/raven_messaging/doctype/raven_link_preview/raven_link_preview.json:113
 msgid "Metadata"
 msgstr ""
+
+#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:89
+msgid "Microphone access is blocked. Allow it in your browser or device settings."
+msgstr "麦克风访问已被阻止。请在浏览器或设备设置中允许访问。"
+
+#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:91
+msgid "Microphone is in use by another app"
+msgstr "麦克风正被其他应用使用"
 
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageForm.tsx:126
 msgid "Minute, hour, day of month, month, day of week. Use * for any, lists like 1,3,5 and ranges like 1-5."
@@ -5878,12 +5904,12 @@ msgstr "周一 {0}"
 msgid "Monthly"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:130
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:156
 #: apps/web/src/components/features/message/actions/MessageHoverToolbar.tsx:193
 #: apps/web/src/components/features/message/actions/MessageHoverToolbar.tsx:199
 #: apps/web/src/components/features/message/actions/MessageHoverToolbar.tsx:206
 #: apps/web/src/components/features/message/actions/MessageHoverToolbar.tsx:211
-#: apps/web/src/components/features/reminders/RemindersList.tsx:445
+#: apps/web/src/components/features/reminders/RemindersList.tsx:451
 msgid "More actions"
 msgstr "更多操作"
 
@@ -6141,7 +6167,7 @@ msgstr "未找到频道或用户。"
 msgid "No channels yet"
 msgstr "还没有频道"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:350
+#: apps/web/src/components/features/reminders/RemindersList.tsx:356
 msgid "No completed reminders"
 msgstr "没有已完成的提醒"
 
@@ -6178,7 +6204,7 @@ msgstr "未选择预览字段，因此显示 {0} 的所有必填字段。"
 msgid "No fields match your search."
 msgstr "没有符合搜索条件的字段。"
 
-#: raven/api/raven_message.py:1151
+#: raven/api/raven_message.py:1225
 msgid "No file found on this message"
 msgstr "此消息中没有文件"
 
@@ -6191,7 +6217,7 @@ msgstr "还没有附加文件。上传文件或从文件来源中选择一个。
 msgid "No files found"
 msgstr "未找到文件"
 
-#: raven/api/raven_message.py:1229
+#: raven/api/raven_message.py:1303
 msgid "No files found on these messages"
 msgstr "这些消息中没有文件"
 
@@ -6244,6 +6270,10 @@ msgstr "没有其他人发来的消息可标为未读"
 #: apps/web/src/components/features/message/ChatStream.tsx:390
 msgid "No messages yet"
 msgstr "还没有消息"
+
+#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:90
+msgid "No microphone found"
+msgstr "未找到麦克风"
 
 #: apps/web/src/components/features/settings/panels/Agents/AgentModelFields.tsx:118
 msgid "No models available"
@@ -6307,7 +6337,7 @@ msgstr "尚未创建处理器。在下方选择一种类型，创建你的第一
 msgid "No results found."
 msgstr "未找到结果。"
 
-#: apps/web/src/components/features/saved-messages/SavedMessagesList.tsx:152
+#: apps/web/src/components/features/saved-messages/SavedMessagesList.tsx:94
 msgid "No saved messages"
 msgstr "没有收藏的消息"
 
@@ -6401,11 +6431,11 @@ msgstr "尚未查看"
 msgid "Note"
 msgstr ""
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:350
+#: apps/web/src/components/features/reminders/RemindersList.tsx:356
 msgid "Nothing in progress"
 msgstr "没有进行中的任务"
 
-#: raven/api/raven_message.py:1004
+#: raven/api/raven_message.py:1078
 msgid "Nothing to forward"
 msgstr "没有可转发的内容"
 
@@ -6443,7 +6473,7 @@ msgstr "不允许为 {0} 上的事件发送通知。"
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:36
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:136
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:254
-#: apps/web/src/components/layout/DocumentTitle.tsx:45
+#: apps/web/src/components/layout/DocumentTitle.tsx:48
 #: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:182
 #: apps/web/src/pages/notifications/Notifications.tsx:175
 msgid "Notifications"
@@ -6847,7 +6877,7 @@ msgstr "非工作时间，将静默发送"
 msgid "Owner"
 msgstr ""
 
-#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:24
+#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:25
 msgid "PDF"
 msgstr ""
 
@@ -6880,7 +6910,7 @@ msgstr "参数"
 msgid "Participating"
 msgstr "参与中"
 
-#: raven/api/search.py:325 raven/api/search.py:485 raven/api/threads.py:48
+#: raven/api/search.py:325 raven/api/search.py:485 raven/api/threads.py:49
 msgid "Pass both cursor_creation and cursor_id"
 msgstr "请同时传入 cursor_creation 和 cursor_id"
 
@@ -6923,8 +6953,11 @@ msgstr "路径不能包含空格"
 msgid "Path is required"
 msgstr "必须填写路径"
 
+#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:34
+#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:41
 #: apps/web/src/components/features/message/renderers/AudioPlayer.tsx:68
 #: apps/web/src/components/features/message/renderers/MessageAudio.tsx:41
+#: apps/web/src/components/features/message/renderers/MessageVoiceNote.tsx:36
 msgid "Pause"
 msgstr "暂停"
 
@@ -6975,7 +7008,7 @@ msgstr "照片已移除"
 msgid "Photo updated"
 msgstr "照片已更新"
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:99
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:114
 msgid "Photos"
 msgstr "照片"
 
@@ -7020,7 +7053,7 @@ msgid "Pin"
 msgstr "置顶"
 
 #: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:181
-#: apps/web/src/components/features/message/renderers/MessageContent.tsx:149
+#: apps/web/src/components/features/message/renderers/MessageContent.tsx:150
 msgid "Pinned"
 msgstr ""
 
@@ -7051,14 +7084,21 @@ msgstr "置顶工作区"
 msgid "Pins"
 msgstr "置顶"
 
+#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:34
+#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:41
 #: apps/web/src/components/features/message/renderers/AudioPlayer.tsx:68
 #: apps/web/src/components/features/message/renderers/MessageAudio.tsx:41
+#: apps/web/src/components/features/message/renderers/MessageVoiceNote.tsx:36
 msgid "Play"
 msgstr "播放"
 
 #: apps/web/src/components/features/message/renderers/LinkPreview.tsx:262
 msgid "Play video"
 msgstr "播放视频"
+
+#: apps/web/src/components/features/message/renderers/MessageVoiceNote.tsx:59
+msgid "Playback speed"
+msgstr "播放速度"
 
 #: apps/web/src/components/features/channel/CreateChannel/ChannelNameInput.tsx:13
 msgid "Please add a channel name"
@@ -7165,10 +7205,10 @@ msgstr "请注意，将 {0} 设为开放频道后："
 #. Vote'
 #. Label of the poll_id (Link) field in DocType 'Raven Poll Vote'
 #: apps/web/src/components/common/MessageResultBlock/pollPreviewHtml.ts:13
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:102
-#: apps/web/src/components/features/message/ChatContentView.tsx:184
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:128
+#: apps/web/src/components/features/message/ChatContentView.tsx:185
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:141
-#: apps/web/src/components/features/reminders/RemindersList.tsx:119
+#: apps/web/src/components/features/reminders/RemindersList.tsx:124
 #: apps/web/src/utils/messageUtils.ts:114
 #: raven/raven_messaging/doctype/raven_message/raven_message.json:74
 #: raven/raven_messaging/doctype/raven_poll_vote/raven_poll_vote.json:32
@@ -7215,7 +7255,7 @@ msgstr "投票设置"
 msgid "Poll Votes"
 msgstr "投票记录"
 
-#: apps/web/src/components/features/message/ChatContentView.tsx:185
+#: apps/web/src/components/features/message/ChatContentView.tsx:186
 msgid "Poll details and votes"
 msgstr "投票详情和投票记录"
 
@@ -7911,7 +7951,7 @@ msgstr "已读用户"
 msgid "Read receipts"
 msgstr "已读回执"
 
-#: raven/api/raven_message.py:681
+#: raven/api/raven_message.py:753
 msgid "Read receipts are not available for anonymous polls."
 msgstr "匿名投票不提供已读回执。"
 
@@ -7961,6 +8001,11 @@ msgstr "收件人是接收通知的用户。可以发送到频道或指定用户
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookForm.tsx:131
 msgid "Recommended"
 msgstr "推荐"
+
+#: apps/web/src/components/features/ChatInput/VoiceNoteButton.tsx:21
+#: apps/web/src/components/features/ChatInput/VoiceNoteButton.tsx:29
+msgid "Record voice note"
+msgstr "录制语音消息"
 
 #. Option for the 'Provider' (Select) field in DocType 'Raven Link Preview'
 #. Option for the 'Provider' (Select) field in DocType 'Raven Message Links'
@@ -8020,9 +8065,9 @@ msgstr ""
 msgid "Remind me"
 msgstr "提醒我"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:454
-#: apps/web/src/components/features/reminders/RemindersList.tsx:486
-#: apps/web/src/components/features/reminders/RemindersList.tsx:526
+#: apps/web/src/components/features/reminders/RemindersList.tsx:460
+#: apps/web/src/components/features/reminders/RemindersList.tsx:492
+#: apps/web/src/components/features/reminders/RemindersList.tsx:532
 msgid "Remind me again"
 msgstr "再次提醒我"
 
@@ -8034,7 +8079,7 @@ msgstr "提醒我…"
 msgid "Reminder"
 msgstr ""
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:516
+#: apps/web/src/components/features/reminders/RemindersList.tsx:522
 msgid "Reminder actions"
 msgstr "提醒操作"
 
@@ -8042,18 +8087,18 @@ msgstr "提醒操作"
 msgid "Reminder cannot be set in the past."
 msgstr "不能将提醒设置在过去的时间。"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:237
+#: apps/web/src/components/features/reminders/RemindersList.tsx:243
 msgid "Reminder deleted"
 msgstr "提醒已删除"
 
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:420
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:95
-#: apps/web/src/components/features/reminders/RemindersList.tsx:252
+#: apps/web/src/components/features/reminders/RemindersList.tsx:258
 #, python-brace-format
 msgid "Reminder set for {0}"
 msgstr "已设置提醒：{0}"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:353
+#: apps/web/src/components/features/reminders/RemindersList.tsx:359
 msgid "Reminders you've opened or checked off show here."
 msgstr "你打开过或已完成的提醒会显示在这里。"
 
@@ -8211,7 +8256,7 @@ msgstr ""
 msgid "Reply To"
 msgstr "回复对象"
 
-#: apps/web/src/components/features/message/renderers/RepliedMessagePreview.tsx:40
+#: apps/web/src/components/features/message/renderers/RepliedMessagePreview.tsx:43
 #, python-brace-format
 msgid "Replying to {0}"
 msgstr "回复 {0}"
@@ -8291,6 +8336,10 @@ msgstr "撤回投票"
 msgid "Retry"
 msgstr ""
 
+#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:67
+msgid "Retry upload"
+msgstr "重试上传"
+
 #: apps/web/src/components/features/setup/steps/ImageUploadField.tsx:47
 msgid "Reupload"
 msgstr "重新上传"
@@ -8341,7 +8390,7 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: apps/web/src/components/features/saved-messages/SavedMessagesList.tsx:153
+#: apps/web/src/components/features/saved-messages/SavedMessagesList.tsx:95
 msgid "Save a message to find it here, or adjust your search."
 msgstr "收藏消息后可在这里找到，或调整你的搜索条件。"
 
@@ -8446,7 +8495,7 @@ msgstr "定时消息"
 msgid "Scheduled Time"
 msgstr "定时时间"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:322
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:331
 #: apps/web/src/components/features/schedule-send/ScheduleSendDialog.tsx:99
 #, python-brace-format
 msgid "Scheduled for {0}"
@@ -8479,8 +8528,8 @@ msgstr "定时时间必须是将来的时间。"
 msgid "Scheduler Event ID"
 msgstr "调度事件 ID"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:554
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:604
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:580
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:667
 msgid "Scheduling..."
 msgstr "正在设置定时..."
 
@@ -8497,7 +8546,7 @@ msgstr "正在设置定时..."
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DoctypeVariables.tsx:58
 #: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableDialogForm.tsx:282
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:53
-#: apps/web/src/components/layout/DocumentTitle.tsx:48
+#: apps/web/src/components/layout/DocumentTitle.tsx:51
 #: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:98
 #: apps/web/src/pages/search/Search.tsx:272
 msgid "Search"
@@ -8653,8 +8702,10 @@ msgstr "搜索用户"
 msgid "Search..."
 msgstr ""
 
+#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:52
 #: apps/web/src/components/features/message/renderers/AudioPlayer.tsx:78
 #: apps/web/src/components/features/message/renderers/MessageAudio.tsx:77
+#: apps/web/src/components/features/message/renderers/MessageVoiceNote.tsx:45
 msgid "Seek"
 msgstr "调整进度"
 
@@ -8972,6 +9023,10 @@ msgstr "发送消息。"
 msgid "Send to"
 msgstr "发送到"
 
+#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:67
+msgid "Send voice note"
+msgstr "发送语音消息"
+
 #: apps/web/src/components/features/ChatInput/SendButton.tsx:77
 #: apps/web/src/components/features/ChatInput/SendButton.tsx:108
 msgid "Send with notification"
@@ -9035,13 +9090,13 @@ msgstr ""
 msgid "Sent Message"
 msgstr "已发送的消息"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:109
-#: apps/web/src/components/features/reminders/RemindersList.tsx:117
+#: apps/web/src/components/features/reminders/RemindersList.tsx:113
+#: apps/web/src/components/features/reminders/RemindersList.tsx:122
 msgid "Sent a file"
 msgstr "发送了一个文件"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:105
-#: apps/web/src/components/features/reminders/RemindersList.tsx:116
+#: apps/web/src/components/features/reminders/RemindersList.tsx:106
+#: apps/web/src/components/features/reminders/RemindersList.tsx:120
 msgid "Sent a photo"
 msgstr "发送了一张照片"
 
@@ -9110,7 +9165,7 @@ msgstr ""
 msgid "Set Value"
 msgstr ""
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:354
+#: apps/web/src/components/features/reminders/RemindersList.tsx:360
 msgid "Set a reminder from a message's actions — Remind me — or adjust your search."
 msgstr "在消息操作中选择“提醒我”来设置提醒，或调整你的搜索条件。"
 
@@ -9350,11 +9405,11 @@ msgstr "社交"
 msgid "Some examples:"
 msgstr "一些示例："
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:393
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:405
 msgid "Some files failed to upload. Remove them and send again."
 msgstr "部分文件上传失败。请移除后重新发送。"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:379
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:391
 msgid "Some files failed to upload. Remove them and try again."
 msgstr "部分文件上传失败。请移除后重试。"
 
@@ -9509,6 +9564,11 @@ msgstr "随时掌握动态"
 #: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:340
 msgid "Stop accepting votes at a chosen date and time"
 msgstr "在指定日期和时间停止接受投票"
+
+#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:162
+#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:170
+msgid "Stop recording"
+msgstr "停止录音"
 
 #. Description of the 'Last Message ID' (Data) field in DocType 'Raven Channel'
 #: raven/raven_channel_management/doctype/raven_channel/raven_channel.json:230
@@ -9883,7 +9943,7 @@ msgstr "站点返回了错误。请稍后重试。"
 msgid "The site is in maintenance mode. Try again in a few minutes."
 msgstr "站点正在维护中。请几分钟后重试。"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:454
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:466
 msgid "The site is in read-only mode right now. Please wait while the site is being updated."
 msgstr "站点目前处于只读模式。站点正在更新，请稍候。"
 
@@ -10232,7 +10292,7 @@ msgstr "与 {0} 的话题"
 #: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:130
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:31
 #: apps/web/src/components/features/header/AppMobileFooter.tsx:147
-#: apps/web/src/components/layout/DocumentTitle.tsx:46
+#: apps/web/src/components/layout/DocumentTitle.tsx:49
 #: apps/web/src/components/layout/PrimarySidebar/PrimarySidebar.tsx:208
 #: apps/web/src/pages/threads/Threads.tsx:70
 msgid "Threads"
@@ -10498,7 +10558,7 @@ msgstr "开启后，你未加入的公开频道将从侧边栏移除。"
 msgid "Type"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:166
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:175
 msgid "Type a message..."
 msgstr "输入消息……"
 
@@ -10633,7 +10693,7 @@ msgstr "到 {0}"
 msgid "Untitled"
 msgstr "未命名"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:165
+#: apps/web/src/components/features/reminders/RemindersList.tsx:170
 msgid "Upcoming"
 msgstr "即将到来"
 
@@ -10931,8 +10991,8 @@ msgstr ""
 msgid "Variables you can use — click to copy."
 msgstr "可用的变量，点击即可复制。"
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:98
-#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:22
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:113
+#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:23
 msgid "Video"
 msgstr ""
 
@@ -11013,6 +11073,29 @@ msgstr "Vimeo"
 #: apps/web/src/components/features/message/renderers/LinkPreview.tsx:724
 msgid "Vimeo video player"
 msgstr "Vimeo 视频播放器"
+
+#. Option for the 'Message Type' (Select) field in DocType 'Raven Message'
+#: raven/raven_messaging/doctype/raven_message/raven_message.json:74
+msgid "Voice"
+msgstr "语音"
+
+#: apps/web/src/components/common/MessageResultBlock/searchResultToMessage.ts:51
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:119
+#: apps/web/src/components/features/message/renderers/voiceNoteLabel.ts:8
+#: apps/web/src/components/features/reminders/RemindersList.tsx:109
+#: apps/web/src/components/features/reminders/RemindersList.tsx:121
+#: apps/web/src/utils/messageUtils.ts:117
+msgid "Voice note"
+msgstr "语音消息"
+
+#: apps/web/src/components/features/message/renderers/voiceNoteLabel.ts:8
+#, python-brace-format
+msgid "Voice note · {0}"
+msgstr "语音消息 · {0}"
+
+#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:74
+msgid "Voice notes can be up to 10 minutes long"
+msgstr "语音消息最长 10 分钟"
 
 #. Label of the vote_selection (Table) field in DocType 'Raven Poll Vote'
 #: raven/raven_messaging/doctype/raven_poll_vote/raven_poll_vote.json:50
@@ -11507,7 +11590,7 @@ msgstr "添加选项可以限制机器人在此字段中填写的值。"
 msgid "You can now invite members to {0}"
 msgstr "现在你可以邀请成员加入 {0}"
 
-#: raven/api/raven_message.py:200
+#: raven/api/raven_message.py:260
 msgid "You can only send files that you uploaded."
 msgstr "你只能发送自己上传的文件。"
 
@@ -11596,7 +11679,7 @@ msgstr "你没有此提醒的访问权限。"
 
 #: raven/api/chat_stream.py:159 raven/api/chat_stream.py:292
 #: raven/api/chat_stream.py:419 raven/api/raven_poll.py:45
-#: raven/api/search.py:482 raven/api/threads.py:51
+#: raven/api/search.py:482 raven/api/threads.py:52
 msgid "You do not have permission to access this channel"
 msgstr "你没有权限访问此频道"
 
@@ -11612,7 +11695,7 @@ msgstr "你没有权限访问此投票"
 msgid "You do not have permission to react to this message"
 msgstr "你没有权限回应此消息"
 
-#: raven/api/threads.py:29
+#: raven/api/threads.py:30
 msgid "You do not have permission to read this thread."
 msgstr "你没有权限阅读此话题。"
 
@@ -11620,7 +11703,7 @@ msgstr "你没有权限阅读此话题。"
 msgid "You do not have the \"Raven User\" role. Please contact your system administrator."
 msgstr "你没有“Raven User”角色。请联系系统管理员。"
 
-#: raven/api/raven_message.py:1129 raven/api/raven_message.py:1208
+#: raven/api/raven_message.py:1203 raven/api/raven_message.py:1282
 msgid "You don't have permission to access this message"
 msgstr "你没有权限访问此消息"
 
@@ -11637,15 +11720,15 @@ msgstr "你没有权限为此频道指定管理员。请让其他管理员操作
 msgid "You don't have permission to modify this channel"
 msgstr "你没有权限修改此频道"
 
-#: raven/api/raven_message.py:431
+#: raven/api/raven_message.py:501
 msgid "You don't have permission to save this message"
 msgstr "你没有权限收藏此消息"
 
-#: raven/api/raven_message.py:409
+#: raven/api/raven_message.py:479
 msgid "You don't have permission to view this channel"
 msgstr "你没有权限查看此频道"
 
-#: raven/api/raven_message.py:388 raven/api/raven_message.py:950
+#: raven/api/raven_message.py:458 raven/api/raven_message.py:1022
 msgid "You don't have permission to view this message"
 msgstr "你没有权限查看此消息"
 
@@ -11653,7 +11736,7 @@ msgstr "你没有权限查看此消息"
 msgid "You have already voted in this poll."
 msgstr "你已经在此投票中投过票了。"
 
-#: raven/api/raven_message.py:688
+#: raven/api/raven_message.py:760
 msgid "You have hidden your read receipts, so you can't view read receipts either."
 msgstr "你已隐藏自己的已读回执，因此也无法查看他人的已读回执。"
 
@@ -11733,7 +11816,7 @@ msgstr "你可以通过这些关键词搜索此表情。（可选）"
 msgid "You will still be able to find the channel’s contents via search. And you can always unarchive the channel in the future, if you want."
 msgstr "你仍然可以通过搜索找到该频道的内容。如有需要，以后也可以随时取消归档。"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:576
+#: apps/web/src/components/features/reminders/RemindersList.tsx:582
 msgid "You won't be reminded about this message. This can't be undone."
 msgstr "你将不会再收到此消息的提醒。此操作无法撤销。"
 
@@ -11775,7 +11858,7 @@ msgid "You're not in a workspace yet"
 msgstr "你还没有加入任何工作区"
 
 #: apps/web/src/components/common/OfflineState.tsx:12
-#: apps/web/src/components/layout/AppShell.tsx:170
+#: apps/web/src/components/layout/AppShell.tsx:178
 #: apps/web/src/native/BootErrorScreen.tsx:27
 msgid "You're offline"
 msgstr "你已离线"
@@ -11850,6 +11933,10 @@ msgstr "你的试用明天结束"
 msgid "Your trial has ended"
 msgstr "你的试用已结束"
 
+#: apps/web/src/components/features/ChatInput/useVoiceDraft.ts:103
+msgid "Your voice note couldn't be sent"
+msgstr "你的语音消息未能发送"
+
 #. Option for the 'Provider' (Select) field in DocType 'Raven Link Preview'
 #. Option for the 'Provider' (Select) field in DocType 'Raven Message Links'
 #: raven/raven_messaging/doctype/raven_link_preview/raven_link_preview.json:68
@@ -11916,7 +12003,7 @@ msgstr "例如：party、celebrate、dance"
 msgid "e.g. party_parrot"
 msgstr "例如：party_parrot"
 
-#: apps/web/src/components/features/message/renderers/MessageContent.tsx:124
+#: apps/web/src/components/features/message/renderers/MessageContent.tsx:125
 msgid "edited"
 msgstr "已编辑"
 
@@ -12007,7 +12094,7 @@ msgstr "发出你的第一条消息吧。"
 msgid "string"
 msgstr "字符串"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:297
+#: apps/web/src/components/features/reminders/RemindersList.tsx:303
 msgid "thread"
 msgstr "话题"
 

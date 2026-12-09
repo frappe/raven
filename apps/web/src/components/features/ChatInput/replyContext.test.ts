@@ -27,6 +27,13 @@ describe("replyContext", () => {
         expect(JSON.parse(replyContext(message).repliedMessageDetails!)).toMatchObject({ is_bot_message: 1, bot: "helper-bot" })
     })
 
+    it("carries a voice note's length and waveform", () => {
+        const message = {
+            name: "m4", message_type: "Voice", file: "/private/files/v.m4a", json: '{"duration":7,"waveform":[1]}', owner: "a@example.com", creation: "c",
+        } as unknown as Message
+        expect(JSON.parse(replyContext(message).repliedMessageDetails!).json).toEqual({ duration: 7, waveform: [1] })
+    })
+
     it("fills a missing content or file with an empty string", () => {
         const message = { name: "m2", message_type: "Poll", owner: "a@example.com", creation: "c" } as unknown as Message
         expect(JSON.parse(replyContext(message).repliedMessageDetails!)).toMatchObject({ content: "", file: "" })
