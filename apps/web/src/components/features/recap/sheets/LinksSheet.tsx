@@ -6,7 +6,7 @@ import { BrandIcon } from "@components/features/message/renderers/BrandIcons"
 import { allProviderOptions } from "@components/common/filters/providerOptions"
 import { formatNumber } from "../format"
 import type { SheetProps } from "../types"
-import { Odometer } from "./Odometer"
+import { Numeral } from "./Odometer"
 import { OWN_SITE, siteAside } from "./copy/siteCopy"
 
 /** How many links the viewer shared, and the sites they went to most. */
@@ -19,9 +19,7 @@ export function LinksSheet({ recap }: SheetProps) {
         <>
             <div className="copy">
                 <p className="lead" data-in="blur">{recap.images ? _("And you passed along") : _("You passed along")}</p>
-                <div className="numeral" data-in="fade" style={{ "--d": "120ms" } as CSSProperties}>
-                    <Odometer value={links.count} />
-                </div>
+                <Numeral value={links.count} />
                 <p className="title sm" data-in="blur" style={{ "--d": "560ms" } as CSSProperties}>
                     {links.count === 1 ? _("link.") : _("links.")}
                 </p>

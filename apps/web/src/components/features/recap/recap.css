@@ -110,13 +110,15 @@
 .recap .sheet-body { position: relative; z-index: 2; height: 100%;
   padding-top: calc(var(--pad-top) + var(--inset-top, 0px)); padding-bottom: calc(var(--pad-bot) + var(--inset-bottom, 0px));
   padding-left: max(var(--pad-x), var(--inset-left, 0px)); padding-right: max(var(--pad-x), var(--inset-right, 0px));
+  /* The body's width inside its padding, and the copy column's; the numeral sizes itself to the column. */
+  --body-w: calc(100cqw - max(var(--pad-x), var(--inset-left, 0px)) - max(var(--pad-x), var(--inset-right, 0px))); --copy-w: var(--body-w);
   display: flex; flex-direction: column; justify-content: center; gap: var(--gap); }
 .recap[data-frame="phone"] .sheet-body { overflow: hidden auto; justify-content: safe center; scrollbar-width: none; }
 .recap[data-frame="phone"] .sheet-body::-webkit-scrollbar { display: none; }
-.recap[data-frame="desktop"] .sheet-body.split { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: center; }
+.recap[data-frame="desktop"] .sheet-body.split { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: center; --copy-w: calc((var(--body-w) - var(--gap)) * 1.08 / 2); }
 /* A phone frame wider than it is tall (a laptop at 200 % zoom) splits too; the desktop frame splits at any shape. */
 @container (min-aspect-ratio: 1/1) {
-  .recap[data-frame="phone"] .sheet-body.split { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: center; }
+  .recap[data-frame="phone"] .sheet-body.split { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: center; --copy-w: calc((var(--body-w) - var(--gap)) * 1.08 / 2); }
 }
 .recap .copy { display: flex; flex-direction: column; gap: var(--copy-gap); min-width: 0; }
 .recap .figure { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: calc(12 * var(--u)); }
@@ -129,7 +131,8 @@
 .recap .title { font-size: var(--fs-title); line-height: 1.1; font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; }
 .recap .title.xl { overflow-wrap: anywhere; font-size: var(--fs-xl); line-height: 1.06; letter-spacing: -0.03em; }
 .recap .title.sm { font-size: var(--fs-sm); line-height: 1.2; letter-spacing: -0.018em; }
-.recap .numeral { font-size: var(--fs-num); line-height: 1; font-weight: 600; letter-spacing: -0.03em; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* A count too long for the copy column shrinks to fit it. */
+.recap .numeral { font-size: min(var(--fs-num), calc(var(--copy-w) / var(--ems, 1))); line-height: 1; font-weight: 600; letter-spacing: -0.03em; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .recap .note { font-size: var(--fs-note); line-height: 1.5; font-weight: 420; letter-spacing: 0; color: var(--ink-2); max-width: 38ch; text-wrap: pretty; }
 .recap .note strong { color: var(--ink); font-weight: 600; }
 

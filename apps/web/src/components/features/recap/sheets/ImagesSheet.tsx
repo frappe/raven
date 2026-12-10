@@ -3,7 +3,7 @@ import _ from "@lib/translate"
 import { ReservedImage } from "@components/features/message/renderers/ReservedImage"
 import { formatNumber } from "../format"
 import type { RecapImages, SheetProps } from "../types"
-import { Odometer } from "./Odometer"
+import { Numeral } from "./Odometer"
 
 /** How many images the viewer shared, over a contact sheet of the picked ones. */
 export function ImagesSheet({ recap }: SheetProps) {
@@ -14,9 +14,7 @@ export function ImagesSheet({ recap }: SheetProps) {
         <>
             <div className="copy">
                 <p className="lead" data-in="blur">{_("Along the way, you shared")}</p>
-                <div className="numeral" data-in="fade" style={{ "--d": "120ms" } as CSSProperties}>
-                    <Odometer value={images.count} />
-                </div>
+                <Numeral value={images.count} />
                 <p className="title sm" data-in="blur" style={{ "--d": "560ms" } as CSSProperties}>
                     {images.count === 1 ? _("image.") : _("images.")}
                 </p>
