@@ -9,6 +9,8 @@ export type RecapStageHandle = { go(index: number): void; step(delta: number): v
 type RecapStageProps = {
     ids: SheetId[]
     frame: Frame
+    /** The sheet to open on; read once, when the stage mounts. */
+    startIndex: number
     renderSheet: (id: SheetId, live: boolean) => ReactNode
     onIndexChange: (index: number) => void
     /** The pager's thumb, moved with the scroll each frame. */
@@ -17,10 +19,10 @@ type RecapStageProps = {
 }
 
 /** A native scroll-snap scroller with one sticky stage that stacks the sheets as you scroll. */
-export function RecapStage({ ids, frame, renderSheet, onIndexChange, thumbRef, ref }: RecapStageProps) {
+export function RecapStage({ ids, frame, startIndex, renderSheet, onIndexChange, thumbRef, ref }: RecapStageProps) {
     const scrollerRef = useRef<HTMLDivElement>(null)
     const stackRef = useRef<SheetStack | null>(null)
-    const indexRef = useRef(0)
+    const indexRef = useRef(startIndex)
     const onIndex = useRef(onIndexChange)
     const [liveIds, setLiveIds] = useState<ReadonlySet<SheetId>>(() => new Set())
 
