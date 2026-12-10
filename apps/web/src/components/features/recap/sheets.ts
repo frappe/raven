@@ -1,7 +1,7 @@
 import type { RecapData } from "./types"
 import { recapUpdates } from "./sheets/copy/updates"
 
-export type SheetId = "cover" | "total" | "people" | "channels" | "threads" | "images" | "links" | "reacted" | "updates" | "quiet"
+export type SheetId = "cover" | "total" | "people" | "channels" | "threads" | "images" | "links" | "polls" | "reacted" | "updates" | "quiet"
 
 /** The sheets to show, in order, for this recap; the cover alone while it is counting. */
 export function sheetIds(recap?: RecapData): SheetId[] {
@@ -13,6 +13,7 @@ export function sheetIds(recap?: RecapData): SheetId[] {
         ["threads", recap.threads.length > 0],
         ["images", !!recap.images],
         ["links", !!recap.links],
+        ["polls", !!recap.polls],
         ["reacted", !!recap.most_reacted],
         ["updates", recapUpdates(recap.year).length > 0],
     ]

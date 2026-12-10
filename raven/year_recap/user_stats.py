@@ -5,6 +5,7 @@ from frappe.query_builder import DocType
 from frappe.query_builder.functions import Count, Max, Min
 
 from raven.year_recap.channels import readable_channels, thread_parents
+from raven.year_recap.polls import poll_votes
 from raven.year_recap.shared_stats import shared_images, shared_links
 from raven.year_recap.window import human_messages, year_bounds
 
@@ -26,6 +27,7 @@ def build_user_stats(user: str, year: int) -> dict:
 		"most_reacted": _most_reacted(user, window),
 		"images": shared_images(user, window),
 		"links": shared_links(user, window),
+		"polls": poll_votes(user, window),
 	}
 
 

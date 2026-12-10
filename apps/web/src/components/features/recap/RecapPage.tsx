@@ -18,6 +18,7 @@ import { ChannelsSheet } from "./sheets/ChannelsSheet"
 import { ThreadsSheet } from "./sheets/ThreadsSheet"
 import { ImagesSheet } from "./sheets/ImagesSheet"
 import { LinksSheet } from "./sheets/LinksSheet"
+import { PollsSheet } from "./sheets/PollsSheet"
 import { ReactedSheet } from "./sheets/ReactedSheet"
 import { UpdatesSheet } from "./sheets/UpdatesSheet"
 import "./recap.css"
@@ -31,6 +32,7 @@ const SHEETS: Record<SheetId, ComponentType<SheetProps>> = {
     threads: ThreadsSheet,
     images: ImagesSheet,
     links: LinksSheet,
+    polls: PollsSheet,
     reacted: ReactedSheet,
     quiet: QuietSheet,
     updates: UpdatesSheet,
