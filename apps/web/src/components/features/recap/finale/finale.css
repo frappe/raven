@@ -1,0 +1,74 @@
+/* Finale: one share card with the year as tiles. It becomes the shared image, so everything on it is sized by --pu and scales together. */
+
+/* Upright on a phone the card leads; in the split layout the copy stays first. */
+@container not (min-aspect-ratio: 1/1) {
+  .recap[data-frame="phone"] .finale .figure { order: -1; }
+}
+
+/* The card is 398 units tall; in the split layout a unit is capped so the card fits the body's height. */
+.recap .finale { --fit-pu: calc((100cqh - var(--pad-top) - var(--pad-bot) - var(--inset-top, 0px) - var(--inset-bottom, 0px)) / 398); }
+.recap .finale .poster-wrap { --pu: var(--u); position: relative; width: fit-content; perspective: calc(1100 * var(--u));
+  touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.recap[data-frame="desktop"] .finale .poster-wrap { --pu: min(calc(1.2 * var(--u)), var(--fit-pu)); touch-action: pan-x; }
+@container (min-aspect-ratio: 1/1) {
+  .recap[data-frame="phone"] .finale .poster-wrap { --pu: min(var(--u), var(--fit-pu)); }
+}
+
+/* The shade is the only blurred layer; it never takes a pointer. */
+.recap .poster-shade { position: absolute; inset: 3% 7% 0; border-radius: calc(22 * var(--pu)); background: var(--shade); filter: blur(calc(22 * var(--u))); transform: translate3d(0, 10%, 0); pointer-events: none; }
+.recap .poster { position: relative; width: calc(224 * var(--pu)); aspect-ratio: 9 / 16; padding: calc(12 * var(--pu)); border-radius: calc(22 * var(--pu)); overflow: hidden;
+  background: var(--card); color: var(--card-ink); box-shadow: var(--elev-xl); display: flex; flex-direction: column; }
+/* Light on the card's edge, as on glass: brightest toward the light, fainter on the far corner. It shows while the card moves and fades once it is still. */
+.recap .rim { position: absolute; inset: 0; padding: calc(1.25 * var(--pu)); border-radius: inherit; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 900ms ease-out;
+  -webkit-mask: linear-gradient(var(--black) 0 0) content-box, linear-gradient(var(--black) 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(var(--black) 0 0) content-box, linear-gradient(var(--black) 0 0); mask-composite: exclude; }
+.recap .rim.lit { opacity: 1; transition-duration: 200ms; }
+/* A square as wide as the card's diagonal, so the ring is covered at any angle; only it turns. */
+.recap .rim-light { position: absolute; top: 50%; left: 50%; width: calc(458 * var(--pu)); aspect-ratio: 1; margin: calc(-229 * var(--pu)) 0 0 calc(-229 * var(--pu));
+  background: linear-gradient(var(--rim-lit), var(--rim-side) 32%, var(--rim-side) 68%, var(--rim-far)); will-change: transform; }
+
+/* Loose text sits on the same line as the text inside the tiles. */
+.recap :is(.poster-head, .poster-hero) { padding-inline: calc(10 * var(--pu)); }
+.recap .poster-head { padding-top: calc(8 * var(--pu)); }
+.recap .poster .lockup { font-size: calc(13 * var(--pu)); gap: calc(7 * var(--pu)); }
+.recap .poster .lockup img { width: calc(20 * var(--pu)); height: calc(20 * var(--pu)); min-width: 0; min-height: 0; }
+.recap .poster .lockup .yr { margin-inline-start: calc(-3 * var(--pu)); }
+.recap .poster-hero { margin-top: auto; }
+/* A long count shrinks to the hero's 180 units, as the sheets' numerals do. */
+.recap .poster-hero b { display: block; font-size: min(calc(46 * var(--pu)), calc(180 * var(--pu) / var(--ems, 1))); line-height: 1; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.recap .poster-hero span { display: block; margin-top: calc(4 * var(--pu)); font-size: calc(15 * var(--pu)); line-height: 1.2; font-weight: 600; letter-spacing: -0.018em; }
+
+.recap .poster-tiles { margin-top: calc(14 * var(--pu)); display: grid; gap: calc(6 * var(--pu)); }
+.recap .poster-row { display: flex; gap: calc(6 * var(--pu)); }
+.recap .tile { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; column-gap: calc(6 * var(--pu)); row-gap: calc(2 * var(--pu));
+  padding: calc(8 * var(--pu)) calc(10 * var(--pu)); border-radius: calc(10 * var(--pu)); background: var(--card-2); }
+/* Only a tile with emoji has a second column, so a count gets the tile's whole width. */
+.recap .tile:has(.tile-art) { grid-template-columns: minmax(0, 1fr) auto; }
+.recap .tile b { grid-area: 1 / 1; min-width: 0; display: flex; align-items: center; font-size: calc(15 * var(--pu)); line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; }
+/* A count is set like the hero's numeral, which buys the room 9,999 needs in a row of three; one a little wider runs into the tile's padding and is never cut. */
+.recap .tile.count b { letter-spacing: -0.03em; }
+.recap .tile.count .tile-name { overflow: visible; }
+.recap .tile-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The avatar and the channel mark lead the name, as they do in the sidebar. */
+.recap .tile .av { --av: calc(18 * var(--pu)); flex: none; width: var(--av); height: var(--av); margin-inline-end: calc(6 * var(--pu)); }
+.recap .tile-glyph { flex: none; width: 0.84em; height: 0.84em; margin-inline-end: 0.08em; }
+.recap .tile-label { grid-area: 2 / 1 / 3 / -1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(11 * var(--pu)); line-height: 1.3; color: var(--card-muted); }
+/* The app's EmojiFace, sized by --pu. */
+.recap .tile-art { grid-area: 1 / 2; display: flex; gap: calc(3 * var(--pu)); font-size: calc(15 * var(--pu)); line-height: 1; }
+.recap .tile-art .emo { display: grid; }
+.recap .tile-art .emo > * { width: 1.1em; height: 1.1em; }
+
+.recap .poster-item { opacity: 0; transform: translate3d(0, calc(10 * var(--u)), 0); }
+.recap .sheet.live .poster-item { opacity: 1; transform: none;
+  transition: opacity 360ms ease-out calc(var(--k) * 55ms + 520ms), transform var(--spring-soft-t) var(--spring-soft) calc(var(--k) * 55ms + 520ms); }
+
+/* The app's Button, sized by --u like the chrome's. */
+.recap .actions { display: flex; gap: calc(10 * var(--u)); flex-wrap: wrap; margin-top: calc(10 * var(--u)); }
+.recap .action-btn { height: max(40px, calc(44 * var(--u))); padding: 0 calc(18 * var(--u)); gap: calc(8 * var(--u)); border-radius: calc(10 * var(--u)); font-size: var(--fs-ui); touch-action: manipulation; }
+.recap .action-btn svg { width: calc(17 * var(--u)); height: calc(17 * var(--u)); }
+.recap[data-frame="phone"] .actions { flex-wrap: nowrap; }
+.recap[data-frame="phone"] .action-btn { flex: 1 1 0; padding: 0 calc(10 * var(--u)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .recap .poster-item { transform: none !important; }
+}

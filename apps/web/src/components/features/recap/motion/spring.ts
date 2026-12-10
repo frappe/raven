@@ -16,26 +16,36 @@ export function stepSpring(state: SpringState, goal: number, spring: Spring, sec
 }
 
 export type SpringLoop = {
-    aim(goal: number): void
-    jump(value: number): void
+    aim(goals: number[], spring: Spring): void
+    jump(values: number[]): void
     stop(): void
 }
 
-/** Springs a value toward a goal, one frame at a time; within `arrival` of the goal, the last frame paints the goal itself. */
-export function createSpringLoop(spring: Spring, arrival: number, paint: (value: number) => void): SpringLoop {
-    let state: SpringState = { value: 0, velocity: 0 }
-    let goal = 0
+/** A spring that overshoots crosses its goal at speed, so rest needs both nearness and slowness. */
+const REST_SPEED_PER_ARRIVAL = 20
+
+/**
+ * Springs several values toward their goals, one frame at a time, painting each value and its velocity per second.
+ * The resting frame paints the goals themselves, at no velocity.
+ */
+export function createSpringLoop(arrival: number, paint: (values: number[], velocities: number[]) => void): SpringLoop {
+    let states: SpringState[] = []
+    let goals: number[] = []
+    let spring: Spring = TRAVEL
     let request = 0
     let previousMilliseconds: number | null = null
+
+    const isResting = () =>
+        states.every((state, index) => Math.abs(goals[index] - state.value) < arrival && Math.abs(state.velocity) < arrival * REST_SPEED_PER_ARRIVAL)
 
     const frame = (milliseconds: number) => {
         const seconds = previousMilliseconds === null ? FIRST_FRAME_SECONDS : (milliseconds - previousMilliseconds) / 1000
         previousMilliseconds = milliseconds
-        state = stepSpring(state, goal, spring, seconds)
-        const arrived = Math.abs(goal - state.value) < arrival
-        if (arrived) state = { value: goal, velocity: 0 }
-        request = arrived ? 0 : requestAnimationFrame(frame)
-        paint(state.value)
+        states = states.map((state, index) => stepSpring(state, goals[index], spring, seconds))
+        const resting = isResting()
+        if (resting) states = goals.map((goal) => ({ value: goal, velocity: 0 }))
+        request = resting ? 0 : requestAnimationFrame(frame)
+        paint(states.map((state) => state.value), states.map((state) => state.velocity))
     }
 
     const stop = () => {
@@ -44,16 +54,18 @@ export function createSpringLoop(spring: Spring, arrival: number, paint: (value:
     }
 
     return {
-        aim(nextGoal) {
-            goal = nextGoal
+        aim(nextGoals, nextSpring) {
+            goals = nextGoals
+            spring = nextSpring
+            states = nextGoals.map((_, index) => states[index] ?? { value: 0, velocity: 0 })
             if (request) return
             previousMilliseconds = null
             request = requestAnimationFrame(frame)
         },
-        jump(value) {
+        jump(values) {
             stop()
-            state = { value, velocity: 0 }
-            goal = value
+            states = values.map((value) => ({ value, velocity: 0 }))
+            goals = values
         },
         stop,
     }

@@ -14,6 +14,10 @@
   --sheet-shadow: var(--black-200);
   --glass: var(--white-600);
   --glass-line: var(--outline-alpha-elevation-1);
+  --shade: #00000024;
+  --rim-lit: var(--white);
+  --rim-side: var(--black-50);
+  --rim-far: var(--white-700);
   --ink: var(--surface-gray-10);
   --ink-2: var(--surface-gray-8);
   --ink-3: var(--surface-gray-7);
@@ -25,6 +29,7 @@
   --focus: var(--surface-blue-9);
   --elev-sm: var(--elevation-sm);
   --elev: var(--elevation-lg);
+  --elev-xl: inset 0 0.25px 2px 0 #ffffff29, 0 0 1.5px 0 #00000040, 0 0 10px 2px #00000008;
 
   /* Tinted surfaces carry no hue: ink and gray only. */
   --tint: var(--surface-elevation-2);
@@ -37,8 +42,13 @@
   --sheet: var(--surface-base);
   --sheet-shadow: var(--black-600);
   --glass: var(--black-500);
+  --shade: #00000066;
+  --rim-lit: var(--white-400);
+  --rim-side: var(--transparent);
+  --rim-far: var(--white-100);
   --elev-sm: inset 0 0.25px 1.5px 0 #ffffff29, 0 0 0 1px #ffffff14, 0 1px 3px 0 #00000024;
   --elev: inset 0 0.25px 1.5px 0 #ffffff29, 0 0 0 1px #ffffff14, 0 0 6px 3px #00000008, 0 18px 22px -6px #0000001a;
+  --elev-xl: inset 0 0.25px 2px 0 #ffffff29, 0 0 0 1px #ffffff14, 0 0 10px 2px #00000008;
 }
 
 /* Real spring curves where linear() is supported; the bezier values above are the fallback. */
@@ -71,8 +81,10 @@
 .recap [data-in] { opacity: 0; }
 .recap [data-in="blur"] { transform: translate3d(0, calc(16 * var(--u)), 0); filter: blur(10px); }
 .recap [data-in="rise"] { transform: translate3d(0, calc(34 * var(--u)), 0); }
+.recap [data-in="pop"] { transform: scale(0.84); }
 .recap .sheet.live [data-in] { opacity: 1; transform: none; filter: none;
   transition: opacity 520ms ease-out var(--d, 0ms), transform var(--spring-soft-t) var(--spring-soft) var(--d, 0ms), filter 620ms ease-out var(--d, 0ms); }
+.recap .sheet.live [data-in="pop"] { transition: opacity 240ms ease-out var(--d, 0ms), transform var(--spring-pop-t) var(--spring-pop) var(--d, 0ms); }
 
 @media (prefers-reduced-motion: reduce) {
   .recap [data-in] { transform: none !important; filter: none !important; }
@@ -149,8 +161,8 @@
 .recap .icon-btn[aria-disabled="true"] { opacity: 0.3; cursor: default; background: transparent; }
 /* 44px touch targets around smaller controls; dots grow across the pill only, so neighbours never overlap. */
 @media (pointer: coarse) {
-  .recap .icon-btn, .recap[data-frame="desktop"] .progress .dot { position: relative; }
-  .recap .icon-btn::after { content: ""; position: absolute; inset: min(0px, calc((100% - 44px) / 2)); }
+  .recap :is(.icon-btn, .action-btn), .recap[data-frame="desktop"] .progress .dot { position: relative; }
+  .recap :is(.icon-btn, .action-btn)::after { content: ""; position: absolute; inset: min(0px, calc((100% - 44px) / 2)); }
   .recap[data-frame="desktop"] .progress .dot::after { content: ""; position: absolute; left: 0; right: 0; top: min(0px, calc((100% - 44px) / 2)); bottom: min(0px, calc((100% - 44px) / 2)); }
 }
 

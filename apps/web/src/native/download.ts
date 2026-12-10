@@ -24,6 +24,9 @@ export const downloadName = (path: string, fileName?: string) => {
     return `${DIR}/${folder}/${(fileName && safeFileName(fileName)) || file}`
 }
 
+/** Cache path for a file the app makes itself, in the folder logout clears. */
+export const cachePath = (fileName: string) => `${DIR}/${safeFileName(fileName)}`
+
 const inflight = new Map<string, Promise<string>>()
 
 /** Downloads a site file into the cache directory; resolves to its file URI, rejects "cancelled" on cancel. */

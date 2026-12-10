@@ -24,6 +24,8 @@ export function sheetShell(id: SheetId): SheetShell {
             return { label: _("Polls you voted in"), layout: "split" }
         case "reacted":
             return { label: _("Your most-reacted message"), layout: "split reacted" }
+        case "finale":
+            return { label: _("Your year on one card"), layout: "split finale" }
         case "quiet":
             return { label: _("A quiet year"), layout: "" }
         case "updates":

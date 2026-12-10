@@ -47,15 +47,15 @@ describe("createSpringLoop", () => {
 
     it("finishes on the goal itself and stops painting, and aim restarts it", () => {
         const paint = vi.fn()
-        const loop = createSpringLoop(TRAVEL, ARRIVAL, paint)
-        loop.aim(1)
+        const loop = createSpringLoop(ARRIVAL, paint)
+        loop.aim([1], TRAVEL)
         flushFrames(400)
-        expect(paint).toHaveBeenLastCalledWith(1)
+        expect(paint).toHaveBeenLastCalledWith([1], [0])
         expect(queue.size).toBe(0)
         const paintsOnArrival = paint.mock.calls.length
         flushFrames(5, 10000)
         expect(paint).toHaveBeenCalledTimes(paintsOnArrival)
-        loop.aim(0)
+        loop.aim([0], TRAVEL)
         expect(queue.size).toBe(1)
         flushFrames(1, 20000)
         expect(paint).toHaveBeenCalledTimes(paintsOnArrival + 1)
@@ -63,41 +63,64 @@ describe("createSpringLoop", () => {
 
     it("re-aiming mid-flight keeps a single pending frame and the velocity", () => {
         const paint = vi.fn()
-        const loop = createSpringLoop(TRAVEL, ARRIVAL, paint)
-        loop.aim(1)
+        const loop = createSpringLoop(ARRIVAL, paint)
+        loop.aim([1], TRAVEL)
         flushFrames(5)
-        const before = paint.mock.lastCall?.[0]
-        loop.aim(0)
+        const before = paint.mock.lastCall?.[0][0]
+        expect(paint.mock.lastCall?.[1][0]).toBeGreaterThan(0)
+        loop.aim([0], TRAVEL)
         expect(queue.size).toBe(1)
         flushFrames(1, 80)
-        expect(paint.mock.lastCall?.[0]).toBeGreaterThan(before)
+        expect(paint.mock.lastCall?.[0][0]).toBeGreaterThan(before)
     })
 
     it("jump moves the value without painting, and the next flight starts from it", () => {
         const paint = vi.fn()
-        const loop = createSpringLoop(TRAVEL, ARRIVAL, paint)
-        loop.aim(5)
+        const loop = createSpringLoop(ARRIVAL, paint)
+        loop.aim([5], TRAVEL)
         flushFrames(1)
         paint.mockClear()
-        loop.jump(3)
+        loop.jump([3])
         expect(paint).not.toHaveBeenCalled()
         expect(queue.size).toBe(0)
-        loop.aim(3)
+        loop.aim([3], TRAVEL)
         flushFrames(1)
-        expect(paint).toHaveBeenLastCalledWith(3)
+        expect(paint).toHaveBeenLastCalledWith([3], [0])
     })
 
     it("stop cancels the pending frame", () => {
-        const loop = createSpringLoop(TRAVEL, ARRIVAL, vi.fn())
-        loop.aim(1)
+        const loop = createSpringLoop(ARRIVAL, vi.fn())
+        loop.aim([1], TRAVEL)
         loop.stop()
         expect(queue.size).toBe(0)
     })
 
     it("paint can stop the loop", () => {
-        const loop = createSpringLoop(TRAVEL, ARRIVAL, () => loop.stop())
-        loop.aim(1)
+        const loop = createSpringLoop(ARRIVAL, () => loop.stop())
+        loop.aim([1], TRAVEL)
         flushFrames(1)
+        expect(queue.size).toBe(0)
+    })
+
+    it("springs two values independently and lands both on their goals", () => {
+        const paint = vi.fn()
+        const loop = createSpringLoop(ARRIVAL, paint)
+        loop.aim([1, -4], TRAVEL)
+        flushFrames(400)
+        expect(paint).toHaveBeenLastCalledWith([1, -4], [0, 0])
+        expect(queue.size).toBe(0)
+    })
+
+    it("lets an underdamped spring overshoot instead of landing at the crossing", () => {
+        const paint = vi.fn()
+        // Wide enough that a frame lands inside it while the value is still crossing at speed.
+        const loop = createSpringLoop(0.5, paint)
+        loop.jump([21])
+        loop.aim([-9], { pull: 34, drag: 8.5 })
+        flushFrames(600)
+        const painted = paint.mock.calls.map(([values]) => values[0])
+        expect(Math.min(...painted)).toBeLessThan(-9)
+        expect(painted[painted.length - 1]).toBe(-9)
         expect(queue.size).toBe(0)
     })
 })

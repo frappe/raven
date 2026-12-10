@@ -49,7 +49,7 @@ function ChannelNote({ count, listed }: { count: number; listed: number }) {
 }
 
 /** Only the lock is named for a screen reader; the other icons are decoration. */
-function ChannelGlyph({ channel, className }: { channel: RecapChannel; className: string }) {
+export function ChannelGlyph({ channel, className }: { channel: RecapChannel; className: string }) {
     const type = iconType(channel)
     if (type === "Private") return <ChannelIcon type={type} className={className} role="img" aria-label={_("Private channel")} />
     return <ChannelIcon type={type} className={className} aria-hidden="true" />

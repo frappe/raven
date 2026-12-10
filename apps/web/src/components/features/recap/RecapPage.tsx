@@ -21,10 +21,12 @@ import { LinksSheet } from "./sheets/LinksSheet"
 import { PollsSheet } from "./sheets/PollsSheet"
 import { ReactedSheet } from "./sheets/ReactedSheet"
 import { UpdatesSheet } from "./sheets/UpdatesSheet"
+import { FinaleSheet } from "./finale/FinaleSheet"
 import "./recap.css"
 import "./sheets/sheets.css"
+import "./finale/finale.css"
 
-const SHEETS: Record<SheetId, ComponentType<SheetProps>> = {
+const SHEETS: Record<Exclude<SheetId, "finale">, ComponentType<SheetProps>> = {
     cover: CoverSheet,
     total: TotalSheet,
     people: PeopleSheet,
@@ -90,6 +92,7 @@ function RecapSheets({ recap, year, frame, onClose }: RecapSheetsProps) {
     const ids = sheetIds(recap)
     const renderSheet = (id: SheetId, live: boolean) => {
         if (!recap) return <CoverSheet frame={frame} live={live} />
+        if (id === "finale") return <FinaleSheet recap={recap} frame={frame} live={live} onReplay={() => stageRef.current?.go(0)} />
         const Sheet = SHEETS[id]
         return <Sheet recap={recap} frame={frame} live={live} />
     }
