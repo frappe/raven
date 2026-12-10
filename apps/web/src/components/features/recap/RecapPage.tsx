@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ComponentType } from "react"
-import { useNavigate } from "react-router-dom"
+import { useLocation, useNavigate } from "react-router-dom"
 import { Dialog as DialogPrimitive } from "radix-ui"
 import { toast } from "sonner"
 import _ from "@lib/translate"
@@ -74,11 +74,19 @@ export default function RecapPage() {
 
 type RecapSheetsProps = { recap?: RecapData; year?: number; frame: Frame; onClose: () => void }
 
+/** The sheet last shown, by history entry. The app shell remounts its page when the width crosses the phone boundary, and the recap carries on from here. */
+let lastShown = { entry: "", index: 0 }
+
 /** The stack of sheets; until the recap is ready, the cover alone, counting, with no way forward. */
 function RecapSheets({ recap, year, frame, onClose }: RecapSheetsProps) {
     const stageRef = useRef<RecapStageHandle>(null)
     const thumbRef = useRef<HTMLSpanElement>(null)
-    const [index, setIndex] = useState(0)
+    const entry = useLocation().key
+    const [index, setIndex] = useState(lastShown.entry === entry ? lastShown.index : 0)
+    const showIndex = (next: number) => {
+        lastShown = { entry, index: next }
+        setIndex(next)
+    }
     const ids = sheetIds(recap)
     const renderSheet = (id: SheetId, live: boolean) => {
         if (!recap) return <CoverSheet frame={frame} live={live} />
@@ -87,7 +95,7 @@ function RecapSheets({ recap, year, frame, onClose }: RecapSheetsProps) {
     }
     return (
         <>
-            <RecapStage ref={stageRef} ids={ids} frame={frame} renderSheet={renderSheet} onIndexChange={setIndex} thumbRef={thumbRef} />
+            <RecapStage ref={stageRef} ids={ids} frame={frame} startIndex={index} renderSheet={renderSheet} onIndexChange={showIndex} thumbRef={thumbRef} />
             <RecapChrome year={year} onClose={onClose} />
             {recap && <Pager index={index} ids={ids} frame={frame} onGo={(target) => stageRef.current?.go(target)} onStep={(delta) => stageRef.current?.step(delta)} thumbRef={thumbRef} />}
             {ids[index] && <p className="sr-only" aria-live="polite">{sheetShell(ids[index]).label}</p>}
