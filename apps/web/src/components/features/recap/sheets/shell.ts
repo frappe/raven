@@ -20,6 +20,8 @@ export function sheetShell(id: SheetId): SheetShell {
             return { label: _("Images you shared"), layout: "split" }
         case "links":
             return { label: _("Links you shared"), layout: "split" }
+        case "polls":
+            return { label: _("Polls you voted in"), layout: "split" }
         case "reacted":
             return { label: _("Your most-reacted message"), layout: "split reacted" }
         case "quiet":

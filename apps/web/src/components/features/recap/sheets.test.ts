@@ -24,6 +24,7 @@ const fullRecap: RecapData = {
     most_reacted: { message: "m1", text: "Shipped", file: null, channel_name: "#design", in_direct_message: false, count: 3, reactions: [] },
     images: { count: 104, picks: [] },
     links: { count: 5, sites: [], others: 0 },
+    polls: { voted: 46, with_majority: 41, against_majority: 3 },
     viewed: false,
 }
 
@@ -40,6 +41,7 @@ const bareRecap: RecapData = {
     most_reacted: null,
     images: null,
     links: null,
+    polls: null,
     viewed: false,
 }
 
@@ -48,7 +50,7 @@ describe("sheetIds", () => {
         expect(sheetIds()).toEqual(["cover"])
     })
     it("lists the sheets for a qualifying recap", () => {
-        expect(sheetIds(fullRecap)).toEqual(["cover", "total", "people", "channels", "threads", "images", "links", "reacted", "updates"])
+        expect(sheetIds(fullRecap)).toEqual(["cover", "total", "people", "channels", "threads", "images", "links", "polls", "reacted", "updates"])
     })
     it("lists only the shared sheets without personal data", () => {
         expect(sheetIds(bareRecap)).toEqual(["cover", "total", "updates"])
@@ -65,11 +67,14 @@ describe("sheetIds", () => {
         expect(sheetIds({ ...fullRecap, qualifies: false })).toEqual(["cover", "quiet"])
     })
     it("omits updates for a year without any", () => {
-        expect(sheetIds({ ...fullRecap, year: 2025 })).toEqual(["cover", "total", "people", "channels", "threads", "images", "links", "reacted"])
+        expect(sheetIds({ ...fullRecap, year: 2025 })).toEqual(["cover", "total", "people", "channels", "threads", "images", "links", "polls", "reacted"])
     })
     it("shows images and links each on its own", () => {
         expect(sheetIds({ ...bareRecap, images: fullRecap.images })).toEqual(["cover", "total", "images", "updates"])
         expect(sheetIds({ ...bareRecap, links: fullRecap.links })).toEqual(["cover", "total", "links", "updates"])
+    })
+    it("shows polls on their own", () => {
+        expect(sheetIds({ ...bareRecap, polls: fullRecap.polls })).toEqual(["cover", "total", "polls", "updates"])
     })
     it("shows the most-reacted message on its own", () => {
         expect(sheetIds({ ...bareRecap, most_reacted: fullRecap.most_reacted })).toEqual(["cover", "total", "reacted", "updates"])

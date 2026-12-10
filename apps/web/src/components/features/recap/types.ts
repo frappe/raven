@@ -50,6 +50,8 @@ export type RecapLinks = {
     others: number
 }
 
+export type RecapPolls = { voted: number; with_majority: number; against_majority: number }
+
 /** The personal keys and `viewed` are absent when `qualifies` is false. */
 export type RecapData = {
     available: true
@@ -64,6 +66,7 @@ export type RecapData = {
     most_reacted?: RecapMostReacted | null
     images?: RecapImages | null
     links?: RecapLinks | null
+    polls?: RecapPolls | null
     viewed?: boolean
 }
 

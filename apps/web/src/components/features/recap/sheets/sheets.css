@@ -194,6 +194,25 @@
 .recap .row .icon.brand { width: calc(17 * var(--u)); height: calc(17 * var(--u)); margin-inline: calc(1.5 * var(--u)); }
 .recap .row.rest .name { font-weight: 450; color: var(--card-muted); }
 
+/* Polls: drawn like a Raven poll. The fill is as wide as its pill and slides in from the side, clipped by the pill. */
+.recap .poll { padding: calc(16 * var(--u)); display: grid; gap: calc(8 * var(--u)); }
+.recap .p-q { margin: 0 0 calc(4 * var(--u)); font-size: var(--fs-ui); line-height: 1.4; font-weight: 600; }
+.recap .p-options { display: grid; gap: calc(8 * var(--u)); }
+.recap .p-opt { position: relative; display: flex; align-items: center; justify-content: space-between; gap: calc(12 * var(--u)); height: calc(40 * var(--u)); padding: 0 calc(15 * var(--u));
+  border-radius: 99px; overflow: hidden; background: var(--card-2); font-size: var(--fs-ui); opacity: 0; transform: translate3d(0, calc(14 * var(--u)), 0); }
+.recap .sheet.live .p-opt { opacity: 1; transform: none; transition: opacity 400ms ease-out calc(var(--k) * 70ms + 700ms), transform var(--spring-soft-t) var(--spring-soft) calc(var(--k) * 70ms + 700ms); }
+.recap .p-opt i { position: absolute; inset: 0; background: var(--soft); transform: translate3d(-100%, 0, 0); }
+.recap .sheet.live .p-opt i { transform: translate3d(calc((var(--share) - 1) * 100%), 0, 0); transition: transform 900ms var(--spring-soft) calc(var(--k) * 90ms + 1050ms); }
+:where(:root[dir="rtl"]) .recap .p-opt i { transform: translate3d(100%, 0, 0); }
+:where(:root[dir="rtl"]) .recap .sheet.live .p-opt i { transform: translate3d(calc((1 - var(--share)) * 100%), 0, 0); }
+.recap .p-opt :is(span, b) { position: relative; }
+.recap .p-opt span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.recap .p-opt b { flex: none; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--card-muted); }
+.recap .p-opt.top span { font-weight: 650; }
+.recap .p-opt.top b { font-weight: 600; color: var(--card-ink); }
+.recap .p-foot { margin: calc(2 * var(--u)) 0 0; font-size: var(--fs-ui-sm); color: var(--card-muted); opacity: 0; }
+.recap .sheet.live .p-foot { opacity: 1; transition: opacity 400ms ease-out 1500ms; }
+
 /* Most-reacted message: the pile is drawn under the body's content; its font size is the base circle radius the runner reads. */
 .recap .pile { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; font-size: calc(13 * var(--u)); }
 .recap[data-frame="desktop"] .pile { font-size: calc(16 * var(--u)); }
@@ -225,13 +244,13 @@
   .recap .sheet.live .od-strip { transition: none; }
   .recap .sheet.live :is(.deck, .hint svg, .stream-list) { animation: none; }
   /* Rows and cards do not travel: a revealed row sits at its rank's place. */
-  .recap :is(.row, .row .rank, .row .count, .thread, .shot, .badge, .swap > *) { transform: none !important; scale: none !important; filter: none !important; }
+  .recap :is(.row, .row .rank, .row .count, .thread, .shot, .badge, .p-opt, .swap > *) { transform: none !important; scale: none !important; filter: none !important; }
   .recap .people [data-state="answer"] .row :is(.av, .who) { transition: none; }
   .recap .people [data-state="answer"] .row { transform: translate3d(0, calc(var(--shift) * var(--row-h)), 0) !important; }
   .recap .sheet.live .people [data-state="answer"] .row { transition: opacity 400ms ease-out calc(var(--k) * 60ms + 120ms); }
   .recap .people [data-state="answer"] :is(.rank, .count) { transition: opacity 200ms ease-out; }
   .recap .sheet.live .swap > * { transition: opacity 300ms ease-out; }
-  .recap .sheet.live .list:not([data-state="ask"]) .fill, .recap .sheet.live .t-bar i { transition: none; }
+  .recap .sheet.live .list:not([data-state="ask"]) .fill, .recap .sheet.live :is(.t-bar i, .p-opt i) { transition: none; }
   /* The timer still runs, as a fade, so its end still reveals the answer. */
   .recap .people .timer i { transform: none !important; }
   .recap .sheet.live .people [data-state="ask"] .timer i { opacity: 0; transition: opacity 8s linear 900ms; }
