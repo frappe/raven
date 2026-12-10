@@ -1,3 +1,4 @@
+import { panNames } from "../motion/pan"
 import { createSpringLoop, TRAVEL, type SpringLoop } from "../motion/spring"
 import { becomesLive, isNear, sheetPose, sheetRadius } from "./stack"
 import type { Frame } from "../types"
@@ -7,9 +8,11 @@ type StackOptions = {
     thumb: () => HTMLElement | null
     frame: Frame
     onIndex: (index: number) => void
+    /** The indexes of the live sheets, each time one goes live or stops being live. */
+    onLive: (indexes: number[]) => void
 }
 
-type SheetState = { element: HTMLElement; body: HTMLElement | null; dim: HTMLElement | null; live: boolean; radius: number }
+type SheetState = { element: HTMLElement; body: HTMLElement | null; dim: HTMLElement | null; live: boolean; radius: number; stopPan: () => void }
 
 /** Base corner radius of an incoming sheet, in recap units. */
 const BASE_RADIUS: Record<Frame, number> = { phone: 30, desktop: 36 }
@@ -19,6 +22,19 @@ const WHEEL_MIN_DELTA = 8
 /** A flight this close to its sheet, in pixels, lands on it. */
 const LANDING_DISTANCE = 0.5
 const KEY_STEPS: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }
+
+/** Takes a sheet as the DOM has it: one already live, from an earlier stack, keeps going. */
+function adoptSheet(element: HTMLElement): SheetState {
+    const live = element.classList.contains("live")
+    return {
+        element,
+        body: element.querySelector<HTMLElement>(".sheet-body"),
+        dim: element.querySelector<HTMLElement>(".sheet-dim"),
+        live,
+        radius: -1,
+        stopPan: live ? panNames(element) : () => {},
+    }
+}
 
 /** Positions the sheets from scroll progress and flies the scroller between them on a spring. */
 export class SheetStack {
@@ -40,9 +56,7 @@ export class SheetStack {
     constructor(options: StackOptions) {
         this.options = options
         this.vertical = options.frame === "phone"
-        this.sheets = [...options.scroller.querySelectorAll<HTMLElement>(".sheet")].map((element) => ({
-            element, body: element.querySelector<HTMLElement>(".sheet-body"), dim: element.querySelector<HTMLElement>(".sheet-dim"), live: false, radius: -1,
-        }))
+        this.sheets = [...options.scroller.querySelectorAll<HTMLElement>(".sheet")].map(adoptSheet)
         this.loop = createSpringLoop(TRAVEL, LANDING_DISTANCE, (position) => this.paintFlight(position))
         this.resizeObserver = new ResizeObserver(this.onResize)
     }
@@ -58,6 +72,7 @@ export class SheetStack {
         this.jumpTo(Math.min(index, this.sheets.length - 1))
     }
 
+    /** Leaves the `live` classes in place, so a stack rebuilt over the same sheets carries on without restarting them. */
     destroy() {
         const { scroller } = this.options
         this.endFlight()
@@ -67,7 +82,7 @@ export class SheetStack {
         scroller.removeEventListener("wheel", this.onWheel)
         document.removeEventListener("keydown", this.onKeyDown)
         this.resizeObserver.disconnect()
-        this.sheets.forEach((sheet) => this.setLive(sheet, false))
+        this.sheets.forEach((sheet) => sheet.stopPan())
     }
 
     /** Springs to a sheet, keeping the current velocity when a flight is already under way. */
@@ -139,8 +154,14 @@ export class SheetStack {
         const thumb = this.options.thumb()
         if (thumb) thumb.style.transform = this.vertical ? `translate3d(0, calc(var(--cell) * ${progress.toFixed(4)}), 0)` : `translate3d(calc(var(--cell) * ${progress.toFixed(4)}), 0, 0)`
         const index = Math.round(progress)
-        if (index === this.index) return
+        if (index !== this.index) this.changeIndex(index)
+    }
+
+    /** Focus inside a sheet follows the current sheet, so it never stays in a hidden one. */
+    private changeIndex(index: number) {
         this.index = index
+        const focusInside = this.sheets.some((sheet) => sheet.element.contains(document.activeElement))
+        if (focusInside) this.sheets[index].element.focus({ preventScroll: true })
         this.options.onIndex(index)
     }
 
@@ -167,8 +188,12 @@ export class SheetStack {
 
     /** The `live` class starts a sheet's entrances and ambient motion; removing it resets them while hidden. */
     private setLive(sheet: SheetState, live: boolean) {
+        if (sheet.live === live) return
         sheet.live = live
         sheet.element.classList.toggle("live", live)
+        sheet.stopPan()
+        sheet.stopPan = live ? panNames(sheet.element) : () => {}
+        this.options.onLive(this.sheets.flatMap((each, index) => (each.live ? [index] : [])))
     }
 
     private onScroll = () => {

@@ -1,4 +1,4 @@
-import { useEffect, useImperativeHandle, useRef, type CSSProperties, type ReactNode, type Ref, type RefObject } from "react"
+import { useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type ReactNode, type Ref, type RefObject } from "react"
 import type { SheetId } from "../sheets"
 import type { Frame } from "../types"
 import { sheetShell } from "../sheets/shell"
@@ -9,7 +9,7 @@ export type RecapStageHandle = { go(index: number): void; step(delta: number): v
 type RecapStageProps = {
     ids: SheetId[]
     frame: Frame
-    renderSheet: (id: SheetId) => ReactNode
+    renderSheet: (id: SheetId, live: boolean) => ReactNode
     onIndexChange: (index: number) => void
     /** The pager's thumb, moved with the scroll each frame. */
     thumbRef: RefObject<HTMLElement | null>
@@ -22,6 +22,7 @@ export function RecapStage({ ids, frame, renderSheet, onIndexChange, thumbRef, r
     const stackRef = useRef<SheetStack | null>(null)
     const indexRef = useRef(0)
     const onIndex = useRef(onIndexChange)
+    const [liveIds, setLiveIds] = useState<ReadonlySet<SheetId>>(() => new Set())
 
     useEffect(() => { onIndex.current = onIndexChange })
 
@@ -29,7 +30,8 @@ export function RecapStage({ ids, frame, renderSheet, onIndexChange, thumbRef, r
         const scroller = scrollerRef.current
         if (!scroller) return
         const reportIndex = (index: number) => { indexRef.current = index; onIndex.current(index) }
-        const stack = new SheetStack({ scroller, thumb: () => thumbRef.current, frame, onIndex: reportIndex })
+        const reportLive = (indexes: number[]) => setLiveIds(new Set(indexes.map((index) => ids[index])))
+        const stack = new SheetStack({ scroller, thumb: () => thumbRef.current, frame, onIndex: reportIndex, onLive: reportLive })
         stack.start(indexRef.current)
         stackRef.current = stack
         return () => {
@@ -49,7 +51,7 @@ export function RecapStage({ ids, frame, renderSheet, onIndexChange, thumbRef, r
                 <div className="stage">
                     {ids.map((id, index) => (
                         <SheetShell key={id} id={id} index={index}>
-                            {renderSheet(id)}
+                            {renderSheet(id, liveIds.has(id))}
                         </SheetShell>
                     ))}
                 </div>
@@ -65,19 +67,18 @@ type SheetShellProps = {
     id: SheetId
     index: number
     children: ReactNode
-    /** Fixed classes only: the stack toggles `near` and `live` itself. */
-    className?: string
 }
 
 /** The shell around a sheet's content: background, body and the dimming layer. */
-export function SheetShell({ id, index, children, className }: SheetShellProps) {
+function SheetShell({ id, index, children }: SheetShellProps) {
     const shell = sheetShell(id)
     return (
         <section
-            className={className ? `sheet ${className}` : "sheet"}
+            className="sheet"
             data-id={id}
             style={{ zIndex: index + 1 }}
             aria-label={shell.label}
+            tabIndex={-1}
         >
             <div className="sheet-bg" />
             <div className={`sheet-body ${shell.layout}`}>{children}</div>

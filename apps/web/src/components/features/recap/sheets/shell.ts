@@ -10,6 +10,18 @@ export function sheetShell(id: SheetId): SheetShell {
             return { label: _("Your year on Raven"), layout: "split cover" }
         case "total":
             return { label: _("Messages this year"), layout: "split" }
+        case "people":
+            return { label: _("Who you messaged most"), layout: "split people" }
+        case "channels":
+            return { label: _("Your top channels"), layout: "split" }
+        case "threads":
+            return { label: _("The longest threads"), layout: "split" }
+        case "images":
+            return { label: _("Images you shared"), layout: "split" }
+        case "links":
+            return { label: _("Links you shared"), layout: "split" }
+        case "reacted":
+            return { label: _("Your most-reacted message"), layout: "split reacted" }
         case "quiet":
             return { label: _("A quiet year"), layout: "" }
         case "updates":

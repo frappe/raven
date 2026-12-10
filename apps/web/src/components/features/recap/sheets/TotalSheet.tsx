@@ -13,7 +13,7 @@ export function TotalSheet({ recap }: SheetProps) {
             <div className="copy">
                 <p className="lead" data-in="blur">{_("This year, your team sent")}</p>
                 <div className="numeral" data-in="fade" style={{ "--d": "120ms" } as CSSProperties}>
-                    <Odometer value={recap.total_messages} delay={180} />
+                    <Odometer value={recap.total_messages} />
                 </div>
                 <p className="title sm" data-in="blur" style={{ "--d": "620ms" } as CSSProperties}>{_("messages on Raven.")}</p>
                 {yours > 0 && (
@@ -39,6 +39,8 @@ function ShareLine({ yours, ratio }: { yours: number; ratio: number }) {
     if (ratio < 1.5) return withElements(_("{0} of them were yours. That's most of them."), [count])
     // Up to one in 12, the sparsest the stream draws.
     if (ratio <= 12.4) return withElements(_("{0} of them were yours. That's about one in {1}."), [count, String(Math.round(ratio))])
+    // A single message reaches only this branch: the sheet needs 1,000 messages on the site.
+    if (yours === 1) return withElements(_("{0} of them was yours. Short and to the point."), [count])
     return withElements(_("{0} of them were yours. Short and to the point."), [count])
 }
 

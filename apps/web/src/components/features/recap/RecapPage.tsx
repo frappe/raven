@@ -7,12 +7,18 @@ import { useIsMobile } from "@hooks/use-mobile"
 import { useMarkRecapViewed, useYearRecap } from "@hooks/useYearRecap"
 import { sheetIds, type SheetId } from "./sheets"
 import type { Frame, RecapData, SheetProps, YearRecap } from "./types"
-import { RecapStage, SheetShell, type RecapStageHandle } from "./stage/RecapStage"
+import { RecapStage, type RecapStageHandle } from "./stage/RecapStage"
 import { Pager, RecapChrome } from "./RecapChrome"
 import { sheetShell } from "./sheets/shell"
 import { CoverSheet } from "./sheets/CoverSheet"
 import { TotalSheet } from "./sheets/TotalSheet"
 import { QuietSheet } from "./sheets/QuietSheet"
+import { PeopleSheet } from "./sheets/PeopleSheet"
+import { ChannelsSheet } from "./sheets/ChannelsSheet"
+import { ThreadsSheet } from "./sheets/ThreadsSheet"
+import { ImagesSheet } from "./sheets/ImagesSheet"
+import { LinksSheet } from "./sheets/LinksSheet"
+import { ReactedSheet } from "./sheets/ReactedSheet"
 import { UpdatesSheet } from "./sheets/UpdatesSheet"
 import "./recap.css"
 import "./sheets/sheets.css"
@@ -20,6 +26,12 @@ import "./sheets/sheets.css"
 const SHEETS: Record<SheetId, ComponentType<SheetProps>> = {
     cover: CoverSheet,
     total: TotalSheet,
+    people: PeopleSheet,
+    channels: ChannelsSheet,
+    threads: ThreadsSheet,
+    images: ImagesSheet,
+    links: LinksSheet,
+    reacted: ReactedSheet,
     quiet: QuietSheet,
     updates: UpdatesSheet,
 }
@@ -51,44 +63,32 @@ export default function RecapPage() {
                     }}
                 >
                     <DialogPrimitive.Title className="sr-only">{_("Your year on Raven")}</DialogPrimitive.Title>
-                    {ready ? <RecapSheets recap={ready} frame={frame} onClose={close} /> : <CountingCover year={recap?.available ? recap.year : undefined} frame={frame} onClose={close} />}
+                    <RecapSheets recap={ready} year={recap?.available ? recap.year : undefined} frame={frame} onClose={close} />
                 </DialogPrimitive.Content>
             </DialogPrimitive.Portal>
         </DialogPrimitive.Root>
     )
 }
 
-type ViewProps = { frame: Frame; onClose: () => void }
+type RecapSheetsProps = { recap?: RecapData; year?: number; frame: Frame; onClose: () => void }
 
-function RecapSheets({ recap, frame, onClose }: ViewProps & { recap: RecapData }) {
+/** The stack of sheets; until the recap is ready, the cover alone, counting, with no way forward. */
+function RecapSheets({ recap, year, frame, onClose }: RecapSheetsProps) {
     const stageRef = useRef<RecapStageHandle>(null)
     const thumbRef = useRef<HTMLSpanElement>(null)
     const [index, setIndex] = useState(0)
     const ids = sheetIds(recap)
-    const renderSheet = (id: SheetId) => {
+    const renderSheet = (id: SheetId, live: boolean) => {
+        if (!recap) return <CoverSheet frame={frame} live={live} />
         const Sheet = SHEETS[id]
-        return <Sheet recap={recap} frame={frame} />
+        return <Sheet recap={recap} frame={frame} live={live} />
     }
     return (
         <>
             <RecapStage ref={stageRef} ids={ids} frame={frame} renderSheet={renderSheet} onIndexChange={setIndex} thumbRef={thumbRef} />
-            <RecapChrome year={recap.year} onClose={onClose} />
-            <Pager index={index} ids={ids} frame={frame} onGo={(target) => stageRef.current?.go(target)} onStep={(delta) => stageRef.current?.step(delta)} thumbRef={thumbRef} />
-            {ids[index] && <p className="sr-only" aria-live="polite">{sheetShell(ids[index]).label}</p>}
-        </>
-    )
-}
-
-/** Until the recap is ready: the cover alone, with no way forward. */
-function CountingCover({ year, frame, onClose }: ViewProps & { year?: number }) {
-    return (
-        <>
-            <div className="stage">
-                <SheetShell id="cover" index={0} className="near live">
-                    <CoverSheet frame={frame} />
-                </SheetShell>
-            </div>
             <RecapChrome year={year} onClose={onClose} />
+            {recap && <Pager index={index} ids={ids} frame={frame} onGo={(target) => stageRef.current?.go(target)} onStep={(delta) => stageRef.current?.step(delta)} thumbRef={thumbRef} />}
+            {ids[index] && <p className="sr-only" aria-live="polite">{sheetShell(ids[index]).label}</p>}
         </>
     )
 }

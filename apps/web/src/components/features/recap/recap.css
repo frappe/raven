@@ -4,6 +4,7 @@
 
   --spring-soft: cubic-bezier(0.23, 1, 0.32, 1); --spring-soft-t: 675ms;
   --spring-bouncy: cubic-bezier(0.34, 1.7, 0.64, 1); --spring-bouncy-t: 865ms;
+  --spring-pop: cubic-bezier(0.34, 1.4, 0.64, 1); --spring-pop-t: 635ms;
   --spring-roll: cubic-bezier(0.2, 1.1, 0.3, 1); --spring-roll-t: 1150ms;
 
   --stage: var(--gray-950);
@@ -17,7 +18,9 @@
   --ink-2: var(--surface-gray-8);
   --ink-3: var(--surface-gray-7);
   --card: var(--surface-elevation-2);
+  --card-2: var(--surface-gray-2);
   --card-ink: var(--surface-gray-10);
+  --card-muted: var(--surface-gray-8);
   --skeleton: var(--surface-gray-4);
   --focus: var(--surface-blue-9);
   --elev-sm: var(--elevation-sm);
@@ -43,6 +46,7 @@
   .recap {
     --spring-soft: linear(0, 0.0139, 0.0495, 0.0995, 0.1582, 0.2215, 0.2864, 0.3507, 0.4129, 0.472, 0.5273, 0.5786, 0.6256, 0.6685, 0.7073, 0.7423, 0.7736, 0.8015, 0.8263, 0.8483, 0.8677, 0.8848, 0.8998, 0.913, 0.9246, 0.9347, 0.9435, 0.9511, 0.9578, 0.9636, 0.9686, 0.9729, 0.9767, 0.98, 0.9828, 0.9852, 0.9873, 0.9891, 0.9906, 0.992, 0.9931, 0.9941, 0.995, 0.9957, 0.9963, 0.9968, 0.9973, 0.9977, 1);
     --spring-bouncy: linear(0, 0.0194, 0.071, 0.1456, 0.2353, 0.3332, 0.434, 0.5331, 0.6273, 0.7142, 0.7921, 0.8603, 0.9183, 0.9662, 1.0047, 1.0343, 1.0559, 1.0706, 1.0793, 1.0832, 1.083, 1.0798, 1.0744, 1.0674, 1.0594, 1.0511, 1.0427, 1.0346, 1.0271, 1.0202, 1.0141, 1.0089, 1.0045, 1.001, 0.9982, 0.9961, 0.9946, 0.9936, 0.9932, 0.993, 0.9932, 0.9936, 0.9941, 0.9947, 0.9954, 0.9961, 0.9968, 0.9975, 1);
+    --spring-pop: linear(0, 0.0127, 0.0464, 0.0956, 0.1556, 0.2223, 0.2927, 0.3642, 0.4348, 0.503, 0.5677, 0.6281, 0.6837, 0.7344, 0.7799, 0.8203, 0.8559, 0.8868, 0.9135, 0.9361, 0.9551, 0.9709, 0.9838, 0.9941, 1.0022, 1.0084, 1.013, 1.0162, 1.0183, 1.0195, 1.0199, 1.0198, 1.0192, 1.0182, 1.0171, 1.0158, 1.0144, 1.013, 1.0115, 1.0102, 1.0089, 1.0076, 1.0065, 1.0055, 1.0046, 1.0037, 1.003, 1.0024, 1);
     --spring-roll: linear(0, 0.0127, 0.0462, 0.0944, 0.1526, 0.2167, 0.2839, 0.3516, 0.4181, 0.4821, 0.5426, 0.5992, 0.6513, 0.6988, 0.7418, 0.7802, 0.8144, 0.8446, 0.871, 0.8939, 0.9136, 0.9305, 0.9449, 0.957, 0.9672, 0.9755, 0.9824, 0.988, 0.9925, 0.9961, 0.9988, 1.0009, 1.0025, 1.0036, 1.0043, 1.0047, 1.005, 1.005, 1.0049, 1.0047, 1.0045, 1.0042, 1.0039, 1.0035, 1.0032, 1.0029, 1.0025, 1.0022, 1);
   }
 }
@@ -51,16 +55,16 @@
 .recap[data-frame="phone"] > * {
   --u: max(0.74px, min(calc(100cqw / 390), calc(100cqh / 760)));
   --fs-lead: calc(17 * var(--u)); --fs-title: calc(32 * var(--u)); --fs-xl: calc(42 * var(--u)); --fs-sm: calc(22 * var(--u)); --fs-num: calc(86 * var(--u));
-  --fs-note: max(14px, calc(16 * var(--u))); --fs-ui: max(13px, calc(15 * var(--u)));
+  --fs-note: max(14px, calc(16 * var(--u))); --fs-ui: max(13px, calc(15 * var(--u))); --fs-ui-sm: max(12px, calc(12.5 * var(--u)));
   --pad-x: max(16px, calc(26 * var(--u))); --pad-top: max(calc(74 * var(--u)), calc(18 * var(--u) + 32px)); --pad-bot: calc(40 * var(--u)); --gap: calc(24 * var(--u)); --copy-gap: calc(10 * var(--u));
-  --cell: calc(11 * var(--u)); --dot: calc(4 * var(--u));
+  --row-h: calc(54 * var(--u)); --av: calc(36 * var(--u)); --cell: calc(11 * var(--u)); --dot: calc(4 * var(--u));
 }
 .recap[data-frame="desktop"] > * {
   --u: min(calc(100cqw / 1280), calc(100cqh / 720));
   --fs-lead: max(14px, calc(21 * var(--u))); --fs-title: calc(50 * var(--u)); --fs-xl: calc(68 * var(--u)); --fs-sm: calc(30 * var(--u)); --fs-num: calc(140 * var(--u));
-  --fs-note: max(14px, calc(18.5 * var(--u))); --fs-ui: max(12px, calc(16 * var(--u)));
+  --fs-note: max(14px, calc(18.5 * var(--u))); --fs-ui: max(12px, calc(16 * var(--u))); --fs-ui-sm: max(12px, calc(13.5 * var(--u)));
   --pad-x: max(24px, calc(104 * var(--u))); --pad-top: calc(92 * var(--u)); --pad-bot: calc(92 * var(--u)); --gap: calc(72 * var(--u)); --copy-gap: calc(14 * var(--u));
-  --cell: max(18px, calc(20 * var(--u))); --dot: calc(6 * var(--u));
+  --row-h: calc(58 * var(--u)); --av: calc(38 * var(--u)); --cell: max(18px, calc(20 * var(--u))); --dot: calc(6 * var(--u));
 }
 
 /* Nothing transitions until the sheet is live, so a sheet that leaves resets instantly while hidden. */
@@ -77,7 +81,7 @@
 /* ---------- Surface ---------- */
 .recap { overflow: hidden; isolation: isolate; background: var(--stage); color: var(--ink); line-height: 1.5; letter-spacing: 0.01em; -webkit-tap-highlight-color: transparent; }
 .recap :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.recap:focus, .recap .scroller:focus { outline: none; }
+.recap:focus, .recap .sheet:focus, .recap .scroller:focus { outline: none; }
 
 /* One sticky stage holds every sheet; the track gives the scroller its length and the empty slots its snap stops. */
 .recap .scroller { position: absolute; inset: 0; z-index: 1; overscroll-behavior: contain; scrollbar-width: none; }
@@ -110,6 +114,10 @@
 .recap[data-frame="phone"] .sheet-body { overflow: hidden auto; justify-content: safe center; scrollbar-width: none; }
 .recap[data-frame="phone"] .sheet-body::-webkit-scrollbar { display: none; }
 .recap[data-frame="desktop"] .sheet-body.split { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: center; }
+/* A phone frame wider than it is tall (a laptop at 200 % zoom) splits too; the desktop frame splits at any shape. */
+@container (min-aspect-ratio: 1/1) {
+  .recap[data-frame="phone"] .sheet-body.split { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: center; }
+}
 .recap .copy { display: flex; flex-direction: column; gap: var(--copy-gap); min-width: 0; }
 .recap .figure { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: calc(12 * var(--u)); }
 .recap .figure > * { width: 100%; }
@@ -119,7 +127,7 @@
 .recap :is(.lead, .title, .note, .numeral) { margin: 0; font-optical-sizing: auto; }
 .recap .lead { font-size: var(--fs-lead); line-height: 1.35; font-weight: 450; letter-spacing: -0.005em; color: var(--ink-2); }
 .recap .title { font-size: var(--fs-title); line-height: 1.1; font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; }
-.recap .title.xl { font-size: var(--fs-xl); line-height: 1.06; letter-spacing: -0.03em; }
+.recap .title.xl { overflow-wrap: anywhere; font-size: var(--fs-xl); line-height: 1.06; letter-spacing: -0.03em; }
 .recap .title.sm { font-size: var(--fs-sm); line-height: 1.2; letter-spacing: -0.018em; }
 .recap .numeral { font-size: var(--fs-num); line-height: 1; font-weight: 600; letter-spacing: -0.03em; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .recap .note { font-size: var(--fs-note); line-height: 1.5; font-weight: 420; letter-spacing: 0; color: var(--ink-2); max-width: 38ch; text-wrap: pretty; }
@@ -143,11 +151,14 @@
   .recap[data-frame="desktop"] .progress .dot::after { content: ""; position: absolute; left: 0; right: 0; top: min(0px, calc((100% - 44px) / 2)); bottom: min(0px, calc((100% - 44px) / 2)); }
 }
 
-.recap .pager { position: absolute; z-index: 3; display: flex; align-items: center; }
+.recap .pager { position: absolute; z-index: 3; display: flex; align-items: center; transition: opacity 300ms ease-out; }
+/* The pager arrives with the recap. */
+@starting-style { .recap .pager { opacity: 0; } }
 .recap .progress { position: relative; display: flex; }
 .recap .progress .dot { width: var(--cell); height: var(--cell); padding: 0; border: 0; background: none; display: grid; place-items: center; touch-action: manipulation; }
 .recap .progress .dot::before { content: ""; width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--ink); opacity: 0.46; }
-.recap .progress .thumb { position: absolute; left: 0; top: 0; width: var(--cell); height: var(--cell); display: grid; place-items: center; pointer-events: none; }
+/* The pill can be longer than its cell; place-content keeps it centred on the dot. */
+.recap .progress .thumb { position: absolute; left: 0; top: 0; width: var(--cell); height: var(--cell); display: grid; place-items: center; place-content: center; pointer-events: none; }
 .recap .progress .thumb::before { content: ""; border-radius: 99px; background: var(--ink); }
 .recap[data-frame="phone"] .pager { right: calc(5 * var(--u) + var(--inset-right, 0px)); top: 50%; translate: 0 -50%; pointer-events: none; }
 .recap[data-frame="phone"] .progress { flex-direction: column; }

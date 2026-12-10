@@ -10,7 +10,7 @@ export function QuietSheet({ recap }: SheetProps) {
             <p className="lead" data-in="blur">{_("{0} messages so far", [formatNumber(recap.total_messages)])}</p>
             <h2 className="title" data-in="blur" style={{ "--d": "140ms" } as CSSProperties}>{_("It was a quiet year here")}</h2>
             <p className="note" data-in="blur" style={{ "--d": "420ms" } as CSSProperties}>
-                {_("A recap needs at least 1,000 messages across the workspace. Keep talking, and yours will be waiting next December.")}
+                {_("A recap needs at least 1,000 messages sent here in a year. Keep talking, and yours will be waiting next December.")}
             </p>
         </div>
     )

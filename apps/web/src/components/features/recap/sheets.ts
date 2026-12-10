@@ -1,10 +1,21 @@
 import type { RecapData } from "./types"
-import { recapUpdates } from "./sheets/updates"
+import { recapUpdates } from "./sheets/copy/updates"
 
-export type SheetId = "cover" | "total" | "updates" | "quiet"
+export type SheetId = "cover" | "total" | "people" | "channels" | "threads" | "images" | "links" | "reacted" | "updates" | "quiet"
 
-/** The sheets to show, in order, for this recap. */
-export function sheetIds(recap: RecapData): SheetId[] {
+/** The sheets to show, in order, for this recap; the cover alone while it is counting. */
+export function sheetIds(recap?: RecapData): SheetId[] {
+    if (!recap) return ["cover"]
     if (!recap.qualifies) return ["cover", "quiet"]
-    return recapUpdates(recap.year).length > 0 ? ["cover", "total", "updates"] : ["cover", "total"]
+    const optionalSheets: [SheetId, boolean][] = [
+        ["people", !!recap.people?.length],
+        ["channels", !!recap.channels?.length],
+        ["threads", recap.threads.length > 0],
+        ["images", !!recap.images],
+        ["links", !!recap.links],
+        ["reacted", !!recap.most_reacted],
+        ["updates", recapUpdates(recap.year).length > 0],
+    ]
+    const present = optionalSheets.filter(([, isPresent]) => isPresent).map(([id]) => id)
+    return ["cover", "total", ...present]
 }
