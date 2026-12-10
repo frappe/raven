@@ -2,13 +2,14 @@
    Ambient motion is finite: it ends within five seconds of a sheet going live. */
 
 /* Odometer: each digit is a strip that rolls a full turn on to its digit and lands with a little overshoot. */
-.recap .od { display: inline-flex; align-items: flex-end; }
+/* Digits read left to right in every language. */
+.recap .od { display: inline-flex; align-items: flex-end; direction: ltr; }
 .recap .od-col { display: block; height: 1.08em; overflow: hidden; }
 .recap .od-strip { display: block; transform: translate3d(0, 0, 0); }
 .recap .od-strip > span { display: block; height: 1.08em; line-height: 1.08; text-align: center; }
 .recap .od-sep { display: block; height: 1.08em; line-height: 1.08; opacity: 0; }
-.recap .sheet.live .od-strip { transform: translate3d(0, calc(var(--to) * -1.08em), 0); transition: transform var(--spring-roll-t) var(--spring-roll) calc(var(--od, 200ms) + var(--i) * 85ms); }
-.recap .sheet.live .od-sep { opacity: 1; transition: opacity 400ms ease-out calc(var(--od, 200ms) + 500ms); }
+.recap .sheet.live .od-strip { transform: translate3d(0, calc(var(--to) * -1.08em), 0); transition: transform var(--spring-roll-t) var(--spring-roll) calc(180ms + var(--i) * 85ms); }
+.recap .sheet.live .od-sep { opacity: 1; transition: opacity 400ms ease-out calc(180ms + 500ms); }
 
 /* Raised card */
 .recap .card { background: var(--card); color: var(--card-ink); border-radius: calc(16 * var(--u)); box-shadow: var(--elev); }
@@ -26,7 +27,9 @@
   transition: opacity 260ms ease-out calc(var(--k) * 60ms + 150ms), transform var(--spring-bouncy-t) var(--spring-bouncy) calc(var(--k) * 60ms + 330ms); }
 .recap .mini .corner { position: absolute; left: 7%; top: 6%; width: 23%; height: calc(var(--mw) * 0.24); display: grid; place-items: center; }
 .recap .mini .big { opacity: 0.2; transform: scale(2.6); display: grid; place-items: center; }
-.recap .mini b { font-size: max(12px, calc(var(--mw) * 0.125)); font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
+.recap .mini b { font-size: max(12px, calc(var(--mw) * 0.125)); font-weight: 600; line-height: 1; letter-spacing: -0.02em; transition: opacity 300ms ease-out; }
+/* The total arrives with the recap. */
+@starting-style { .recap .mini b { opacity: 0; } }
 .recap .mini .hashmark { font-size: calc(var(--mw) * 0.23); font-weight: 500; line-height: 1; }
 .recap .mini .emo { font-size: calc(var(--mw) * 0.19); line-height: 1; }
 .recap .mini svg { width: calc(var(--mw) * 0.21); height: calc(var(--mw) * 0.21); }
@@ -39,9 +42,14 @@
 .recap .mini .lines i:nth-child(3) { width: 46%; opacity: 0.35; }
 .recap .hint { display: flex; align-items: center; gap: calc(8 * var(--u)); font-size: var(--fs-ui); color: var(--ink-2); margin-top: calc(14 * var(--u)); }
 .recap .hint svg { width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
-.recap .sheet.live .hint svg { animation: recap-nudge 1.5s ease-in-out 3; }
+/* While the cover is live, the hint nudges three times, then rests 6 s. */
+.recap .sheet.live .hint svg { animation: recap-nudge 10.5s ease-in-out infinite; }
+/* While counting, the hint keeps its space but is hidden, from screen readers too. */
+.recap .sheet .copy[data-state="counting"] .hint { opacity: 0; visibility: hidden; }
+/* The counting note reserves the two lines the real note takes. */
+.recap .copy[data-state="counting"] .note { min-height: 3em; }
 .recap[data-frame="phone"] .hint { position: absolute; left: 0; right: 0; bottom: calc(26 * var(--u) + var(--inset-bottom, 0px)); justify-content: center; margin: 0; }
-@keyframes recap-nudge { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(var(--nx, 0), var(--ny, 0), 0); } }
+@keyframes recap-nudge { 0%, 14.286%, 28.571%, 42.857%, 100% { transform: translate3d(0, 0, 0); } 7.143%, 21.429%, 35.714% { transform: translate3d(var(--nx, 0), var(--ny, 0), 0); } }
 .recap[data-frame="phone"] .hint svg { --ny: calc(4 * var(--u)); }
 .recap[data-frame="desktop"] .hint svg { --nx: calc(4 * var(--u)); }
 
@@ -74,9 +82,158 @@
 .recap .f-title { font-size: calc(var(--fs-ui) * 1.06); font-weight: 600; }
 .recap .f-note { font-size: var(--fs-ui); font-weight: 420; line-height: 1.4; color: var(--ink-2); }
 
+/* Ranked rows are a fixed height, so the quiz reveal moves a row by whole rows. */
+.recap .list { padding: calc(6 * var(--u)); display: flex; flex-direction: column; position: relative; }
+.recap .row { position: relative; display: flex; align-items: center; gap: calc(12 * var(--u)); height: var(--row-h); flex: none; padding: 0 calc(12 * var(--u)); border: 0; background: none; text-align: start;
+  border-radius: calc(11 * var(--u)); font-size: var(--fs-ui); width: 100%; opacity: 0; transform: translate3d(0, calc(14 * var(--u)), 0); }
+.recap .sheet.live .row { opacity: 1; transform: none; transition: opacity 400ms ease-out calc(var(--k) * 70ms + var(--rows, 650ms)), transform var(--spring-soft-t) var(--spring-soft) calc(var(--k) * 70ms + var(--rows, 650ms)), scale 120ms ease-out; }
+.recap .row > * { position: relative; z-index: 1; }
+.recap .row .fill { position: absolute; z-index: 0; inset: calc(4 * var(--u)) 0; border-radius: inherit; background: var(--soft); opacity: 0.55; transform-origin: 0 50%; transform: scaleX(0); }
+.recap .row .rank { flex: none; width: calc(16 * var(--u)); text-align: center; font-variant-numeric: tabular-nums; color: var(--card-muted); font-size: var(--fs-ui-sm); }
+.recap .row .icon { flex: none; width: calc(20 * var(--u)); height: calc(20 * var(--u)); color: var(--card-muted); }
+.recap .row .who, .recap .row > .name { flex: 1; min-width: 0; }
+.recap .row .who { display: grid; }
+.recap .row .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+/* A cut-off name pans to its end: the box drops the ellipsis so the inner span can move. */
+.recap :is(.row .name, .t-channel)[data-pan] { text-overflow: clip; }
+.recap :is(.row .name, .t-channel)[data-pan] > .pan { display: inline-block; }
+.recap .row .sub { font-size: var(--fs-ui-sm); color: var(--card-muted); }
+.recap .row .count { flex: none; font-variant-numeric: tabular-nums; color: var(--card-muted); }
+.recap .row .mark { flex: none; width: calc(20 * var(--u)); height: calc(20 * var(--u)); color: var(--accent); }
+.recap .row .mark svg { width: 100%; height: 100%; display: block; }
+.recap .row.top .name { font-weight: 650; }
+.recap .row.top :is(.count, .rank) { color: var(--card-ink); }
+.recap .row.top .count { font-weight: 600; }
+.recap .row.top .fill { opacity: 1; }
+.recap .sheet.live .list:not([data-state="ask"]) .fill { transform: scaleX(var(--share)); transition: transform 900ms var(--spring-soft) calc(var(--k) * 90ms + var(--bars, 1000ms)); }
+/* The app's UserAvatar, sized by --u. */
+.recap :is(.row, .message) .av { flex: none; width: var(--av); height: var(--av); }
+.recap .recap-avatar, .recap .recap-avatar-image { display: block; width: 100%; height: 100%; }
+.recap .recap-avatar [data-slot="avatar-fallback"] { font-size: calc(var(--av) * 0.4); }
+
+/* People: a quiz. Rows keep their DOM order and move by --shift rows on the reveal. */
+.recap .swap { display: grid; }
+.recap .swap.end { align-items: end; }
+.recap .swap > * { grid-area: 1 / 1; }
+.recap .sheet.live .swap > * { transition: opacity 420ms ease-out, transform 620ms var(--spring-soft), filter 420ms ease-out; }
+/* The cover swaps its counting note for the real one; the counting note waits 1.4 s before it shows. */
+.recap .copy[data-state="ask"] .ans, .recap .copy[data-state="answer"] .ask,
+.recap .copy[data-state="counting"] .ready, .recap .copy[data-state="ready"] .wait, .recap .sheet:not(.live) .wait { opacity: 0; filter: blur(8px); transform: translate3d(0, calc(10 * var(--u)), 0); pointer-events: none; }
+.recap .sheet.live .copy[data-state="answer"] .ans, .recap .sheet.live .copy[data-state="ready"] .ready { transition-delay: 220ms; }
+.recap .sheet.live .copy[data-state="counting"] .wait { transition-delay: 1400ms; }
+.recap .ans:focus { outline: none; }
+.recap .people .list { overflow: hidden; --bars: 620ms; }
+.recap .people [data-state="ask"] .row { cursor: pointer; }
+.recap .people [data-state="ask"] .row:active { scale: 0.96; }
+@media (hover: hover) and (pointer: fine) { .recap .people [data-state="ask"] .row:hover { background: var(--card-2); } }
+/* Until the answer the rank slot is closed: avatar and name sit at the start, then step over with their row. */
+.recap .people [data-state="ask"] .row :is(.av, .who) { transform: translate3d(calc(-28 * var(--u)), 0, 0); }
+.recap .people [data-state="ask"] .row :is(.rank, .count) { opacity: 0; filter: blur(4px); transform: translate3d(calc(-12 * var(--u)), 0, 0); }
+:where(:root[dir="rtl"]) .recap .people [data-state="ask"] .row :is(.av, .who) { transform: translate3d(calc(28 * var(--u)), 0, 0); }
+:where(:root[dir="rtl"]) .recap .people [data-state="ask"] .row :is(.rank, .count) { transform: translate3d(calc(12 * var(--u)), 0, 0); }
+.recap .people [data-state="answer"] .row { pointer-events: none; transform: translate3d(0, calc(var(--shift) * var(--row-h) + 14 * var(--u)), 0); }
+.recap .sheet.live .people [data-state="answer"] .row { transform: translate3d(0, calc(var(--shift) * var(--row-h)), 0);
+  transition: opacity 400ms ease-out calc(var(--k) * 60ms + 120ms), transform var(--spring-pop-t) var(--spring-pop) calc(var(--k) * 60ms + 120ms); }
+.recap .people [data-state="answer"] .row :is(.av, .who) { transition: transform var(--spring-pop-t) var(--spring-pop) calc(var(--k) * 60ms + 120ms); }
+.recap .people [data-state="answer"] .rank { transition: opacity 240ms ease-out var(--rank-d), filter 240ms ease-out var(--rank-d), transform var(--spring-pop-t) var(--spring-pop) var(--rank-d); --rank-d: calc(var(--k) * 60ms + 240ms); }
+/* Each count follows its bar out. */
+.recap .people [data-state="answer"] .count { transition: opacity 280ms ease-out var(--count-d), filter 280ms ease-out var(--count-d), transform var(--spring-soft-t) var(--spring-soft) var(--count-d); --count-d: calc(var(--k) * 90ms + var(--bars) + 200ms); }
+.recap .people .row.guess { box-shadow: inset 0 0 0 calc(1.5 * var(--u)) var(--accent); }
+/* The timer is this transition: its end reveals the answer. */
+.recap .timer { position: absolute; left: 0; right: 0; bottom: 0; height: calc(3 * var(--u)); background: var(--card-2); }
+.recap .timer i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; }
+.recap .sheet.live .people [data-state="ask"] .timer i { transform: scaleX(0); transition: transform 8s linear 900ms; }
+.recap .people [data-state="answer"] .timer { opacity: 0; transition: opacity 300ms ease-out; }
+.recap .people [data-state="answer"] .timer i { transform: scaleX(0); }
+.recap .figure-note { font-size: var(--fs-ui-sm); color: var(--ink-2); text-align: center; margin: 0; }
+.recap .people [data-state="answer"] + .figure-note { opacity: 0; transition: opacity 150ms ease-out; }
+
+/* Channels */
+/* The glyph sits in the first line's indent, so it never wraps apart from the name. */
+.recap .channel-title { position: relative; text-indent: 0.8em; }
+.recap .channel-title .glyph { position: absolute; inset-inline-start: 0; top: 0.205em; width: 0.72em; height: 0.72em; color: var(--accent); }
+
+/* Threads: dealt onto the sheet one at a time. */
+.recap .threads { display: flex; flex-direction: column; gap: calc(10 * var(--u)); }
+.recap .thread { padding: calc(14 * var(--u)) calc(16 * var(--u)); display: grid; gap: calc(9 * var(--u)); opacity: 0; transform: translate3d(calc(70 * var(--u)), calc(44 * var(--u)), 0) rotate(7deg); }
+:where(:root[dir="rtl"]) .recap .thread { transform: translate3d(calc(-70 * var(--u)), calc(44 * var(--u)), 0) rotate(-7deg); }
+.recap .sheet.live .thread { opacity: 1; transform: none; transition: opacity 300ms ease-out calc(var(--k) * 150ms + 600ms), transform var(--spring-pop-t) var(--spring-pop) calc(var(--k) * 150ms + 600ms); }
+.recap[data-frame="desktop"] .thread { margin-inline-start: calc(var(--k) * 26 * var(--u)); width: calc(100% - 52 * var(--u)); }
+.recap .t-title { font-size: var(--fs-ui); font-weight: 600; }
+/* Thread titles and the most-reacted text wrap and clamp: two lines here, four on .m-text. */
+.recap :is(.t-title, .m-text) { overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+/* TeaserText's code chip and custom emoji, in the recap's font and scale; unlayered, so these beat its utilities. */
+.recap :is(.t-title, .m-text) code { font: inherit; background: var(--card-2); color: inherit; }
+.recap :is(.t-title, .m-text) img { width: 1.25em; height: 1.25em; }
+.recap .t-meta { display: flex; align-items: center; gap: calc(10 * var(--u)); min-width: 0; font-size: var(--fs-ui-sm); color: var(--card-muted); }
+.recap .t-meta b { flex: none; color: var(--card-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.recap .t-channel { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The app's GroupedAvatars, sized by --u. */
+.recap .t-people { flex: none; }
+.recap .t-people > * > * { width: calc(24 * var(--u)); height: calc(24 * var(--u)); margin: 0; border: calc(1.5 * var(--u)) solid var(--card); font-size: calc(11 * var(--u)); }
+.recap .t-people > * > * + * { margin-inline-start: calc(-7 * var(--u)); }
+.recap .t-bar { height: calc(4 * var(--u)); border-radius: 99px; background: var(--card-2); overflow: hidden; }
+.recap .t-bar i { display: block; height: 100%; border-radius: inherit; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+.recap .sheet.live .t-bar i { transform: scaleX(var(--share)); transition: transform 900ms var(--spring-soft) calc(var(--k) * 150ms + 1000ms); }
+/* Images: a contact sheet of one to six tiles, the first picture largest; each count has a grid with no holes. */
+/* A zero min-height holds the 4:3 ratio against the pictures' own heights. */
+.recap .mosaic { padding: calc(6 * var(--u)); display: grid; grid-auto-rows: minmax(0, 1fr); gap: calc(6 * var(--u)); aspect-ratio: 4 / 3; min-height: 0; }
+.recap[data-frame="phone"] .mosaic { max-width: calc(44cqh * 4 / 3); }
+.recap .mosaic:is([data-tiles="2"], [data-tiles="3"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.recap .mosaic:is([data-tiles="4"], [data-tiles="6"]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.recap .mosaic[data-tiles="5"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.recap .mosaic[data-tiles="3"] .shot:first-child { grid-row: span 2; }
+.recap .mosaic[data-tiles="4"] .shot:first-child { grid-area: span 3 / span 2; }
+.recap .mosaic:is([data-tiles="5"], [data-tiles="6"]) .shot:first-child { grid-area: span 2 / span 2; }
+.recap .shot { min-width: 0; min-height: 0; border-radius: calc(10 * var(--u)); overflow: hidden; background: var(--card-2); display: grid; place-items: center; opacity: 0; transform: scale(0.84); }
+/* An inset edge keeps a white-edged picture apart from the card. */
+.recap .shot img { border-radius: calc(10 * var(--u)); outline: 1px solid var(--sheet-line); outline-offset: -1px; }
+.recap .shot.more { direction: ltr; font-size: var(--fs-ui); font-weight: 600; color: var(--card-ink); font-variant-numeric: tabular-nums; }
+.recap .sheet.live .shot { opacity: 1; transform: none; transition: opacity 240ms ease-out calc(var(--k) * 70ms + 650ms), transform var(--spring-pop-t) var(--spring-pop) calc(var(--k) * 70ms + 650ms); }
+/* Links: the app's brand glyphs keep their colours, inset within the icon column; the remainder row has no bar. */
+.recap .row .icon.brand { width: calc(17 * var(--u)); height: calc(17 * var(--u)); margin-inline: calc(1.5 * var(--u)); }
+.recap .row.rest .name { font-weight: 450; color: var(--card-muted); }
+
+/* Most-reacted message: the pile is drawn under the body's content; its font size is the base circle radius the runner reads. */
+.recap .pile { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; font-size: calc(13 * var(--u)); }
+.recap[data-frame="desktop"] .pile { font-size: calc(16 * var(--u)); }
+.recap[data-frame="phone"] .reacted { justify-content: flex-start; padding-top: calc(var(--pad-top) + var(--inset-top, 0px) + 26 * var(--u)); }
+.recap .reacted .title { overflow-wrap: anywhere; }
+.recap .message { display: flex; gap: calc(12 * var(--u)); padding: calc(16 * var(--u)); align-items: flex-start; }
+.recap .m-body { min-width: 0; }
+.recap .m-head { font-size: var(--fs-ui); font-weight: 650; }
+.recap .message .shot { margin-top: calc(6 * var(--u)); height: calc(120 * var(--u)); aspect-ratio: 4 / 3; max-width: 100%; }
+.recap .m-text { margin: calc(4 * var(--u)) 0 0; font-size: var(--fs-ui); line-height: 1.5; color: var(--card-ink); -webkit-line-clamp: 4; line-clamp: 4; }
+.recap .badges { display: flex; gap: calc(8 * var(--u)); flex-wrap: wrap; }
+.recap .badge { display: inline-flex; align-items: center; gap: calc(6 * var(--u)); padding: calc(6 * var(--u)) calc(12 * var(--u)); padding-inline-start: calc(9 * var(--u)); border-radius: 99px;
+  background: var(--card); color: var(--card-ink); box-shadow: var(--elev-sm); font-size: var(--fs-ui); font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0; transform: scale(0.5); }
+/* The app's EmojiFace, sized by --u. */
+.recap .badge .emo { display: grid; font-size: calc(17 * var(--u)); line-height: 1; }
+.recap .badge .emo > * { width: 1.1em; height: 1.1em; }
+.recap .badge b { font-weight: 600; }
+/* No emoji: even padding, and a strut the emoji's height so the badge matches the others. */
+.recap .badge.more { gap: 0; padding-inline: calc(12 * var(--u)); }
+.recap .badge.more::before { content: ""; height: calc(17 * 1.1 * var(--u)); }
+.recap .sheet.live .badge { opacity: 1; transform: none; transition: opacity 200ms ease-out calc(var(--k) * 60ms + 900ms), transform var(--spring-bouncy-t) var(--spring-bouncy) calc(var(--k) * 60ms + 900ms); }
+
+/* Bars grow from the inline start. */
+:where(:root[dir="rtl"]) .recap :is(.row .fill, .timer i, .t-bar i) { transform-origin: 100% 50%; }
+
 @media (prefers-reduced-motion: reduce) {
   .recap :is(.feature, .mini) { transform: none !important; }
   .recap .sheet.live .mini { transform: rotate(calc((var(--k) - 2.5) * 11.5deg)) !important; transition: opacity 260ms ease-out calc(var(--k) * 60ms + 150ms); }
   .recap .sheet.live .od-strip { transition: none; }
   .recap .sheet.live :is(.deck, .hint svg, .stream-list) { animation: none; }
+  /* Rows and cards do not travel: a revealed row sits at its rank's place. */
+  .recap :is(.row, .row .rank, .row .count, .thread, .shot, .badge, .swap > *) { transform: none !important; scale: none !important; filter: none !important; }
+  .recap .people [data-state="answer"] .row :is(.av, .who) { transition: none; }
+  .recap .people [data-state="answer"] .row { transform: translate3d(0, calc(var(--shift) * var(--row-h)), 0) !important; }
+  .recap .sheet.live .people [data-state="answer"] .row { transition: opacity 400ms ease-out calc(var(--k) * 60ms + 120ms); }
+  .recap .people [data-state="answer"] :is(.rank, .count) { transition: opacity 200ms ease-out; }
+  .recap .sheet.live .swap > * { transition: opacity 300ms ease-out; }
+  .recap .sheet.live .list:not([data-state="ask"]) .fill, .recap .sheet.live .t-bar i { transition: none; }
+  /* The timer still runs, as a fade, so its end still reveals the answer. */
+  .recap .people .timer i { transform: none !important; }
+  .recap .sheet.live .people [data-state="ask"] .timer i { opacity: 0; transition: opacity 8s linear 900ms; }
+  .recap .people [data-state="answer"] .timer i { opacity: 0; }
 }

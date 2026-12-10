@@ -2,14 +2,14 @@ from collections import Counter
 
 import frappe
 from frappe.query_builder import DocType
-from frappe.query_builder.functions import Count, Max
+from frappe.query_builder.functions import Count, Max, Min
 
+from raven.year_recap.channels import readable_channels, thread_parents
 from raven.year_recap.shared_stats import shared_images, shared_links
 from raven.year_recap.window import human_messages, year_bounds
 
 PEOPLE_LIMIT = 4
 CHANNEL_LIMIT = 5
-REACTION_LIMIT = 3
 PREVIEW_LENGTH = 280
 
 
@@ -128,25 +128,11 @@ def _reactions_by_channel(user: str, window) -> dict[str, int]:
 	)
 
 
-def _thread_parents(names: list[str]) -> dict[str, str | None]:
-	"""Thread channel name to its parent message's channel (None when the parent is gone)."""
-	threads = frappe.get_all("Raven Channel", {"name": ("in", names), "is_thread": 1}, pluck="name")
-	parents = dict(
-		frappe.get_all(
-			"Raven Message",
-			{"name": ("in", threads)},
-			["name", "channel_id"],
-			as_list=True,
-		)
-	)
-	return {thread: parents.get(thread) for thread in threads}
-
-
 def _resolve_threads(counts: dict[str, int]) -> Counter:
 	"""Move counts of thread channels onto the channel of their parent message."""
 	if not counts:
 		return Counter()
-	parents = _thread_parents(list(counts))
+	parents = thread_parents(list(counts))
 	resolved = Counter()
 	for channel, count in counts.items():
 		target = parents.get(channel, channel)
@@ -204,7 +190,7 @@ def _most_reacted(user: str, window) -> dict | None:
 	name, channel, count = rows[0]
 	return {
 		"message": name,
-		"text": _preview(name),
+		**_message_body(name, channel, user),
 		**_display_channel(channel),
 		"count": count,
 		"reactions": _reaction_breakdown(name),
@@ -213,7 +199,7 @@ def _most_reacted(user: str, window) -> dict | None:
 
 def _display_channel(channel: str) -> dict:
 	"""Channel name (None in a DM) and DM flag, with a thread shown as its parent's channel."""
-	channel = _thread_parents([channel]).get(channel, channel)
+	channel = thread_parents([channel]).get(channel, channel)
 	facts = channel and frappe.get_cached_value(
 		"Raven Channel", channel, ["channel_name", "is_direct_message"], as_dict=True
 	)
@@ -223,9 +209,16 @@ def _display_channel(channel: str) -> dict:
 	return {"channel_name": None if is_dm else facts.channel_name, "in_direct_message": is_dm}
 
 
-def _preview(message_name: str) -> str:
-	text = frappe.get_doc("Raven Message", message_name).get_notification_message_content()
-	return (text or "")[:PREVIEW_LENGTH]
+def _message_body(name: str, channel: str, user: str) -> dict:
+	"""The message's own words, and its picture while the user can still read its channel."""
+	message_type, text, content, file = frappe.db.get_value(
+		"Raven Message", name, ["message_type", "text", "content", "file"]
+	)
+	is_image = message_type == "Image"
+	# An image without a typed caption keeps its file name in content.
+	words = "" if is_image and not text else content or ""
+	shows_picture = is_image and readable_channels([channel], user)
+	return {"text": words[:PREVIEW_LENGTH], "file": file if shows_picture else None}
 
 
 def _reaction_breakdown(message_name: str) -> list[dict]:
@@ -237,7 +230,7 @@ def _reaction_breakdown(message_name: str) -> list[dict]:
 		# Emoji collate as equal in `reaction`; the escaped form tells them apart.
 		.groupby(reaction.reaction_escaped)
 		.orderby(Count(reaction.name), order=frappe.qb.desc)
-		.limit(REACTION_LIMIT)
+		.orderby(Min(reaction.creation), order=frappe.qb.asc)
 		.run()
 	)
 	return [

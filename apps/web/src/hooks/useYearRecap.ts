@@ -3,6 +3,8 @@ import { atom, useAtom, useSetAtom } from "jotai"
 import { useFrappePostCall } from "frappe-react-sdk"
 import type { YearRecap } from "@components/features/recap/types"
 
+const QUICK_POLLS = 3
+const QUICK_POLL_MS = 1000
 const POLL_INTERVAL_MS = 3000
 const MAX_POLL_ATTEMPTS = 20
 
@@ -10,6 +12,11 @@ const yearRecapAtom = atom<YearRecap | undefined>(undefined)
 
 export function shouldPoll(recap: YearRecap | undefined, attempts: number): boolean {
     return !!recap && "pending" in recap && attempts < MAX_POLL_ATTEMPTS
+}
+
+/** The wait before the next fetch after `attempts` fetches: short at first, for a build that finishes quickly. */
+export function pollDelay(attempts: number): number {
+    return attempts <= QUICK_POLLS ? QUICK_POLL_MS : POLL_INTERVAL_MS
 }
 
 /** Fetches the recap, polling while the server is still building it. */
@@ -33,7 +40,7 @@ export function useYearRecap(): { recap?: YearRecap; error?: unknown } {
             return
         }
         if (!shouldPoll(recap, attempts.current)) return
-        const timer = setTimeout(fetchRecap, POLL_INTERVAL_MS)
+        const timer = setTimeout(fetchRecap, pollDelay(attempts.current))
         return () => clearTimeout(timer)
     }, [recap])
 

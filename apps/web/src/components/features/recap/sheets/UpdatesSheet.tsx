@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react"
 import _ from "@lib/translate"
 import type { SheetProps } from "../types"
-import { recapUpdates } from "./updates"
+import { recapUpdates } from "./copy/updates"
 
 /** What shipped in Raven this year. */
 export function UpdatesSheet({ recap }: SheetProps) {

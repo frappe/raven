@@ -192,7 +192,7 @@ class TestUserStats(IntegrationTestCase):
 		self.assertFalse(stats["channel"]["private"])
 		self.assertEqual([row["name"] for row in stats["channels"]], [self.channel])
 
-	def test_most_reacted_reactions_top_three_and_custom_flag(self):
+	def test_most_reacted_reactions_every_emoji_and_custom_flag(self):
 		message = self._message(self.channel, text="cheer me")
 		self._message(self.channel, text="quiet")
 		for emoji, owners in {
@@ -206,10 +206,18 @@ class TestUserStats(IntegrationTestCase):
 		most_reacted = build_user_stats(ME, YEAR)["most_reacted"]
 		self.assertEqual(most_reacted["message"], message)
 		self.assertEqual(most_reacted["count"], 10)
-		self.assertEqual([row["count"] for row in most_reacted["reactions"]], [4, 3, 2])
-		self.assertEqual(len(most_reacted["reactions"]), 3)
+		counts = [row["count"] for row in most_reacted["reactions"]]
+		self.assertEqual(counts, [4, 3, 2, 1])
+		self.assertEqual(sum(counts), most_reacted["count"])
 		custom = [row for row in most_reacted["reactions"] if row["emoji"].startswith("/")]
 		self.assertTrue(all(row["is_custom"] == 1 for row in custom))
+
+	def test_most_reacted_reactions_tie_first_reacted_first(self):
+		message = self._message(self.channel)
+		self._react(message, "🎉", owner=PERSON_B, creation="2031-03-02 11:00:00")
+		self._react(message, "👍", owner=PERSON_A, creation="2031-03-02 09:00:00")
+		reactions = build_user_stats(ME, YEAR)["most_reacted"]["reactions"]
+		self.assertEqual([row["emoji"] for row in reactions], ["👍", "🎉"])
 
 	def test_most_reacted_ignores_system_messages_and_self_notes(self):
 		system = self._message(self.channel, message_type="System")
@@ -229,6 +237,65 @@ class TestUserStats(IntegrationTestCase):
 		most_reacted = build_user_stats(ME, YEAR)["most_reacted"]
 		self.assertEqual(most_reacted["message"], reply)
 		self.assertEqual(most_reacted["channel_name"], "recap-main")
+
+	def _image(self, caption, creation="2031-03-01 10:00:00", channel=None, **fields):
+		image = self._message(
+			channel or self.channel,
+			creation=creation,
+			text=caption,
+			message_type="Image",
+			file="/files/recap.png",
+			**fields,
+		)
+		self._react(image, "🎉", owner=PERSON_A)
+		return image
+
+	def _join(self, channel):
+		return frappe.get_doc(
+			{"doctype": "Raven Channel Member", "channel_id": channel, "user_id": ME}
+		).insert()
+
+	def _join_workspace(self):
+		frappe.get_doc(
+			{"doctype": "Raven Workspace Member", "workspace": self.workspace.name, "user": ME}
+		).insert()
+
+	def test_most_reacted_image_shows_its_picture_and_caption(self):
+		self._join_workspace()
+		# Without a caption, the upload leaves the file name in content.
+		for caption, text, creation, fields in (
+			("<p>Sunset</p>", "Sunset", "2031-03-01 10:00:00", {}),
+			("", "", "2031-04-01 10:00:00", {"content": "IMG_1234.png"}),
+		):
+			image = self._image(caption, creation, **fields)
+			most_reacted = build_user_stats(ME, YEAR)["most_reacted"]
+			self.assertEqual(most_reacted["message"], image)
+			self.assertEqual(most_reacted["file"], "/files/recap.png")
+			self.assertEqual(most_reacted["text"], text)
+
+	def test_most_reacted_image_hides_its_picture_after_leaving_a_private_channel(self):
+		private = self._channel("recap-private", type="Private")
+		member = self._join(private)
+		self._image("<p>Sunset</p>", channel=private)
+		frappe.delete_doc("Raven Channel Member", member.name)
+		most_reacted = build_user_stats(ME, YEAR)["most_reacted"]
+		self.assertIsNone(most_reacted["file"])
+		self.assertEqual(most_reacted["text"], "Sunset")
+
+	def test_most_reacted_image_shows_its_picture_in_a_public_channel_the_user_never_joined(self):
+		self._join_workspace()
+		self._image("<p>Sunset</p>", channel=self._channel("recap-public"))
+		self.assertEqual(build_user_stats(ME, YEAR)["most_reacted"]["file"], "/files/recap.png")
+
+	def test_most_reacted_file_message_shows_its_name_and_no_picture(self):
+		self._join_workspace()
+		message = self._message(
+			self.channel, text="", message_type="File", file="/files/report.pdf", content="report.pdf"
+		)
+		self._react(message, "🎉", owner=PERSON_A)
+		most_reacted = build_user_stats(ME, YEAR)["most_reacted"]
+		self.assertIsNone(most_reacted["file"])
+		self.assertEqual(most_reacted["text"], "report.pdf")
 
 	def test_orphan_thread_is_not_a_top_channel(self):
 		thread = self._channel("ghost-parent", is_thread=1)

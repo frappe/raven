@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest"
 import { sheetIds } from "./sheets"
-import { recapUpdates } from "./sheets/updates"
-import { shouldPoll } from "@hooks/useYearRecap"
+import { recapUpdates } from "./sheets/copy/updates"
+import { pollDelay, shouldPoll } from "@hooks/useYearRecap"
 import type { RecapData, RecapPerson, YearRecap } from "./types"
 
 beforeEach(() => { ;(globalThis as any).window = {} })
@@ -21,21 +21,58 @@ const fullRecap: RecapData = {
     people: [person("meera@example.com", "2026-12-01 10:00:00.000000"), person("priya@example.com", "2026-12-02 10:00:00.000000")],
     channel: { name: "c1", channel_name: "design", type: "Open", private: false, count: 10 },
     channels: [{ name: "c1", channel_name: "design", type: "Open", private: false, count: 10 }],
-    most_reacted: { message: "m1", text: "Shipped", channel_name: "#design", in_direct_message: false, count: 3, reactions: [] },
-    images: { count: 104, recent: [] },
+    most_reacted: { message: "m1", text: "Shipped", file: null, channel_name: "#design", in_direct_message: false, count: 3, reactions: [] },
+    images: { count: 104, picks: [] },
     links: { count: 5, sites: [], others: 0 },
     viewed: false,
 }
 
+const bareRecap: RecapData = {
+    available: true,
+    year: 2026,
+    qualifies: true,
+    total_messages: 10,
+    threads: [],
+    your_messages: 0,
+    people: [],
+    channels: [],
+    channel: null,
+    most_reacted: null,
+    images: null,
+    links: null,
+    viewed: false,
+}
+
 describe("sheetIds", () => {
+    it("shows the cover alone while the recap is counting", () => {
+        expect(sheetIds()).toEqual(["cover"])
+    })
     it("lists the sheets for a qualifying recap", () => {
-        expect(sheetIds(fullRecap)).toEqual(["cover", "total", "updates"])
+        expect(sheetIds(fullRecap)).toEqual(["cover", "total", "people", "channels", "threads", "images", "links", "reacted", "updates"])
+    })
+    it("lists only the shared sheets without personal data", () => {
+        expect(sheetIds(bareRecap)).toEqual(["cover", "total", "updates"])
+    })
+    it("orders channels and threads without people", () => {
+        const recap = { ...bareRecap, channels: fullRecap.channels, threads: fullRecap.threads }
+        expect(sheetIds(recap)).toEqual(["cover", "total", "channels", "threads", "updates"])
+    })
+    it("shows people for one person", () => {
+        const recap = { ...bareRecap, people: [person("meera@example.com", "2026-12-01 10:00:00.000000")] }
+        expect(sheetIds(recap)).toEqual(["cover", "total", "people", "updates"])
     })
     it("shows the quiet sheet when the user does not qualify", () => {
         expect(sheetIds({ ...fullRecap, qualifies: false })).toEqual(["cover", "quiet"])
     })
     it("omits updates for a year without any", () => {
-        expect(sheetIds({ ...fullRecap, year: 2025 })).toEqual(["cover", "total"])
+        expect(sheetIds({ ...fullRecap, year: 2025 })).toEqual(["cover", "total", "people", "channels", "threads", "images", "links", "reacted"])
+    })
+    it("shows images and links each on its own", () => {
+        expect(sheetIds({ ...bareRecap, images: fullRecap.images })).toEqual(["cover", "total", "images", "updates"])
+        expect(sheetIds({ ...bareRecap, links: fullRecap.links })).toEqual(["cover", "total", "links", "updates"])
+    })
+    it("shows the most-reacted message on its own", () => {
+        expect(sheetIds({ ...bareRecap, most_reacted: fullRecap.most_reacted })).toEqual(["cover", "total", "reacted", "updates"])
     })
 })
 
@@ -57,5 +94,13 @@ describe("shouldPoll", () => {
         expect(shouldPoll(pending, 20)).toBe(false)
         expect(shouldPoll(fullRecap, 0)).toBe(false)
         expect(shouldPoll(undefined, 0)).toBe(false)
+    })
+})
+
+describe("pollDelay", () => {
+    it("waits a second for the first three polls, then three", () => {
+        expect(pollDelay(1)).toBe(1000)
+        expect(pollDelay(3)).toBe(1000)
+        expect(pollDelay(4)).toBe(3000)
     })
 })

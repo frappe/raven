@@ -1,24 +1,33 @@
-import type { CSSProperties, ReactNode } from "react"
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react"
 import { ArrowRight, ChevronDown, Sparkles } from "lucide-react"
 import _ from "@lib/translate"
 import { compactNumber } from "../format"
+import { riffle } from "../motion/riffle"
 import type { Frame, RecapData, SheetProps } from "../types"
 
-/** The recap is optional: without it the cover shows the counting state and no hint. */
+/** The recap is optional: without it the cover shows its counting state. */
 type CoverSheetProps = Omit<SheetProps, "recap"> & { recap?: RecapData }
 
 export function CoverSheet({ recap, frame }: CoverSheetProps) {
+    const deckRef = useRef<HTMLDivElement>(null)
+    const counting = !recap
+    useEffect(() => {
+        const deck = deckRef.current
+        if (!counting || !deck) return
+        return riffle([...deck.querySelectorAll<HTMLElement>(".mini")])
+    }, [counting])
     return (
         <>
-            <div className="copy">
+            <div className="copy" data-state={counting ? "counting" : "ready"}>
                 <h2 className="title xl" data-in="blur" style={{ "--d": "500ms" } as CSSProperties}>{_("Your year on Raven")}</h2>
-                <p className="note" data-in="blur" style={{ "--d": "650ms" } as CSSProperties}>
-                    {recap ? <CoverNote recap={recap} /> : _("Counting your year…")}
+                <p className="note swap" data-in="blur" style={{ "--d": "650ms" } as CSSProperties}>
+                    <span className="wait" aria-hidden={counting ? undefined : true}>{_("Counting your year…")}</span>
+                    <span className="ready">{recap && <CoverNote recap={recap} />}</span>
                 </p>
-                {recap && <ScrollHint frame={frame} />}
+                <ScrollHint frame={frame} />
             </div>
             <div className="figure deck-wrap" aria-hidden="true">
-                <div className="deck">
+                <div ref={deckRef} className="deck">
                     {deckMotifs(recap).map((motif, position) => (
                         <div key={position} className="mini" style={{ "--k": position } as CSSProperties}>
                             <span className="corner">{motif}</span>

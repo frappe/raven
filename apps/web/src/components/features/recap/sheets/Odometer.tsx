@@ -17,10 +17,10 @@ function odometerCharacters(formatted: string): OdometerCharacter[] {
 }
 
 /** A count that rolls into place digit by digit once its sheet is live. */
-export function Odometer({ value, delay }: { value: number; delay: number }) {
+export function Odometer({ value }: { value: number }) {
     const formatted = formatNumber(value)
     return (
-        <span className="od" style={{ "--od": `${delay}ms` } as CSSProperties} role="img" aria-label={formatted}>
+        <span className="od" role="img" aria-label={formatted}>
             {odometerCharacters(formatted).map(({ character, digit, fromRight }, position) =>
                 digit === null ? (
                     <span key={position} className="od-sep">{character}</span>

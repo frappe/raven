@@ -6,9 +6,17 @@ from frappe.query_builder import DocType
 from frappe.query_builder.functions import Count, IfNull
 
 from raven.links import detect_provider, normalize_url
+from raven.year_recap.channels import readable_channels
 from raven.year_recap.window import human_messages
 
 IMAGE_LIMIT = 5
+SAME_DAY_LIMIT = 2
+SMALLEST_SIDE = 150
+LONGEST_RATIO = 2.5
+LEAD_SIDE = 400
+PHOTO_EXTENSIONS = {"jpg", "jpeg", "webp"}
+PHOTO_SCORE = 5
+REACTOR_CAP = 5
 SITE_LIMIT = 4
 OTHER_PROVIDER = "Other"
 RAVEN_PROVIDER = "Raven Link"
@@ -16,40 +24,110 @@ LEGACY_LINK_SEPARATOR = re.compile(r"[|\n]")
 
 
 def shared_images(user: str, window) -> dict | None:
-	"""Images the user sent in the window, with the newest ones still reachable."""
+	"""Images the user sent in the window, with the best-looking ones in channels they can still read."""
 	message = DocType("Raven Message")
 	count_query = (
-		frappe.qb.from_(message)
-		.select(Count(message.name))
-		.where((message.owner == user) & (message.message_type == "Image"))
+		frappe.qb.from_(message).select(Count(message.name)).where(_own_images(message, user))
 	)
 	count = human_messages(count_query, message, window).run()[0][0]
 	if not count:
 		return None
-	return {"count": count, "recent": _recent_images(user, window)}
+	return {"count": count, "picks": _picked_images(user, window)}
 
 
-def _recent_images(user: str, window) -> list[dict]:
+def _picked_images(user: str, window) -> list[dict]:
+	"""Readable images that fit a tile, best first, at most two a day, the first big one leading."""
+	candidates = [image for image in _image_rows(user, window) if _fits_a_tile(image)]
+	channels = {image["channel"] for image in candidates}
+	readable = readable_channels(list(channels), user)
+	reactors = _reactor_counts(user, window)
+	ranked = sorted(
+		(image for image in candidates if image["channel"] in readable),
+		key=lambda image: _rank(image, reactors.get(image["name"], 0)),
+	)
+	return [
+		{"message": image["name"], "file": image["file"]} for image in _lead_with_big(_spread(ranked))
+	]
+
+
+def _image_rows(user: str, window) -> list[dict]:
 	message = DocType("Raven Message")
-	member = DocType("Raven Channel Member")
 	query = (
 		frappe.qb.from_(message)
-		.join(member)
-		.on((member.channel_id == message.channel_id) & (member.user_id == user))
 		.select(
 			message.name,
 			message.file,
-			message.blurhash,
+			message.creation,
+			message.image_width,
+			message.image_height,
+			message.channel_id.as_("channel"),
 		)
-		.where((message.owner == user) & (message.message_type == "Image"))
-		.orderby(message.creation, order=frappe.qb.desc)
-		.orderby(message.name)
-		.limit(IMAGE_LIMIT)
+		.where(_own_images(message, user))
 	)
-	return [
-		{"message": name, "file": file, "blurhash": blurhash}
-		for name, file, blurhash in human_messages(query, message, window).run()
-	]
+	return human_messages(query, message, window).run(as_dict=True)
+
+
+def _side_lengths(image: dict) -> tuple[float, float] | None:
+	"""Short and long side, or None when a dimension is missing or not a number."""
+	try:
+		sides = sorted((float(image["image_width"]), float(image["image_height"])))
+	except (TypeError, ValueError):
+		return None
+	return sides[0], sides[1]
+
+
+def _fits_a_tile(image: dict) -> bool:
+	sides = _side_lengths(image)
+	return bool(sides) and sides[0] >= SMALLEST_SIDE and sides[1] <= LONGEST_RATIO * sides[0]
+
+
+def _reactor_counts(user: str, window) -> dict[str, int]:
+	"""Message name to the number of other people who reacted to it."""
+	message = DocType("Raven Message")
+	reaction = DocType("Raven Message Reaction")
+	query = (
+		frappe.qb.from_(reaction)
+		.join(message)
+		.on(reaction.message == message.name)
+		.select(message.name, Count(reaction.owner).distinct())
+		.where(_own_images(message, user) & (reaction.owner != user))
+		.groupby(message.name)
+	)
+	return dict(human_messages(query, message, window).run())
+
+
+def _rank(image: dict, reactors: int) -> tuple:
+	"""Sort key: score descending, newest, then name."""
+	extension = (image["file"] or "").rsplit(".", 1)[-1].lower()
+	score = (PHOTO_SCORE if extension in PHOTO_EXTENSIONS else 0) + min(reactors, REACTOR_CAP)
+	return -score, -image["creation"].timestamp(), image["name"]
+
+
+def _spread(ranked: list[dict]) -> list[dict]:
+	"""The first IMAGE_LIMIT images, skipping one when its day already has SAME_DAY_LIMIT."""
+	days: Counter = Counter()
+	taken = []
+	for image in ranked:
+		day = image["creation"].date()
+		if days[day] >= SAME_DAY_LIMIT:
+			continue
+		days[day] += 1
+		taken.append(image)
+		if len(taken) == IMAGE_LIMIT:
+			break
+	return taken
+
+
+def _lead_with_big(images: list[dict]) -> list[dict]:
+	"""Move the first image with a short side of LEAD_SIDE or more to the front."""
+	for position, image in enumerate(images):
+		if _side_lengths(image)[0] >= LEAD_SIDE:
+			return [image, *images[:position], *images[position + 1 :]]
+	return images
+
+
+def _own_images(message, user: str):
+	return (message.owner == user) & (message.message_type == "Image")
 
 
 def shared_links(user: str, window) -> dict | None:

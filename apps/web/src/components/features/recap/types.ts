@@ -34,14 +34,15 @@ export type RecapReaction = { emoji: string; is_custom: 0 | 1; count: number }
 export type RecapMostReacted = {
     message: string
     text: string
-    channel_name: string
+    file: string | null
+    channel_name: string | null
     in_direct_message: boolean
     count: number
     reactions: RecapReaction[]
 }
 
-export type RecapImage = { message: string; file: string; blurhash: string | null }
-export type RecapImages = { count: number; recent: RecapImage[] }
+export type RecapImage = { message: string; file: string }
+export type RecapImages = { count: number; picks: RecapImage[] }
 
 export type RecapLinks = {
     count: number
@@ -68,5 +69,5 @@ export type RecapData = {
 
 export type YearRecap = { available: false } | { available: true; pending: true; year: number } | RecapData
 
-/** What every sheet component receives. */
-export type SheetProps = { recap: RecapData; frame: Frame }
+/** What every sheet component receives; `live` is true from when the sheet is half in until it leaves the screen. */
+export type SheetProps = { recap: RecapData; frame: Frame; live: boolean }
