@@ -5,7 +5,10 @@ import { TeaserText } from "@components/common/TeaserText"
 import { GroupedAvatars } from "@components/ui/grouped-avatars"
 import { formatNumber } from "../format"
 import type { RecapParticipant, RecapThread, SheetProps } from "../types"
-import { Odometer } from "./Odometer"
+import { Numeral } from "./Odometer"
+
+/** Replies the top thread needs before the note says it kept going. */
+const LONG_THREAD = 10
 
 /** The site's longest threads, dealt on as cards. */
 export function ThreadsSheet({ recap }: SheetProps) {
@@ -14,19 +17,15 @@ export function ThreadsSheet({ recap }: SheetProps) {
         <>
             <div className="copy">
                 <p className="lead" data-in="blur">{_("The longest threads this year")}</p>
-                <div className="numeral" data-in="fade" style={{ "--d": "120ms" } as CSSProperties}>
-                    <Odometer value={top.replies} />
-                </div>
+                <Numeral value={top.replies} />
                 <p className="title sm" data-in="blur" style={{ "--d": "560ms" } as CSSProperties}>
                     {top.replies === 1 ? _("reply on a single thread.") : _("replies on a single thread.")}
                 </p>
-                <p
-                    className="note"
-                    data-in="blur"
-                    style={{ "--d": "1300ms" } as CSSProperties}
-                >
-                    {_("Some conversations just keep going.")}
-                </p>
+                {top.replies >= LONG_THREAD && (
+                    <p className="note" data-in="blur" style={{ "--d": "1300ms" } as CSSProperties}>
+                        {_("Some conversations just keep going.")}
+                    </p>
+                )}
             </div>
             <div className="figure">
                 <div className="threads">

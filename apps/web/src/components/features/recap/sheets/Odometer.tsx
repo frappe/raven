@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react"
-import { formatNumber } from "../format"
+import { formatNumber, numeralEms } from "../format"
 
 const DIGITS = "01234567890123456789".split("")
 
@@ -17,7 +17,7 @@ function odometerCharacters(formatted: string): OdometerCharacter[] {
 }
 
 /** A count that rolls into place digit by digit once its sheet is live. */
-export function Odometer({ value }: { value: number }) {
+function Odometer({ value }: { value: number }) {
     const formatted = formatNumber(value)
     return (
         <span className="od" role="img" aria-label={formatted}>
@@ -33,5 +33,14 @@ export function Odometer({ value }: { value: number }) {
                 ),
             )}
         </span>
+    )
+}
+
+/** A sheet's big count: an odometer that shrinks to the copy column when the count is long. */
+export function Numeral({ value }: { value: number }) {
+    return (
+        <div className="numeral" data-in="fade" style={{ "--d": "120ms", "--ems": numeralEms(value) } as CSSProperties}>
+            <Odometer value={value} />
+        </div>
     )
 }

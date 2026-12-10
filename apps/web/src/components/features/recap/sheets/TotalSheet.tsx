@@ -2,7 +2,7 @@ import type { CSSProperties } from "react"
 import _, { withElements } from "@lib/translate"
 import { formatNumber } from "../format"
 import type { SheetProps } from "../types"
-import { Odometer } from "./Odometer"
+import { Numeral } from "./Odometer"
 
 /** The site's message count, and the viewer's share of it. */
 export function TotalSheet({ recap }: SheetProps) {
@@ -12,9 +12,7 @@ export function TotalSheet({ recap }: SheetProps) {
         <>
             <div className="copy">
                 <p className="lead" data-in="blur">{_("This year, your team sent")}</p>
-                <div className="numeral" data-in="fade" style={{ "--d": "120ms" } as CSSProperties}>
-                    <Odometer value={recap.total_messages} />
-                </div>
+                <Numeral value={recap.total_messages} />
                 <p className="title sm" data-in="blur" style={{ "--d": "620ms" } as CSSProperties}>{_("messages on Raven.")}</p>
                 {yours > 0 && (
                     <p className="note" data-in="blur" style={{ "--d": "1450ms" } as CSSProperties}>
@@ -33,6 +31,9 @@ export function TotalSheet({ recap }: SheetProps) {
     )
 }
 
+/** Below this many messages in a year, the note calls the viewer brief. */
+const FEW_MESSAGES = 100
+
 /** One translated sentence per share, with the bold count placed where each language puts it. */
 function ShareLine({ yours, ratio }: { yours: number; ratio: number }) {
     const count = <strong>{formatNumber(yours)}</strong>
@@ -41,7 +42,8 @@ function ShareLine({ yours, ratio }: { yours: number; ratio: number }) {
     if (ratio <= 12.4) return withElements(_("{0} of them were yours. That's about one in {1}."), [count, String(Math.round(ratio))])
     // A single message reaches only this branch: the sheet needs 1,000 messages on the site.
     if (yours === 1) return withElements(_("{0} of them was yours. Short and to the point."), [count])
-    return withElements(_("{0} of them were yours. Short and to the point."), [count])
+    if (yours < FEW_MESSAGES) return withElements(_("{0} of them were yours. Short and to the point."), [count])
+    return withElements(_("{0} of them were yours."), [count])
 }
 
 /** Enough rows to fill the card at its tallest through the whole drift. */
