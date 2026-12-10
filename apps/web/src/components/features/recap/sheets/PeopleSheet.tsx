@@ -170,15 +170,7 @@ function PersonRowContent({ person, rank, revealed, guessed }: PersonRowContentP
         <>
             <i className="fill" />
             <span className="rank">{revealed && rank + 1}</span>
-            <span className="av" aria-hidden="true">
-                <UserAvatar
-                    user={avatarUser(person)}
-                    className="recap-avatar"
-                    avatarClassName="recap-avatar-image"
-                    showStatusIndicator={false}
-                    showBotIndicator={false}
-                />
-            </span>
+            <RecapAvatar user={avatarUser(person)} />
             <span className="who">
                 <span className="name"><span className="pan">{person.full_name}</span></span>
                 {revealed && guessed && rank > 0 && <span className="sub">{_("Your guess")}</span>}
@@ -189,11 +181,20 @@ function PersonRowContent({ person, rank, revealed, guessed }: PersonRowContentP
     )
 }
 
-function firstName(person: RecapPerson): string {
+export function firstName(person: RecapPerson): string {
     return person.first_name || person.full_name
 }
 
+/** The app's avatar without its status dot, as decoration beside a name; `.av` sizes it. */
+export function RecapAvatar({ user }: { user: UserData }) {
+    return (
+        <span className="av" aria-hidden="true">
+            <UserAvatar user={user} className="recap-avatar" avatarClassName="recap-avatar-image" showStatusIndicator={false} showBotIndicator={false} />
+        </span>
+    )
+}
+
 /** The shape `UserAvatar` takes, for a recap person. */
-function avatarUser(person: RecapPerson): UserData {
+export function avatarUser(person: RecapPerson): UserData {
     return { name: person.user, full_name: person.full_name, user_image: person.image ?? undefined, type: "User", enabled: 1 }
 }

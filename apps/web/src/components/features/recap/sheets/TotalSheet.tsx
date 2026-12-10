@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react"
 import _, { withElements } from "@lib/translate"
 import { formatNumber } from "../format"
+import { FEW_MESSAGES } from "../sheets"
 import type { SheetProps } from "../types"
 import { Numeral } from "./Odometer"
 
@@ -30,9 +31,6 @@ export function TotalSheet({ recap }: SheetProps) {
         </>
     )
 }
-
-/** Below this many messages in a year, the note calls the viewer brief. */
-const FEW_MESSAGES = 100
 
 /** One translated sentence per share, with the bold count placed where each language puts it. */
 function ShareLine({ yours, ratio }: { yours: number; ratio: number }) {

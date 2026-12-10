@@ -2,13 +2,13 @@ import { useEffect, useRef, type CSSProperties, type RefObject } from "react"
 import _, { withElements } from "@lib/translate"
 import { textDirection } from "@lib/locale"
 import useCurrentRavenUser from "@raven/lib/hooks/useCurrentRavenUser"
-import { UserAvatar } from "@components/features/message/UserAvatar"
 import { ReservedImage } from "@components/features/message/renderers/ReservedImage"
 import { EmojiFace } from "@components/common/EmojiFace"
 import { TeaserText } from "@components/common/TeaserText"
 import { formatNumber } from "../format"
 import { PileCanvas } from "../motion/PileCanvas"
 import type { RecapMostReacted, RecapReaction, SheetProps } from "../types"
+import { RecapAvatar } from "./PeopleSheet"
 
 /** The viewer's most-reacted message, its reactions falling into a pile from their badges. */
 export function ReactedSheet({ recap, live }: SheetProps) {
@@ -45,11 +45,7 @@ function MessageCard({ text, file }: { text: string; file: string | null }) {
     const { myProfile } = useCurrentRavenUser()
     return (
         <div className="card message" data-in="rise" style={{ "--d": "380ms" } as CSSProperties}>
-            {myProfile && (
-                <span className="av" aria-hidden="true">
-                    <UserAvatar user={myProfile} className="recap-avatar" avatarClassName="recap-avatar-image" showStatusIndicator={false} showBotIndicator={false} />
-                </span>
-            )}
+            {myProfile && <RecapAvatar user={myProfile} />}
             <div className="m-body">
                 <b className="m-head">{_("You")}</b>
                 {file && (

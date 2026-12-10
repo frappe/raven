@@ -57,7 +57,7 @@ export class SheetStack {
         this.options = options
         this.vertical = options.frame === "phone"
         this.sheets = [...options.scroller.querySelectorAll<HTMLElement>(".sheet")].map(adoptSheet)
-        this.loop = createSpringLoop(TRAVEL, LANDING_DISTANCE, (position) => this.paintFlight(position))
+        this.loop = createSpringLoop(LANDING_DISTANCE, ([position]) => this.paintFlight(position))
         this.resizeObserver = new ResizeObserver(this.onResize)
     }
 
@@ -89,11 +89,11 @@ export class SheetStack {
     go(index: number) {
         const target = Math.min(this.sheets.length - 1, Math.max(0, index))
         if (this.reducedMotion.matches) return this.jumpTo(target)
-        if (!this.flying) this.loop.jump(this.readPosition())
+        if (!this.flying) this.loop.jump([this.readPosition()])
         this.flying = true
         this.target = target
         this.options.scroller.style.scrollSnapType = "none"
-        this.loop.aim(target * this.size)
+        this.loop.aim([target * this.size], TRAVEL)
     }
 
     /** Previous and next, counted from where a flight is heading. */

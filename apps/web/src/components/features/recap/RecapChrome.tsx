@@ -17,15 +17,22 @@ type RecapChromeProps = {
 export function RecapChrome({ year, onClose }: RecapChromeProps) {
     return (
         <div className="chrome">
-            <span className="lockup">
-                <BrandIcon brand={BRAND.raven} />
-                <span>{_("Raven")}</span>
-                {year !== undefined && <span className="yr">{year}</span>}
-            </span>
+            <Lockup year={year} />
             <Button className="icon-btn" variant="ghost" isIconButton aria-label={_("Close recap")} onClick={onClose}>
                 <X aria-hidden="true" />
             </Button>
         </div>
+    )
+}
+
+/** The Raven mark and name, with the recap's year once it is known. */
+export function Lockup({ year }: { year?: number }) {
+    return (
+        <span className="lockup">
+            <BrandIcon brand={BRAND.raven} />
+            <span>{_("Raven")}</span>
+            {year !== undefined && <span className="yr">{year}</span>}
+        </span>
     )
 }
 

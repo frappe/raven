@@ -112,16 +112,20 @@ export const downloadBlob = (blob: Blob, fileName: string) => {
     }
 }
 
-/** Fetches a (session-authenticated) file URL into a File for the Web Share API. */
-const fetchAsFile = async (url: string, fileName: string): Promise<File | null> => {
+/** Fetches a (session-authenticated) file URL; null when it cannot be fetched. */
+export const fetchBlob = async (url: string): Promise<Blob | null> => {
     try {
         const response = await siteFetch(url)
-        if (!response.ok) return null
-        const blob = await response.blob()
-        return new File([blob], fileName || 'file', { type: blob.type })
+        return response.ok ? await response.blob() : null
     } catch {
         return null
     }
+}
+
+/** A fetched file as a File for the Web Share API. */
+const fetchAsFile = async (url: string, fileName: string): Promise<File | null> => {
+    const blob = await fetchBlob(url)
+    return blob && new File([blob], fileName || 'file', { type: blob.type })
 }
 
 /**
@@ -177,4 +181,24 @@ export const shareFile = async (fileUrl: string, fileName: string): Promise<'sha
     } catch {
         return 'failed'
     }
+}
+
+/** Whether a file can go to a share sheet: always in the app, and where the browser accepts a PNG to share. */
+export const canShareFiles = (): boolean => {
+    if (import.meta.env.VITE_NATIVE) return true
+    return navigator.canShare?.({ files: [new File([], 'image.png', { type: 'image/png' })] }) ?? false
+}
+
+/**
+ * Shares a file made in the app, or downloads it where no share sheet takes files.
+ * Call straight from the tap with the blob in hand: Safari refuses a share that outlives it.
+ */
+export const shareBlob = async (blob: Blob, fileName: string): Promise<'shared' | 'downloaded' | 'failed'> => {
+    if (import.meta.env.VITE_NATIVE) {
+        const { shareBlobNative } = await import('../native/share')
+        return (await shareBlobNative(blob, fileName)) === 'failed' ? 'failed' : 'shared'
+    }
+    if (canShareFiles() && (await attemptShare({ files: [new File([blob], fileName, { type: blob.type })] }))) return 'shared'
+    downloadBlob(blob, fileName)
+    return 'downloaded'
 }
