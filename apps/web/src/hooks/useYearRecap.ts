@@ -16,14 +16,14 @@ const yearRecapAtom = atom<YearRecap | undefined>(undefined)
 // The request in flight, shared by every mounted useYearRecap.
 let inFlight: Promise<YearRecap> | undefined
 
-/** Dec 24 to Jan 6 inclusive, in device time. */
+/** Dec 19 to Jan 6 inclusive, in device time: a day either side of the recap window. */
 export function inRecapSeason(now: Date): boolean {
     const month = now.getMonth()
     const day = now.getDate()
-    return (month === 11 && day >= 24) || (month === 0 && day <= 6)
+    return (month === 11 && day >= 19) || (month === 0 && day <= 6)
 }
 
-/** Ask again while the recap is being built, or has not opened yet (a tab left open into Dec 25). */
+/** Ask again while the recap is being built, or has not opened yet (a tab left open into the opening day). */
 export function shouldPoll(recap: YearRecap | undefined, attempts: number): boolean {
     return !!recap && (!recap.available || "pending" in recap) && attempts < MAX_POLL_ATTEMPTS
 }

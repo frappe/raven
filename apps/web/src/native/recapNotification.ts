@@ -5,12 +5,14 @@ import { ravenShell } from "./shell"
 type RecapForecast = { year: number; qualifies: boolean; viewed: boolean; opens_at: string }
 
 const DECEMBER = 11
+// The December day the recap opens on (OPENING_DAY in raven/year_recap/window.py).
+const OPENING_DAY = 20
 const NOTIFICATION_HOUR = 10
 
-/** The later of 10:00 on Dec 25 and the opening time, both in device time; null when it is not after `now`. */
+/** The later of 10:00 on the opening day and the opening time, both in device time; null when it is not after `now`. */
 export function notificationTime(opensAt: string, now: Date): Date | null {
     const opens = new Date(opensAt)
-    const morning = new Date(opens.getFullYear(), DECEMBER, 25, NOTIFICATION_HOUR)
+    const morning = new Date(opens.getFullYear(), DECEMBER, OPENING_DAY, NOTIFICATION_HOUR)
     const time = opens > morning ? opens : morning
     return time > now ? time : null
 }
