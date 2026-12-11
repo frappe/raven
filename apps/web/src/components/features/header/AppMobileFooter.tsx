@@ -14,6 +14,9 @@ import { StatusDrawer } from '@components/features/profile/StatusDrawer'
 import { UserAvatar } from '@components/features/message/UserAvatar'
 import { hapticTick } from '@utils/haptics'
 import { useAtom } from 'jotai'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@components/ui/tooltip'
+import { useIsMobile } from '@hooks/use-mobile'
+import { useRecapHint } from '@hooks/useYearRecap'
 
 const footerLinks = () => [
     {
@@ -296,26 +299,38 @@ const ProfileLink = () => {
     const [statusOpen, setStatusOpen] = useState(false)
     const pressProps = useFooterLongPress(() => setStatusOpen(true))
 
+    // After the recap row is swiped off Home, a tip on this tab says where the recap is.
+    // The bar is also mounted, unseen, on desktop: no tip there.
+    const recapHint = useRecapHint()
+    const isMobile = useIsMobile()
+
     return (
         <>
-            <NavLink to="/profile" end {...pressProps}>
-                {({ isActive }) => (
-                    <AppMobileFooterButton
-                        // UserAvatar (not a raw img): its status indicator mirrors the
-                        // availability this tab's long-press sets — with all the usual
-                        // rules (Invisible shows nothing, on-leave badge wins) for free.
-                        // `block`: every other footer icon is block-level (Tailwind's
-                        // preflight blockifies img/svg), but UserAvatar's wrapper is
-                        // inline-block — baseline-aligned, so it adds descender space
-                        // under the icon and pushes the label down.
-                        icon={myProfile
-                            ? <UserAvatar user={myProfile} size="sm" className="block" showStatusIndicator showBotIndicator={false} />
-                            : <CircleUserRoundIcon />}
-                        title={_("Profile")}
-                        isActive={isActive}
-                    />
-                )}
-            </NavLink>
+            <Tooltip open={isMobile && recapHint.shown} onOpenChange={(open) => { if (!open) recapHint.hide() }}>
+                <TooltipTrigger asChild>
+                    <NavLink to="/profile" end {...pressProps}>
+                        {({ isActive }) => (
+                            <AppMobileFooterButton
+                                // UserAvatar (not a raw img): its status indicator mirrors the
+                                // availability this tab's long-press sets — with all the usual
+                                // rules (Invisible shows nothing, on-leave badge wins) for free.
+                                // `block`: every other footer icon is block-level (Tailwind's
+                                // preflight blockifies img/svg), but UserAvatar's wrapper is
+                                // inline-block — baseline-aligned, so it adds descender space
+                                // under the icon and pushes the label down.
+                                icon={myProfile
+                                    ? <UserAvatar user={myProfile} size="sm" className="block" showStatusIndicator showBotIndicator={false} />
+                                    : <CircleUserRoundIcon />}
+                                title={_("Profile")}
+                                isActive={isActive}
+                            />
+                        )}
+                    </NavLink>
+                </TooltipTrigger>
+                <TooltipContent side="top" sideOffset={6} collisionPadding={8} className="px-2.5 py-1.5 text-sm">
+                    <p>{_("You can view your recap in your profile")}</p>
+                </TooltipContent>
+            </Tooltip>
             <StatusDrawer open={statusOpen} onOpenChange={setStatusOpen} />
         </>
     )

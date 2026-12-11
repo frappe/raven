@@ -22,7 +22,6 @@ def build_user_stats(user: str, year: int) -> dict:
 	return {
 		"your_messages": sum(messages.values()),
 		"people": _people(user, window),
-		"channel": channels[0] if channels else None,
 		"channels": channels[:CHANNEL_LIMIT],
 		"most_reacted": _most_reacted(user, window),
 		"images": shared_images(user, window),
@@ -43,7 +42,7 @@ def _people(user: str, window) -> list[dict]:
 		.groupby(message.channel_id)
 	)
 	rows = human_messages(query, message, window).run()
-	people = [{**partners[channel], "channel": channel, "count": count} for channel, count in rows]
+	people = [{**partners[channel], "count": count} for channel, count in rows]
 	return sorted(people, key=_person_rank)[:PEOPLE_LIMIT]
 
 

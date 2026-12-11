@@ -17,8 +17,10 @@ export type RavenShellPlugin = {
     watchNotifications(options: { watching: boolean }): Promise<void>
     /** iOS: how many sites are signed in, which decides whether a notification names the site. */
     setSiteCount(options: { count: number }): Promise<void>
-    /** Post a notification for another site; its tap reports through FirebaseMessaging like a push. */
-    showNotification(options: { title?: string; body?: string; site?: string; image?: string; tag?: string; data: Record<string, string> }): Promise<void>
+    /** Post a notification, at `at` (epoch milliseconds) when given; its tap reports through FirebaseMessaging like a push. */
+    showNotification(options: { title?: string; body?: string; site?: string; image?: string; tag?: string; at?: number; data: Record<string, string> }): Promise<void>
+    /** Withdraw a notification that was posted with `at` and is still waiting. */
+    cancelNotification(options: { tag: string }): Promise<void>
     /** Android: a warm share arrived. iOS dispatches the `sendIntentReceived` DOM event instead. */
     addListener(event: "shareReceived", listener: () => void): Promise<{ remove(): Promise<void> }>
 }

@@ -3,7 +3,7 @@ import { isQuiz, quizOrder, quizRows } from "./quiz"
 import type { RecapData, RecapPerson } from "../types"
 
 const person = (user: string, last_activity: string, count = 1): RecapPerson => ({
-    user, full_name: user, first_name: user, channel: "dm", image: null, last_activity, count,
+    user, full_name: user, first_name: user, image: null, last_activity, count,
 })
 
 const recapWith = (people: RecapPerson[]): RecapData => ({ available: true, year: 2026, qualifies: true, total_messages: 1200, threads: [], people })

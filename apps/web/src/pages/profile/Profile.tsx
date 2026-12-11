@@ -14,6 +14,7 @@ import { EditProfileDrawer } from "@components/features/profile/EditProfileDrawe
 import { PreferencesDrawer } from "@components/features/profile/PreferencesDrawer"
 import { useScheduledMessagesCount } from "@components/features/schedule-send/useScheduledMessages"
 import { ProfileImageMenu } from "@components/features/profile/ProfileImageMenu"
+import { RecapProfileRow } from "@components/features/recap/RecapBanner"
 import { PageHeader } from "@components/layout/PageHeader"
 import AppMobileFooter from "@components/features/header/AppMobileFooter"
 import { getStatusIndicatorColor } from "@components/features/message/UserAvatar"
@@ -105,6 +106,7 @@ const Profile = () => {
                     )}
 
                 </div>
+                <RecapProfileRow />
                 <div className="flex flex-col px-1 gap-0 divide-y divide-outline-gray-1">
                     {/* Appearance — whole row opens the theme menu; icon + label reflect the choice */}
                     <DropdownMenu>

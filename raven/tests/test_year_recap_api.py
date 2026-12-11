@@ -302,6 +302,14 @@ class TestWillHaveRecap(IntegrationTestCase):
 		):
 			self.assertEqual(will_have_recap()["opens_at"], "2031-12-25T00:00:00+05:30")
 
+	def test_reports_whether_the_recap_was_viewed(self):
+		with self._count(True):
+			self.assertIs(will_have_recap()["viewed"], False)
+			row = {"doctype": "Raven Year Recap", "year": YEAR, "user": "test@example.com", "data": "{}"}
+			recap = frappe.get_doc({**row, "viewed": 1}).insert()
+			self.assertIs(will_have_recap()["viewed"], True)
+			recap.delete()
+
 	def test_count_is_cached(self):
 		with self._count(True) as count:
 			will_have_recap()

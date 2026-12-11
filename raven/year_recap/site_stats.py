@@ -142,14 +142,10 @@ def _busiest_threads_query(window):
 
 def _thread_row(thread: str, replies: int, window) -> dict:
 	root = frappe.get_doc("Raven Message", thread)
-	channel = frappe.get_cached_value(
-		"Raven Channel", root.channel_id, ["channel_name", "workspace"], as_dict=True
-	)
 	return {
 		"thread": thread,
 		"title": (root.get_notification_message_content() or "")[:TITLE_LENGTH],
-		"channel_name": channel.channel_name,
-		"workspace": channel.workspace,
+		"channel_name": frappe.get_cached_value("Raven Channel", root.channel_id, "channel_name"),
 		"replies": replies,
 		"participants": _participants(thread, window),
 	}

@@ -30,13 +30,25 @@ public class RavenShellPlugin extends Plugin {
 
     // With the app open the page sees every push: it re-posts the ones for another
     // saved site through here, and leaves this site's to the channel it is watching.
+    // With `at`, the notification waits for that time.
     @PluginMethod
     public void showNotification(PluginCall call) {
+        if (call.getData().has("at")) {
+            ScheduledNotification.schedule(getContext(), call.getData());
+            call.resolve();
+            return;
+        }
         // Own thread: the avatar download must not hold up the plugin thread's other calls.
         new Thread(() -> {
             ConversationNotification.post(getContext(), call.getData());
             call.resolve();
         }).start();
+    }
+
+    @PluginMethod
+    public void cancelNotification(PluginCall call) {
+        ScheduledNotification.cancel(getContext(), call.getString("tag", ""));
+        call.resolve();
     }
 
     // A notification reads the saved sites from Preferences itself, so the count decides nothing here.
