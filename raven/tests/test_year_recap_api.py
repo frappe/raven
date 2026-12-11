@@ -296,11 +296,11 @@ class TestWillHaveRecap(IntegrationTestCase):
 		with self._count(True):
 			self.assertEqual(will_have_recap()["year"], YEAR)
 
-	def test_opens_at_is_dec_25_in_site_time_zone(self):
+	def test_opens_at_is_dec_20_in_site_time_zone(self):
 		with self._count(True), patch(
 			"raven.api.year_recap.get_system_timezone", return_value="Asia/Kolkata"
 		):
-			self.assertEqual(will_have_recap()["opens_at"], "2031-12-25T00:00:00+05:30")
+			self.assertEqual(will_have_recap()["opens_at"], "2031-12-20T00:00:00+05:30")
 
 	def test_reports_whether_the_recap_was_viewed(self):
 		with self._count(True):

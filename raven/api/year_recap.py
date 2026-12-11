@@ -7,7 +7,7 @@ from frappe.utils import get_system_timezone, now_datetime
 from raven.utils import is_workspace_member
 from raven.year_recap.site_stats import get_site_stats, has_enough_messages
 from raven.year_recap.user_stats import build_user_stats
-from raven.year_recap.window import is_stale, recap_today, recap_year
+from raven.year_recap.window import OPENING_DAY, is_stale, recap_today, recap_year
 
 SHOWN_THREADS = 3
 
@@ -52,7 +52,7 @@ def mark_year_recap_viewed() -> None:
 
 @frappe.whitelist(methods=["GET"])
 def will_have_recap() -> dict:
-	"""Whether this site will get a recap this year, for scheduling the Dec 25 notification."""
+	"""Whether this site will get a recap this year, for scheduling the opening-day notification."""
 	frappe.only_for("Raven User")
 	year = recap_today().year
 	viewed = frappe.db.exists(
@@ -67,8 +67,8 @@ def will_have_recap() -> dict:
 
 
 def _opens_at(year: int) -> str:
-	"""Dec 25 00:00 of the year in the site's time zone, ISO 8601 with UTC offset."""
-	return datetime(year, 12, 25, tzinfo=ZoneInfo(get_system_timezone())).isoformat()
+	"""Midnight of the opening day in the site's time zone, ISO 8601 with UTC offset."""
+	return datetime(year, 12, OPENING_DAY, tzinfo=ZoneInfo(get_system_timezone())).isoformat()
 
 
 def _member_threads(threads: list[dict]) -> list[dict]:

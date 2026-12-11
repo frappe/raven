@@ -3,10 +3,13 @@ from datetime import date, datetime, timedelta
 import frappe
 from frappe.utils import getdate
 
+# The December day the recap opens on.
+OPENING_DAY = 20
+
 
 def recap_year(today: date) -> int | None:
-	"""The year to recap on this date: Dec 25 to Jan 5, else None."""
-	if today.month == 12 and today.day >= 25:
+	"""The year to recap on this date: Dec 20 to Jan 5, else None."""
+	if today.month == 12 and today.day >= OPENING_DAY:
 		return today.year
 	if today.month == 1 and today.day <= 5:
 		return today.year - 1

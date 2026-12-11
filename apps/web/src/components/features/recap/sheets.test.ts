@@ -123,9 +123,9 @@ describe("pollDelay", () => {
 })
 
 describe("inRecapSeason", () => {
-    it("runs Dec 24 to Jan 6 inclusive", () => {
-        expect(inRecapSeason(new Date(2026, 11, 23))).toBe(false)
-        expect(inRecapSeason(new Date(2026, 11, 24))).toBe(true)
+    it("runs Dec 19 to Jan 6 inclusive", () => {
+        expect(inRecapSeason(new Date(2026, 11, 18))).toBe(false)
+        expect(inRecapSeason(new Date(2026, 11, 19))).toBe(true)
         expect(inRecapSeason(new Date(2027, 0, 6, 23, 59))).toBe(true)
         expect(inRecapSeason(new Date(2027, 0, 7))).toBe(false)
     })

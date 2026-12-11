@@ -14,8 +14,8 @@ class TestYearRecapWindow(IntegrationTestCase):
 		frappe.set_user("Administrator")
 
 	def test_window_dates(self):
-		self.assertEqual(recap_year(date(2026, 12, 24)), None)
-		self.assertEqual(recap_year(date(2026, 12, 25)), 2026)
+		self.assertEqual(recap_year(date(2026, 12, 19)), None)
+		self.assertEqual(recap_year(date(2026, 12, 20)), 2026)
 		self.assertEqual(recap_year(date(2026, 12, 31)), 2026)
 		self.assertEqual(recap_year(date(2027, 1, 5)), 2026)
 		self.assertEqual(recap_year(date(2027, 1, 6)), None)
