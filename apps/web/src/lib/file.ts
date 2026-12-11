@@ -112,9 +112,13 @@ export const downloadBlob = (blob: Blob, fileName: string) => {
     }
 }
 
-/** Fetches a (session-authenticated) file URL; null when it cannot be fetched. */
+/** A site file's bytes; null when it cannot be fetched. */
 export const fetchBlob = async (url: string): Promise<Blob | null> => {
     try {
+        if (import.meta.env.VITE_NATIVE) {
+            const { fetchBlobNative } = await import('../native/download')
+            return await fetchBlobNative(url)
+        }
         const response = await siteFetch(url)
         return response.ok ? await response.blob() : null
     } catch {
