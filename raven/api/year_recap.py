@@ -55,7 +55,15 @@ def will_have_recap() -> dict:
 	"""Whether this site will get a recap this year, for scheduling the Dec 25 notification."""
 	frappe.only_for("Raven User")
 	year = recap_today().year
-	return {"year": year, "qualifies": has_enough_messages(year), "opens_at": _opens_at(year)}
+	viewed = frappe.db.exists(
+		"Raven Year Recap", {"year": year, "user": frappe.session.user, "viewed": 1}
+	)
+	return {
+		"year": year,
+		"qualifies": has_enough_messages(year),
+		"viewed": bool(viewed),
+		"opens_at": _opens_at(year),
+	}
 
 
 def _opens_at(year: int) -> str:

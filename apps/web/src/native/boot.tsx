@@ -13,6 +13,7 @@ import { getDefaultSite, loadSites, refreshSite } from "./sites"
 import { SitePicker } from "./SitePicker"
 import { hideNativeSplash } from "./splash"
 import { initNativePush } from "./push"
+import { scheduleRecapNotification } from "./recapNotification"
 
 // A site that does not answer holds boot for its timeouts. Past this the page says so and
 // offers the way out. Longer than a healthy open on a slow network, shorter than the first timeout.
@@ -81,6 +82,7 @@ const boot = async () => {
     await Promise.all([mediaSession, translationsReady()])
     render(<App native={{ url: session.site.url, siteName: session.site.sitename, getToken: session.getToken, onRequestError, socket: socket as unknown as FrappeConfig["socket"] }} />)
     initNativePush()
+    void scheduleRecapNotification()
     // An app opened from the cache still answers to a revoked session.
     if (cached) void fresh.then((status) => { if (status === "unauthorized") void reloginAt(session.site.url) })
     void refreshSite(session.site)

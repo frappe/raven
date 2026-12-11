@@ -3,7 +3,7 @@ import { CARD, shareLayout, type Box, type ShareLayout } from "./shareLayout"
 import type { CardTile } from "./cardContent"
 import type { RecapChannel, RecapPerson, RecapReaction } from "../types"
 
-const meera: RecapPerson = { user: "meera@example.com", full_name: "Meera Iyer", first_name: "Meera", channel: "dm", image: null, last_activity: "2026-12-01 10:00:00.000000", count: 40 }
+const meera: RecapPerson = { user: "meera@example.com", full_name: "Meera Iyer", first_name: "Meera", image: null, last_activity: "2026-12-01 10:00:00.000000", count: 40 }
 const design: RecapChannel = { name: "c1", channel_name: "design", type: "Open", private: false, count: 10 }
 const faces: RecapReaction[] = [{ emoji: "🔥", is_custom: 0, count: 3 }, { emoji: "❤️", is_custom: 0, count: 2 }]
 

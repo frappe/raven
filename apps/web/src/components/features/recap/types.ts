@@ -6,7 +6,6 @@ export type RecapThread = {
     thread: string
     title: string
     channel_name: string
-    workspace: string
     replies: number
     participants: RecapParticipant[]
 }
@@ -15,7 +14,6 @@ export type RecapPerson = {
     user: string
     full_name: string
     first_name: string
-    channel: string
     image: string | null
     last_activity: string
     count: number
@@ -61,7 +59,6 @@ export type RecapData = {
     threads: RecapThread[]
     your_messages?: number
     people?: RecapPerson[]
-    channel?: RecapChannel | null
     channels?: RecapChannel[]
     most_reacted?: RecapMostReacted | null
     images?: RecapImages | null

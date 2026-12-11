@@ -7,7 +7,7 @@ import type { RecapChannel, RecapData, RecapMostReacted, RecapPerson } from "../
 beforeEach(() => { ;(globalThis as any).window = {} })
 afterEach(() => { delete (globalThis as any).window })
 
-const meera: RecapPerson = { user: "meera@example.com", full_name: "Meera Iyer", first_name: "Meera", channel: "dm", image: null, last_activity: "2026-12-01 10:00:00.000000", count: 40 }
+const meera: RecapPerson = { user: "meera@example.com", full_name: "Meera Iyer", first_name: "Meera", image: null, last_activity: "2026-12-01 10:00:00.000000", count: 40 }
 const design: RecapChannel = { name: "c1", channel_name: "design", type: "Open", private: false, count: 10 }
 const leadership: RecapChannel = { name: "c2", channel_name: "leadership", type: "Private", private: true, count: 8 }
 const CUSTOM_EMOJI = "/files/party-parrot.gif"
@@ -23,14 +23,13 @@ const mostReacted: RecapMostReacted = {
 
 const bare: RecapData = {
     available: true, year: 2026, qualifies: true, total_messages: 1200, threads: [], your_messages: 300,
-    people: [], channels: [], channel: null, most_reacted: null, images: null, links: null, polls: null, viewed: false,
+    people: [], channels: [], most_reacted: null, images: null, links: null, polls: null, viewed: false,
 }
 
 const full: RecapData = {
     ...bare,
     people: [meera],
     channels: [design, leadership],
-    channel: design,
     most_reacted: mostReacted,
     images: { count: 104, picks: [] },
     links: { count: 5, sites: [], others: 0 },

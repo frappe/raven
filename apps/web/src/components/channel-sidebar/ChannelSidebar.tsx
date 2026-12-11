@@ -10,6 +10,7 @@ import { useChannelUnread, useGroupUnreadCount, useWorkspaceUnread } from "@stor
 import { channelUnreadStore } from "@stores/unread/store"
 import { Badge } from "@components/ui/badge"
 import { SidebarTrialCard } from "./TrialCard"
+import { RecapBanner, RecapRow } from "@components/features/recap/RecapBanner"
 import { Button } from "@components/ui/button"
 import { Skeleton } from "@components/ui/skeleton"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@components/ui/empty"
@@ -130,6 +131,7 @@ export function ChannelSidebar() {
     // Hosted here, not in the empty state: creating the first channel fills the list, which would
     // unmount the empty state and the dialog with it before its add-members step.
     const [createOpen, setCreateOpen] = useState(false)
+    const isMobile = useIsMobile()
 
     return (
         // Mobile: the sidebar is a full page, so it sits on the page surface;
@@ -147,6 +149,13 @@ export function ChannelSidebar() {
                     </span>
                 </div>
             </div>
+
+            {/* Phone: the recap row leads the home list; px-1 lines its edges up with the rows. */}
+            {isMobile && (
+                <div className="shrink-0 px-1">
+                    <RecapRow />
+                </div>
+            )}
 
             {loading ? (
                 <ChannelSidebarSkeleton />
@@ -188,7 +197,11 @@ export function ChannelSidebar() {
                     )}
                 </div>
             )}
-            <SidebarTrialCard />
+            {/* Desktop cards stack at the bottom, one gap apart. */}
+            <div className="flex shrink-0 flex-col gap-2 p-2 empty:hidden">
+                {!isMobile && <RecapBanner />}
+                <SidebarTrialCard />
+            </div>
         </nav>
     )
 }

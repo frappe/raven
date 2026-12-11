@@ -66,6 +66,8 @@
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
+        <!-- Posts a notification the page scheduled with an alarm (RavenShell.showNotification with `at`). -->
+        <receiver android:name=".ScheduledNotification" android:exported="false" />
         <!-- RavenNotificationService extends it and keeps its behaviour; two claimants would leave
              the winner to resolution order, and the plugin's alone drops a push with no title. -->
         <service android:name="io.capawesome.capacitorjs.plugins.firebase.messaging.MessagingService" tools:node="remove" />

@@ -11,7 +11,7 @@ beforeEach(() => { ;(globalThis as any).window = {} })
 afterEach(() => { delete (globalThis as any).window })
 
 const base: RecapData = { available: true, year: 2026, qualifies: true, total_messages: 45118, threads: [] }
-const thread = (replies: number): RecapThread => ({ thread: "t1", title: "Release checklist", channel_name: "dev", workspace: "Engineering", replies, participants: [] })
+const thread = (replies: number): RecapThread => ({ thread: "t1", title: "Release checklist", channel_name: "dev", replies, participants: [] })
 
 describe("numeralEms", () => {
     it("grows with every digit and separator", () => {

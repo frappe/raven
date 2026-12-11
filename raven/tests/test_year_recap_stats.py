@@ -137,11 +137,6 @@ class TestUserStats(IntegrationTestCase):
 		self.assertEqual([person["user"] for person in people], [PERSON_A, PERSON_B])
 		self.assertEqual([person["count"] for person in people], [5, 2])
 
-	def test_person_carries_their_dm_channel(self):
-		dm = self._dm(ME, PERSON_A)
-		self._message(dm)
-		self.assertEqual(build_user_stats(ME, YEAR)["people"][0]["channel"], dm)
-
 	def test_people_tie_goes_to_most_recent_activity(self):
 		dm_a = self._dm(ME, PERSON_A)
 		dm_b = self._dm(ME, PERSON_B)
@@ -187,9 +182,8 @@ class TestUserStats(IntegrationTestCase):
 		self._message(other, owner=PERSON_A)
 		self._react(self._message(self.channel, owner=PERSON_A), owner=ME)
 		stats = build_user_stats(ME, YEAR)
-		self.assertEqual(stats["channel"]["name"], self.channel)
-		self.assertEqual(stats["channel"]["count"], 2)
-		self.assertFalse(stats["channel"]["private"])
+		self.assertEqual(stats["channels"][0]["count"], 2)
+		self.assertFalse(stats["channels"][0]["private"])
 		self.assertEqual([row["name"] for row in stats["channels"]], [self.channel])
 
 	def test_most_reacted_reactions_every_emoji_and_custom_flag(self):
@@ -300,19 +294,19 @@ class TestUserStats(IntegrationTestCase):
 	def test_orphan_thread_is_not_a_top_channel(self):
 		thread = self._channel("ghost-parent", is_thread=1)
 		self._message(thread)
-		self.assertIsNone(build_user_stats(ME, YEAR)["channel"])
+		self.assertEqual(build_user_stats(ME, YEAR)["channels"], [])
 
 	def test_private_channel_and_private_workspace(self):
 		private_channel = self._channel("secret", type="Private")
 		self._message(private_channel)
-		self.assertTrue(build_user_stats(ME, YEAR)["channel"]["private"])
+		self.assertTrue(build_user_stats(ME, YEAR)["channels"][0]["private"])
 		private_workspace = frappe.get_doc(
 			{"doctype": "Raven Workspace", "workspace_name": "Recap Private", "type": "Private"}
 		).insert()
 		inside = self._channel("inside", workspace=private_workspace.name)
 		for _ in range(3):
 			self._message(inside)
-		channel = build_user_stats(ME, YEAR)["channel"]
+		channel = build_user_stats(ME, YEAR)["channels"][0]
 		self.assertEqual(channel["name"], inside)
 		self.assertEqual(channel["type"], "Public")
 		self.assertTrue(channel["private"])
@@ -327,7 +321,6 @@ class TestUserStats(IntegrationTestCase):
 		stats = build_user_stats(ME, YEAR)
 		self.assertEqual(stats["your_messages"], 0)
 		self.assertEqual(stats["people"], [])
-		self.assertIsNone(stats["channel"])
 		self.assertEqual(stats["channels"], [])
 		self.assertIsNone(stats["most_reacted"])
 
@@ -385,7 +378,6 @@ class TestSiteStats(IntegrationTestCase):
 		self.assertEqual([row["thread"] for row in threads], [big, small])
 		self.assertEqual(threads[0]["replies"], 3)
 		self.assertEqual(threads[0]["channel_name"], "recap-main")
-		self.assertEqual(threads[0]["workspace"], self.workspace.name)
 		self.assertEqual([p["user"] for p in threads[0]["participants"]], [PERSON_A])
 
 	def test_threads_ignore_bot_replies_and_other_years(self):
