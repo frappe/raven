@@ -60,6 +60,15 @@ const fetchToCache = async (path: string, id: string, onProgress?: (fraction: nu
     }
 }
 
+/** A site file's bytes, read back from the cache: fetched from the site, a public file fails CORS in the app. */
+export const fetchBlobNative = async (path: string): Promise<Blob | null> => {
+    const uri = await downloadToCache(path, crypto.randomUUID())
+    const { Capacitor } = await import("@capacitor/core")
+    const response = await fetch(Capacitor.convertFileSrc(uri))
+    // Status 0 is a success: Capacitor's iOS file route can answer without an HTTP status.
+    return response.ok || response.status === 0 ? response.blob() : null
+}
+
 export const cancelDownload = async (id: string) => {
     const { plugin } = await downloader()
     await plugin.cancel({ id }).catch(() => { })
