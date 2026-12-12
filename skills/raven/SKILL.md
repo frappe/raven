@@ -86,7 +86,7 @@ No API to edit a message or archive a channel. Update Raven Message `text` (send
 
 Message `text` is HTML. Wrap each paragraph in `<p>`. Mention (notifies the user): `<span data-type="userMention" data-id="anna@example.com">@Anna</span>`.
 
-Times: `YYYY-MM-DD HH:MM:SS`, site time zone. If unknown, read `time_zone` from System Settings before you compare times.
+Times: `YYYY-MM-DD HH:MM:SS`, site time zone.
 
 ## Common requests
 
