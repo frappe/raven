@@ -1,4 +1,5 @@
 import { siteFetch, siteKey } from "@lib/site"
+import { isStandalone } from "@utils/platform"
 /**
  * Web push via Raven Cloud (v3+).
  *
@@ -75,17 +76,6 @@ export const getPushToken = (): string | null =>
 
 /** Whether THIS device has push enabled (source of truth: the stored token). */
 export const isPushEnabled = (): boolean => getPushToken() !== null
-
-/**
- * Running as an INSTALLED app (home screen / desktop PWA) rather than a browser
- * tab. Installation is a personal-device signal — offline persistence of user
- * data (rendered shell, boot cache) is gated on it, so shared-machine browser
- * sessions leave nothing extra at rest.
- */
-export const isStandalone = (): boolean =>
-    window.matchMedia("(display-mode: standalone)").matches ||
-    // iOS home-screen apps report through navigator.standalone instead
-    (navigator as { standalone?: boolean }).standalone === true
 
 /** Lazily create the Firebase Messaging instance from boot config. */
 const getMessagingInstance = async () => {
