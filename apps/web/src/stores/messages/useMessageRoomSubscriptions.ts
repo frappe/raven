@@ -2,7 +2,7 @@ import { useContext, useEffect, useRef, useSyncExternalStore } from "react"
 import { FrappeConfig, FrappeContext } from "frappe-react-sdk"
 import { channelMessagesStore } from "./store"
 
-const ROOM_DOCTYPE = "Raven Channel"
+export const ROOM_DOCTYPE = "Raven Channel"
 
 // Stable references so useSyncExternalStore doesn't re-subscribe each render.
 const subscribeHydrated = (onChange: () => void) => channelMessagesStore.subscribeHydrated(onChange)
