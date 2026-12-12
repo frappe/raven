@@ -74,14 +74,14 @@ export const DocumentNotificationDetailsTab = ({ isEdit }: { isEdit: boolean }) 
                     formDescription={_("The message to send. Use Jinja tags to embed document data, e.g. {{ doc.employee_name }}")}
                 />
                 <p className="text-p-sm text-ink-gray-5">
-                    {_("You can also use functions like")}{" "}
+                    {_("You can also use functions from frappe.utils, like")}{" "}
                     <code className="text-ink-gray-7">{"{{ frappe.utils.today() }}"}</code>{" — "}
                     <a
-                        href="https://docs.frappe.io/framework/user/en/api/jinja"
+                        href="https://docs.frappe.io/framework/user/en/api/utils"
                         target="_blank" rel="noreferrer"
                         className="underline underline-offset-2 hover:text-ink-gray-8"
                     >
-                        {_("see Frappe's Jinja documentation")}
+                        {_("see Frappe's utility functions")}
                     </a>
                 </p>
             </div>

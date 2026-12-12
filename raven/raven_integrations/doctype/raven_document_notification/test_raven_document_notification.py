@@ -5,10 +5,13 @@ from unittest.mock import patch
 
 import frappe
 from frappe.tests import IntegrationTestCase, UnitTestCase
+from jinja2.exceptions import UndefinedError
 
+from raven.raven_integrations.doctype.raven_document_notification.notification_sandbox import (
+	get_context,
+)
 from raven.raven_integrations.doctype.raven_document_notification.raven_document_notification import (
 	evaluate_condition,
-	get_context,
 	run_document_notification,
 	send_raven_notifications,
 )
@@ -38,6 +41,7 @@ class IntegrationTestRavenDocumentNotification(IntegrationTestCase):
 	def tearDown(self):
 		frappe.db.rollback()
 		frappe.cache().hdel("raven_doc_notifications", "Error Log")
+		frappe.cache().hdel("raven_doc_notifications", "ToDo")
 		frappe.flags.raven_sending_notification = False
 
 	def notification_on(self, document_type):
@@ -124,17 +128,76 @@ class IntegrationTestRavenDocumentNotification(IntegrationTestCase):
 		log_error.assert_called_once()
 		self.assertEqual(log_error.call_args.kwargs["reference_name"], notification.name)
 
-	def evaluate(self, condition):
-		context = get_context(frappe._dict(status="Open", total=500))
-		return evaluate_condition(context, condition, "test-notification")
+	def todo(self):
+		return frappe.get_doc({"doctype": "ToDo", "status": "Open", "description": "500"}).insert()
+
+	def evaluate(self, condition, doc=None):
+		context = get_context(doc or self.todo())
+		with patch("frappe.log_error"):
+			return evaluate_condition(context, condition, "test-notification")
 
 	def test_simple_conditions_still_work(self):
 		self.assertTrue(self.evaluate('doc.status == "Open"'))
-		self.assertTrue(self.evaluate("frappe.utils.flt(doc.total) > 100"))
+		self.assertTrue(self.evaluate("frappe.utils.flt(doc.description) > 100"))
+		# A document with no saved version counts as changed.
+		self.assertTrue(self.evaluate('doc.has_value_changed("status")'))
 
 	def test_condition_cannot_write_data(self):
 		# The audit's case: a Raven Admin wrote data through the condition.
-		first_name = frappe.db.get_value("User", "Administrator", "first_name")
-		with self.assertRaises(frappe.ValidationError):
-			self.evaluate('frappe.db.set_value("User", "Administrator", "first_name", "Changed")')
-		self.assertEqual(frappe.db.get_value("User", "Administrator", "first_name"), first_name)
+		todo = self.todo()
+		for condition in (
+			'frappe.db.set_value("ToDo", doc.name, "description", "Changed")',
+			'doc.db_set("description", "Changed")',
+			'doc.get_doc_before_save().db_set("description", "Changed")',
+		):
+			self.assertFalse(self.evaluate(condition, todo))
+		self.assertEqual(frappe.db.get_value("ToDo", todo.name, "description"), "500")
+
+	def test_condition_cannot_read_the_database(self):
+		self.assertFalse(self.evaluate('frappe.db.get_value("User", "Administrator", "name")'))
+
+	def test_template_cannot_read_the_database(self):
+		context = get_context(self.todo())
+		self.assertEqual(
+			frappe.render_template("{{ frappe.utils.flt(doc.description) }}", context), "500.0"
+		)
+		with self.assertRaises(UndefinedError):
+			frappe.render_template("{{ frappe.db.sql('select 1') }}", context)
+
+	def test_template_cannot_run_document_methods(self):
+		todo = self.todo()
+		with self.assertRaises(TypeError):
+			frappe.render_template(
+				"{{ doc.run_method('db_set', 'description', 'Changed') }}", get_context(todo)
+			)
+		self.assertEqual(frappe.db.get_value("ToDo", todo.name, "description"), "500")
+
+	def test_child_rows_keep_read_only_methods(self):
+		context = get_context(self.notification_on("ToDo"))
+		template = "{{ doc.recipients[0].get_formatted('channel_type') }}"
+		self.assertEqual(frappe.render_template(template, context), "Channel")
+
+	def test_child_table_called_items_can_be_read(self):
+		# "items" is also the name of a dict method. Dock is a core doctype with such a table.
+		dock = frappe.new_doc("Dock")
+		dock.append("items", {})
+		dock.append("items", {})
+
+		rendered = frappe.render_template(
+			"{% for row in doc.items %}{{ row.idx }}{% endfor %}", get_context(dock)
+		)
+		self.assertEqual(rendered, "12")
+		self.assertTrue(self.evaluate("doc.items[1].idx == 2", dock))
+
+	def test_failing_condition_does_not_block_the_save(self):
+		todo = self.todo()
+		frappe.cache().hset(
+			"raven_doc_notifications",
+			"ToDo",
+			[{"name": "broken", "send_alert_on": "New Document", "condition": "frappe.db.count('User')"}],
+		)
+		with patch("frappe.enqueue") as enqueue, patch("frappe.log_error") as log_error:
+			run_document_notification(todo, "after_insert")
+		enqueue.assert_not_called()
+		log_error.assert_called_once()
+		self.assertFalse(frappe.flags.raven_sending_notification)
