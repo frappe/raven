@@ -155,6 +155,8 @@ class IntegrationTestRavenIncomingWebhook(IntegrationTestCase):
 				"doctype": "Raven Channel",
 				"channel_name": f"{bot.raven_user} _ test@example.com",
 				"is_direct_message": 1,
+				"dm_user_1": bot.raven_user,
+				"dm_user_2": "test@example.com",
 			}
 		).insert()
 		self.webhook.db_set({"channel_id": dm.name, "bot": bot.raven_user})

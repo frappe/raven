@@ -36,6 +36,7 @@ const NavUserMenu = () => {
         }
         return {
             name: userCookieData.name,
+            email: window.frappe?.boot?.user?.email,
             full_name: userCookieData.full_name,
             user_image: userCookieData.user_image,
             type: 'User',
@@ -112,7 +113,7 @@ const NavUserMenu = () => {
                             <UserAvatar user={userData} size="md" className="rounded-lg" showStatusIndicator={true} showBotIndicator={false} addColoredFallback={false} />
                             <div className="flex flex-col gap-0.5 text-start text-sm">
                                 <span className="truncate font-semibold text-ink-gray-8">{userData.full_name}</span>
-                                <span className="truncate text-xs text-ink-gray-5">{userData.name}</span>
+                                <span className="truncate text-xs text-ink-gray-5">{userData.email}</span>
                             </div>
                         </div>
                     </DropdownMenuLabel>
