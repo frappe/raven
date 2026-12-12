@@ -4,6 +4,9 @@
 import frappe
 from frappe.tests import IntegrationTestCase
 
+from raven.patches.v3_0 import disable_users_of_deleted_bots
+from raven.utils import get_channel_members
+
 EXTRA_TEST_RECORD_DEPENDENCIES = ["User", "Raven User"]
 
 
@@ -53,3 +56,39 @@ class TestRavenBot(IntegrationTestCase):
 		self.assertEqual(
 			frappe.db.get_value("Raven Channel", thread.name, ["thread_bot", "is_ai_thread"]), (None, 0)
 		)
+
+	def public_channel(self):
+		return frappe.get_doc(
+			{
+				"doctype": "Raven Channel",
+				"channel_name": frappe.generate_hash(length=10),
+				"type": "Public",
+				"workspace": "Public Workspace",
+			}
+		).insert()
+
+	def assert_disabled_and_out_of_channels(self, raven_user):
+		self.assertEqual(frappe.db.get_value("Raven User", raven_user, ["enabled", "bot"]), (0, None))
+		self.assertFalse(frappe.db.exists("Raven Channel Member", {"user_id": raven_user}))
+
+	def test_deleting_a_bot_disables_its_user_and_keeps_its_messages(self):
+		channel = self.public_channel()
+		self.bot.add_to_channel(channel.name)
+		message = self.bot.send_message(channel_id=channel.name, text="hello")
+		self.assertIn(self.bot.raven_user, get_channel_members(channel.name))
+
+		frappe.delete_doc("Raven Bot", self.bot.name)
+
+		self.assert_disabled_and_out_of_channels(self.bot.raven_user)
+		self.assertNotIn(self.bot.raven_user, get_channel_members(channel.name))
+		self.assertEqual(frappe.db.get_value("Raven Message", message, "bot"), self.bot.raven_user)
+
+	def test_patch_disables_users_of_bots_already_deleted(self):
+		channel = self.public_channel()
+		self.bot.add_to_channel(channel.name)
+		# A bot deleted without cleanup: its user lost the bot but stayed enabled.
+		frappe.db.set_value("Raven User", self.bot.raven_user, "bot", None)
+
+		disable_users_of_deleted_bots.execute()
+
+		self.assert_disabled_and_out_of_channels(self.bot.raven_user)
