@@ -7,7 +7,8 @@ type StackOptions = {
     scroller: HTMLElement
     thumb: () => HTMLElement | null
     frame: Frame
-    onIndex: (index: number) => void
+    /** The current sheet; `landed` is false for one a flight is passing over. */
+    onIndex: (index: number, landed: boolean) => void
     /** The indexes of the live sheets, each time one goes live or stops being live. */
     onLive: (indexes: number[]) => void
 }
@@ -157,12 +158,13 @@ export class SheetStack {
         if (index !== this.index) this.changeIndex(index)
     }
 
-    /** Focus inside a sheet follows the current sheet, so it never stays in a hidden one. */
+    /** Marks the current sheet. Focus inside a sheet follows it, so it never stays in a hidden one. */
     private changeIndex(index: number) {
         this.index = index
+        this.sheets.forEach((sheet, at) => sheet.element.classList.toggle("current", at === index))
         const focusInside = this.sheets.some((sheet) => sheet.element.contains(document.activeElement))
         if (focusInside) this.sheets[index].element.focus({ preventScroll: true })
-        this.options.onIndex(index)
+        this.options.onIndex(index, !this.flying || index === this.target)
     }
 
     private place(sheet: SheetState, index: number, offset: number) {

@@ -60,6 +60,15 @@ describe("PileRun", () => {
         })
     }
 
+    it("counts no landing before a circle is down and every circle once the pile has stopped", () => {
+        const frame = FRAMES.phone
+        const run = new PileRun(reactions, frame.walls, frame.obstacles, frame.radius, frame.spouts)
+        run.advance(0.016)
+        expect(run.landedCount()).toBe(0)
+        while (!run.settled()) run.advance(0.016)
+        expect(run.landedCount()).toBe(run.falling.length)
+    })
+
     it("ends early once a pile stays calm", () => {
         const frame = FRAMES.desktop
         const run = new PileRun([{ emoji: "👍", is_custom: 0, count: 1 }], frame.walls, frame.obstacles, frame.radius, frame.spouts)

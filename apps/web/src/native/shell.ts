@@ -23,7 +23,7 @@ export type RavenShellPlugin = {
     /** Withdraw a notification that was posted with `at` and is still waiting. */
     cancelNotification(options: { tag: string }): Promise<void>
     /** Android: play a haptic kind as the system's own effect. iOS uses @capacitor/haptics. */
-    haptic(options: { kind: HapticKind }): Promise<void>
+    haptic(options: { kind: Exclude<HapticKind, "soft"> }): Promise<void>
     /** Android: a warm share arrived. iOS dispatches the `sendIntentReceived` DOM event instead. */
     addListener(event: "shareReceived", listener: () => void): Promise<{ remove(): Promise<void> }>
 }

@@ -12,12 +12,16 @@ type PileOptions = {
     obstacle: HTMLElement | null
     /** The share of each reaction's circles released so far, and the share of all of them. */
     onProgress: (kindShares: number[], share: number) => void
+    /** Circles have landed since the last call. */
+    onLand: () => void
 }
 
 const START_DELAY_MS = 900
 const DEADLINE_MS = 5000
 const MAX_FRAME_SECONDS = 0.034
 const FINISH_FRAME_SECONDS = 1 / 60
+/** Landings closer together than this are reported as one. */
+const LANDING_GAP_MS = 40
 
 /**
  * One playthrough of the pile on a canvas: make a new instance to play it again.
@@ -36,6 +40,8 @@ export class PileCanvas {
     private timers: number[] = []
     private request = 0
     private previous = 0
+    private landedCount = 0
+    private landingReportedAt = 0
     private resizeObserver = new ResizeObserver(() => this.onResize())
 
     constructor(options: PileOptions) {
@@ -98,6 +104,7 @@ export class PileCanvas {
         if (!this.run) return
         const seconds = Math.min(MAX_FRAME_SECONDS, Math.max(0, (time - this.previous) / 1000))
         if (this.run.advance(seconds)) this.report()
+        this.reportLandings(time)
         this.previous = time
         this.draw()
         if (this.run.settled()) return
@@ -129,6 +136,15 @@ export class PileCanvas {
 
     private report() {
         if (this.run) this.options.onProgress(this.run.kindShares(), this.run.share())
+    }
+
+    private reportLandings(time: number) {
+        const landedCount = this.run?.landedCount() ?? 0
+        if (landedCount > this.landedCount && time - this.landingReportedAt >= LANDING_GAP_MS) {
+            this.landingReportedAt = time
+            this.options.onLand()
+        }
+        this.landedCount = landedCount
     }
 
     private land() {

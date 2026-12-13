@@ -36,8 +36,35 @@ function gridOfCircles(): Circle[] {
         r: 14 + (index % 5) * 0.5,
         angle: 0,
         kind: 0,
+        landed: false,
     }))
 }
+
+const circleAt = (x: number, y: number): Circle => ({ x, y, vx: 0, vy: 0, r: 14, angle: 0, kind: 0, landed: false })
+
+describe("landing", () => {
+    it("marks a circle landed when it reaches the floor, not before", () => {
+        const circle = circleAt(100, 700)
+        stepPile([circle], walls, [], 0.016)
+        expect(circle.landed).toBe(false)
+        settle([circle], [])
+        expect(circle.landed).toBe(true)
+    })
+
+    it("marks a circle landed when it comes down on one that has", () => {
+        const resting = { ...circleAt(100, walls.bottom - 14), landed: true }
+        const above = circleAt(100, 700)
+        for (let frame = 0; frame < 300 && !above.landed; frame++) stepPile([resting, above], walls, [], 0.016)
+        expect(above.landed).toBe(true)
+        expect(above.y).toBeLessThan(walls.bottom - above.r - 1)
+    })
+
+    it("leaves circles that meet in the air unlanded", () => {
+        const circles = [circleAt(100, 100), circleAt(120, 100)]
+        stepPile(circles, walls, [], 0.016)
+        expect(circles.map((circle) => circle.landed)).toEqual([false, false])
+    })
+})
 
 describe("stepPile", () => {
     it("settles 40 circles at rest without overlaps, inside the walls and clear of the obstacle", () => {
@@ -56,7 +83,7 @@ describe("stepPile", () => {
     })
 
     it("turns a circle as it rolls", () => {
-        const circles = [{ x: 100, y: walls.bottom - 15, vx: 300, vy: 0, r: 15, angle: 0, kind: 0 }]
+        const circles = [{ x: 100, y: walls.bottom - 15, vx: 300, vy: 0, r: 15, angle: 0, kind: 0, landed: true }]
         stepPile(circles, walls, [], 0.016)
         expect(circles[0].angle).toBeGreaterThan(0)
     })

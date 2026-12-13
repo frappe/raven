@@ -3,12 +3,13 @@ import { Check } from "lucide-react"
 import _ from "@lib/translate"
 import { UserAvatar } from "@components/features/message/UserAvatar"
 import type { UserData } from "@db"
+import { hapticThud } from "@utils/haptics"
 import { formatNumber } from "../format"
 import { isQuiz, quizRows, type QuizRow } from "../motion/quiz"
 import type { RecapPerson, SheetProps } from "../types"
 
 /** Who the viewer messaged most: a quiz with two or more people, the answer straight away with one. */
-export function PeopleSheet({ recap }: SheetProps) {
+export function PeopleSheet({ recap, frame }: SheetProps) {
     const people = recap.people ?? []
     const quiz = isQuiz(recap)
     const [guess, setGuess] = useState<string | null>(null)
@@ -27,6 +28,7 @@ export function PeopleSheet({ recap }: SheetProps) {
 
     const reveal = (user: string | null) => {
         if (revealed) return
+        if (user && frame === "phone") hapticThud()
         focusTitle.current = !!listRef.current?.contains(document.activeElement)
         setGuess(user)
         setRevealed(true)

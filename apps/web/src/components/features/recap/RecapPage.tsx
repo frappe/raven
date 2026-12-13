@@ -4,6 +4,7 @@ import { Dialog as DialogPrimitive } from "radix-ui"
 import { toast } from "sonner"
 import _ from "@lib/translate"
 import { useIsMobile } from "@hooks/use-mobile"
+import { hapticTap } from "@utils/haptics"
 import { useMarkRecapViewed, useYearRecap } from "@hooks/useYearRecap"
 import { sheetIds, type SheetId } from "./sheets"
 import type { Frame, RecapData, SheetProps, YearRecap } from "./types"
@@ -85,9 +86,10 @@ function RecapSheets({ recap, year, frame, onClose }: RecapSheetsProps) {
     const thumbRef = useRef<HTMLSpanElement>(null)
     const entry = useLocation().key
     const [index, setIndex] = useState(lastShown.entry === entry ? lastShown.index : 0)
-    const showIndex = (next: number) => {
+    const showIndex = (next: number, landed: boolean) => {
         lastShown = { entry, index: next }
         setIndex(next)
+        if (frame === "phone" && landed && next !== index) hapticTap()
     }
     const ids = sheetIds(recap)
     const renderSheet = (id: SheetId, live: boolean) => {

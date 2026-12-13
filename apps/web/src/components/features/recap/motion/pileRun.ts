@@ -68,6 +68,11 @@ export class PileRun {
         return this.falling.length / (this.falling.length + this.pending.length)
     }
 
+    /** How many circles have come down on the floor or the pile. */
+    landedCount(): number {
+        return this.falling.filter((circle) => circle.landed).length
+    }
+
     /** Scales every speed so that, over the cooling window, it falls along `warmth` to zero. */
     private cool(from: number, to: number) {
         const kept = to >= COOL_UNTIL_SECONDS ? 0 : warmth(to) / warmth(from)

@@ -12,7 +12,7 @@ type RecapStageProps = {
     /** The sheet to open on; read once, when the stage mounts. */
     startIndex: number
     renderSheet: (id: SheetId, live: boolean) => ReactNode
-    onIndexChange: (index: number) => void
+    onIndexChange: (index: number, landed: boolean) => void
     /** The pager's thumb, moved with the scroll each frame. */
     thumbRef: RefObject<HTMLElement | null>
     ref?: Ref<RecapStageHandle>
@@ -31,7 +31,7 @@ export function RecapStage({ ids, frame, startIndex, renderSheet, onIndexChange,
     useEffect(() => {
         const scroller = scrollerRef.current
         if (!scroller) return
-        const reportIndex = (index: number) => { indexRef.current = index; onIndex.current(index) }
+        const reportIndex = (index: number, landed: boolean) => { indexRef.current = index; onIndex.current(index, landed) }
         const reportLive = (indexes: number[]) => setLiveIds(new Set(indexes.map((index) => ids[index])))
         const stack = new SheetStack({ scroller, thumb: () => thumbRef.current, frame, onIndex: reportIndex, onLive: reportLive })
         stack.start(indexRef.current)

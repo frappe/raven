@@ -1,12 +1,14 @@
 /**
  * iOS's feedback types: impacts (light / medium / heavy) for a gesture landing,
  * notifications (success / warning / error) for an outcome, e.g. warning for a
- * voice note too short to send, error for one thrown away.
+ * voice note too short to send, error for one thrown away. Soft is the selection
+ * tick, softer than any impact.
  */
-export type HapticKind = "light" | "medium" | "heavy" | "success" | "warning" | "error"
+export type HapticKind = "soft" | "light" | "medium" | "heavy" | "success" | "warning" | "error"
 
 // Web approximations where the browser can vibrate (Android).
 const VIBRATION: Record<HapticKind, number | number[]> = {
+    soft: 5,
     light: 8,
     medium: 15,
     heavy: 25,
@@ -24,8 +26,8 @@ const VIBRATION: Record<HapticKind, number | number[]> = {
  * native switch control (`input[switch]`, Safari 17.4+). The exact recipe
  * matters: the input must be wrapped in a <label> and the LABEL clicked —
  * label activation is the path WebKit attaches the haptic to (clicking the
- * input directly stays silent). Requires transient user activation, so call
- * this only from (or shortly after) a user gesture. Silently a no-op on
+ * input directly stays silent). Requires transient user activation, so there
+ * it is felt only in (or shortly after) a user gesture. Silently a no-op on
  * platforms with neither. Haptics are decoration — never throw.
  */
 export const hapticTick = (kind: HapticKind = "medium") => {
@@ -46,3 +48,9 @@ export const hapticTick = (kind: HapticKind = "medium") => {
         // never let feedback break the gesture
     }
 }
+
+/** The softest tick, for something passing or landing many times over. */
+export const hapticTap = () => hapticTick("soft")
+
+/** A firmer tick, for something landing. iOS Safari has one strength, so it feels the same there. */
+export const hapticThud = () => hapticTick("medium")

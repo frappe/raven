@@ -45,7 +45,7 @@ export function FinaleSheet({ recap, frame, live, onReplay }: FinaleSheetProps) 
                 </div>
             </div>
             <div className="figure">
-                <ShareCard recap={recap} live={live} cardRef={cardRef} />
+                <ShareCard recap={recap} live={live} frame={frame} cardRef={cardRef} />
             </div>
         </>
     )

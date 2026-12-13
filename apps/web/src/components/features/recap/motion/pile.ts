@@ -1,10 +1,11 @@
 import type { RecapReaction } from "../types"
 
-/** A falling reaction: `kind` is its reaction's index, `angle` is in radians. */
-export type Circle = { x: number; y: number; vx: number; vy: number; r: number; angle: number; kind: number }
+/** A falling reaction: `kind` is its reaction's index, `angle` is in radians, `landed` once it has come down on the floor or the pile. */
+export type Circle = { x: number; y: number; vx: number; vy: number; r: number; angle: number; kind: number; landed: boolean }
 export type Box = { left: number; top: number; right: number; bottom: number }
 
-type Contact = { hit: boolean; wall: boolean; floor: boolean }
+/** `pile`: touching a circle that has landed. */
+type Contact = { hit: boolean; wall: boolean; floor: boolean; pile: boolean }
 type Motion = { x: number; y: number; vx: number; vy: number }
 type Workspace = { before: Motion[]; contacts: Contact[]; order: number[]; reach: number }
 
@@ -38,7 +39,7 @@ export function stepPile(circles: Circle[], walls: Box, obstacles: Box[], second
     const scale = circles.reduce((sum, circle) => sum + circle.r, 0) / circles.length
     const workspace: Workspace = {
         before: circles.map(({ x, y, vx, vy }) => ({ x, y, vx, vy })),
-        contacts: circles.map(() => ({ hit: false, wall: false, floor: false })),
+        contacts: circles.map(() => ({ hit: false, wall: false, floor: false, pile: false })),
         order: circles.map((_, index) => index),
         reach: 2 * Math.max(...circles.map((circle) => circle.r)),
     }
@@ -98,6 +99,7 @@ function newCircle(kind: number, radius: number): Circle {
         vy: LAUNCH_DOWN * radius,
         angle: (Math.random() - 0.5) * LAUNCH_TILT,
         kind,
+        landed: false,
     }
 }
 
@@ -109,7 +111,7 @@ function substep(circles: Circle[], walls: Box, obstacles: Box[], seconds: numbe
         before.vx = circle.vx
         before.vy = circle.vy
         const contact = workspace.contacts[index]
-        contact.hit = contact.wall = contact.floor = false
+        contact.hit = contact.wall = contact.floor = contact.pile = false
         circle.vy += GRAVITY * scale * seconds
         circle.x += circle.vx * seconds
         circle.y += circle.vy * seconds
@@ -119,7 +121,11 @@ function substep(circles: Circle[], walls: Box, obstacles: Box[], seconds: numbe
         separate(circles, workspace)
         circles.forEach((circle, index) => confine(circle, workspace.contacts[index], walls, obstacles))
     }
-    circles.forEach((circle, index) => settleVelocity(circle, workspace.before[index], workspace.contacts[index], seconds, scale))
+    circles.forEach((circle, index) => {
+        const contact = workspace.contacts[index]
+        circle.landed ||= contact.floor || contact.pile
+        settleVelocity(circle, workspace.before[index], contact, seconds, scale)
+    })
 }
 
 /** Pushes every overlapping pair apart, half each; in order of x, so each circle checks only its near neighbours. */
@@ -129,7 +135,10 @@ function separate(circles: Circle[], { order, contacts, reach }: Workspace) {
         for (let next = position + 1; next < order.length; next++) {
             const j = order[next]
             if (circles[j].x - circles[i].x >= reach) break
-            if (pushApart(circles[i], circles[j])) contacts[i].hit = contacts[j].hit = true
+            if (!pushApart(circles[i], circles[j])) continue
+            contacts[i].hit = contacts[j].hit = true
+            contacts[i].pile ||= circles[j].landed
+            contacts[j].pile ||= circles[i].landed
         }
     }
 }

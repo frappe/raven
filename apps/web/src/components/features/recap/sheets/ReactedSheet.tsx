@@ -4,19 +4,20 @@ import { textDirection } from "@lib/locale"
 import useCurrentRavenUser from "@raven/lib/hooks/useCurrentRavenUser"
 import { ReservedImage } from "@components/features/message/renderers/ReservedImage"
 import { EmojiFace } from "@components/common/EmojiFace"
+import { hapticTap } from "@utils/haptics"
 import { TeaserText } from "@components/common/TeaserText"
 import { formatNumber } from "../format"
 import { PileCanvas } from "../motion/PileCanvas"
-import type { RecapMostReacted, RecapReaction, SheetProps } from "../types"
+import type { Frame, RecapMostReacted, RecapReaction, SheetProps } from "../types"
 import { RecapAvatar } from "./PeopleSheet"
 
 /** The viewer's most-reacted message, its reactions falling into a pile from their badges. */
-export function ReactedSheet({ recap, live }: SheetProps) {
+export function ReactedSheet({ recap, live, frame }: SheetProps) {
     const reacted = recap.most_reacted
     const canvasRef = useRef<HTMLCanvasElement>(null)
     const figureRef = useRef<HTMLDivElement>(null)
     const numeralRef = useRef<HTMLSpanElement>(null)
-    useReactionPile({ reacted, live, canvasRef, figureRef, numeralRef })
+    useReactionPile({ reacted, live, frame, canvasRef, figureRef, numeralRef })
     if (!reacted) return null
     return (
         <>
@@ -109,13 +110,14 @@ function MoreBadge({ count, position }: { count: number; position: number }) {
 type PileProps = {
     reacted: RecapMostReacted | null | undefined
     live: boolean
+    frame: Frame
     canvasRef: RefObject<HTMLCanvasElement | null>
     figureRef: RefObject<HTMLDivElement | null>
     numeralRef: RefObject<HTMLSpanElement | null>
 }
 
 /** Plays the pile while the sheet is live and writes the rising counts; with reduced motion the final counts stay. */
-function useReactionPile({ reacted, live, canvasRef, figureRef, numeralRef }: PileProps) {
+function useReactionPile({ reacted, live, frame, canvasRef, figureRef, numeralRef }: PileProps) {
     useEffect(() => {
         const canvas = canvasRef.current, figure = figureRef.current, numeral = numeralRef.current
         if (!live || !reacted || !canvas || !figure || !numeral) return
@@ -128,6 +130,8 @@ function useReactionPile({ reacted, live, canvasRef, figureRef, numeralRef }: Pi
             badges: Array.from(reacted.reactions.keys(), (kind) => badges[badgeOf(kind, badges.length)]),
             // Only the desktop frame's pager sits over the sheet's floor; the selector carries the frame.
             obstacle: canvas.closest(".recap")?.querySelector<HTMLElement>('.recap[data-frame="desktop"] .pager') ?? null,
+            // A tap on the phone as reactions land, while this sheet is the one in front.
+            onLand: () => { if (frame === "phone" && canvas.closest(".sheet.current")) hapticTap() },
             onProgress: (kindShares, share) => {
                 numeral.textContent = formatNumber(Math.round(reacted.count * share))
                 risenBadgeCounts(reacted.reactions, kindShares, counts.length).forEach((total, badge) => {
@@ -137,7 +141,7 @@ function useReactionPile({ reacted, live, canvasRef, figureRef, numeralRef }: Pi
         })
         pile.start()
         return () => pile.stop()
-    }, [live, reacted, canvasRef, figureRef, numeralRef])
+    }, [live, reacted, frame, canvasRef, figureRef, numeralRef])
 }
 
 /** The badge a reaction falls from: its own, or the last badge, which is the more badge when there is one. */
