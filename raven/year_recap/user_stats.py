@@ -178,7 +178,7 @@ def _most_reacted(user: str, window) -> dict | None:
 		.select(message.name, message.channel_id, Count(reaction.name))
 		.join(channel)
 		.on(channel.name == message.channel_id)
-		.where((message.owner == user) & (channel.is_self_message == 0))
+		.where((message.owner == user) & (channel.is_self_message == 0) & _can_be_shown(reaction))
 		.groupby(message.name, message.channel_id)
 		.orderby(Count(reaction.name), order=frappe.qb.desc)
 		.orderby(message.creation, order=frappe.qb.desc)
@@ -222,14 +222,23 @@ def _message_body(name: str, channel: str, user: str) -> dict:
 	return {"text": words[:PREVIEW_LENGTH], "file": file if shows_picture else None}
 
 
+def _can_be_shown(reaction):
+	"""Every standard emoji, and a custom one whose picture a custom emoji still has."""
+	emoji = DocType("Raven Custom Emoji")
+	return (reaction.is_custom == 0) | reaction.reaction.isin(
+		frappe.qb.from_(emoji).select(emoji.image)
+	)
+
+
 def _reaction_breakdown(message_name: str) -> list[dict]:
 	reaction = DocType("Raven Message Reaction")
 	rows = (
 		frappe.qb.from_(reaction)
-		.select(Max(reaction.reaction), Max(reaction.is_custom), Count(reaction.name))
-		.where(reaction.message == message_name)
+		.select(Max(reaction.reaction), reaction.is_custom, Count(reaction.name))
+		.where((reaction.message == message_name) & _can_be_shown(reaction))
 		# Emoji collate as equal in `reaction`; the escaped form tells them apart.
-		.groupby(reaction.reaction_escaped)
+		# A custom emoji's escaped form is its name, which a standard reaction can share.
+		.groupby(reaction.reaction_escaped, reaction.is_custom)
 		.orderby(Count(reaction.name), order=frappe.qb.desc)
 		.orderby(Min(reaction.creation), order=frappe.qb.asc)
 		.run()

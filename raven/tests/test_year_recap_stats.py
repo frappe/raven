@@ -88,6 +88,7 @@ class TestUserStats(IntegrationTestCase):
 		owner=ME,
 		is_custom=0,
 		creation="2031-03-02 10:00:00",
+		escaped=None,
 	):
 		channel = frappe.db.get_value("Raven Message", message, "channel_id")
 		name = (
@@ -98,7 +99,7 @@ class TestUserStats(IntegrationTestCase):
 					"channel_id": channel,
 					"reaction": reaction,
 					"is_custom": is_custom,
-					"reaction_escaped": reaction.encode("unicode-escape").decode().replace("\\u", ""),
+					"reaction_escaped": escaped or reaction.encode("unicode-escape").decode().replace("\\u", ""),
 				}
 			)
 			.insert()
@@ -186,9 +187,15 @@ class TestUserStats(IntegrationTestCase):
 		self.assertFalse(stats["channels"][0]["private"])
 		self.assertEqual([row["name"] for row in stats["channels"]], [self.channel])
 
+	def _custom_emoji(self, image):
+		frappe.get_doc(
+			{"doctype": "Raven Custom Emoji", "emoji_name": frappe.generate_hash(length=8), "image": image}
+		).insert()
+
 	def test_most_reacted_reactions_every_emoji_and_custom_flag(self):
 		message = self._message(self.channel, text="cheer me")
 		self._message(self.channel, text="quiet")
+		self._custom_emoji("/files/party.png")
 		for emoji, owners in {
 			"🎉": (ME, PERSON_A, PERSON_B, BOT),
 			"👍": (PERSON_A, PERSON_B, BOT),
@@ -205,6 +212,31 @@ class TestUserStats(IntegrationTestCase):
 		self.assertEqual(sum(counts), most_reacted["count"])
 		custom = [row for row in most_reacted["reactions"] if row["emoji"].startswith("/")]
 		self.assertTrue(all(row["is_custom"] == 1 for row in custom))
+
+	def test_most_reacted_leaves_out_reactions_of_a_deleted_custom_emoji(self):
+		shown = self._message(self.channel, text="still shown")
+		gone = self._message(self.channel, text="emoji gone")
+		self._custom_emoji("/files/party.png")
+		for owner in (PERSON_A, PERSON_B):
+			self._react(shown, "/files/party.png", owner=owner, is_custom=1)
+		self._react(shown, "👍", owner=ME)
+		for owner in (ME, PERSON_A, PERSON_B, BOT):
+			self._react(gone, "/files/deleted.png", owner=owner, is_custom=1)
+		self._react(gone, "👍", owner=PERSON_A)
+		most_reacted = build_user_stats(ME, YEAR)["most_reacted"]
+		self.assertEqual(most_reacted["message"], shown)
+		self.assertEqual(most_reacted["count"], 3)
+		self.assertEqual([row["emoji"] for row in most_reacted["reactions"]], ["/files/party.png", "👍"])
+
+	def test_most_reacted_keeps_a_standard_reaction_apart_from_a_custom_emoji_of_that_name(self):
+		message = self._message(self.channel, text="cheer me")
+		self._custom_emoji("/files/party.png")
+		self._react(message, "party", owner=PERSON_A)
+		self._react(message, "/files/party.png", owner=PERSON_B, is_custom=1, escaped="party")
+		reactions = build_user_stats(ME, YEAR)["most_reacted"]["reactions"]
+		self.assertEqual(
+			{(row["emoji"], row["is_custom"]) for row in reactions}, {("party", 0), ("/files/party.png", 1)}
+		)
 
 	def test_most_reacted_reactions_tie_first_reacted_first(self):
 		message = self._message(self.channel)
