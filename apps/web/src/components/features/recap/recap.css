@@ -155,6 +155,8 @@
 .recap .lockup { display: inline-flex; align-items: center; gap: calc(9 * var(--u)); font-size: max(13px, calc(15.5 * var(--u))); font-weight: 600; line-height: 1; letter-spacing: 0; }
 .recap .lockup img { width: calc(24 * var(--u)); height: calc(24 * var(--u)); min-width: 18px; min-height: 18px; }
 .recap .lockup .yr { font-weight: 420; color: var(--ink-2); margin-inline-start: calc(-3 * var(--u)); }
+/* 8px apart at least, so the buttons' 44px touch targets never overlap. */
+.recap .chrome-buttons { display: flex; gap: max(8px, calc(8 * var(--u))); }
 /* The app's Button, sized by --u like the rest of the chrome. */
 .recap .icon-btn { pointer-events: auto; width: max(36px, calc(38 * var(--u))); height: max(36px, calc(38 * var(--u))); border-radius: 50%; touch-action: manipulation; }
 .recap .icon-btn svg { width: 50%; height: 50%; }

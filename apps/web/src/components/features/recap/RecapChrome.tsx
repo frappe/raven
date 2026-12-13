@@ -1,5 +1,5 @@
 import type { Ref } from "react"
-import { ChevronLeft, ChevronRight, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, Volume2, VolumeX, X } from "lucide-react"
 import _ from "@lib/translate"
 import { Button } from "@components/ui/button"
 import { BRAND, BrandIcon } from "@components/features/message/renderers/BrandIcons"
@@ -10,17 +10,24 @@ import { sheetShell } from "./sheets/shell"
 type RecapChromeProps = {
     /** Unknown while the recap is still loading. */
     year?: number
+    soundOn: boolean
+    onToggleSound: () => void
     onClose: () => void
 }
 
-/** The lockup and close button above the sheets. */
-export function RecapChrome({ year, onClose }: RecapChromeProps) {
+/** The lockup, sound and close buttons above the sheets. */
+export function RecapChrome({ year, soundOn, onToggleSound, onClose }: RecapChromeProps) {
     return (
         <div className="chrome">
             <Lockup year={year} />
-            <Button className="icon-btn" variant="ghost" isIconButton aria-label={_("Close recap")} onClick={onClose}>
-                <X aria-hidden="true" />
-            </Button>
+            <div className="chrome-buttons">
+                <Button className="icon-btn" variant="ghost" isIconButton aria-label={soundOn ? _("Turn sound off") : _("Turn sound on")} onClick={onToggleSound}>
+                    {soundOn ? <Volume2 aria-hidden="true" /> : <VolumeX aria-hidden="true" />}
+                </Button>
+                <Button className="icon-btn" variant="ghost" isIconButton aria-label={_("Close recap")} onClick={onClose}>
+                    <X aria-hidden="true" />
+                </Button>
+            </div>
         </div>
     )
 }

@@ -11,6 +11,7 @@ import type { Frame, RecapData, SheetProps, YearRecap } from "./types"
 import { RecapStage, type RecapStageHandle } from "./stage/RecapStage"
 import { Pager, RecapChrome } from "./RecapChrome"
 import { sheetShell } from "./sheets/shell"
+import { useRecapSound } from "./sound/useRecapSound"
 import { CoverSheet } from "./sheets/CoverSheet"
 import { TotalSheet } from "./sheets/TotalSheet"
 import { QuietSheet } from "./sheets/QuietSheet"
@@ -62,7 +63,7 @@ export default function RecapPage() {
                     aria-describedby={undefined}
                     onInteractOutside={(event) => event.preventDefault()}
                     onOpenAutoFocus={(event) => {
-                        // Focus the recap itself, so no control shows a ring and the first Tab reaches Close.
+                        // Focus the recap itself, so no control shows a ring and the first Tab reaches the sound button.
                         event.preventDefault()
                         contentRef.current?.focus({ preventScroll: true })
                     }}
@@ -91,6 +92,7 @@ function RecapSheets({ recap, year, frame, onClose }: RecapSheetsProps) {
         setIndex(next)
         if (frame === "phone" && landed && next !== index) hapticTap()
     }
+    const sound = useRecapSound()
     const ids = sheetIds(recap)
     const renderSheet = (id: SheetId, live: boolean) => {
         if (!recap) return <CoverSheet frame={frame} live={live} />
@@ -101,7 +103,7 @@ function RecapSheets({ recap, year, frame, onClose }: RecapSheetsProps) {
     return (
         <>
             <RecapStage ref={stageRef} ids={ids} frame={frame} startIndex={index} renderSheet={renderSheet} onIndexChange={showIndex} thumbRef={thumbRef} />
-            <RecapChrome year={year} onClose={onClose} />
+            <RecapChrome year={year} soundOn={sound.on} onToggleSound={sound.toggle} onClose={onClose} />
             {recap && <Pager index={index} ids={ids} frame={frame} onGo={(target) => stageRef.current?.go(target)} onStep={(delta) => stageRef.current?.step(delta)} thumbRef={thumbRef} />}
             {ids[index] && <p className="sr-only" aria-live="polite">{sheetShell(ids[index]).label}</p>}
         </>
