@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Raven VERSION\n"
 "Report-Msgid-Bugs-To: support@frappe.io\n"
-"POT-Creation-Date: 2026-12-08 15:20+0553\n"
-"PO-Revision-Date: 2026-12-08 15:20+0553\n"
+"POT-Creation-Date: 2026-12-14 01:15+0000\n"
+"PO-Revision-Date: 2026-12-14 01:15+0000\n"
 "Last-Translator: support@frappe.io\n"
 "Language-Team: support@frappe.io\n"
 "MIME-Version: 1.0\n"
@@ -3099,7 +3099,7 @@ msgstr ""
 msgid "Disabling"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:148
+#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:184
 #: apps/web/src/components/features/message/renderers/OptimisticStatus.tsx:71
 #: raven/public/js/timeline_button.js:89
 msgid "Discard"
@@ -3109,7 +3109,7 @@ msgstr ""
 msgid "Discard changes"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:149
+#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:185
 msgid "Discard voice note"
 msgstr ""
 
@@ -6940,8 +6940,8 @@ msgstr ""
 msgid "Path is required"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:34
-#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:41
+#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:25
+#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:33
 #: apps/web/src/components/features/message/renderers/AudioPlayer.tsx:68
 #: apps/web/src/components/features/message/renderers/MessageAudio.tsx:41
 #: apps/web/src/components/features/message/renderers/MessageVoiceNote.tsx:36
@@ -7071,8 +7071,8 @@ msgstr ""
 msgid "Pins"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:34
-#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:41
+#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:25
+#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:33
 #: apps/web/src/components/features/message/renderers/AudioPlayer.tsx:68
 #: apps/web/src/components/features/message/renderers/MessageAudio.tsx:41
 #: apps/web/src/components/features/message/renderers/MessageVoiceNote.tsx:36
@@ -8324,7 +8324,7 @@ msgstr ""
 msgid "Retry"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:67
+#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:162
 msgid "Retry upload"
 msgstr ""
 
@@ -8690,7 +8690,7 @@ msgstr ""
 msgid "Search..."
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:52
+#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:44
 #: apps/web/src/components/features/message/renderers/AudioPlayer.tsx:78
 #: apps/web/src/components/features/message/renderers/MessageAudio.tsx:77
 #: apps/web/src/components/features/message/renderers/MessageVoiceNote.tsx:45
@@ -9011,7 +9011,7 @@ msgstr ""
 msgid "Send to"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:67
+#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:162
 msgid "Send voice note"
 msgstr ""
 
@@ -9553,8 +9553,8 @@ msgstr ""
 msgid "Stop accepting votes at a chosen date and time"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:162
-#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:170
+#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:138
+#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:146
 msgid "Stop recording"
 msgstr ""
 
