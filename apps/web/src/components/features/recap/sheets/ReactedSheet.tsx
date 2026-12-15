@@ -31,7 +31,7 @@ export function ReactedSheet({ recap, live, frame }: SheetProps) {
                             <span ref={numeralRef}>{formatNumber(reacted.count)}</span>
                         </div>
                     }
-                    inline={[<span dir="auto">{reacted.channel_name}</span>]}
+                    inline={[<span dir="auto">#{reacted.channel_name}</span>]}
                     tailDelay="420ms"
                 />
             </div>
@@ -64,14 +64,14 @@ function MessageCard({ text, file }: { text: string; file: string | null }) {
     )
 }
 
-/** One translated sentence per place and count: `{0}` is the count, `{1}` the channel. */
+/** One translated sentence per place and count: `{0}` is the count, `{1}` the channel with its hash. */
 function reactedSentence(reacted: RecapMostReacted): string {
     const single = reacted.count === 1
     if (reacted.in_direct_message) {
         return single ? _("Your most-reacted message got {0} reaction in a direct message.") : _("Your most-reacted message got {0} reactions in a direct message.")
     }
     if (!reacted.channel_name) return single ? _("Your most-reacted message got {0} reaction.") : _("Your most-reacted message got {0} reactions.")
-    return single ? _("Your most-reacted message got {0} reaction in #{1}.") : _("Your most-reacted message got {0} reactions in #{1}.")
+    return single ? _("Your most-reacted message got {0} reaction in {1}.") : _("Your most-reacted message got {0} reactions in {1}.")
 }
 
 /** The most badges, two rows on a phone while every count is under a hundred; past this, the first seven reactions get one and a more badge stands for the rest. */

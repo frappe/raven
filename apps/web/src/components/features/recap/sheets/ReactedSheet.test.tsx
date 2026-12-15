@@ -49,7 +49,7 @@ describe("ReactedSheet", () => {
 
     it("uses the singular for one reaction", () => {
         const one = render({ ...mostReacted, count: 1, reactions: [{ emoji: "🎉", is_custom: 0, count: 1 }] })
-        expect(one).toContain('reaction in #<span dir="auto">announcements</span>.')
+        expect(one).toContain('reaction in <span dir="auto">#announcements</span>.')
     })
 
     it("gathers the reactions past the seventh into one more badge", () => {
@@ -71,7 +71,7 @@ describe("ReactedSheet", () => {
     })
 
     it("names the channel, or a direct message in its place", () => {
-        expect(render(mostReacted)).toContain('reactions in #<span dir="auto">announcements</span>.')
+        expect(render(mostReacted)).toContain('reactions in <span dir="auto">#announcements</span>.')
         expect(render({ ...mostReacted, channel_name: null, in_direct_message: true })).toContain("reactions in a direct message.")
     })
 })
