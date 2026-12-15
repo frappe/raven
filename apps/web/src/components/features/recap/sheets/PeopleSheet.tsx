@@ -81,7 +81,7 @@ export function PeopleSheet({ recap, frame }: SheetProps) {
                 </div>
                 {quiz && (
                     <p className="figure-note" data-in="fade" style={{ "--d": "1200ms" } as CSSProperties} aria-hidden={revealed}>
-                        {_("Pick a name, or wait for the answer.")}
+                        {timerStopped ? _("Pick a name.") : _("Pick a name, or wait for the answer.")}
                     </p>
                 )}
             </div>
