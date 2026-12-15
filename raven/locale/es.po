@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Raven VERSION\n"
 "Report-Msgid-Bugs-To: support@frappe.io\n"
-"POT-Creation-Date: 2026-12-16 01:03+0553\n"
+"POT-Creation-Date: 2026-12-16 02:53+0553\n"
 "PO-Revision-Date: 2026-10-31 19:17+0553\n"
 "Last-Translator: support@frappe.io\n"
 "Language: es\n"
@@ -57,6 +57,10 @@ msgstr "1 adjunto"
 #: apps/web/src/components/features/settings/panels/Users/WorkspaceAccessPicker.tsx:107
 msgid "1 channel"
 msgstr "1 canal"
+
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:404
+msgid "1 contact had no phone number or email and was left out"
+msgstr "1 contacto no tenía teléfono ni correo y se omitió"
 
 #: apps/web/src/lib/statusExpiry.ts:15
 msgid "1 hour"
@@ -175,6 +179,10 @@ msgstr "Ya existe un canal con este nombre en el espacio de trabajo de destino"
 msgid "A channel with this name already exists in this workspace."
 msgstr "Ya existe un canal con este nombre en este espacio de trabajo."
 
+#: raven/api/raven_message.py:354 raven/api/raven_message.py:375
+msgid "A contact can't be sent with other content"
+msgstr "Un contacto no se puede enviar con otro contenido"
+
 #: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:311
 msgid "A direct message can only be between two users."
 msgstr "Un mensaje directo solo puede ser entre dos usuarios."
@@ -184,13 +192,13 @@ msgstr "Un mensaje directo solo puede ser entre dos usuarios."
 msgid "A group with this name already exists"
 msgstr "Ya existe un grupo con este nombre"
 
-#: raven/raven_messaging/doctype/raven_message/raven_message.py:294
-msgid "A location can't be edited"
-msgstr "No se puede editar una ubicación"
+#: raven/api/raven_message.py:363
+msgid "A location can't be sent with other content"
+msgstr "Una ubicación no se puede enviar con otro contenido"
 
-#: raven/api/raven_message.py:350
-msgid "A location is sent on its own"
-msgstr "Una ubicación se envía sola"
+#: raven/raven_messaging/doctype/raven_message/raven_message.py:299
+msgid "A location or contact can't be changed"
+msgstr "No se puede cambiar una ubicación o un contacto"
 
 #: apps/web/src/pages/ErrorPage.tsx:33
 msgid "A new update is available."
@@ -329,7 +337,7 @@ msgstr ""
 msgid "Actions for this message"
 msgstr "Acciones para este mensaje"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:527
+#: apps/web/src/components/features/reminders/RemindersList.tsx:531
 msgid "Actions for this reminder"
 msgstr "Acciones para este recordatorio"
 
@@ -920,7 +928,7 @@ msgstr "Adjuntar archivo"
 msgid "Attach file to document"
 msgstr "Adjuntar archivo al documento"
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:167
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:183
 msgid "Attach files"
 msgstr ""
 
@@ -928,7 +936,7 @@ msgstr ""
 msgid "Attach files to document"
 msgstr "Adjuntar archivos al documento"
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:167
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:183
 msgid "Attach files, polls and more"
 msgstr "Adjunta archivos, encuestas y más"
 
@@ -951,7 +959,7 @@ msgstr ""
 msgid "Attendance and Leaves"
 msgstr "Asistencia y ausencias"
 
-#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:24
+#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:25
 msgid "Audio"
 msgstr "Audio"
 
@@ -1174,7 +1182,7 @@ msgstr ""
 msgid "CRON Expression"
 msgstr "Expresión CRON"
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:112
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:116
 msgid "Camera"
 msgstr ""
 
@@ -1200,6 +1208,7 @@ msgstr "¿Solo se puede unir por invitación?"
 #: apps/web/src/components/common/UploadDocDialog.tsx:143
 #: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:141
 #: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:378
+#: apps/web/src/components/features/ChatInput/contact/ShareContactSheet.tsx:115
 #: apps/web/src/components/features/ChatInput/location/LocationPicker.tsx:149
 #: apps/web/src/components/features/ChatInput/location/LocationPicker.tsx:177
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/AddChannelMembers.tsx:147
@@ -1223,7 +1232,7 @@ msgstr "¿Solo se puede unir por invitación?"
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:151
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:163
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:152
-#: apps/web/src/components/features/reminders/RemindersList.tsx:611
+#: apps/web/src/components/features/reminders/RemindersList.tsx:615
 #: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:122
 #: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:89
 #: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:104
@@ -1270,7 +1279,7 @@ msgstr "No se puede programar un mensaje vacío"
 msgid "Cannot select the same option multiple times."
 msgstr "No puedes seleccionar la misma opción varias veces."
 
-#: raven/api/raven_message.py:355
+#: raven/api/raven_message.py:377
 msgid "Cannot send an empty message"
 msgstr "No se puede enviar un mensaje vacío"
 
@@ -1549,7 +1558,7 @@ msgstr "Canal {0} restaurado"
 #: apps/web/src/components/features/cmdk/SettingsList.tsx:22
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:132
 #: apps/web/src/components/features/settings/panels/Channels/Channels.tsx:140
-#: apps/web/src/pages/share/ShareTarget.tsx:168
+#: apps/web/src/pages/share/ShareTarget.tsx:175
 #: raven/raven/doctype/raven_user/raven_user.json:178
 #: raven/raven/workspace/raven/raven.json:107
 msgid "Channels"
@@ -1699,10 +1708,18 @@ msgstr "Elige cómo ordenar los canales en la barra lateral."
 msgid "Choose how you appear to others"
 msgstr "Elige cómo te ven los demás"
 
+#: apps/web/src/components/features/ChatInput/contact/ShareContactSheet.tsx:140
+msgid "Choose the details to share"
+msgstr "Elige los datos que quieres compartir"
+
 #: apps/web/src/components/features/settings/panels/Preferences.tsx:243
 #, python-brace-format
 msgid "Choose what Raven should do when you message someone outside working hours ({0}). Silent messages don't ping anyone - they'll see it when they're back."
 msgstr "Elige qué debe hacer Raven cuando escribes a alguien fuera del horario laboral ({0}). Los mensajes silenciosos no avisan a nadie: los verán cuando vuelvan."
+
+#: apps/web/src/components/features/ChatInput/contact/ContactFieldChooser.tsx:22
+msgid "Choose what to share"
+msgstr "Elige qué compartir"
 
 #: apps/web/src/components/features/message/actions/dialogs/ForwardMessageDialog.tsx:427
 msgid "Choose where to forward this message."
@@ -1764,6 +1781,7 @@ msgid "Click to apply these emojis as your quick reactions"
 msgstr "Haz clic para usar estos emojis como tus reacciones rápidas"
 
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:116
+#: apps/web/src/components/features/message/renderers/ContactValue.tsx:46
 msgid "Click to copy"
 msgstr "Haz clic para copiar"
 
@@ -1897,7 +1915,7 @@ msgstr "La empresa es obligatoria"
 msgid "Completed"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:166
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:182
 msgid "Composer actions"
 msgstr "Acciones del editor"
 
@@ -1992,6 +2010,18 @@ msgstr "¡Conexión correcta!"
 msgid "Connection to OpenAI API failed. Please check your Organization ID and API Key for any extra spaces. Error: {0}"
 msgstr "No se pudo conectar con la API de OpenAI. Revisa que tu ID de organización y tu clave de API no tengan espacios de más. Error: {0}"
 
+#. Option for the 'Message Type' (Select) field in DocType 'Raven Message'
+#: apps/web/src/components/common/MessageResultBlock/searchResultToMessage.ts:57
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:139
+#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:92
+#: apps/web/src/components/features/message/renderers/RepliedMessagePreview.tsx:71
+#: apps/web/src/components/features/reminders/RemindersList.tsx:115
+#: apps/web/src/components/features/reminders/RemindersList.tsx:129
+#: apps/web/src/utils/messageUtils.ts:122
+#: raven/raven_messaging/doctype/raven_message/raven_message.json:74
+msgid "Contact"
+msgstr ""
+
 #. Label of the contact_number (Data) field in DocType 'Raven User'
 #: raven/raven/doctype/raven_user/raven_user.json:195
 msgid "Contact Number"
@@ -2033,6 +2063,7 @@ msgstr "ID de la reunión copiado"
 
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:101
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:276
+#: apps/web/src/components/features/message/renderers/ContactValue.tsx:14
 msgid "Copied to clipboard"
 msgstr "Copiado al portapapeles"
 
@@ -2128,7 +2159,7 @@ msgstr "No se pudo crear el hilo"
 msgid "Could not delete message"
 msgstr "No se pudo eliminar el mensaje"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:252
+#: apps/web/src/components/features/reminders/RemindersList.tsx:256
 msgid "Could not delete the reminder"
 msgstr "No se pudo eliminar el recordatorio"
 
@@ -2253,7 +2284,7 @@ msgstr "No se pudo ejecutar esta acción"
 msgid "Could not save message"
 msgstr "No se pudo guardar el mensaje"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:342
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:365
 msgid "Could not schedule your message"
 msgstr "No se pudo programar tu mensaje"
 
@@ -2265,7 +2296,7 @@ msgstr "No se pudo enviar el mensaje"
 msgid "Could not send reset email"
 msgstr "No se pudo enviar el correo de restablecimiento"
 
-#: apps/web/src/stores/messages/messageSender.ts:284
+#: apps/web/src/stores/messages/messageSender.ts:299
 msgid "Could not send your message"
 msgstr "No se pudo enviar tu mensaje"
 
@@ -2278,7 +2309,7 @@ msgstr "No se pudo crear el recordatorio"
 msgid "Could not show the preview"
 msgstr "No se pudo mostrar la vista previa"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:266
+#: apps/web/src/components/features/reminders/RemindersList.tsx:270
 msgid "Could not snooze the reminder"
 msgstr "No se pudo posponer el recordatorio"
 
@@ -2391,7 +2422,7 @@ msgstr "No se pudo cargar el mapa"
 msgid "Couldn't load threads"
 msgstr "No se pudieron cargar los hilos"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:359
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:416
 msgid "Couldn't open location. Reload the page and try again."
 msgstr "No se pudo abrir la ubicación. Recarga la página e inténtalo de nuevo."
 
@@ -2399,10 +2430,22 @@ msgstr "No se pudo abrir la ubicación. Recarga la página e inténtalo de nuevo
 msgid "Couldn't open site"
 msgstr "No se pudo abrir el sitio"
 
+#: apps/web/src/components/features/ChatInput/contact/useContactShare.tsx:61
+msgid "Couldn't open your contacts. Try again."
+msgstr "No se pudieron abrir tus contactos. Inténtalo de nuevo."
+
 #: apps/web/src/components/features/message/renderers/MessageVoiceNote.tsx:36
 #: apps/web/src/components/features/message/renderers/MessageVoiceNote.tsx:37
 msgid "Couldn't play. Tap to retry"
 msgstr "No se pudo reproducir. Toca para reintentar"
+
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:393
+msgid "Couldn't read the shared contacts. Share them again from Contacts."
+msgstr "No se pudieron leer los contactos compartidos. Compártelos de nuevo desde Contactos."
+
+#: apps/web/src/components/features/message/renderers/ContactActions.tsx:103
+msgid "Couldn't save the contact. Try again."
+msgstr "No se pudo guardar el contacto. Inténtalo de nuevo."
 
 #: apps/web/src/components/features/setup/steps/TeamStep.tsx:97
 msgid "Couldn't send this invite"
@@ -2850,8 +2893,8 @@ msgstr "El valor predeterminado es obligatorio si no se pide a la IA que rellene
 #: apps/web/src/components/features/channel/CustomizeSidebar/PreviewGroupHeader.tsx:134
 #: apps/web/src/components/features/message/actions/dialogs/DeleteMessageDialog.tsx:128
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:479
-#: apps/web/src/components/features/reminders/RemindersList.tsx:340
-#: apps/web/src/components/features/reminders/RemindersList.tsx:621
+#: apps/web/src/components/features/reminders/RemindersList.tsx:344
+#: apps/web/src/components/features/reminders/RemindersList.tsx:625
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:121
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:259
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:293
@@ -2944,7 +2987,7 @@ msgstr "Eliminar emoji"
 msgid "Delete message?"
 msgstr "¿Eliminar mensaje?"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:584
+#: apps/web/src/components/features/reminders/RemindersList.tsx:588
 msgid "Delete reminder?"
 msgstr "¿Eliminar recordatorio?"
 
@@ -3119,11 +3162,11 @@ msgstr "Mensaje directo"
 msgid "Direct message conversation"
 msgstr "Conversación por mensaje directo"
 
-#: apps/web/src/pages/share/ShareTarget.tsx:160
+#: apps/web/src/pages/share/ShareTarget.tsx:167
 msgid "Direct messages"
 msgstr "Mensajes directos"
 
-#: raven/raven_messaging/doctype/raven_message/raven_message.py:288
+#: raven/raven_messaging/doctype/raven_message/raven_message.py:292
 msgid "Direct modification of message_reactions is not allowed. Use the Reactions API."
 msgstr "No se permite modificar message_reactions directamente. Usa la API de reacciones."
 
@@ -3240,7 +3283,7 @@ msgid "DocTypes"
 msgstr "DocTypes"
 
 #: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:132
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:134
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:150
 #: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:198
 msgid "Document"
 msgstr ""
@@ -3390,7 +3433,7 @@ msgstr "Suelta los archivos para subirlos"
 msgid "Drop some files here, or click to select files"
 msgstr "Suelta archivos aquí o haz clic para seleccionar archivos"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:173
+#: apps/web/src/components/features/reminders/RemindersList.tsx:177
 msgid "Due"
 msgstr "Vence"
 
@@ -3423,7 +3466,7 @@ msgstr "Las instrucciones dinámicas te permiten insertar etiquetas de Jinja en 
 
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:243
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:495
-#: apps/web/src/components/features/reminders/RemindersList.tsx:329
+#: apps/web/src/components/features/reminders/RemindersList.tsx:333
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:119
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:243
 #: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableBuilder.tsx:178
@@ -3496,6 +3539,8 @@ msgstr "Editar la variable {0} en la función."
 msgid "Editor"
 msgstr ""
 
+#: apps/web/src/components/features/ChatInput/contact/ContactFieldChooser.tsx:24
+#: apps/web/src/components/features/ChatInput/contact/ShareContactSheet.tsx:155
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:65
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:68
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:151
@@ -3846,6 +3891,7 @@ msgstr "No se encontró el token de FCM"
 msgid "Failed"
 msgstr ""
 
+#: apps/web/src/components/features/message/renderers/ContactValue.tsx:14
 #: apps/web/src/components/features/settings/panels/ai/InstructionField.tsx:131
 msgid "Failed to copy to clipboard"
 msgstr "No se pudo copiar al portapapeles"
@@ -3906,6 +3952,10 @@ msgstr "No se pudo actualizar la barra lateral"
 #: apps/web/src/components/features/channel/CustomizeSidebar/ChannelGroupSelect.tsx:41
 msgid "Favorites"
 msgstr "Favoritos"
+
+#: apps/web/src/lib/contact.ts:39
+msgid "Fax"
+msgstr ""
 
 #. Label of the fetch_attempts (Int) field in DocType 'Raven Link Preview'
 #: raven/raven_messaging/doctype/raven_link_preview/raven_link_preview.json:82
@@ -4005,7 +4055,7 @@ msgstr "Figma"
 #. Label of the file (Attach) field in DocType 'Raven AI File Source'
 #. Label of the file (Attach) field in DocType 'Raven Message'
 #. Option for the 'Message Type' (Select) field in DocType 'Raven Message'
-#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:26
+#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:27
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:195
 #: apps/web/src/utils/messageUtils.ts:108
 #: raven/raven_ai/doctype/raven_ai_bot_files/raven_ai_bot_files.json:16
@@ -4083,7 +4133,7 @@ msgid "File uploads"
 msgstr "Subida de archivos"
 
 #. Label of the files (Table) field in DocType 'Raven Scheduled Message'
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:117
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:121
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:103
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:89
 #: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:122
@@ -4204,8 +4254,8 @@ msgstr "Progreso del formulario"
 msgid "Format JSON"
 msgstr "Dar formato al JSON"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:655
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:666
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:714
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:725
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:148
 msgid "Formatting"
 msgstr "Formato"
@@ -4225,7 +4275,7 @@ msgstr "Reenviar mensaje"
 msgid "Forward to {0}"
 msgstr "Reenviar a {0}"
 
-#: apps/web/src/components/features/message/renderers/MessageContent.tsx:152
+#: apps/web/src/components/features/message/renderers/MessageContent.tsx:153
 msgid "Forwarded"
 msgstr "Reenviado"
 
@@ -4365,7 +4415,7 @@ msgstr "No se encontró la función {0}."
 msgid "Functions"
 msgstr "Funciones"
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:136
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:152
 #: apps/web/src/components/features/ChatInput/gifs/GifPicker.tsx:37
 #: apps/web/src/components/features/ChatInput/gifs/GifPickerButton.tsx:37
 #: apps/web/src/components/features/ChatInput/gifs/GifPickerButton.tsx:42
@@ -4666,6 +4716,11 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
+#: apps/web/src/lib/contact.ts:35
+msgctxt "Contact label"
+msgid "Home"
+msgstr "Casa"
+
 #: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:294
 msgid "How many options each person can select"
 msgstr "Cuántas opciones puede seleccionar cada persona"
@@ -4763,7 +4818,7 @@ msgstr "Si quieres que esta variable tenga un valor predeterminado, añade solo 
 #. Label of the image (Attach Image) field in DocType 'Raven Custom Emoji'
 #. Label of the image (Small Text) field in DocType 'Raven Link Preview'
 #. Option for the 'Message Type' (Select) field in DocType 'Raven Message'
-#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:22
+#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:23
 #: raven/raven_bot/doctype/raven_bot/raven_bot.json:53
 #: raven/raven_messaging/doctype/raven_custom_emoji/raven_custom_emoji.json:17
 #: raven/raven_messaging/doctype/raven_link_preview/raven_link_preview.json:42
@@ -4902,8 +4957,12 @@ msgstr "Tipo de canal no válido"
 msgid "Invalid JSON in params"
 msgstr "JSON no válido en los parámetros"
 
-#: raven/api/raven_message.py:353
-#: raven/raven_messaging/doctype/raven_message/raven_message.py:298
+#: raven/raven_messaging/doctype/raven_message/raven_message.py:311
+msgid "Invalid contact"
+msgstr "Contacto no válido"
+
+#: raven/api/raven_message.py:366
+#: raven/raven_messaging/doctype/raven_message/raven_message.py:305
 msgid "Invalid location"
 msgstr "Ubicación no válida"
 
@@ -5438,7 +5497,7 @@ msgstr "DocType vinculado"
 msgid "Linked Document"
 msgstr "Documento vinculado"
 
-#: raven/raven_messaging/doctype/raven_message/raven_message.py:308
+#: raven/raven_messaging/doctype/raven_message/raven_message.py:326
 #: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.py:144
 msgid "Linked message should be in the same channel"
 msgstr "El mensaje vinculado debe estar en el mismo canal"
@@ -5515,12 +5574,12 @@ msgstr "LocalAI"
 
 #. Option for the 'Message Type' (Select) field in DocType 'Raven Message'
 #: apps/web/src/components/common/MessageResultBlock/searchResultToMessage.ts:54
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:130
-#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:78
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:134
+#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:79
 #: apps/web/src/components/features/message/renderers/LocationCard.tsx:62
 #: apps/web/src/components/features/message/renderers/RepliedMessagePreview.tsx:63
 #: apps/web/src/components/features/reminders/RemindersList.tsx:112
-#: apps/web/src/components/features/reminders/RemindersList.tsx:125
+#: apps/web/src/components/features/reminders/RemindersList.tsx:128
 #: apps/web/src/utils/messageUtils.ts:119
 #: raven/raven_messaging/doctype/raven_message/raven_message.json:74
 msgid "Location"
@@ -5576,6 +5635,10 @@ msgstr ""
 #: apps/web/src/components/features/settings/panels/FileUploadsAdminSection.tsx:136
 msgid "MB"
 msgstr "MB"
+
+#: apps/web/src/lib/contact.ts:37
+msgid "Main"
+msgstr "Principal"
 
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceMembers.tsx:222
 msgid "Make Admin"
@@ -5778,13 +5841,13 @@ msgstr "Aquí aparecerán las menciones y las reacciones a tus mensajes."
 #. Label of the message (Link) field in DocType 'Raven Message Reaction'
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/ChannelMembersList.tsx:187
 #: apps/web/src/components/features/message/ThreadRootMessage.tsx:61
-#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:41
+#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:42
 #: apps/web/src/components/features/message/renderers/UserProfileHoverCard.tsx:156
-#: apps/web/src/components/features/reminders/RemindersList.tsx:131
+#: apps/web/src/components/features/reminders/RemindersList.tsx:135
 #: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:55
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageForm.tsx:134
 #: apps/web/src/pages/notifications/NotificationItem.tsx:354
-#: apps/web/src/utils/messageUtils.ts:123 raven/public/js/timeline_button.js:80
+#: apps/web/src/utils/messageUtils.ts:126 raven/public/js/timeline_button.js:80
 #: raven/raven/doctype/raven_reminder/raven_reminder.json:31
 #: raven/raven_integrations/doctype/raven_document_notification/raven_document_notification.json:101
 #: raven/raven_messaging/doctype/raven_message_reaction/raven_message_reaction.json:30
@@ -5897,8 +5960,8 @@ msgid "Message is required."
 msgstr ""
 
 #: apps/web/src/pages/message/MessagePermalink.tsx:76
-#: raven/api/raven_message.py:474 raven/api/raven_message.py:766
-#: raven/api/raven_message.py:1040
+#: raven/api/raven_message.py:503 raven/api/raven_message.py:795
+#: raven/api/raven_message.py:1069
 msgid "Message not found"
 msgstr "No se encontró el mensaje"
 
@@ -5919,6 +5982,11 @@ msgstr "Mensaje programado para {0}."
 #: raven/public/js/timeline_button.js:169
 msgid "Message sent"
 msgstr "Mensaje enviado"
+
+#: apps/web/src/components/features/message/renderers/ContactActions.tsx:85
+#, python-brace-format
+msgid "Message {0}"
+msgstr "Enviar mensaje a {0}"
 
 #. Label of a Link in the Raven Workspace
 #: apps/web/src/components/features/search/SearchTabsBar.tsx:8
@@ -5961,7 +6029,7 @@ msgid "Miscellaneous"
 msgstr "Varios"
 
 #. Option for the 'Environment' (Select) field in DocType 'Raven Push Token'
-#: raven/api/login.py:54
+#: apps/web/src/lib/contact.ts:33 raven/api/login.py:54
 #: raven/raven/doctype/raven_push_token/raven_push_token.json:31
 msgid "Mobile"
 msgstr ""
@@ -6000,12 +6068,12 @@ msgstr "Lunes a las {0}"
 msgid "Monthly"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:161
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:177
 #: apps/web/src/components/features/message/actions/MessageHoverToolbar.tsx:193
 #: apps/web/src/components/features/message/actions/MessageHoverToolbar.tsx:199
 #: apps/web/src/components/features/message/actions/MessageHoverToolbar.tsx:206
 #: apps/web/src/components/features/message/actions/MessageHoverToolbar.tsx:211
-#: apps/web/src/components/features/reminders/RemindersList.tsx:455
+#: apps/web/src/components/features/reminders/RemindersList.tsx:459
 msgid "More actions"
 msgstr ""
 
@@ -6263,11 +6331,11 @@ msgstr "No se encontraron canales ni personas."
 msgid "No channels yet"
 msgstr "Aún no hay canales"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:360
+#: apps/web/src/components/features/reminders/RemindersList.tsx:364
 msgid "No completed reminders"
 msgstr "No hay recordatorios completados"
 
-#: apps/web/src/pages/share/ShareTarget.tsx:196
+#: apps/web/src/pages/share/ShareTarget.tsx:203
 msgid "No conversations found"
 msgstr "No se encontraron conversaciones"
 
@@ -6300,7 +6368,7 @@ msgstr "No hay campos seleccionados para la vista previa, así que se muestran t
 msgid "No fields match your search."
 msgstr "Ningún campo coincide con tu búsqueda."
 
-#: raven/api/raven_message.py:1247
+#: raven/api/raven_message.py:1276
 msgid "No file found on this message"
 msgstr "No se encontró ningún archivo en este mensaje"
 
@@ -6313,7 +6381,7 @@ msgstr "Aún no hay archivos adjuntos. Sube un archivo o selecciona uno de tus f
 msgid "No files found"
 msgstr "No se encontraron archivos"
 
-#: raven/api/raven_message.py:1325
+#: raven/api/raven_message.py:1354
 msgid "No files found on these messages"
 msgstr "No se encontraron archivos en estos mensajes"
 
@@ -6527,11 +6595,11 @@ msgstr "Aún no visto"
 msgid "Note"
 msgstr ""
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:360
+#: apps/web/src/components/features/reminders/RemindersList.tsx:364
 msgid "Nothing in progress"
 msgstr "Nada en curso"
 
-#: raven/api/raven_message.py:1100
+#: raven/api/raven_message.py:1129
 msgid "Nothing to forward"
 msgstr "Nada que reenviar"
 
@@ -6722,6 +6790,11 @@ msgstr "Mostrar solo los canales a los que me he unido"
 #: raven/raven/doctype/raven_user/raven_user.json:202
 msgid "Only show channels with recent activity"
 msgstr "Mostrar solo los canales con actividad reciente"
+
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:407
+#, python-brace-format
+msgid "Only the first {0} contacts were added. Share the rest in another message."
+msgstr "Solo se añadieron los primeros {0} contactos. Comparte el resto en otro mensaje."
 
 #: raven/api/raven_poll.py:261
 msgid "Only the poll owner can close the poll"
@@ -6954,7 +7027,7 @@ msgstr "Opciones:"
 #. Option for the 'Provider' (Select) field in DocType 'Raven Link Preview'
 #. Option for the 'Provider' (Select) field in DocType 'Raven Message Links'
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:52
-#: apps/web/src/pages/threads/Threads.tsx:29
+#: apps/web/src/lib/contact.ts:38 apps/web/src/pages/threads/Threads.tsx:29
 #: raven/raven_messaging/doctype/raven_link_preview/raven_link_preview.json:68
 #: raven/raven_messaging/doctype/raven_message_links/raven_message_links.json:32
 msgid "Other"
@@ -6982,7 +7055,7 @@ msgstr "Fuera del horario laboral, se envía en silencio"
 msgid "Owner"
 msgstr ""
 
-#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:25
+#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:26
 msgid "PDF"
 msgstr ""
 
@@ -6998,6 +7071,10 @@ msgstr "Página no encontrada"
 #, python-brace-format
 msgid "Page {0} of {1}"
 msgstr ""
+
+#: apps/web/src/lib/contact.ts:40
+msgid "Pager"
+msgstr "Buscapersonas"
 
 #. Label of the parameters_section (Section Break) field in DocType 'Raven AI
 #. Function'
@@ -7091,6 +7168,8 @@ msgstr "Persona"
 msgid "Personalize your chats with custom emojis."
 msgstr "Personaliza tus chats con emojis personalizados."
 
+#: apps/web/src/components/features/ChatInput/contact/ContactFieldChooser.tsx:23
+#: apps/web/src/components/features/ChatInput/contact/ShareContactSheet.tsx:147
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:72
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionFieldDialog.tsx:152
 #: apps/web/src/components/features/settings/panels/Profile.tsx:181
@@ -7113,7 +7192,7 @@ msgstr "Foto quitada"
 msgid "Photo updated"
 msgstr "Foto actualizada"
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:116
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:120
 msgid "Photos"
 msgstr "Fotos"
 
@@ -7158,7 +7237,7 @@ msgid "Pin"
 msgstr ""
 
 #: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:181
-#: apps/web/src/components/features/message/renderers/MessageContent.tsx:151
+#: apps/web/src/components/features/message/renderers/MessageContent.tsx:152
 msgid "Pinned"
 msgstr ""
 
@@ -7310,10 +7389,10 @@ msgstr "Ten en cuenta que, si conviertes {0} en un canal abierto:"
 #. Vote'
 #. Label of the poll_id (Link) field in DocType 'Raven Poll Vote'
 #: apps/web/src/components/common/MessageResultBlock/pollPreviewHtml.ts:13
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:133
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:149
 #: apps/web/src/components/features/message/ChatContentView.tsx:185
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:141
-#: apps/web/src/components/features/reminders/RemindersList.tsx:128
+#: apps/web/src/components/features/reminders/RemindersList.tsx:132
 #: apps/web/src/utils/messageUtils.ts:114
 #: raven/raven_messaging/doctype/raven_message/raven_message.json:74
 #: raven/raven_messaging/doctype/raven_poll_vote/raven_poll_vote.json:32
@@ -7325,7 +7404,7 @@ msgstr "Encuesta"
 msgid "Poll ID"
 msgstr "ID de la encuesta"
 
-#: raven/raven_messaging/doctype/raven_message/raven_message.py:315
+#: raven/raven_messaging/doctype/raven_message/raven_message.py:333
 msgid "Poll ID is mandatory for a poll message"
 msgstr "El ID de la encuesta es obligatorio en un mensaje de encuesta"
 
@@ -8056,7 +8135,7 @@ msgstr "Leído por"
 msgid "Read receipts"
 msgstr "Confirmaciones de lectura"
 
-#: raven/api/raven_message.py:774
+#: raven/api/raven_message.py:803
 msgid "Read receipts are not available for anonymous polls."
 msgstr "Las confirmaciones de lectura no están disponibles en las encuestas anónimas."
 
@@ -8170,9 +8249,9 @@ msgstr ""
 msgid "Remind me"
 msgstr "Recordarme"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:464
-#: apps/web/src/components/features/reminders/RemindersList.tsx:496
-#: apps/web/src/components/features/reminders/RemindersList.tsx:536
+#: apps/web/src/components/features/reminders/RemindersList.tsx:468
+#: apps/web/src/components/features/reminders/RemindersList.tsx:500
+#: apps/web/src/components/features/reminders/RemindersList.tsx:540
 msgid "Remind me again"
 msgstr "Recordármelo de nuevo"
 
@@ -8184,7 +8263,7 @@ msgstr "Recordarme…"
 msgid "Reminder"
 msgstr ""
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:526
+#: apps/web/src/components/features/reminders/RemindersList.tsx:530
 msgid "Reminder actions"
 msgstr "Acciones del recordatorio"
 
@@ -8192,18 +8271,18 @@ msgstr "Acciones del recordatorio"
 msgid "Reminder cannot be set in the past."
 msgstr "No se puede crear un recordatorio en el pasado."
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:247
+#: apps/web/src/components/features/reminders/RemindersList.tsx:251
 msgid "Reminder deleted"
 msgstr "Recordatorio eliminado"
 
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:421
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:95
-#: apps/web/src/components/features/reminders/RemindersList.tsx:262
+#: apps/web/src/components/features/reminders/RemindersList.tsx:266
 #, python-brace-format
 msgid "Reminder set for {0}"
 msgstr "Recordatorio creado para {0}"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:363
+#: apps/web/src/components/features/reminders/RemindersList.tsx:367
 msgid "Reminders you've opened or checked off show here."
 msgstr "Aquí aparecen los recordatorios que has abierto o marcado como hechos."
 
@@ -8523,6 +8602,10 @@ msgstr "Guarda como plantillas las instrucciones que más usas para tus bots."
 msgid "Save the open settings form."
 msgstr "Guarda el formulario de configuración abierto."
 
+#: apps/web/src/components/features/message/renderers/ContactActions.tsx:108
+msgid "Save to contacts"
+msgstr "Guardar en contactos"
+
 #: apps/web/src/components/features/settings/panels/SettingsRecordEditor.tsx:157
 #: apps/web/src/components/features/settings/panels/Workspaces/WorkspaceDetailView.tsx:78
 #: apps/web/src/pages/later/Later.tsx:25
@@ -8601,7 +8684,7 @@ msgstr "Mensajes programados"
 msgid "Scheduled Time"
 msgstr "Hora programada"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:338
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:361
 #: apps/web/src/components/features/schedule-send/ScheduleSendDialog.tsx:99
 #, python-brace-format
 msgid "Scheduled for {0}"
@@ -8634,8 +8717,8 @@ msgstr "La hora programada debe ser en el futuro."
 msgid "Scheduler Event ID"
 msgstr "ID del evento del programador"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:608
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:694
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:667
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:754
 msgid "Scheduling..."
 msgstr "Programando..."
 
@@ -8711,7 +8794,7 @@ msgstr "Busca canales, personas y mensajes, o ejecuta un comando."
 msgid "Search completed reminders"
 msgstr "Buscar recordatorios completados"
 
-#: apps/web/src/pages/share/ShareTarget.tsx:151
+#: apps/web/src/pages/share/ShareTarget.tsx:158
 msgid "Search conversations"
 msgstr "Buscar conversaciones"
 
@@ -8946,6 +9029,10 @@ msgstr "Seleccionar todas las filas"
 msgid "Select an agent"
 msgstr "Selecciona un agente"
 
+#: apps/web/src/components/features/ChatInput/contact/ShareContactSheet.tsx:110
+msgid "Select at least one phone number or email"
+msgstr "Selecciona al menos un teléfono o un correo"
+
 #: apps/web/src/components/features/channel/CreateChannel/ChannelTypeSelector.tsx:38
 msgid "Select channel type"
 msgstr "Selecciona el tipo de canal"
@@ -9035,6 +9122,7 @@ msgid "Self Message"
 msgstr "Mensaje a uno mismo"
 
 #: apps/web/src/components/features/ChatInput/SendButton.tsx:181
+#: apps/web/src/components/features/ChatInput/contact/ShareContactSheet.tsx:125
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:111
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:116
 #: raven/public/js/timeline_button.js:84
@@ -9208,13 +9296,13 @@ msgstr ""
 msgid "Sent Message"
 msgstr "Mensaje enviado"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:116
-#: apps/web/src/components/features/reminders/RemindersList.tsx:126
+#: apps/web/src/components/features/reminders/RemindersList.tsx:119
+#: apps/web/src/components/features/reminders/RemindersList.tsx:130
 msgid "Sent a file"
 msgstr "Envió un archivo"
 
 #: apps/web/src/components/features/reminders/RemindersList.tsx:106
-#: apps/web/src/components/features/reminders/RemindersList.tsx:123
+#: apps/web/src/components/features/reminders/RemindersList.tsx:126
 msgid "Sent a photo"
 msgstr "Envió una foto"
 
@@ -9283,7 +9371,7 @@ msgstr ""
 msgid "Set Value"
 msgstr ""
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:364
+#: apps/web/src/components/features/reminders/RemindersList.tsx:368
 msgid "Set a reminder from a message's actions — Remind me — or adjust your search."
 msgstr "Crea un recordatorio desde las acciones de un mensaje (Recordarme) o ajusta tu búsqueda."
 
@@ -9374,6 +9462,17 @@ msgstr ""
 msgid "Share all ({0})"
 msgstr "Compartir todo ({0})"
 
+#: apps/web/src/components/features/ChatInput/contact/ContactFieldChooser.tsx:21
+#: apps/web/src/components/features/ChatInput/contact/ShareContactButton.tsx:8
+#: apps/web/src/components/features/ChatInput/contact/ShareContactButton.tsx:9
+#: apps/web/src/components/features/ChatInput/contact/ShareContactSheet.tsx:139
+msgid "Share contact"
+msgstr "Compartir contacto"
+
+#: apps/web/src/components/features/ChatInput/contact/ShareContactSheet.tsx:139
+msgid "Share contacts"
+msgstr "Compartir contactos"
+
 #: apps/web/src/components/features/ChatInput/location/LocationPicker.tsx:145
 #: apps/web/src/components/features/ChatInput/location/LocationPicker.tsx:167
 #: apps/web/src/components/features/ChatInput/location/ShareLocationButton.tsx:8
@@ -9385,7 +9484,7 @@ msgstr "Compartir ubicación"
 msgid "Share to"
 msgstr "Compartir en"
 
-#: apps/web/src/pages/share/ShareTarget.tsx:132
+#: apps/web/src/pages/share/ShareTarget.tsx:139
 #: apps/web/src/pages/share/ShareTargetSkeleton.tsx:13
 msgid "Share to…"
 msgstr "Compartir en…"
@@ -9530,11 +9629,11 @@ msgstr "Redes sociales"
 msgid "Some examples:"
 msgstr "Algunos ejemplos:"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:420
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:477
 msgid "Some files failed to upload. Remove them and send again."
 msgstr "Algunos archivos no se pudieron subir. Quítalos y vuelve a enviar."
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:406
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:463
 msgid "Some files failed to upload. Remove them and try again."
 msgstr "Algunos archivos no se pudieron subir. Quítalos e inténtalo de nuevo."
 
@@ -10068,7 +10167,7 @@ msgstr "El sitio respondió con un error. Inténtalo de nuevo en un momento."
 msgid "The site is in maintenance mode. Try again in a few minutes."
 msgstr "El sitio está en modo de mantenimiento. Inténtalo de nuevo en unos minutos."
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:481
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:538
 msgid "The site is in read-only mode right now. Please wait while the site is being updated."
 msgstr "El sitio está ahora en modo de solo lectura. Espera mientras se actualiza el sitio."
 
@@ -10132,6 +10231,10 @@ msgstr "Se produjo un error"
 msgid "There was an error while evaluating the condition. Please fix your template."
 msgstr "Se produjo un error al evaluar la condición. Corrige tu plantilla."
 
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:401
+msgid "These contacts have no phone number or email to share. Add one in Contacts, then share again."
+msgstr "Estos contactos no tienen teléfono ni correo para compartir. Añade uno en Contactos y compártelos de nuevo."
+
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:70
 msgid "These work in the channel list, direct messages, threads and notifications."
 msgstr "Funcionan en la lista de canales, los mensajes directos, los hilos y las notificaciones."
@@ -10182,6 +10285,14 @@ msgstr "Puede que este canal se haya eliminado o que no tengas acceso."
 #: raven/api/raven_channel.py:358
 msgid "This channel type cannot be transferred"
 msgstr "Este tipo de canal no se puede transferir"
+
+#: apps/web/src/components/features/ChatInput/contact/useContactShare.tsx:59
+msgid "This contact has no phone number or email to share"
+msgstr "Este contacto no tiene teléfono ni correo para compartir"
+
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:400
+msgid "This contact has no phone number or email to share. Add one in Contacts, then share again."
+msgstr "Este contacto no tiene teléfono ni correo para compartir. Añade uno en Contactos y compártelo de nuevo."
 
 #: apps/web/src/pages/dm-channel/DirectMessage.tsx:52
 msgid "This direct message may have been removed or you don’t have access."
@@ -10683,7 +10794,7 @@ msgstr "Si lo activas, se quitarán de la barra lateral los canales públicos a 
 msgid "Type"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:182
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:205
 msgid "Type a message..."
 msgstr "Escribe un mensaje..."
 
@@ -10818,7 +10929,7 @@ msgstr "Hasta {0}"
 msgid "Untitled"
 msgstr "Sin título"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:174
+#: apps/web/src/components/features/reminders/RemindersList.tsx:178
 msgid "Upcoming"
 msgstr "Próximos"
 
@@ -11116,8 +11227,8 @@ msgstr ""
 msgid "Variables you can use — click to copy."
 msgstr "Variables que puedes usar: haz clic para copiar."
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:115
-#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:23
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:119
+#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:24
 msgid "Video"
 msgstr ""
 
@@ -11164,6 +11275,7 @@ msgid "View poll details"
 msgstr "Ver detalles de la encuesta"
 
 #: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:118
+#: apps/web/src/components/features/message/renderers/ContactActions.tsx:89
 msgid "View profile"
 msgstr ""
 
@@ -11210,10 +11322,10 @@ msgid "Voice"
 msgstr "Voz"
 
 #: apps/web/src/components/common/MessageResultBlock/searchResultToMessage.ts:51
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:121
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:125
 #: apps/web/src/components/features/message/renderers/voiceNoteLabel.ts:8
 #: apps/web/src/components/features/reminders/RemindersList.tsx:109
-#: apps/web/src/components/features/reminders/RemindersList.tsx:124
+#: apps/web/src/components/features/reminders/RemindersList.tsx:127
 #: apps/web/src/utils/messageUtils.ts:117
 msgid "Voice note"
 msgstr "Nota de voz"
@@ -11483,6 +11595,10 @@ msgstr "Wikipedia"
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:138
 msgid "With the message box empty, open your last message for editing."
 msgstr "Con el cuadro de mensaje vacío, abre tu último mensaje para editarlo."
+
+#: apps/web/src/lib/contact.ts:36
+msgid "Work"
+msgstr "Trabajo"
 
 #: apps/web/src/components/features/message/renderers/DocumentLinkRenderer.tsx:691
 #: apps/web/src/components/features/message/renderers/DocumentLinkRenderer.tsx:696
@@ -11837,7 +11953,7 @@ msgstr "No tienes permiso para leer este hilo."
 msgid "You do not have the \"Raven User\" role. Please contact your system administrator."
 msgstr "No tienes el rol \"Raven User\". Contacta con el administrador del sistema."
 
-#: raven/api/raven_message.py:1225 raven/api/raven_message.py:1304
+#: raven/api/raven_message.py:1254 raven/api/raven_message.py:1333
 msgid "You don't have permission to access this message"
 msgstr "No tienes permiso para acceder a este mensaje"
 
@@ -11854,15 +11970,15 @@ msgstr "No tienes permiso para asignar administradores a este canal. Pide a otro
 msgid "You don't have permission to modify this channel"
 msgstr "No tienes permiso para modificar este canal"
 
-#: raven/api/raven_message.py:522
+#: raven/api/raven_message.py:551
 msgid "You don't have permission to save this message"
 msgstr "No tienes permiso para guardar este mensaje"
 
-#: raven/api/raven_message.py:500
+#: raven/api/raven_message.py:529
 msgid "You don't have permission to view this channel"
 msgstr "No tienes permiso para ver este canal"
 
-#: raven/api/raven_message.py:479 raven/api/raven_message.py:1043
+#: raven/api/raven_message.py:508 raven/api/raven_message.py:1072
 msgid "You don't have permission to view this message"
 msgstr "No tienes permiso para ver este mensaje"
 
@@ -11870,7 +11986,7 @@ msgstr "No tienes permiso para ver este mensaje"
 msgid "You have already voted in this poll."
 msgstr "Ya has votado en esta encuesta."
 
-#: raven/api/raven_message.py:781
+#: raven/api/raven_message.py:810
 msgid "You have hidden your read receipts, so you can't view read receipts either."
 msgstr "Has ocultado tus confirmaciones de lectura, así que tampoco puedes ver las de los demás."
 
@@ -11950,7 +12066,7 @@ msgstr "Podrás buscar este emoji con estas palabras clave. (Opcional)"
 msgid "You will still be able to find the channel’s contents via search. And you can always unarchive the channel in the future, if you want."
 msgstr "Podrás seguir encontrando el contenido del canal con la búsqueda. Y siempre puedes desarchivar el canal más adelante, si quieres."
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:586
+#: apps/web/src/components/features/reminders/RemindersList.tsx:590
 msgid "You won't be reminded about this message. This can't be undone."
 msgstr "No recibirás recordatorios de este mensaje. No se puede deshacer."
 
@@ -12137,7 +12253,7 @@ msgstr "p. ej., fiesta, celebrar, bailar"
 msgid "e.g. party_parrot"
 msgstr "p. ej., party_parrot"
 
-#: apps/web/src/components/features/message/renderers/MessageContent.tsx:126
+#: apps/web/src/components/features/message/renderers/MessageContent.tsx:127
 msgid "edited"
 msgstr "editado"
 
@@ -12228,7 +12344,7 @@ msgstr "envía un cuervo."
 msgid "string"
 msgstr "string"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:307
+#: apps/web/src/components/features/reminders/RemindersList.tsx:311
 msgid "thread"
 msgstr "hilo"
 
@@ -12381,6 +12497,11 @@ msgstr "Quedan {0} caracteres"
 msgid "{0} comments"
 msgstr "{0} comentarios"
 
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:405
+#, python-brace-format
+msgid "{0} contacts had no phone number or email and were left out"
+msgstr "{0} contactos no tenían teléfono ni correo y se omitieron"
+
 #: apps/web/src/components/features/message/renderers/SystemMessage.tsx:157
 #, python-brace-format
 msgid "{0} created this channel."
@@ -12415,6 +12536,11 @@ msgstr ""
 #, python-brace-format
 msgid "{0} has been enabled"
 msgstr ""
+
+#: apps/web/src/components/features/ChatInput/contact/useContactShare.tsx:58
+#, python-brace-format
+msgid "{0} has no phone number or email to share"
+msgstr "{0} no tiene teléfono ni correo para compartir"
 
 #: apps/web/src/components/features/message/renderers/SystemMessage.tsx:153
 #, python-brace-format

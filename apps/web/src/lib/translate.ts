@@ -1,6 +1,6 @@
 import { createElement, Fragment, type ReactNode } from "react";
 
-function _(txt: string, replace?: string[], context = null) {
+function _(txt: string, replace?: string[], context: string | null = null) {
     if (!txt) return txt;
     if (typeof txt != "string") return txt;
 

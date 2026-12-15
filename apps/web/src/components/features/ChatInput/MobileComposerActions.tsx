@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from "react"
-import { Plus, Camera, Images, FileBox, type LucideIcon, FilesIcon, ChartBar, Video, Mic, ImagePlay, MapPin } from "lucide-react"
+import { Plus, Camera, Images, FileBox, type LucideIcon, FilesIcon, ChartBar, Video, Mic, ImagePlay, MapPin, UserRound } from "lucide-react"
 import { Button } from "@components/ui/button"
 import { Drawer, DrawerContent, DrawerDescription, DrawerNested, DrawerTitle, DrawerTrigger } from "@components/ui/drawer"
 import { useSetAtom } from "jotai"
@@ -45,6 +45,7 @@ export const MobileComposerActions = ({
     onPickGif,
     onRecord,
     onShareLocation,
+    onShareContact,
 }: {
     channelID: string
     /** Inside a scheduled message's editor box: file tiles only (it can't add a poll or a
@@ -56,6 +57,8 @@ export const MobileComposerActions = ({
     onRecord?: () => void
     /** Opens the location picker after the sheet closes; absent when this device can't share one. */
     onShareLocation?: () => void
+    /** Opens the contact picker after the sheet closes; absent when this device can't share one. */
+    onShareContact?: () => void
 }) => {
     const [sheetOpen, setSheetOpen] = useState(false)
     // In the edit sheet this sheet stacks on top of it, pushing it back like the other nested sheets.
@@ -81,6 +84,7 @@ export const MobileComposerActions = ({
     )
 
     const iosApp = !!import.meta.env.VITE_NATIVE && window.Capacitor?.getPlatform() === "ios"
+    const androidApp = !!import.meta.env.VITE_NATIVE && window.Capacitor?.getPlatform() === "android"
     // The ternary keeps the native chunk out of browser builds entirely.
     const pickNative = import.meta.env.VITE_NATIVE
         ? (kind: "files" | "photos") => {
@@ -128,6 +132,18 @@ export const MobileComposerActions = ({
             : []),
         ...(onShareLocation
             ? [{ icon: MapPin, label: _("Location"), onSelect: () => { afterClose.current = onShareLocation } }]
+            : []),
+        ...(onShareContact
+            ? [{
+                icon: UserRound,
+                label: _("Contact"),
+                onSelect: () => {
+                    // The native picker sits above the WebView: open it while the sheet closes, like Photos.
+                    // The Android app opens its Phone/Email chooser (a web drawer) instead, so that waits.
+                    if (androidApp) afterClose.current = onShareContact
+                    else onShareContact()
+                },
+            }]
             : []),
         ...(inEditor ? [] : [
             { icon: ChartBar, label: _("Poll"), onSelect: () => setPollOpen(true) },
