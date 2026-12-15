@@ -1,7 +1,7 @@
 import { useEffect, useRef, type CSSProperties, type RefObject } from "react"
 import { EmojiFace } from "@components/common/EmojiFace"
 import { hapticThud } from "@utils/haptics"
-import { formatNumber, numeralEms } from "../format"
+import { formatNumeral, numeralEms } from "../format"
 import { Lockup } from "../RecapChrome"
 import { avatarUser, RecapAvatar } from "../sheets/PeopleSheet"
 import { ChannelGlyph } from "../sheets/ChannelsSheet"
@@ -32,7 +32,7 @@ export function ShareCard({ recap, live, frame, cardRef }: ShareCardProps) {
                 </div>
                 <div className="poster-hero">
                     <div className="poster-item" style={{ "--k": 0, "--ems": numeralEms(yours) } as CSSProperties}>
-                        <b>{formatNumber(yours)}</b>
+                        <b>{formatNumeral(yours)}</b>
                         <span>{heroCaption(yours)}</span>
                     </div>
                 </div>

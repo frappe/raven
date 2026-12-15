@@ -1,5 +1,5 @@
 import _ from "@lib/translate"
-import { formatNumber, numeralEms } from "../format"
+import { formatNumeral, numeralEms } from "../format"
 import { drawSprite } from "../motion/pileDrawing"
 import type { RecapData } from "../types"
 import { cardRows, heroCaption } from "./cardContent"
@@ -49,7 +49,7 @@ function paint(painter: Painter, recap: RecapData) {
     if (pictures.logo) context.drawImage(pictures.logo, logo.x, logo.y, logo.width, logo.height)
     const nameWidth = text(painter, _("Raven"), name, theme.ink)
     text(painter, String(recap.year), { ...name, x: name.x + nameWidth + yearGap, weight: yearWeight }, theme.muted)
-    text(painter, formatNumber(yours), layout.numeral, theme.ink)
+    text(painter, formatNumeral(yours), layout.numeral, theme.ink)
     text(painter, heroCaption(yours), layout.caption, theme.ink)
     for (const tile of layout.tiles) paintTile(painter, tile)
 }

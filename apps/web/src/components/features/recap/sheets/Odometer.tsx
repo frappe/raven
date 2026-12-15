@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react"
-import { formatNumber, numeralEms } from "../format"
+import { formatNumeral, numeralEms } from "../format"
 
 const DIGITS = "01234567890123456789".split("")
 
@@ -18,7 +18,7 @@ function odometerCharacters(formatted: string): OdometerCharacter[] {
 
 /** A count that rolls into place digit by digit once its sheet is live. */
 function Odometer({ value }: { value: number }) {
-    const formatted = formatNumber(value)
+    const formatted = formatNumeral(value)
     return (
         <span className="od" role="img" aria-label={formatted}>
             {odometerCharacters(formatted).map(({ character, digit, fromRight }, position) =>
