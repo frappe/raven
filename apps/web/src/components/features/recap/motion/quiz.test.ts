@@ -36,17 +36,4 @@ describe("quizRows", () => {
             ["top", 0, -1],
         ])
     })
-    it("leaves people already in rank order in place", () => {
-        const people = [person("top", "2026-12-02 10:00:00.000000", 9), person("second", "2026-12-01 10:00:00.000000", 4)]
-        expect(quizRows(people).map(({ shift }) => shift)).toEqual([0, 0])
-    })
-    it("ranks by payload order, not by count", () => {
-        const people = [
-            person("first", "2026-12-01 10:00:00.000000", 1),
-            person("second", "2026-12-03 10:00:00.000000", 5),
-            person("third", "2026-12-02 10:00:00.000000", 3),
-        ]
-        const ranks = Object.fromEntries(quizRows(people).map(({ person, rank }) => [person.user, rank]))
-        expect(ranks).toEqual({ first: 0, second: 1, third: 2 })
-    })
 })

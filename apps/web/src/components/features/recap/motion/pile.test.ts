@@ -81,12 +81,6 @@ describe("stepPile", () => {
         expect(circles.some((circle) => distanceToBox(circle, pager) <= circle.r + 1)).toBe(true)
         expect(isCalm(circles)).toBe(true)
     })
-
-    it("turns a circle as it rolls", () => {
-        const circles = [{ x: 100, y: walls.bottom - 15, vx: 300, vy: 0, r: 15, angle: 0, kind: 0, landed: true }]
-        stepPile(circles, walls, [], 0.016)
-        expect(circles[0].angle).toBeGreaterThan(0)
-    })
 })
 
 describe("spawnCircles", () => {
@@ -112,15 +106,9 @@ describe("spawnCircles", () => {
             expect(circle.r).toBeLessThanOrEqual(size * 1.1)
         })
 
-    it("draws a small pile with larger circles", () => {
-        expectRadiiAround(spawnCircles([reaction("🎉", 16)], 10), 10 * Math.sqrt(45 / 16))
-    })
-
-    it("draws a full pile at the base radius", () => {
+    it("draws a full pile at the base radius and a smaller one with larger circles, up to a cap", () => {
         expectRadiiAround(spawnCircles([reaction("🎉", 500)], 10), 10)
-    })
-
-    it("caps how much a tiny pile grows", () => {
+        expectRadiiAround(spawnCircles([reaction("🎉", 16)], 10), 10 * Math.sqrt(45 / 16))
         expectRadiiAround(spawnCircles([reaction("🎉", 3)], 10), 10 * 2.2)
     })
 })

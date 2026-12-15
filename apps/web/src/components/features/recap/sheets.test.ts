@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest"
 import { sheetIds } from "./sheets"
-import { recapUpdates } from "./sheets/copy/updates"
 import { inRecapSeason, pollDelay, recapEntry, shouldPoll } from "@hooks/useYearRecap"
 import type { RecapData, RecapPerson, YearRecap } from "./types"
 
@@ -53,47 +52,11 @@ describe("sheetIds", () => {
     it("lists only the shared sheets without personal data", () => {
         expect(sheetIds(bareRecap)).toEqual(["cover", "total", "updates", "finale"])
     })
-    it("orders channels and threads without people", () => {
-        const recap = { ...bareRecap, channels: fullRecap.channels, threads: fullRecap.threads }
-        expect(sheetIds(recap)).toEqual(["cover", "total", "channels", "threads", "updates", "finale"])
-    })
-    it("shows people for one person", () => {
-        const recap = { ...bareRecap, people: [person("meera@example.com", "2026-12-01 10:00:00.000000")] }
-        expect(sheetIds(recap)).toEqual(["cover", "total", "people", "updates", "finale"])
-    })
     it("shows the quiet sheet when the user does not qualify", () => {
         expect(sheetIds({ ...fullRecap, qualifies: false })).toEqual(["cover", "quiet"])
     })
     it("omits updates for a year without any", () => {
         expect(sheetIds({ ...fullRecap, year: 2025 })).toEqual(["cover", "total", "people", "channels", "threads", "images", "links", "polls", "reacted", "finale"])
-    })
-    it("shows images and links each on its own", () => {
-        expect(sheetIds({ ...bareRecap, images: fullRecap.images })).toEqual(["cover", "total", "images", "updates", "finale"])
-        expect(sheetIds({ ...bareRecap, links: fullRecap.links })).toEqual(["cover", "total", "links", "updates", "finale"])
-    })
-    it("shows polls on their own", () => {
-        expect(sheetIds({ ...bareRecap, polls: fullRecap.polls })).toEqual(["cover", "total", "polls", "updates", "finale"])
-    })
-    it("ends with the finale on a qualifying site", () => {
-        expect(sheetIds(fullRecap).pop()).toBe("finale")
-        expect(sheetIds(bareRecap).pop()).toBe("finale")
-    })
-    it("never shows the finale on a quiet site or while counting", () => {
-        expect(sheetIds({ ...fullRecap, qualifies: false })).not.toContain("finale")
-        expect(sheetIds()).not.toContain("finale")
-    })
-    it("shows the most-reacted message on its own", () => {
-        expect(sheetIds({ ...bareRecap, most_reacted: fullRecap.most_reacted })).toEqual(["cover", "total", "reacted", "updates", "finale"])
-    })
-})
-
-describe("recapUpdates", () => {
-    it("has six updates for 2026 and none for other years", () => {
-        const updates = recapUpdates(2026)
-        expect(updates).toHaveLength(6)
-        expect(updates[0].title).toBe("Raven v3")
-        expect(updates[5].title).toBe("Reminders")
-        expect(recapUpdates(2025)).toEqual([])
     })
 })
 

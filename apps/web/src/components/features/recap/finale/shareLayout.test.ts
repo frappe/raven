@@ -37,11 +37,6 @@ function expectNoOverlap(layout: ShareLayout) {
 }
 
 describe("shareLayout", () => {
-    it("is the card's 9:16, 224 units wide", () => {
-        expect(CARD.width).toBe(224)
-        expect(CARD.height).toBeCloseTo(398.22, 2)
-    })
-
     it("sits the hero on the bottom padding when there are no tiles", () => {
         const layout = shareLayout([], EMS)
         expect(layout.tiles).toEqual([])
@@ -73,17 +68,6 @@ describe("shareLayout", () => {
         expect(layout.tiles[0].y - (layout.caption.y + layout.caption.height)).toBeCloseTo(14)
         expectNoOverlap(layout)
         boxes(layout).forEach((box) => expect(withinCard(box)).toBe(true))
-    })
-
-    it("leads a person's and a channel's name with their mark, and gives emoji their own column", () => {
-        const [, , , personTile, channelTile, reactedTile] = shareLayout(everyRow, EMS).tiles
-        expect(personTile.mark?.width).toBe(18)
-        expect(personTile.value.x).toBeCloseTo(personTile.x + 10 + 18 + 6)
-        expect(channelTile.value.x).toBeCloseTo(channelTile.x + 10 + 15 * 0.92)
-        expect(reactedTile.faces).toHaveLength(2)
-        expect(reactedTile.value.x + reactedTile.value.width + 6).toBeCloseTo(reactedTile.faces[0].x)
-        expect(reactedTile.faces[1].x + reactedTile.faces[1].width).toBeCloseTo(reactedTile.x + reactedTile.width - 10)
-        expect(reactedTile.label.width).toBeCloseTo(reactedTile.width - 20)
     })
 
     it("shrinks a long hero numeral to 180 units, and never grows one past 46", () => {

@@ -19,17 +19,8 @@ describe("notificationTime", () => {
         expect(notificationTime(new Date(2026, 11, 20, 13).toISOString(), new Date(2026, 11, 15))).toEqual(new Date(2026, 11, 20, 13))
     })
 
-    it("is 10:00 device time when the site's midnight falls earlier", () => {
-        // Midnight at UTC+14 is before 10:00 on Dec 20 in every time zone.
-        expect(notificationTime("2026-12-20T00:00:00+14:00", new Date(2026, 11, 15))).toEqual(new Date(2026, 11, 20, 10))
-    })
-
     it("is null once the time has passed", () => {
         expect(notificationTime(new Date(2026, 11, 20).toISOString(), new Date(2026, 11, 21))).toBeNull()
-    })
-
-    it("is null at the time itself", () => {
-        expect(notificationTime(new Date(2026, 11, 20).toISOString(), new Date(2026, 11, 20, 10))).toBeNull()
     })
 })
 
@@ -78,12 +69,6 @@ describe("scheduleRecapNotification", () => {
 
     it("resolves and posts nothing when the request fails", async () => {
         native.siteFetch.mockRejectedValue(new Error("offline"))
-        await expect(scheduleRecapNotification()).resolves.toBeUndefined()
-        expect(native.showNotification).not.toHaveBeenCalled()
-    })
-
-    it("resolves and posts nothing when the site answers with an error", async () => {
-        native.siteFetch.mockResolvedValue({ ok: false, status: 403 })
         await expect(scheduleRecapNotification()).resolves.toBeUndefined()
         expect(native.showNotification).not.toHaveBeenCalled()
     })

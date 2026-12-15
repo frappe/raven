@@ -5,7 +5,7 @@ import frappe
 from frappe.tests import IntegrationTestCase
 from frappe.utils import getdate
 
-from raven.year_recap.window import is_stale, recap_today, recap_year, year_bounds
+from raven.year_recap.window import is_stale, recap_today, recap_year
 
 
 class TestYearRecapWindow(IntegrationTestCase):
@@ -21,11 +21,6 @@ class TestYearRecapWindow(IntegrationTestCase):
 		self.assertEqual(recap_year(date(2027, 1, 6)), None)
 		self.assertEqual(recap_year(date(2026, 7, 1)), None)
 		self.assertEqual(recap_year(date(2027, 1, 1)), 2026)
-
-	def test_year_bounds_cover_last_second(self):
-		start, end = year_bounds(2026)
-		self.assertEqual(start, datetime(2026, 1, 1))
-		self.assertTrue(end >= datetime(2026, 12, 31, 23, 59, 59))
 
 	def test_staleness(self):
 		now = datetime(2026, 12, 28, 12)

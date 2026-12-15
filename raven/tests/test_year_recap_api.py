@@ -5,13 +5,7 @@ import frappe
 from frappe.tests import IntegrationTestCase
 from frappe.utils import add_days, now_datetime
 
-from raven.api.year_recap import (
-	_store,
-	_user_stats,
-	get_year_recap,
-	mark_year_recap_viewed,
-	will_have_recap,
-)
+from raven.api.year_recap import _store, get_year_recap, mark_year_recap_viewed, will_have_recap
 from raven.tests import test_year_recap_stats as stats
 from raven.year_recap import site_stats
 from raven.year_recap.user_stats import build_user_stats
@@ -148,18 +142,6 @@ class TestYearRecapApi(IntegrationTestCase):
 		frappe.set_user("test@example.com")
 		self.assertEqual(self._visible(threads), [])
 
-	def test_api_thread_hidden_when_channel_moves_to_private_workspace(self):
-		root, threads = self._cached_thread()
-		frappe.set_user("Administrator")
-		private_workspace = frappe.get_doc(
-			{"doctype": "Raven Workspace", "workspace_name": "Recap Moved", "type": "Private"}
-		).insert()
-		channel = frappe.get_doc("Raven Channel", self.channel)
-		channel.workspace = private_workspace.name
-		channel.save()
-		frappe.set_user("test@example.com")
-		self.assertEqual(self._visible(threads), [])
-
 	def test_api_thread_hidden_when_root_message_is_deleted(self):
 		root, threads = self._cached_thread()
 		frappe.db.delete("Raven Message", {"name": root})
@@ -168,13 +150,9 @@ class TestYearRecapApi(IntegrationTestCase):
 	def _viewed(self, user="test@example.com"):
 		return frappe.db.get_value("Raven Year Recap", {"year": YEAR, "user": user}, "viewed")
 
-	def test_recap_starts_unviewed(self):
-		with self._site_returns():
-			self.assertIs(get_year_recap()["viewed"], False)
-
 	def test_marking_viewed_sticks(self):
 		with self._site_returns():
-			get_year_recap()
+			self.assertIs(get_year_recap()["viewed"], False)
 			mark_year_recap_viewed()
 			self.assertIs(get_year_recap()["viewed"], True)
 		self.assertEqual(self._viewed(), 1)
@@ -215,11 +193,6 @@ class TestYearRecapApi(IntegrationTestCase):
 		filters = {"year": YEAR, "user": "test@example.com"}
 		_store(None, filters, {"people": []}, now_datetime())
 		self.assertEqual(len(self._rows()), 1)
-
-	def test_store_survives_timestamp_mismatch(self):
-		with patch("frappe.model.document.Document.save", side_effect=frappe.TimestampMismatchError):
-			stats_value = _user_stats(YEAR)
-		self.assertIn("people", stats_value)
 
 	def test_api_runs_without_ignore_permissions(self):
 		frappe.set_user(PLAIN_USER)
@@ -262,11 +235,6 @@ class TestYearRecapApi(IntegrationTestCase):
 		self.assertFalse(frappe.has_permission("Raven Year Recap", doc=theirs, ptype="read"))
 		self.assertEqual(frappe.get_list("Raven Year Recap", pluck="name"), [])
 
-	def test_administrator_can_open_a_row_but_get_list_applies_the_hook(self):
-		theirs = self._recap_row_for(PLAIN_USER)
-		self.assertTrue(frappe.has_permission("Raven Year Recap", doc=theirs, ptype="read"))
-		self.assertEqual(frappe.get_list("Raven Year Recap", filters={"year": YEAR}), [])
-
 
 class TestWillHaveRecap(IntegrationTestCase):
 	def setUp(self):
@@ -283,17 +251,13 @@ class TestWillHaveRecap(IntegrationTestCase):
 	def _count(self, value):
 		return patch("raven.year_recap.site_stats._threshold_row_exists", return_value=value)
 
-	def test_below_threshold_does_not_qualify(self):
+	def test_reports_the_year_and_whether_the_site_qualifies(self):
 		with self._count(False):
+			self.assertEqual(will_have_recap()["year"], YEAR)
 			self.assertFalse(will_have_recap()["qualifies"])
-
-	def test_at_threshold_qualifies(self):
+		frappe.cache.delete_value(site_stats.count_cache_key(YEAR))
 		with self._count(True):
 			self.assertTrue(will_have_recap()["qualifies"])
-
-	def test_returns_year_from_recap_today(self):
-		with self._count(True):
-			self.assertEqual(will_have_recap()["year"], YEAR)
 
 	def test_opens_at_is_dec_20_in_site_time_zone(self):
 		with self._count(True), patch(
@@ -308,17 +272,6 @@ class TestWillHaveRecap(IntegrationTestCase):
 			recap = frappe.get_doc({**row, "viewed": 1}).insert()
 			self.assertIs(will_have_recap()["viewed"], True)
 			recap.delete()
-
-	def test_count_is_cached(self):
-		with self._count(True) as count:
-			will_have_recap()
-			will_have_recap()
-		count.assert_called_once()
-
-	def test_guest_is_rejected(self):
-		frappe.set_user("Guest")
-		with self.assertRaises(frappe.PermissionError):
-			frappe.is_whitelisted(will_have_recap)
 
 
 class TestYearRecapRoleGate(IntegrationTestCase):

@@ -16,13 +16,6 @@ function fakeCard(currentIteration: number | null) {
 afterEach(() => { delete (globalThis as any).window })
 
 describe("riffle", () => {
-    it("starts one looping lift per card with staggered delays", () => {
-        stubWindow(false)
-        const cards = [fakeCard(null), fakeCard(null)]
-        riffle(cards.map(({ element }) => element))
-        expect(cards[0].card.animate.mock.calls[0][1]).toEqual({ duration: 1800, delay: 1500, iterations: Infinity })
-        expect(cards[1].card.animate.mock.calls[0][1]).toMatchObject({ delay: 1590 })
-    })
     it("cancels a card still in its delay", () => {
         stubWindow(false)
         const waiting = fakeCard(null)

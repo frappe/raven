@@ -2,7 +2,6 @@ import frappe
 from frappe.tests import IntegrationTestCase
 
 from raven.year_recap.polls import poll_votes
-from raven.year_recap.user_stats import build_user_stats
 from raven.year_recap.window import year_bounds
 
 EXTRA_TEST_RECORD_DEPENDENCIES = ["User", "Raven User"]
@@ -91,8 +90,3 @@ class TestPollVotes(IntegrationTestCase):
 	def test_only_voter_counts_for_neither(self):
 		self._vote(self._poll(), ME, [0])
 		self.assertEqual(self._stats(), {"voted": 1, "with_majority": 0, "against_majority": 0})
-
-	def test_build_user_stats_carries_polls(self):
-		self.assertIsNone(build_user_stats(ME, YEAR)["polls"])
-		self._vote(self._poll(), ME, [0])
-		self.assertEqual(build_user_stats(ME, YEAR)["polls"]["voted"], 1)

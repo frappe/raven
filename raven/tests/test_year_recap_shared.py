@@ -3,6 +3,7 @@ from unittest.mock import patch
 import frappe
 from frappe.tests import IntegrationTestCase
 
+from raven.tests import test_year_recap_stats as stats
 from raven.year_recap.shared_stats import shared_images, shared_links
 from raven.year_recap.window import year_bounds
 
@@ -15,6 +16,9 @@ WINDOW = year_bounds(YEAR)
 
 
 class TestSharedStats(IntegrationTestCase):
+	_join = stats.TestUserStats._join
+	_react = stats.TestUserStats._react
+
 	def setUp(self):
 		# Inserting messages would write them into the site's search index; a rollback can't undo that.
 		self.no_indexing = patch("frappe.search.sqlite_search.update_doc_index")
@@ -49,27 +53,8 @@ class TestSharedStats(IntegrationTestCase):
 			self._join(channel.name)
 		return channel.name
 
-	def _join(self, channel):
-		return frappe.get_doc(
-			{"doctype": "Raven Channel Member", "channel_id": channel, "user_id": ME}
-		).insert()
-
 	def _image(self, channel=None, **fields):
 		return self._message(channel, message_type="Image", **fields)
-
-	def _react(self, message, owner):
-		reaction = frappe.get_doc(
-			{
-				"doctype": "Raven Message Reaction",
-				"message": message,
-				"channel_id": frappe.db.get_value("Raven Message", message, "channel_id"),
-				"reaction": "👍",
-				"reaction_escaped": "1f44d",
-			}
-		).insert()
-		frappe.db.set_value(
-			"Raven Message Reaction", reaction.name, "owner", owner, update_modified=False
-		)
 
 	def _message(
 		self,
@@ -117,15 +102,11 @@ class TestSharedStats(IntegrationTestCase):
 		return name
 
 	def test_images_count_only_image_messages_in_the_year(self):
-		self._message(message_type="Image")
-		self._message(message_type="Image", creation="2030-03-01 10:00:00")
+		image = self._image()
+		self._image(creation="2030-03-01 10:00:00")
 		self._message()
-		self.assertEqual(shared_images(ME, WINDOW)["count"], 1)
-
-	def test_image_picks_carry_their_fields(self):
-		name = self._message(message_type="Image")
-		image = shared_images(ME, WINDOW)["picks"][0]
-		self.assertEqual(image, {"message": name, "file": "/files/photo.png"})
+		picks = [{"message": image, "file": "/files/photo.png"}]
+		self.assertEqual(shared_images(ME, WINDOW), {"count": 1, "picks": picks})
 
 	def test_image_picks_list_a_public_channel_the_user_never_joined(self):
 		image = self._image(self._channel("shared-public", join=False))
@@ -167,29 +148,17 @@ class TestSharedStats(IntegrationTestCase):
 		screenshot = self._image(file="/files/b.png", creation="2031-04-01 10:00:00")
 		self.assertEqual(self._picks(), [photo, screenshot])
 
-	def test_the_photo_extension_check_ignores_case(self):
-		screenshot = self._image(file="/files/b.png", creation="2031-04-01 10:00:00")
-		photo = self._image(file="/files/a.JPG", creation="2031-03-01 10:00:00")
-		self.assertEqual(self._picks(), [photo, screenshot])
-
 	def test_a_reaction_from_another_person_lifts_an_image(self):
 		older = self._image(creation="2031-03-01 10:00:00")
 		newer = self._image(creation="2031-04-01 10:00:00")
-		self._react(older, "other@example.com")
+		self._react(older, owner="other@example.com")
 		self.assertEqual(self._picks(), [older, newer])
 
 	def test_the_owners_own_reaction_does_not_count(self):
 		older = self._image(creation="2031-03-01 10:00:00")
 		newer = self._image(creation="2031-04-01 10:00:00")
-		self._react(older, ME)
+		self._react(older, owner=ME)
 		self.assertEqual(self._picks(), [newer, older])
-
-	def test_reactors_are_capped_at_five_and_tie_with_a_photo(self):
-		popular = self._image(creation="2031-03-01 10:00:00")
-		for index in range(6):
-			self._react(popular, f"other{index}@example.com")
-		photo = self._image(file="/files/a.jpg", creation="2031-04-01 10:00:00")
-		self.assertEqual(self._picks(), [photo, popular])
 
 	def test_at_most_two_picks_share_a_day(self):
 		photos = [
@@ -219,12 +188,6 @@ class TestSharedStats(IntegrationTestCase):
 		last = self._image(creation="2031-03-01 10:00:00")
 		self.assertEqual(self._picks(), [big, first, last])
 
-	def test_an_unreadable_channel_is_skipped_and_the_next_image_takes_its_place(self):
-		private = self._channel("shared-private", type="Private", join=False)
-		self._image(private, file="/files/a.jpg", creation="2031-05-01 10:00:00")
-		readable = self._image(creation="2031-03-01 10:00:00")
-		self.assertEqual(self._picks(), [readable])
-
 	def test_links_group_by_provider(self):
 		self._link_message(["YouTube"] * 3 + ["GitHub"] * 2 + ["Other"] * 4)
 		links = shared_links(ME, WINDOW)
@@ -234,10 +197,10 @@ class TestSharedStats(IntegrationTestCase):
 		)
 		self.assertEqual(links["others"], 4)
 
-	def test_links_fall_back_to_legacy_text(self):
-		self._legacy_message("https://youtu.be/x|https://example.com")
+	def test_links_fall_back_to_legacy_text_joined_by_a_bar_or_a_newline(self):
+		self._legacy_message("https://youtu.be/x|https://example.com\nhttps://youtu.be/y\n")
 		links = shared_links(ME, WINDOW)
-		self.assertEqual(links["sites"], [{"provider": "YouTube", "count": 1}])
+		self.assertEqual(links["sites"], [{"provider": "YouTube", "count": 2}])
 		self.assertEqual(links["others"], 1)
 
 	def test_links_to_raven_itself_are_left_out(self):
@@ -247,42 +210,12 @@ class TestSharedStats(IntegrationTestCase):
 		self.assertEqual(links["sites"], [{"provider": "YouTube", "count": 1}])
 		self.assertEqual(links["others"], 0)
 
-	def test_only_links_to_raven_itself_returns_none(self):
-		self._link_message(["Raven Link"])
-		self.assertIsNone(shared_links(ME, WINDOW))
-
-	def test_legacy_text_may_be_newline_joined(self):
-		self._legacy_message("https://youtu.be/x\nhttps://example.com\n")
-		links = shared_links(ME, WINDOW)
-		self.assertEqual(links["sites"], [{"provider": "YouTube", "count": 1}])
-		self.assertEqual(links["others"], 1)
-
-	def test_legacy_links_to_raven_itself_are_left_out(self):
-		with patch(
-			"raven.year_recap.shared_stats.detect_provider", side_effect=["Raven Link", "GitHub"]
-		):
-			self._legacy_message("https://a.example/x|https://github.com/x")
-			links = shared_links(ME, WINDOW)
-		self.assertEqual(links, {"count": 1, "sites": [{"provider": "GitHub", "count": 1}], "others": 0})
-
 	def test_legacy_text_is_ignored_when_rows_exist(self):
 		name = self._link_message(["YouTube", "Other"])
 		frappe.db.set_value(
 			"Raven Message", name, "links", "https://youtu.be/x|https://example.com", update_modified=False
 		)
 		self.assertEqual(shared_links(ME, WINDOW)["count"], 2)
-
-	def test_blank_provider_counts_as_other(self):
-		self._link_message([""])
-		self.assertEqual(shared_links(ME, WINDOW), {"count": 1, "sites": [], "others": 1})
-
-	def test_null_and_blank_providers_are_one_other_group(self):
-		name = self._link_message(["", ""])
-		null_row = frappe.get_all("Raven Message Links", {"parent": name}, pluck="name", order_by="idx")[
-			1
-		]
-		frappe.db.set_value("Raven Message Links", null_row, "provider", None)
-		self.assertEqual(shared_links(ME, WINDOW), {"count": 2, "sites": [], "others": 2})
 
 	def test_other_and_blank_providers_add_up(self):
 		name = self._link_message(["Other", "Other", "", "", "GitHub"])

@@ -1,7 +1,7 @@
 /** Names that may pan; each holds its text in one inner `.pan` span. */
 const NAME_BOXES = ".row .name, .t-channel"
 /** The rows' entrances have settled by then. */
-export const PAN_DELAY_MS = 1600
+const PAN_DELAY_MS = 1600
 const PIXELS_PER_SECOND = 60
 const TRAVEL_MIN_MS = 500
 const TRAVEL_MAX_MS = 1600

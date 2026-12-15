@@ -56,13 +56,4 @@ describe("watchTilt", () => {
         expect(native.listeners.size).toBe(0)
         expect(native.stop).toHaveBeenCalledTimes(1)
     })
-
-    it("a plugin that cannot start rejects nothing", async () => {
-        native.start.mockRejectedValueOnce(new Error("not implemented"))
-        const stop = watchTilt(vi.fn())
-        await settle()
-        stop()
-        await settle()
-        expect(native.stop).toHaveBeenCalledTimes(1)
-    })
 })

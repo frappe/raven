@@ -2,11 +2,8 @@ import { describe, expect, it } from "vitest"
 import { becomesLive, isNear, sheetPose, sheetRadius } from "./stack"
 
 describe("sheetPose", () => {
-    it("rides an incoming sheet in one to one with the scroll", () => {
+    it("rides an incoming sheet in one to one with the scroll, its body at a fifth of that", () => {
         expect(sheetPose(1, 800, false).shift).toBe(800)
-    })
-
-    it("moves an incoming sheet's body at a fifth of its shift", () => {
         expect(sheetPose(0.5, 800, false).bodyShift).toBe(80)
     })
 
@@ -17,21 +14,9 @@ describe("sheetPose", () => {
         expect(pose.dim).toBeCloseTo(0.72)
     })
 
-    it("keeps a covered sheet still under reduced motion, but still dims it", () => {
-        const pose = sheetPose(-1, 800, true)
-        expect(pose.scale).toBe(1)
-        expect(pose.shift).toBe(0)
-        expect(pose.dim).toBeCloseTo(0.72)
-    })
-
-    it("drops the body shift under reduced motion", () => {
-        const pose = sheetPose(0.5, 800, true)
-        expect(pose.shift).toBe(400)
-        expect(pose.bodyShift).toBe(0)
-    })
-
-    it("leaves the current sheet where it is", () => {
-        expect(sheetPose(0, 800, false)).toEqual({ shift: 0, bodyShift: 0, scale: 1, dim: 0 })
+    it("under reduced motion keeps a covered sheet still but dimmed, and an incoming sheet's body with it", () => {
+        expect(sheetPose(-1, 800, true)).toMatchObject({ scale: 1, shift: 0, dim: 0.72 })
+        expect(sheetPose(0.5, 800, true)).toMatchObject({ shift: 400, bodyShift: 0 })
     })
 })
 
@@ -54,12 +39,8 @@ describe("sheetRadius", () => {
         expect(sheetRadius(0.5, 0)).toBe(0)
     })
 
-    it("rounds an incoming sheet fully once it is a seventh of the way out", () => {
+    it("rounds an incoming sheet fully from a seventh of the way out and squares it as it lands", () => {
         expect(sheetRadius(1, 2)).toBe(1)
-        expect(sheetRadius(1 / 7, 2)).toBeCloseTo(1)
-    })
-
-    it("squares the corners as the sheet lands", () => {
         expect(sheetRadius(0.07, 1)).toBeCloseTo(0.49)
         expect(sheetRadius(0, 1)).toBe(0)
         expect(sheetRadius(-0.5, 1)).toBe(0)

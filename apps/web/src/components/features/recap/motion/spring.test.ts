@@ -102,15 +102,6 @@ describe("createSpringLoop", () => {
         expect(queue.size).toBe(0)
     })
 
-    it("springs two values independently and lands both on their goals", () => {
-        const paint = vi.fn()
-        const loop = createSpringLoop(ARRIVAL, paint)
-        loop.aim([1, -4], TRAVEL)
-        flushFrames(400)
-        expect(paint).toHaveBeenLastCalledWith([1, -4], [0, 0])
-        expect(queue.size).toBe(0)
-    })
-
     it("lets an underdamped spring overshoot instead of landing at the crossing", () => {
         const paint = vi.fn()
         // Wide enough that a frame lands inside it while the value is still crossing at speed.

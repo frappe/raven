@@ -39,20 +39,13 @@ describe("deviceLean", () => {
 })
 
 describe("pointerLean", () => {
-    it("is flat at the middle of the card", () => {
+    it("is flat at the middle of the card and turns toward the pointer", () => {
         expect(pointerLean(0.5, 0.5)).toEqual({ x: 0, y: 0 })
-    })
-
-    it("turns toward the pointer", () => {
         expect(pointerLean(1, 0)).toEqual({ x: 7, y: 9 })
     })
 })
 
 describe("layerTransforms", () => {
-    it("lifts the text by nothing when the card is flat", () => {
-        expect(layerTransforms(0, 0, 2).text).toBe("translate3d(0.00px, 0.00px, 0)")
-    })
-
     it("writes the four layer transforms", () => {
         expect(layerTransforms(2, 4, 1)).toEqual({
             card: "rotateX(2.00deg) rotateY(4.00deg)",

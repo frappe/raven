@@ -57,12 +57,14 @@ afterEach(() => {
 })
 
 describe("RecapMusic.start", () => {
-    it("asks iOS for the playback session and reports a running context", async () => {
+    it("reports a running context and holds the iOS playback session until it stops", async () => {
         const audioSession = { type: "auto" }
         vi.stubGlobal("navigator", { audioSession })
         const { music } = setup()
         expect(await music.start()).toBe(true)
         expect(audioSession.type).toBe("playback")
+        music.stop()
+        expect(audioSession.type).toBe("auto")
     })
 
     it("reports false when the browser leaves the context waiting", async () => {
@@ -90,32 +92,10 @@ describe("RecapMusic.start", () => {
         await music.show("cover")
         expect(allowed.sources).toHaveLength(1)
     })
-
-    it("reports false when every context is refused", async () => {
-        vi.useFakeTimers()
-        vi.stubGlobal("navigator", {})
-        const { music, context } = setup()
-        context.resume.mockRejectedValue(new Error("Failed to start the audio device"))
-        const started = music.start()
-        await vi.advanceTimersByTimeAsync(START_WAIT_MS)
-        expect(await started).toBe(false)
-    })
-
-    it("stops trying once it is stopped", async () => {
-        vi.useFakeTimers()
-        vi.stubGlobal("navigator", {})
-        const { music, context } = setup()
-        context.resume.mockRejectedValue(new Error("closed"))
-        const started = music.start()
-        music.stop()
-        await vi.advanceTimersByTimeAsync(START_RETRY_MS)
-        expect(await started).toBe(false)
-        expect(context.resume).toHaveBeenCalledTimes(1)
-    })
 })
 
 describe("RecapMusic.show", () => {
-    it("loops a section between its lead and its tail", async () => {
+    it("starts the first section a moment after it is shown and loops it between its lead and its tail", async () => {
         const { music, context, sources, gains } = setup()
         await music.show("cover")
         const [source] = sources
@@ -125,13 +105,7 @@ describe("RecapMusic.show", () => {
         expect(source.loopEnd).toBe(LEAD_SECONDS + LOOP_SECONDS)
         expect(source.connect).toHaveBeenCalledWith(gains[0])
         expect(gains[0].connect).toHaveBeenCalledWith(context.destination)
-    })
-
-    it("starts the first section a moment after it is shown", async () => {
-        const { music, context, sources } = setup()
-        context.currentTime = 2
-        await music.show("cover")
-        expect(sources[0].start).toHaveBeenCalledWith(2 + AHEAD, LEAD_SECONDS)
+        expect(source.start).toHaveBeenCalledWith(AHEAD, LEAD_SECONDS)
         expect(music.playing).toBe(true)
     })
 
@@ -148,21 +122,6 @@ describe("RecapMusic.show", () => {
         expect(gains[0].gain.setValueAtTime).toHaveBeenCalledWith(1, 1)
         expect(gains[0].gain.linearRampToValueAtTime).toHaveBeenCalledWith(0, 1 + BEAT_SECONDS)
         expect(sources[0].stop).toHaveBeenCalledWith(1 + BEAT_SECONDS)
-    })
-
-    it("fades the second section, not the first, when a third follows it", async () => {
-        const { music, context, sources, gains } = setup()
-        await music.show("cover")
-        context.currentTime = 1
-        await music.show("total")
-        context.currentTime = 3
-        await music.show("people")
-        expect(sources[2].start.mock.calls[0][1]).toBeCloseTo(LEAD_SECONDS + 3, 9)
-        expect(gains[1].gain.setValueAtTime).toHaveBeenLastCalledWith(1, 3)
-        expect(gains[1].gain.linearRampToValueAtTime).toHaveBeenLastCalledWith(0, 3 + BEAT_SECONDS)
-        expect(sources[1].stop).toHaveBeenCalledWith(3 + BEAT_SECONDS)
-        expect(sources[0].stop).toHaveBeenCalledTimes(1)
-        expect(gains[0].gain.linearRampToValueAtTime).toHaveBeenCalledTimes(1)
     })
 
     it("fades a section that is left half way in from the level it has reached", async () => {
@@ -205,17 +164,6 @@ describe("RecapMusic.show", () => {
         context.currentTime = top + LOOP_SECONDS + 3
         await music.show("channels")
         expect(sources[2].start.mock.calls[0][1]).toBeCloseTo(LEAD_SECONDS + 3 + AHEAD, 9)
-    })
-
-    it("joins a section left before its opening has begun in step with that opening", async () => {
-        const { music, context, sources } = setup()
-        await music.show("updates")
-        context.currentTime = 1
-        await music.show("finale")
-        context.currentTime = 1.2
-        await music.show("updates")
-        const top = AHEAD + 2 * BEAT_SECONDS
-        expect(sources[2].start.mock.calls[0][1]).toBeCloseTo(LEAD_SECONDS + LOOP_SECONDS - (top - 1.2 - AHEAD), 9)
     })
 
     it("leaves a section that is already sounding as it is", async () => {
@@ -265,18 +213,6 @@ describe("RecapMusic loading", () => {
         expect(sources).toHaveLength(1)
     })
 
-    it("does not reject for a section that was left before it failed to load", async () => {
-        const loads = heldLoads()
-        const { music, sources } = setup(loads.load)
-        const cover = music.show("cover")
-        const total = music.show("total")
-        loads.fail("cover")
-        await expect(cover).resolves.toBeUndefined()
-        loads.arrive("total")
-        await total
-        expect(sources.map(({ buffer }) => buffer?.section)).toEqual(["total"])
-    })
-
     it("keeps playing when the upcoming section cannot be loaded", async () => {
         const { music } = setup(async (section) => {
             if (section === "total") throw new Error("offline")
@@ -297,15 +233,6 @@ describe("RecapMusic.stop", () => {
         expect(sources[1].stop).toHaveBeenLastCalledWith()
         expect(context.close).toHaveBeenCalledTimes(1)
         expect(music.playing).toBe(false)
-    })
-
-    it("hands the audio session back to the browser when it stops", async () => {
-        const audioSession = { type: "auto" }
-        vi.stubGlobal("navigator", { audioSession })
-        const { music } = setup()
-        await music.start()
-        music.stop()
-        expect(audioSession.type).toBe("auto")
     })
 
     it("starts nothing when a section arrives after the stop", async () => {

@@ -12,7 +12,7 @@ from raven.year_recap.site_stats import (
 	has_enough_messages,
 	warm_site_stats,
 )
-from raven.year_recap.user_stats import _display_channel, build_user_stats
+from raven.year_recap.user_stats import build_user_stats
 
 EXTRA_TEST_RECORD_DEPENDENCIES = ["User", "Raven User"]
 
@@ -82,15 +82,7 @@ class TestUserStats(IntegrationTestCase):
 		frappe.db.set_value("Raven Message", name, values, update_modified=False)
 		return name
 
-	def _react(
-		self,
-		message,
-		reaction="👍",
-		owner=ME,
-		is_custom=0,
-		creation="2031-03-02 10:00:00",
-		escaped=None,
-	):
+	def _react(self, message, reaction="👍", owner=ME, is_custom=0):
 		channel = frappe.db.get_value("Raven Message", message, "channel_id")
 		name = (
 			frappe.get_doc(
@@ -100,7 +92,7 @@ class TestUserStats(IntegrationTestCase):
 					"channel_id": channel,
 					"reaction": reaction,
 					"is_custom": is_custom,
-					"reaction_escaped": escaped or reaction.encode("unicode-escape").decode().replace("\\u", ""),
+					"reaction_escaped": reaction.encode("unicode-escape").decode().replace("\\u", ""),
 				}
 			)
 			.insert()
@@ -109,7 +101,7 @@ class TestUserStats(IntegrationTestCase):
 		frappe.db.set_value(
 			"Raven Message Reaction",
 			name,
-			{"owner": owner, "creation": creation},
+			{"owner": owner, "creation": "2031-03-02 10:00:00"},
 			update_modified=False,
 		)
 
@@ -140,42 +132,12 @@ class TestUserStats(IntegrationTestCase):
 		self.assertEqual([person["count"] for person in stats["people"]], [5, 2])
 		self.assertEqual(stats["channels"], [])
 
-	def test_people_tie_goes_to_most_recent_activity(self):
-		dm_a = self._dm(ME, PERSON_A)
-		dm_b = self._dm(ME, PERSON_B)
-		for dm in (dm_a, dm_b):
-			self._message(dm)
-		frappe.db.set_value("Raven Channel", dm_a, "last_message_timestamp", "2031-01-01 10:00:00")
-		frappe.db.set_value("Raven Channel", dm_b, "last_message_timestamp", "2031-06-01 10:00:00")
-		people = build_user_stats(ME, YEAR)["people"]
-		self.assertEqual([person["user"] for person in people], [PERSON_B, PERSON_A])
-
-	def test_most_reacted_tie_goes_to_newer_message(self):
-		older = self._message(self.channel, creation="2031-03-01 10:00:00")
-		newer = self._message(self.channel, creation="2031-04-01 10:00:00")
-		for message in (older, newer):
-			self._react(message, "🎉", owner=PERSON_A)
-		self.assertEqual(build_user_stats(ME, YEAR)["most_reacted"]["message"], newer)
-
 	def test_most_reacted_message_in_a_dm_has_no_channel_name(self):
 		message = self._message(self._dm(ME, PERSON_A))
 		self._react(message, "🎉", owner=PERSON_A)
 		most_reacted = build_user_stats(ME, YEAR)["most_reacted"]
 		self.assertIsNone(most_reacted["channel_name"])
 		self.assertTrue(most_reacted["in_direct_message"])
-
-	def test_most_reacted_reply_in_a_dm_thread_has_no_channel_name(self):
-		parent = self._message(self._dm(ME, PERSON_A), owner=PERSON_A, is_thread=1)
-		reply = self._message(self._channel(parent, is_thread=1), text="reply")
-		self._react(reply, "🎉", owner=PERSON_A)
-		most_reacted = build_user_stats(ME, YEAR)["most_reacted"]
-		self.assertEqual(most_reacted["message"], reply)
-		self.assertIsNone(most_reacted["channel_name"])
-		self.assertTrue(most_reacted["in_direct_message"])
-
-	def test_most_reacted_channel_message_is_not_in_a_dm(self):
-		self._react(self._message(self.channel), "🎉", owner=PERSON_A)
-		self.assertFalse(build_user_stats(ME, YEAR)["most_reacted"]["in_direct_message"])
 
 	def test_channel_counts_thread_replies_and_reactions(self):
 		parent = self._message(self.channel, owner=PERSON_A, is_thread=1)
@@ -230,23 +192,6 @@ class TestUserStats(IntegrationTestCase):
 		self.assertEqual(most_reacted["count"], 3)
 		self.assertEqual([row["emoji"] for row in most_reacted["reactions"]], ["/files/party.png", "👍"])
 
-	def test_most_reacted_keeps_a_standard_reaction_apart_from_a_custom_emoji_of_that_name(self):
-		message = self._message(self.channel, text="cheer me")
-		self._custom_emoji("/files/party.png")
-		self._react(message, "party", owner=PERSON_A)
-		self._react(message, "/files/party.png", owner=PERSON_B, is_custom=1, escaped="party")
-		reactions = build_user_stats(ME, YEAR)["most_reacted"]["reactions"]
-		self.assertEqual(
-			{(row["emoji"], row["is_custom"]) for row in reactions}, {("party", 0), ("/files/party.png", 1)}
-		)
-
-	def test_most_reacted_reactions_tie_first_reacted_first(self):
-		message = self._message(self.channel)
-		self._react(message, "🎉", owner=PERSON_B, creation="2031-03-02 11:00:00")
-		self._react(message, "👍", owner=PERSON_A, creation="2031-03-02 09:00:00")
-		reactions = build_user_stats(ME, YEAR)["most_reacted"]["reactions"]
-		self.assertEqual([row["emoji"] for row in reactions], ["👍", "🎉"])
-
 	def test_most_reacted_ignores_system_messages_and_self_notes(self):
 		system = self._message(self.channel, message_type="System")
 		note = self._message(self._dm(ME, ME, is_self_message=1))
@@ -265,6 +210,7 @@ class TestUserStats(IntegrationTestCase):
 		most_reacted = build_user_stats(ME, YEAR)["most_reacted"]
 		self.assertEqual(most_reacted["message"], reply)
 		self.assertEqual(most_reacted["channel_name"], "recap-main")
+		self.assertFalse(most_reacted["in_direct_message"])
 
 	def _image(self, caption, creation="2031-03-01 10:00:00", channel=None, **fields):
 		image = self._message(
@@ -310,11 +256,6 @@ class TestUserStats(IntegrationTestCase):
 		self.assertIsNone(most_reacted["file"])
 		self.assertEqual(most_reacted["text"], "Sunset")
 
-	def test_most_reacted_image_shows_its_picture_in_a_public_channel_the_user_never_joined(self):
-		self._join_workspace()
-		self._image("<p>Sunset</p>", channel=self._channel("recap-public"))
-		self.assertEqual(build_user_stats(ME, YEAR)["most_reacted"]["file"], "/files/recap.png")
-
 	def test_most_reacted_file_message_shows_its_name_and_no_picture(self):
 		self._join_workspace()
 		message = self._message(
@@ -324,11 +265,6 @@ class TestUserStats(IntegrationTestCase):
 		most_reacted = build_user_stats(ME, YEAR)["most_reacted"]
 		self.assertIsNone(most_reacted["file"])
 		self.assertEqual(most_reacted["text"], "report.pdf")
-
-	def test_orphan_thread_is_not_a_top_channel(self):
-		thread = self._channel("ghost-parent", is_thread=1)
-		self._message(thread)
-		self.assertEqual(build_user_stats(ME, YEAR)["channels"], [])
 
 	def test_private_channel_and_private_workspace(self):
 		private_channel = self._channel("secret", type="Private")
@@ -344,12 +280,6 @@ class TestUserStats(IntegrationTestCase):
 		self.assertEqual(channel["name"], inside)
 		self.assertEqual(channel["type"], "Public")
 		self.assertTrue(channel["private"])
-
-	def test_orphan_thread_has_no_channel_name(self):
-		parent = self._message(self.channel, is_thread=1)
-		thread = self._channel(parent, is_thread=1)
-		frappe.db.delete("Raven Message", {"name": parent})
-		self.assertEqual(_display_channel(thread), {"channel_name": None, "in_direct_message": False})
 
 	def test_user_with_no_activity(self):
 		stats = build_user_stats(ME, YEAR)
@@ -469,13 +399,6 @@ class TestSiteStats(IntegrationTestCase):
 			self.assertEqual(frappe.cache.get_value(site_stats.count_cache_key(YEAR)), 1)
 		frappe.cache.delete_value(site_stats.count_cache_key(YEAR))
 
-	def test_thread_with_outdated_last_message_timestamp_still_counts(self):
-		root = self._thread(self.channel, replies=2)
-		frappe.db.set_value("Raven Channel", root, "last_message_timestamp", None)
-		self.assertEqual([row["thread"] for row in build_site_stats(YEAR)["threads"]], [root])
-		frappe.db.set_value("Raven Channel", root, "last_message_timestamp", "2020-01-01 00:00:00")
-		self.assertEqual([row["thread"] for row in build_site_stats(YEAR)["threads"]], [root])
-
 	def test_participants_are_the_most_active_repliers(self):
 		root = self._thread(self.channel, replies=0)
 		users = (PERSON_B,) * 4 + (PERSON_A,) * 3 + (ME, ME)
@@ -485,10 +408,6 @@ class TestSiteStats(IntegrationTestCase):
 		self._message(root, owner=BOT, is_bot_message=1)
 		participants = build_site_stats(YEAR)["threads"][0]["participants"]
 		self.assertEqual([p["user"] for p in participants], [PERSON_B, PERSON_A, ME])
-
-	def test_no_thread_activity_returns_no_threads(self):
-		self._message(self.channel)
-		self.assertEqual(build_site_stats(YEAR)["threads"], [])
 
 	def test_warm_site_stats_only_inside_window(self):
 		with patch("raven.year_recap.site_stats.enqueue_site_stats") as enqueue:

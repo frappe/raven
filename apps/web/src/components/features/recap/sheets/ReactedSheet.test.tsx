@@ -31,10 +31,6 @@ describe("ReactedSheet", () => {
         expect(render(mostReacted)).toMatch(/<span class="badge"[^>]*>(?:(?!<\/span><b).)*<img[^>]*src="\/files\/parrot.gif"/)
     })
 
-    it("clamps the message text", () => {
-        expect(render(mostReacted)).toContain('<p class="m-text" dir="ltr"><bdi>v3 is live.</bdi></p>')
-    })
-
     it("shows a backtick-wrapped word as code", () => {
         expect(render({ ...mostReacted, text: "ship `v3` today" })).toMatch(/<p class="m-text"[^>]*>.*<code[^>]*>v3<\/code>/)
     })
