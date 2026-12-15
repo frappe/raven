@@ -68,6 +68,10 @@
 .recap .action-btn svg { width: calc(17 * var(--u)); height: calc(17 * var(--u)); }
 .recap[data-frame="phone"] .actions { flex-wrap: nowrap; }
 .recap[data-frame="phone"] .action-btn { flex: 1 1 0; padding: 0 calc(10 * var(--u)); }
+/* The buttons take no tap or focus until they show. */
+.recap .actions { visibility: hidden; }
+.recap .sheet.live .actions { visibility: visible;
+  transition: opacity 520ms ease-out var(--d), transform var(--spring-soft-t) var(--spring-soft) var(--d), visibility 0s var(--d); }
 
 @media (prefers-reduced-motion: reduce) {
   .recap .poster-item { transform: none !important; }
