@@ -6,6 +6,7 @@ import { GroupedAvatars } from "@components/ui/grouped-avatars"
 import { formatNumber } from "../format"
 import type { RecapParticipant, RecapThread, SheetProps } from "../types"
 import { Numeral } from "./Odometer"
+import { Statement } from "./Statement"
 
 /** Replies the top thread needs before the note says it kept going. */
 const LONG_THREAD = 10
@@ -17,10 +18,11 @@ export function ThreadsSheet({ recap }: SheetProps) {
         <>
             <div className="copy">
                 <p className="lead" data-in="blur">{_("The longest threads this year")}</p>
-                <Numeral value={top.replies} />
-                <p className="title sm" data-in="blur" style={{ "--d": "560ms" } as CSSProperties}>
-                    {top.replies === 1 ? _("reply on a single thread.") : _("replies on a single thread.")}
-                </p>
+                <Statement
+                    sentence={top.replies === 1 ? _("{0} reply on a single thread.") : _("{0} replies on a single thread.")}
+                    figure={<Numeral value={top.replies} />}
+                    tailDelay="560ms"
+                />
                 {top.replies >= LONG_THREAD && (
                     <p className="note" data-in="blur" style={{ "--d": "1300ms" } as CSSProperties}>
                         {_("Some conversations just keep going.")}

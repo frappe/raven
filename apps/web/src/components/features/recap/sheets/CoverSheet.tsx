@@ -1,6 +1,6 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react"
 import { ArrowRight, ChevronDown, Sparkles } from "lucide-react"
-import _ from "@lib/translate"
+import _, { withElements } from "@lib/translate"
 import { compactNumber } from "../format"
 import { riffle } from "../motion/riffle"
 import type { Frame, RecapData, SheetProps } from "../types"
@@ -54,10 +54,10 @@ function ScrollHint({ frame }: { frame: Frame }) {
             </div>
         )
     }
+    const arrowKey = <span role="img" aria-label={_("the right arrow key")}><ArrowRight strokeWidth={2} aria-hidden="true" /></span>
     return (
         <div className="hint" data-in="fade" style={{ "--d": "1500ms" } as CSSProperties}>
-            <span>{_("Scroll, or press")}</span>
-            <span role="img" aria-label={_("the right arrow key")}><ArrowRight strokeWidth={2} aria-hidden="true" /></span>
+            {withElements(_("Scroll, or press {0}"), [arrowKey])}
         </div>
     )
 }

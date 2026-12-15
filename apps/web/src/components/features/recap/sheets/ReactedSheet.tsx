@@ -10,6 +10,7 @@ import { formatNumber } from "../format"
 import { PileCanvas } from "../motion/PileCanvas"
 import type { Frame, RecapMostReacted, RecapReaction, SheetProps } from "../types"
 import { RecapAvatar } from "./PeopleSheet"
+import { Statement } from "./Statement"
 
 /** The viewer's most-reacted message, its reactions falling into a pile from their badges. */
 export function ReactedSheet({ recap, live, frame }: SheetProps) {
@@ -23,13 +24,16 @@ export function ReactedSheet({ recap, live, frame }: SheetProps) {
         <>
             <canvas ref={canvasRef} className="pile" aria-hidden="true" />
             <div className="copy">
-                <p className="lead" data-in="blur">{_("Your most-reacted message got")}</p>
-                <div className="numeral" data-in="fade" role="img" aria-label={formatNumber(reacted.count)} style={{ "--d": "120ms" } as CSSProperties}>
-                    <span ref={numeralRef}>{formatNumber(reacted.count)}</span>
-                </div>
-                <p className="title sm" data-in="blur" style={{ "--d": "420ms" } as CSSProperties}>
-                    <ReactedWhere reacted={reacted} />
-                </p>
+                <Statement
+                    sentence={reactedSentence(reacted)}
+                    figure={
+                        <div className="numeral" data-in="fade" role="img" aria-label={formatNumber(reacted.count)} style={{ "--d": "120ms" } as CSSProperties}>
+                            <span ref={numeralRef}>{formatNumber(reacted.count)}</span>
+                        </div>
+                    }
+                    inline={[<span dir="auto">{reacted.channel_name}</span>]}
+                    tailDelay="420ms"
+                />
             </div>
             <div ref={figureRef} className="figure">
                 {(reacted.text || reacted.file) && <MessageCard text={reacted.text} file={reacted.file} />}
@@ -60,13 +64,14 @@ function MessageCard({ text, file }: { text: string; file: string | null }) {
     )
 }
 
-/** One translated sentence per place and count; the numeral before it carries the count. */
-function ReactedWhere({ reacted }: { reacted: RecapMostReacted }) {
+/** One translated sentence per place and count: `{0}` is the count, `{1}` the channel. */
+function reactedSentence(reacted: RecapMostReacted): string {
     const single = reacted.count === 1
-    if (reacted.in_direct_message) return single ? _("reaction in a direct message.") : _("reactions in a direct message.")
-    if (!reacted.channel_name) return single ? _("reaction.") : _("reactions.")
-    const channel = <span dir="auto">{reacted.channel_name}</span>
-    return withElements(single ? _("reaction in #{0}.") : _("reactions in #{0}."), [channel])
+    if (reacted.in_direct_message) {
+        return single ? _("Your most-reacted message got {0} reaction in a direct message.") : _("Your most-reacted message got {0} reactions in a direct message.")
+    }
+    if (!reacted.channel_name) return single ? _("Your most-reacted message got {0} reaction.") : _("Your most-reacted message got {0} reactions.")
+    return single ? _("Your most-reacted message got {0} reaction in #{1}.") : _("Your most-reacted message got {0} reactions in #{1}.")
 }
 
 /** The most badges, two rows on a phone while every count is under a hundred; past this, the first seven reactions get one and a more badge stands for the rest. */

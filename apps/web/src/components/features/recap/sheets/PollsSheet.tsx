@@ -3,6 +3,7 @@ import _, { withElements } from "@lib/translate"
 import { formatNumber } from "../format"
 import type { RecapPolls, SheetProps } from "../types"
 import { Numeral } from "./Odometer"
+import { Statement } from "./Statement"
 
 /** How many polls the viewer voted in, and how often the poll went their way. */
 export function PollsSheet({ recap }: SheetProps) {
@@ -13,11 +14,11 @@ export function PollsSheet({ recap }: SheetProps) {
     return (
         <>
             <div className="copy">
-                <p className="lead" data-in="blur">{_("You also voted in")}</p>
-                <Numeral value={polls.voted} />
-                <p className="title sm" data-in="blur" style={{ "--d": "560ms" } as CSSProperties}>
-                    {polls.voted === 1 ? _("poll.") : _("polls.")}
-                </p>
+                <Statement
+                    sentence={polls.voted === 1 ? _("You also voted in {0} poll.") : _("You also voted in {0} polls.")}
+                    figure={<Numeral value={polls.voted} />}
+                    tailDelay="560ms"
+                />
                 {decided > 0 && (
                     <p className="note" data-in="blur" style={{ "--d": "1300ms" } as CSSProperties}>
                         <PollsNote polls={polls} />

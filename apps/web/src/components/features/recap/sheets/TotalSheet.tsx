@@ -4,6 +4,7 @@ import { formatNumber } from "../format"
 import { FEW_MESSAGES } from "../sheets"
 import type { SheetProps } from "../types"
 import { Numeral } from "./Odometer"
+import { Statement } from "./Statement"
 
 /** The site's message count, and the viewer's share of it. */
 export function TotalSheet({ recap }: SheetProps) {
@@ -12,9 +13,7 @@ export function TotalSheet({ recap }: SheetProps) {
     return (
         <>
             <div className="copy">
-                <p className="lead" data-in="blur">{_("This year, your team sent")}</p>
-                <Numeral value={recap.total_messages} />
-                <p className="title sm" data-in="blur" style={{ "--d": "620ms" } as CSSProperties}>{_("messages on Raven.")}</p>
+                <Statement sentence={_("This year, your team sent {0} messages on Raven.")} figure={<Numeral value={recap.total_messages} />} tailDelay="620ms" />
                 {yours > 0 && (
                     <p className="note" data-in="blur" style={{ "--d": "1450ms" } as CSSProperties}>
                         <ShareLine yours={yours} ratio={recap.total_messages / yours} />

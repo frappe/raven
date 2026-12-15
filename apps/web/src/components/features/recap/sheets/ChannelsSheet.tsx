@@ -4,6 +4,7 @@ import { ChannelIcon } from "@components/common/ChannelIcon/ChannelIcon"
 import type { RavenChannel } from "@raven/types/RavenChannelManagement/RavenChannel"
 import { formatNumber } from "../format"
 import type { RecapChannel, SheetProps } from "../types"
+import { Statement } from "./Statement"
 
 /** The channels the viewer was most active in, top one first. */
 export function ChannelsSheet({ recap }: SheetProps) {
@@ -12,11 +13,7 @@ export function ChannelsSheet({ recap }: SheetProps) {
     return (
         <>
             <div className="copy">
-                <p className="lead" data-in="blur">{_("You spent most of your year in")}</p>
-                <h2 className="title xl channel-title" data-in="blur" style={{ "--d": "160ms" } as CSSProperties}>
-                    <ChannelGlyph channel={top} className="glyph" />
-                    {top.channel_name}
-                </h2>
+                <Statement sentence={_("You spent most of your year in {0}")} figure={<ChannelTitle channel={top} />} tailDelay="320ms" />
                 <p className="note" data-in="blur" style={{ "--d": "480ms" } as CSSProperties}>
                     <ChannelNote count={top.count} listed={channels.length} />
                 </p>
@@ -34,6 +31,15 @@ export function ChannelsSheet({ recap }: SheetProps) {
                 </div>
             </div>
         </>
+    )
+}
+
+function ChannelTitle({ channel }: { channel: RecapChannel }) {
+    return (
+        <h2 className="title xl channel-title" data-in="blur" style={{ "--d": "160ms" } as CSSProperties}>
+            <ChannelGlyph channel={channel} className="glyph" />
+            {channel.channel_name}
+        </h2>
     )
 }
 

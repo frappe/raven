@@ -8,6 +8,7 @@ import { formatNumber } from "../format"
 import type { SheetProps } from "../types"
 import { Numeral } from "./Odometer"
 import { OWN_SITE, siteAside } from "./copy/siteCopy"
+import { Statement } from "./Statement"
 
 /** How many links the viewer shared, and the sites they went to most. */
 export function LinksSheet({ recap }: SheetProps) {
@@ -18,11 +19,7 @@ export function LinksSheet({ recap }: SheetProps) {
     return (
         <>
             <div className="copy">
-                <p className="lead" data-in="blur">{recap.images ? _("And you passed along") : _("You passed along")}</p>
-                <Numeral value={links.count} />
-                <p className="title sm" data-in="blur" style={{ "--d": "560ms" } as CSSProperties}>
-                    {links.count === 1 ? _("link.") : _("links.")}
-                </p>
+                <Statement sentence={linksSentence(links.count, !!recap.images)} figure={<Numeral value={links.count} />} tailDelay="560ms" />
                 {top && top.count > 1 && (
                     <p className="note" data-in="blur" style={{ "--d": "1300ms" } as CSSProperties}>
                         <LinksNote count={top.count} provider={top.provider} />
@@ -50,6 +47,12 @@ export function LinksSheet({ recap }: SheetProps) {
             </div>
         </>
     )
+}
+
+/** The opening sentence: it follows on from the images sheet when that one was shown. */
+function linksSentence(count: number, afterImages: boolean): string {
+    if (afterImages) return count === 1 ? _("And you passed along {0} link.") : _("And you passed along {0} links.")
+    return count === 1 ? _("You passed along {0} link.") : _("You passed along {0} links.")
 }
 
 /** One translated sentence per shape, with the count in bold; the aside, when there is one, follows as its own sentence. */

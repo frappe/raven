@@ -4,6 +4,7 @@ import { ReservedImage } from "@components/features/message/renderers/ReservedIm
 import { formatNumber } from "../format"
 import type { RecapImages, SheetProps } from "../types"
 import { Numeral } from "./Odometer"
+import { Statement } from "./Statement"
 
 /** How many images the viewer shared, over a contact sheet of the picked ones. */
 export function ImagesSheet({ recap }: SheetProps) {
@@ -13,11 +14,11 @@ export function ImagesSheet({ recap }: SheetProps) {
     return (
         <>
             <div className="copy">
-                <p className="lead" data-in="blur">{_("Along the way, you shared")}</p>
-                <Numeral value={images.count} />
-                <p className="title sm" data-in="blur" style={{ "--d": "560ms" } as CSSProperties}>
-                    {images.count === 1 ? _("image.") : _("images.")}
-                </p>
+                <Statement
+                    sentence={images.count === 1 ? _("Along the way, you shared {0} image.") : _("Along the way, you shared {0} images.")}
+                    figure={<Numeral value={images.count} />}
+                    tailDelay="560ms"
+                />
                 <p className="note" data-in="blur" style={{ "--d": "1300ms" } as CSSProperties}>
                     {weekly > 1
                         ? _("That's about {0} a week. Sometimes it's easier to show than explain.", [formatNumber(weekly)])
