@@ -43,8 +43,18 @@ class TestYearRecapWindow(IntegrationTestCase):
 		frappe.set_user("test@example.com")
 		recap = {"doctype": "Raven Year Recap", "year": 2026, "user": "test@example.com", "data": {}}
 		frappe.get_doc(recap).insert()
-		with self.assertRaises((frappe.UniqueValidationError, frappe.DuplicateEntryError)):
+		with self.assertRaises(frappe.UniqueValidationError):
 			frappe.get_doc(recap).insert()
+
+	def test_deleting_a_user_deletes_their_recaps(self):
+		leaver = {"doctype": "User", "email": "recap-leaver@example.com", "first_name": "Leaver"}
+		user = frappe.get_doc(leaver).insert()
+		user.add_roles("Raven User")
+		frappe.set_user(user.name)
+		frappe.get_doc({"doctype": "Raven Year Recap", "year": 2026, "user": user.name}).insert()
+		frappe.set_user("Administrator")
+		frappe.delete_doc("User", user.name)
+		self.assertFalse(frappe.db.exists("Raven Year Recap", {"user": user.name}))
 
 	def test_recap_today_honours_override_only_in_developer_mode(self):
 		with patch.object(frappe, "conf", frappe._dict(developer_mode=1, year_recap_today="2026-12-25")):

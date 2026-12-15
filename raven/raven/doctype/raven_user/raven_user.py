@@ -292,6 +292,8 @@ def add_user_to_raven(doc, method):
 def remove_user_from_raven(doc, method):
 	# called when the user is deleted
 	# If the user is deleted, then delete the Raven User record for the user.
+	# Their year recaps link to the User, which would block the deletion.
+	frappe.db.delete("Raven Year Recap", {"user": doc.name})
 	if frappe.db.exists("Raven User", {"user": doc.name}):
 		raven_user = frappe.get_doc("Raven User", {"user": doc.name})
 		raven_user.flags.user_being_deleted = True
