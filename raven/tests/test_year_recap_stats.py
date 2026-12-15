@@ -3,6 +3,7 @@ from unittest.mock import patch
 
 import frappe
 from frappe.tests import IntegrationTestCase
+from frappe.utils import add_days, now_datetime
 
 from raven.year_recap import site_stats
 from raven.year_recap.site_stats import (
@@ -443,6 +444,15 @@ class TestSiteStats(IntegrationTestCase):
 		with patch("frappe.enqueue") as enqueue:
 			self.assertEqual(get_site_stats(YEAR)["total_messages"], 0)
 		enqueue.assert_not_called()
+
+	def test_stale_cache_is_served_while_it_rebuilds(self):
+		site_stats.refresh_site_stats(YEAR)
+		key = site_stats.cache_key(YEAR)
+		two_days_ago = add_days(now_datetime(), -2).isoformat()
+		frappe.cache.set_value(key, {**frappe.cache.get_value(key), "computed_on": two_days_ago})
+		with patch("frappe.enqueue") as enqueue:
+			self.assertEqual(get_site_stats(YEAR)["total_messages"], 0)
+		enqueue.assert_called_once()
 
 	def test_has_enough_messages_at_threshold_and_cached(self):
 		frappe.cache.delete_value(site_stats.count_cache_key(YEAR))

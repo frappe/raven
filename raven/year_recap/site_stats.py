@@ -10,6 +10,8 @@ THREAD_LIMIT = 10
 PARTICIPANT_LIMIT = 3
 TITLE_LENGTH = 120
 CACHE_SECONDS = 86400
+# Site stats outlive their one fresh day, so a stale value can be served while the next is built.
+SITE_CACHE_SECONDS = 2 * CACHE_SECONDS
 
 
 def cache_key(year: int) -> str:
@@ -54,9 +56,9 @@ def _threshold_row_exists(window) -> bool:
 
 
 def get_site_stats(year: int) -> dict | None:
-	"""Cached site stats; None (and a background build) when missing or stale."""
-	cached = _fresh(frappe.cache.get_value(cache_key(year)), year)
-	if not cached:
+	"""Cached site stats, or None before the first build. A background build is queued when missing or stale."""
+	cached = frappe.cache.get_value(cache_key(year))
+	if not _is_fresh(cached, year):
 		enqueue_site_stats(year)
 	return cached
 
@@ -75,7 +77,7 @@ def refresh_site_stats(year: int) -> None:
 	"""Build the year's site stats and cache them."""
 	started = now_datetime()
 	stats = {**build_site_stats(year), "computed_on": started.isoformat()}
-	frappe.cache.set_value(cache_key(year), stats, expires_in_sec=CACHE_SECONDS)
+	frappe.cache.set_value(cache_key(year), stats, expires_in_sec=SITE_CACHE_SECONDS)
 
 
 def warm_site_stats() -> None:
@@ -90,10 +92,8 @@ warm_december = warm_site_stats
 warm_january = warm_site_stats
 
 
-def _fresh(cached: dict | None, year: int) -> dict | None:
-	if cached and not is_stale(get_datetime(cached["computed_on"]), year, now_datetime()):
-		return cached
-	return None
+def _is_fresh(cached: dict | None, year: int) -> bool:
+	return bool(cached) and not is_stale(get_datetime(cached["computed_on"]), year, now_datetime())
 
 
 def count_messages(window) -> int:
