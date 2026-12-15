@@ -35,7 +35,7 @@
 .recap .mini svg { width: calc(var(--mw) * 0.21); height: calc(var(--mw) * 0.21); }
 .recap .mini .pair { display: flex; }
 .recap .mini .pair i { width: calc(var(--mw) * 0.14); height: calc(var(--mw) * 0.14); border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 calc(var(--mw) * 0.014) var(--tint); }
-.recap .mini .pair i + i { margin-left: calc(var(--mw) * -0.045); background: var(--soft); }
+.recap .mini .pair i + i { margin-inline-start: calc(var(--mw) * -0.045); background: var(--soft); }
 .recap .mini .lines { display: grid; gap: calc(var(--mw) * 0.035); width: calc(var(--mw) * 0.2); }
 .recap .mini .lines i { height: calc(var(--mw) * 0.035); border-radius: 99px; background: var(--accent); }
 .recap .mini .lines i:nth-child(2) { width: 72%; opacity: 0.6; }
