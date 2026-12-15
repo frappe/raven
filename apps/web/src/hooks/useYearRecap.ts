@@ -98,7 +98,7 @@ const recapHintAtom = atom(false)
 
 /** The recap's entry points, asking the server only in the recap season. `dismiss` hides this year's banner on this device. */
 export function useRecapEntry(): RecapEntry & { dismiss: () => void } {
-    const [dismissedYear, setDismissedYear] = useLocalStorage<number | null>(siteKey("recap-banner-dismissed"), null)
+    const [dismissedYear, setDismissedYear] = useLocalStorage<number | null>(siteKey("raven-recap-banner-dismissed"), null)
     const showHint = useSetAtom(recapHintAtom)
     const entry = recapEntry(useYearRecap(useInRecapSeason()).recap, dismissedYear)
     const dismiss = () => {
