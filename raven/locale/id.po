@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Raven VERSION\n"
 "Report-Msgid-Bugs-To: support@frappe.io\n"
-"POT-Creation-Date: 2026-12-08 15:20+0553\n"
+"POT-Creation-Date: 2026-12-16 01:03+0553\n"
 "PO-Revision-Date: 2026-10-31 19:17+0553\n"
 "Last-Translator: support@frappe.io\n"
 "Language: id\n"
@@ -184,6 +184,14 @@ msgstr "Pesan langsung hanya bisa antara dua pengguna."
 msgid "A group with this name already exists"
 msgstr "Grup dengan nama ini sudah ada"
 
+#: raven/raven_messaging/doctype/raven_message/raven_message.py:294
+msgid "A location can't be edited"
+msgstr "Lokasi tidak dapat diedit"
+
+#: raven/api/raven_message.py:350
+msgid "A location is sent on its own"
+msgstr "Lokasi dikirim tersendiri"
+
 #: apps/web/src/pages/ErrorPage.tsx:33
 msgid "A new update is available."
 msgstr "Pembaruan baru tersedia."
@@ -282,6 +290,11 @@ msgstr "Akses dengan mengklik kanan pesan mana pun lalu pilih"
 msgid "Access updated"
 msgstr "Akses diperbarui"
 
+#: apps/web/src/components/features/ChatInput/location/pickerPanel.ts:31
+#, python-brace-format
+msgid "Accurate to {0} m"
+msgstr "Akurat hingga {0} m"
+
 #. Label of the action (Select) field in DocType 'Raven Message Action'
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:223
 #: raven/raven_integrations/doctype/raven_message_action/raven_message_action.json:44
@@ -306,7 +319,7 @@ msgid "Action completed"
 msgstr "Aksi selesai"
 
 #: apps/web/src/components/features/message/actions/MessageActionMenu.tsx:753
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:319
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:320
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:91
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionListView.tsx:95
 msgid "Actions"
@@ -316,7 +329,7 @@ msgstr ""
 msgid "Actions for this message"
 msgstr "Aksi untuk pesan ini"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:523
+#: apps/web/src/components/features/reminders/RemindersList.tsx:527
 msgid "Actions for this reminder"
 msgstr "Aksi untuk pengingat ini"
 
@@ -775,6 +788,15 @@ msgstr "Tampilan"
 
 #. Option for the 'Provider' (Select) field in DocType 'Raven Link Preview'
 #. Option for the 'Provider' (Select) field in DocType 'Raven Message Links'
+#: apps/web/src/components/features/message/renderers/MapLinkCard.tsx:18
+#: apps/web/src/native/openMaps.ts:38
+#: raven/raven_messaging/doctype/raven_link_preview/raven_link_preview.json:68
+#: raven/raven_messaging/doctype/raven_message_links/raven_message_links.json:32
+msgid "Apple Maps"
+msgstr "Apple Maps"
+
+#. Option for the 'Provider' (Select) field in DocType 'Raven Link Preview'
+#. Option for the 'Provider' (Select) field in DocType 'Raven Message Links'
 #: raven/raven_messaging/doctype/raven_link_preview/raven_link_preview.json:68
 #: raven/raven_messaging/doctype/raven_message_links/raven_message_links.json:32
 msgid "Apple Music"
@@ -898,7 +920,7 @@ msgstr "Lampirkan file"
 msgid "Attach file to document"
 msgstr "Lampirkan file ke dokumen"
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:162
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:167
 msgid "Attach files"
 msgstr "Lampirkan file"
 
@@ -906,7 +928,7 @@ msgstr "Lampirkan file"
 msgid "Attach files to document"
 msgstr "Lampirkan file ke dokumen"
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:162
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:167
 msgid "Attach files, polls and more"
 msgstr "Lampirkan file, polling, dan lainnya"
 
@@ -1014,6 +1036,10 @@ msgstr "Kembali ke templat instruksi"
 #: apps/web/src/components/features/settings/panels/MessageActions/MessageActionEditorView.tsx:18
 msgid "Back to message actions"
 msgstr "Kembali ke aksi pesan"
+
+#: apps/web/src/components/features/ChatInput/location/LocationPicker.tsx:117
+msgid "Back to my location"
+msgstr "Kembali ke lokasi saya"
 
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationEditorView.tsx:18
 msgid "Back to notifications"
@@ -1148,7 +1174,7 @@ msgstr "Daftar berbutir"
 msgid "CRON Expression"
 msgstr "Ekspresi CRON"
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:110
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:112
 msgid "Camera"
 msgstr ""
 
@@ -1174,6 +1200,8 @@ msgstr "Hanya bisa bergabung lewat undangan?"
 #: apps/web/src/components/common/UploadDocDialog.tsx:143
 #: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:141
 #: apps/web/src/components/features/ChatInput/CreatePollForm.tsx:378
+#: apps/web/src/components/features/ChatInput/location/LocationPicker.tsx:149
+#: apps/web/src/components/features/ChatInput/location/LocationPicker.tsx:177
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/AddChannelMembers.tsx:147
 #: apps/web/src/components/features/channel/ChannelMembersDrawer/AddChannelMembers.tsx:198
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ArchiveChannelButton.tsx:135
@@ -1195,7 +1223,7 @@ msgstr "Hanya bisa bergabung lewat undangan?"
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:151
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:163
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:152
-#: apps/web/src/components/features/reminders/RemindersList.tsx:607
+#: apps/web/src/components/features/reminders/RemindersList.tsx:611
 #: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:122
 #: apps/web/src/components/features/schedule-send/InlineScheduledMessageEditor.tsx:89
 #: apps/web/src/components/features/schedule-send/ScheduleTimePicker.tsx:104
@@ -1242,7 +1270,7 @@ msgstr "Tidak dapat menjadwalkan pesan kosong"
 msgid "Cannot select the same option multiple times."
 msgstr "Tidak dapat memilih opsi yang sama lebih dari sekali."
 
-#: raven/api/raven_message.py:346
+#: raven/api/raven_message.py:355
 msgid "Cannot send an empty message"
 msgstr "Tidak dapat mengirim pesan kosong"
 
@@ -1625,6 +1653,10 @@ msgstr "Pilih pesan langsung dari bilah samping untuk mulai mengobrol."
 msgid "Choose a document from the system to send with your message."
 msgstr "Pilih dokumen dari sistem untuk dikirim bersama pesan Anda."
 
+#: apps/web/src/components/features/message/renderers/OpenInMapsMenu.tsx:63
+msgid "Choose a maps app"
+msgstr "Pilih aplikasi peta"
+
 #: apps/web/src/components/features/channel/CreateChannel/CreateChannelButton.tsx:62
 #: apps/web/src/components/features/channel/CreateChannel/CreateChannelButton.tsx:79
 msgid "Choose a name and type for your channel, then add members."
@@ -1865,7 +1897,7 @@ msgstr "Perusahaan wajib diisi"
 msgid "Completed"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:161
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:166
 msgid "Composer actions"
 msgstr "Aksi penyusun pesan"
 
@@ -1987,12 +2019,20 @@ msgstr ""
 msgid "Conversation not found"
 msgstr "Percakapan tidak ditemukan"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:625
+#: apps/web/src/components/features/message/renderers/MapLinkCard.tsx:28
+msgid "Copied address"
+msgstr "Alamat disalin"
+
+#: apps/web/src/components/features/message/renderers/MapLinkCard.tsx:28
+msgid "Copied coordinates"
+msgstr "Koordinat disalin"
+
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:725
 msgid "Copied meeting ID"
 msgstr "ID rapat disalin"
 
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:101
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:275
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:276
 msgid "Copied to clipboard"
 msgstr "Disalin ke papan klip"
 
@@ -2005,7 +2045,7 @@ msgstr "{0} disalin"
 msgid "Copied!"
 msgstr "Disalin!"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:261
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:262
 msgid "Copy"
 msgstr "Salin"
 
@@ -2028,7 +2068,7 @@ msgstr "Salin tautan file"
 msgid "Copy link"
 msgstr "Salin tautan"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:287
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:288
 msgid "Copy message link"
 msgstr "Salin tautan pesan"
 
@@ -2063,7 +2103,7 @@ msgstr "Tidak dapat menyalin ID"
 
 #: apps/web/src/components/common/ChannelRowActions.tsx:116
 #: apps/web/src/components/features/message/actions/fileActions.ts:85
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:300
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:301
 #: apps/web/src/components/features/message/renderers/AttachmentPreviewModal.tsx:231
 #: apps/web/src/components/features/message/renderers/DocumentLinkRenderer.tsx:355
 #: apps/web/src/components/features/message/renderers/MessageFiles.tsx:50
@@ -2088,7 +2128,7 @@ msgstr "Tidak dapat membuat utas"
 msgid "Could not delete message"
 msgstr "Tidak dapat menghapus pesan"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:248
+#: apps/web/src/components/features/reminders/RemindersList.tsx:252
 msgid "Could not delete the reminder"
 msgstr "Tidak dapat menghapus pengingat"
 
@@ -2176,7 +2216,7 @@ msgstr "Tidak dapat membisukan"
 msgid "Could not open Cloud Settings"
 msgstr "Tidak dapat membuka Cloud Settings"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:363
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:364
 msgid "Could not pin message"
 msgstr "Tidak dapat menyematkan pesan"
 
@@ -2196,11 +2236,11 @@ msgstr "Tidak dapat menghapus anggota"
 msgid "Could not remove photo"
 msgstr "Tidak dapat menghapus foto"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:512
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:513
 msgid "Could not remove the preview"
 msgstr "Tidak dapat menghapus pratinjau"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:537
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:538
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:105
 msgid "Could not retract your vote"
 msgstr "Tidak dapat menarik suara Anda"
@@ -2209,11 +2249,11 @@ msgstr "Tidak dapat menarik suara Anda"
 msgid "Could not run this action"
 msgstr "Tidak dapat menjalankan aksi ini"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:383
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:384
 msgid "Could not save message"
 msgstr "Tidak dapat menyimpan pesan"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:335
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:342
 msgid "Could not schedule your message"
 msgstr "Tidak dapat menjadwalkan pesan Anda"
 
@@ -2225,20 +2265,20 @@ msgstr "Tidak dapat mengirim pesan"
 msgid "Could not send reset email"
 msgstr "Tidak dapat mengirim email atur ulang"
 
-#: apps/web/src/stores/messages/messageSender.ts:258
+#: apps/web/src/stores/messages/messageSender.ts:284
 msgid "Could not send your message"
 msgstr "Tidak dapat mengirim pesan Anda"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:421
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:422
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:99
 msgid "Could not set the reminder"
 msgstr "Tidak dapat mengatur pengingat"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:512
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:513
 msgid "Could not show the preview"
 msgstr "Tidak dapat menampilkan pratinjau"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:262
+#: apps/web/src/components/features/reminders/RemindersList.tsx:266
 msgid "Could not snooze the reminder"
 msgstr "Tidak dapat menunda pengingat"
 
@@ -2251,11 +2291,11 @@ msgid "Could not unmute"
 msgstr "Tidak dapat membunyikan"
 
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelPins.tsx:80
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:363
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:364
 msgid "Could not unpin message"
 msgstr "Tidak dapat melepas sematan pesan"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:383
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:384
 msgid "Could not unsave message"
 msgstr "Tidak dapat membatalkan simpan pesan"
 
@@ -2330,6 +2370,10 @@ msgstr "Tidak dapat mengunggah {0}"
 msgid "Couldn't add site"
 msgstr "Tidak dapat menambahkan situs"
 
+#: apps/web/src/components/features/ChatInput/location/LocationPicker.tsx:101
+msgid "Couldn't find your location"
+msgstr "Tidak dapat menemukan lokasi Anda"
+
 #: apps/web/src/components/layout/ProtectedRoute.tsx:66
 #: apps/web/src/native/BootErrorScreen.tsx:30
 msgid "Couldn't load Raven"
@@ -2339,9 +2383,17 @@ msgstr "Tidak dapat memuat Raven"
 msgid "Couldn't load notifications"
 msgstr "Tidak dapat memuat notifikasi"
 
+#: apps/web/src/components/features/ChatInput/location/LocationMap.tsx:182
+msgid "Couldn't load the map"
+msgstr "Tidak dapat memuat peta"
+
 #: apps/web/src/components/features/threads/ThreadsList.tsx:234
 msgid "Couldn't load threads"
 msgstr "Tidak dapat memuat utas"
+
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:359
+msgid "Couldn't open location. Reload the page and try again."
+msgstr "Tidak dapat membuka lokasi. Muat ulang halaman dan coba lagi."
 
 #: apps/web/src/native/SitePicker.tsx:222
 msgid "Couldn't open site"
@@ -2643,7 +2695,7 @@ msgstr "Status Khusus"
 msgid "Custom Status Expires At"
 msgstr "Status Kustom Berakhir Pada"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:435
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:436
 #: apps/web/src/components/features/schedule-send/ScheduleSendMenu.tsx:107
 #: apps/web/src/components/features/schedule-send/ScheduleSendSheet.tsx:143
 msgid "Custom date & time…"
@@ -2797,9 +2849,9 @@ msgstr "Nilai bawaan wajib diisi jika AI tidak diminta mengisi field ini"
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/DeleteChannelButton.tsx:129
 #: apps/web/src/components/features/channel/CustomizeSidebar/PreviewGroupHeader.tsx:134
 #: apps/web/src/components/features/message/actions/dialogs/DeleteMessageDialog.tsx:128
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:478
-#: apps/web/src/components/features/reminders/RemindersList.tsx:336
-#: apps/web/src/components/features/reminders/RemindersList.tsx:617
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:479
+#: apps/web/src/components/features/reminders/RemindersList.tsx:340
+#: apps/web/src/components/features/reminders/RemindersList.tsx:621
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:121
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:259
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:293
@@ -2892,7 +2944,7 @@ msgstr "Hapus emoji"
 msgid "Delete message?"
 msgstr "Hapus pesan?"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:580
+#: apps/web/src/components/features/reminders/RemindersList.tsx:584
 msgid "Delete reminder?"
 msgstr "Hapus pengingat?"
 
@@ -3071,7 +3123,7 @@ msgstr "Percakapan pesan langsung"
 msgid "Direct messages"
 msgstr "Pesan langsung"
 
-#: raven/raven_messaging/doctype/raven_message/raven_message.py:285
+#: raven/raven_messaging/doctype/raven_message/raven_message.py:288
 msgid "Direct modification of message_reactions is not allowed. Use the Reactions API."
 msgstr "Mengubah message_reactions secara langsung tidak diizinkan. Gunakan Reactions API."
 
@@ -3110,7 +3162,7 @@ msgstr ""
 msgid "Disabling"
 msgstr "Menonaktifkan"
 
-#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:148
+#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:184
 #: apps/web/src/components/features/message/renderers/OptimisticStatus.tsx:71
 #: raven/public/js/timeline_button.js:89
 msgid "Discard"
@@ -3120,7 +3172,7 @@ msgstr ""
 msgid "Discard changes"
 msgstr "Buang perubahan"
 
-#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:149
+#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:185
 msgid "Discard voice note"
 msgstr "Buang pesan suara"
 
@@ -3188,7 +3240,7 @@ msgid "DocTypes"
 msgstr "DocType"
 
 #: apps/web/src/components/features/ChatInput/AttachFrappeDocumentDialog.tsx:132
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:129
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:134
 #: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:198
 msgid "Document"
 msgstr ""
@@ -3317,6 +3369,11 @@ msgstr "Unduh {0}"
 msgid "Draft"
 msgstr ""
 
+#: apps/web/src/components/features/ChatInput/location/LocationPicker.tsx:155
+#: apps/web/src/components/features/ChatInput/location/LocationPicker.tsx:169
+msgid "Drag the map to pick a spot, then send it."
+msgstr "Geser peta untuk memilih titik, lalu kirim."
+
 #: apps/web/src/components/features/header/HomeWorkspacesDrawer.tsx:223
 msgid "Drag to reorder"
 msgstr "Seret untuk mengubah urutan"
@@ -3333,7 +3390,7 @@ msgstr "Lepaskan file untuk mengunggah"
 msgid "Drop some files here, or click to select files"
 msgstr "Letakkan beberapa file di sini, atau klik untuk memilih file"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:169
+#: apps/web/src/components/features/reminders/RemindersList.tsx:173
 msgid "Due"
 msgstr "Jatuh tempo"
 
@@ -3365,8 +3422,8 @@ msgid "Dynamic Instructions allow you to embed Jinja tags in your instruction to
 msgstr "Instruksi Dinamis memungkinkan Anda menyisipkan tag Jinja dalam instruksi untuk bot. Instruksi akan berbeda tergantung pengguna yang memanggil bot atau data di sistem Anda, karena dihitung setiap kali bot dipanggil."
 
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:243
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:494
-#: apps/web/src/components/features/reminders/RemindersList.tsx:325
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:495
+#: apps/web/src/components/features/reminders/RemindersList.tsx:329
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:119
 #: apps/web/src/components/features/schedule-send/ScheduledMessageCard.tsx:243
 #: apps/web/src/components/features/settings/panels/Functions/DoctypeVariableBuilder.tsx:178
@@ -4026,7 +4083,7 @@ msgid "File uploads"
 msgstr "Unggahan file"
 
 #. Label of the files (Table) field in DocType 'Raven Scheduled Message'
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:115
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:117
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelMenu.tsx:103
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelSettingsDrawer.tsx:89
 #: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:122
@@ -4073,6 +4130,10 @@ msgstr "Filter, {0} aktif"
 #: apps/web/src/pages/search/Search.tsx:297
 msgid "Find messages, files, links and polls. Type a query or pick a filter to start."
 msgstr "Cari pesan, file, tautan, dan polling. Ketik kata kunci atau pilih filter untuk memulai."
+
+#: apps/web/src/components/features/ChatInput/location/LocationPicker.tsx:91
+msgid "Finding your location…"
+msgstr "Mencari lokasi Anda…"
 
 #: apps/web/src/components/features/setup/steps/ChannelStep.tsx:61
 #: apps/web/src/components/features/setup/steps/HRStep.tsx:66
@@ -4143,8 +4204,8 @@ msgstr "Progres formulir"
 msgid "Format JSON"
 msgstr "Format JSON"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:627
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:638
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:655
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:666
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:148
 msgid "Formatting"
 msgstr "Pemformatan"
@@ -4164,7 +4225,7 @@ msgstr "Teruskan pesan"
 msgid "Forward to {0}"
 msgstr "Teruskan ke {0}"
 
-#: apps/web/src/components/features/message/renderers/MessageContent.tsx:151
+#: apps/web/src/components/features/message/renderers/MessageContent.tsx:152
 msgid "Forwarded"
 msgstr "Diteruskan"
 
@@ -4205,7 +4266,7 @@ msgstr "Integrasi Frappe"
 
 #. Option for the 'Provider' (Select) field in DocType 'Raven Link Preview'
 #. Option for the 'Provider' (Select) field in DocType 'Raven Message Links'
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:760
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:712
 #: raven/raven_messaging/doctype/raven_link_preview/raven_link_preview.json:68
 #: raven/raven_messaging/doctype/raven_message_links/raven_message_links.json:32
 msgid "Frappe Meet"
@@ -4304,7 +4365,7 @@ msgstr "Fungsi {0} tidak ditemukan."
 msgid "Functions"
 msgstr "Fungsi"
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:131
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:136
 #: apps/web/src/components/features/ChatInput/gifs/GifPicker.tsx:37
 #: apps/web/src/components/features/ChatInput/gifs/GifPickerButton.tsx:37
 #: apps/web/src/components/features/ChatInput/gifs/GifPickerButton.tsx:42
@@ -4437,7 +4498,16 @@ msgstr "ID Google Document Processor"
 
 #. Option for the 'Provider' (Select) field in DocType 'Raven Link Preview'
 #. Option for the 'Provider' (Select) field in DocType 'Raven Message Links'
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:756
+#: apps/web/src/components/features/message/renderers/MapLinkCard.tsx:18
+#: apps/web/src/native/openMaps.ts:39
+#: raven/raven_messaging/doctype/raven_link_preview/raven_link_preview.json:68
+#: raven/raven_messaging/doctype/raven_message_links/raven_message_links.json:32
+msgid "Google Maps"
+msgstr "Google Maps"
+
+#. Option for the 'Provider' (Select) field in DocType 'Raven Link Preview'
+#. Option for the 'Provider' (Select) field in DocType 'Raven Message Links'
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:707
 #: raven/raven_messaging/doctype/raven_link_preview/raven_link_preview.json:68
 #: raven/raven_messaging/doctype/raven_message_links/raven_message_links.json:32
 msgid "Google Meet"
@@ -4832,6 +4902,11 @@ msgstr "Jenis Kanal Tidak Valid"
 msgid "Invalid JSON in params"
 msgstr "JSON tidak valid di params"
 
+#: raven/api/raven_message.py:353
+#: raven/raven_messaging/doctype/raven_message/raven_message.py:298
+msgid "Invalid location"
+msgstr "Lokasi tidak valid"
+
 #: raven/raven_integrations/doctype/raven_document_notification/raven_document_notification.py:180
 #, python-brace-format
 msgid "Invalid recipient variable type: {0}"
@@ -5030,7 +5105,7 @@ msgid "Jinja"
 msgstr "Jinja"
 
 #: apps/web/src/components/features/ChatInput/composerGate.tsx:162
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:640
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:724
 #: apps/web/src/components/features/workspaces/JoinWorkspaceButton.tsx:16
 #: apps/web/src/components/features/workspaces/WorkspaceJoinList.tsx:43
 msgid "Join"
@@ -5324,7 +5399,7 @@ msgid "Link Previews"
 msgstr "Pratinjau Tautan"
 
 #: apps/web/src/components/common/ChannelRowActions.tsx:115
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:299
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:300
 #: apps/web/src/components/features/message/renderers/AttachmentPreviewModal.tsx:230
 #: apps/web/src/components/features/message/renderers/DocumentLinkRenderer.tsx:354
 #: apps/web/src/components/features/message/renderers/MessageFiles.tsx:49
@@ -5363,7 +5438,7 @@ msgstr "DocType Tertaut"
 msgid "Linked Document"
 msgstr "Dokumen Tertaut"
 
-#: raven/raven_messaging/doctype/raven_message/raven_message.py:296
+#: raven/raven_messaging/doctype/raven_message/raven_message.py:308
 #: raven/raven_messaging/doctype/raven_scheduled_message/raven_scheduled_message.py:144
 msgid "Linked message should be in the same channel"
 msgstr "Pesan yang ditautkan harus berada di kanal yang sama"
@@ -5438,6 +5513,23 @@ msgstr "Penyedia LLM Lokal"
 msgid "LocalAI"
 msgstr "LocalAI"
 
+#. Option for the 'Message Type' (Select) field in DocType 'Raven Message'
+#: apps/web/src/components/common/MessageResultBlock/searchResultToMessage.ts:54
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:130
+#: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:78
+#: apps/web/src/components/features/message/renderers/LocationCard.tsx:62
+#: apps/web/src/components/features/message/renderers/RepliedMessagePreview.tsx:63
+#: apps/web/src/components/features/reminders/RemindersList.tsx:112
+#: apps/web/src/components/features/reminders/RemindersList.tsx:125
+#: apps/web/src/utils/messageUtils.ts:119
+#: raven/raven_messaging/doctype/raven_message/raven_message.json:74
+msgid "Location"
+msgstr ""
+
+#: apps/web/src/components/features/ChatInput/location/LocationPicker.tsx:96
+msgid "Location access is off. Turn it on in your browser or device settings."
+msgstr "Akses lokasi nonaktif. Aktifkan di pengaturan browser atau perangkat Anda."
+
 #: apps/web/src/components/features/header/NavUserMenu/NavUserMenu.tsx:142
 #: apps/web/src/pages/profile/Profile.tsx:196
 #: apps/web/src/pages/profile/Profile.tsx:223
@@ -5473,7 +5565,7 @@ msgstr "Sepertinya Anda masuk sebagai pengguna lain dari tab lain. Muat ulang ha
 msgid "Loom"
 msgstr "Loom"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:710
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:661
 msgid "Loom video player"
 msgstr "Pemutar video Loom"
 
@@ -5545,6 +5637,10 @@ msgstr "Kelola pengguna yang ditambahkan ke Raven."
 msgid "Manage your Raven profile"
 msgstr "Kelola profil Raven Anda"
 
+#: apps/web/src/components/common/filters/providerOptions.ts:61
+msgid "Maps"
+msgstr "Peta"
+
 #: apps/web/src/pages/notifications/Notifications.tsx:193
 #: apps/web/src/pages/notifications/Notifications.tsx:195
 msgid "Mark all as read"
@@ -5552,7 +5648,7 @@ msgstr ""
 
 #: apps/web/src/components/common/ChannelRowActions.tsx:156
 #: apps/web/src/components/common/ChannelRowActions.tsx:165
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:402
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:403
 msgid "Mark as unread"
 msgstr "Tandai sebagai belum dibaca"
 
@@ -5684,11 +5780,11 @@ msgstr "Sebutan dan reaksi pada pesan Anda akan muncul di sini."
 #: apps/web/src/components/features/message/ThreadRootMessage.tsx:61
 #: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:41
 #: apps/web/src/components/features/message/renderers/UserProfileHoverCard.tsx:156
-#: apps/web/src/components/features/reminders/RemindersList.tsx:127
+#: apps/web/src/components/features/reminders/RemindersList.tsx:131
 #: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:55
 #: apps/web/src/components/features/settings/panels/ScheduledMessages/ScheduledMessageForm.tsx:134
 #: apps/web/src/pages/notifications/NotificationItem.tsx:354
-#: apps/web/src/utils/messageUtils.ts:121 raven/public/js/timeline_button.js:80
+#: apps/web/src/utils/messageUtils.ts:123 raven/public/js/timeline_button.js:80
 #: raven/raven/doctype/raven_reminder/raven_reminder.json:31
 #: raven/raven_integrations/doctype/raven_document_notification/raven_document_notification.json:101
 #: raven/raven_messaging/doctype/raven_message_reaction/raven_message_reaction.json:30
@@ -5801,8 +5897,8 @@ msgid "Message is required."
 msgstr "Pesan wajib diisi."
 
 #: apps/web/src/pages/message/MessagePermalink.tsx:76
-#: raven/api/raven_message.py:453 raven/api/raven_message.py:745
-#: raven/api/raven_message.py:1019
+#: raven/api/raven_message.py:474 raven/api/raven_message.py:766
+#: raven/api/raven_message.py:1040
 msgid "Message not found"
 msgstr "Pesan tidak ditemukan"
 
@@ -5904,12 +6000,12 @@ msgstr "Senin pukul {0}"
 msgid "Monthly"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:156
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:161
 #: apps/web/src/components/features/message/actions/MessageHoverToolbar.tsx:193
 #: apps/web/src/components/features/message/actions/MessageHoverToolbar.tsx:199
 #: apps/web/src/components/features/message/actions/MessageHoverToolbar.tsx:206
 #: apps/web/src/components/features/message/actions/MessageHoverToolbar.tsx:211
-#: apps/web/src/components/features/reminders/RemindersList.tsx:451
+#: apps/web/src/components/features/reminders/RemindersList.tsx:455
 msgid "More actions"
 msgstr "Aksi lainnya"
 
@@ -6167,7 +6263,7 @@ msgstr "Kanal atau orang tidak ditemukan."
 msgid "No channels yet"
 msgstr "Belum ada kanal"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:356
+#: apps/web/src/components/features/reminders/RemindersList.tsx:360
 msgid "No completed reminders"
 msgstr "Tidak ada pengingat yang selesai"
 
@@ -6204,7 +6300,7 @@ msgstr "Tidak ada field yang dipilih untuk pratinjau, jadi semua field wajib dar
 msgid "No fields match your search."
 msgstr "Tidak ada field yang cocok dengan pencarian Anda."
 
-#: raven/api/raven_message.py:1225
+#: raven/api/raven_message.py:1247
 msgid "No file found on this message"
 msgstr "Tidak ada file di pesan ini"
 
@@ -6217,7 +6313,7 @@ msgstr "Belum ada file yang dilampirkan. Unggah file atau pilih dari sumber file
 msgid "No files found"
 msgstr "File tidak ditemukan"
 
-#: raven/api/raven_message.py:1303
+#: raven/api/raven_message.py:1325
 msgid "No files found on these messages"
 msgstr "Tidak ada file di pesan-pesan ini"
 
@@ -6431,11 +6527,11 @@ msgstr "Belum dilihat"
 msgid "Note"
 msgstr ""
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:356
+#: apps/web/src/components/features/reminders/RemindersList.tsx:360
 msgid "Nothing in progress"
 msgstr "Tidak ada yang sedang berlangsung"
 
-#: raven/api/raven_message.py:1078
+#: raven/api/raven_message.py:1100
 msgid "Nothing to forward"
 msgstr "Tidak ada yang dapat diteruskan"
 
@@ -6674,6 +6770,11 @@ msgstr "Buka pesan langsung secara otomatis"
 msgid "Open channel"
 msgstr "Buka kanal"
 
+#: apps/web/src/components/features/message/renderers/OpenInMapsMenu.tsx:42
+#: apps/web/src/components/features/message/renderers/OpenInMapsMenu.tsx:67
+msgid "Open in"
+msgstr "Buka di"
+
 #: apps/web/src/components/features/message/renderers/LinkPreview.tsx:262
 msgid "Open in YouTube"
 msgstr "Buka di YouTube"
@@ -6685,6 +6786,10 @@ msgstr "Buka di kanal"
 #: apps/web/src/components/common/LinkResultBlock/LinkResultContent.tsx:42
 msgid "Open link"
 msgstr "Buka tautan"
+
+#: apps/web/src/components/features/message/renderers/LocationCard.tsx:52
+msgid "Open location in maps"
+msgstr "Buka lokasi di peta"
 
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:143
 msgid "Open the link popover for the selected text."
@@ -6910,7 +7015,7 @@ msgstr "Params"
 msgid "Participating"
 msgstr "Ikut Serta"
 
-#: raven/api/search.py:325 raven/api/search.py:485 raven/api/threads.py:49
+#: raven/api/search.py:325 raven/api/search.py:485 raven/api/threads.py:48
 msgid "Pass both cursor_creation and cursor_id"
 msgstr "Kirim cursor_creation dan cursor_id sekaligus"
 
@@ -6953,8 +7058,8 @@ msgstr "Path tidak boleh berisi spasi"
 msgid "Path is required"
 msgstr "Path wajib diisi"
 
-#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:34
-#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:41
+#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:25
+#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:33
 #: apps/web/src/components/features/message/renderers/AudioPlayer.tsx:68
 #: apps/web/src/components/features/message/renderers/MessageAudio.tsx:41
 #: apps/web/src/components/features/message/renderers/MessageVoiceNote.tsx:36
@@ -7008,7 +7113,7 @@ msgstr "Foto dihapus"
 msgid "Photo updated"
 msgstr "Foto diperbarui"
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:114
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:116
 msgid "Photos"
 msgstr "Foto"
 
@@ -7048,12 +7153,12 @@ msgstr "Pilih kapan status ini berakhir."
 msgid "Pick when to be reminded about this message."
 msgstr "Pilih kapan Anda ingin diingatkan tentang pesan ini."
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:348
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:349
 msgid "Pin"
 msgstr "Sematkan"
 
 #: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:181
-#: apps/web/src/components/features/message/renderers/MessageContent.tsx:150
+#: apps/web/src/components/features/message/renderers/MessageContent.tsx:151
 msgid "Pinned"
 msgstr ""
 
@@ -7084,8 +7189,8 @@ msgstr "Ruang Kerja yang Disematkan"
 msgid "Pins"
 msgstr "Sematan"
 
-#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:34
-#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:41
+#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:25
+#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:33
 #: apps/web/src/components/features/message/renderers/AudioPlayer.tsx:68
 #: apps/web/src/components/features/message/renderers/MessageAudio.tsx:41
 #: apps/web/src/components/features/message/renderers/MessageVoiceNote.tsx:36
@@ -7205,10 +7310,10 @@ msgstr "Harap dipahami bahwa saat Anda menjadikan {0} kanal terbuka:"
 #. Vote'
 #. Label of the poll_id (Link) field in DocType 'Raven Poll Vote'
 #: apps/web/src/components/common/MessageResultBlock/pollPreviewHtml.ts:13
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:128
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:133
 #: apps/web/src/components/features/message/ChatContentView.tsx:185
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:141
-#: apps/web/src/components/features/reminders/RemindersList.tsx:124
+#: apps/web/src/components/features/reminders/RemindersList.tsx:128
 #: apps/web/src/utils/messageUtils.ts:114
 #: raven/raven_messaging/doctype/raven_message/raven_message.json:74
 #: raven/raven_messaging/doctype/raven_poll_vote/raven_poll_vote.json:32
@@ -7220,7 +7325,7 @@ msgstr "Polling"
 msgid "Poll ID"
 msgstr "ID Polling"
 
-#: raven/raven_messaging/doctype/raven_message/raven_message.py:303
+#: raven/raven_messaging/doctype/raven_message/raven_message.py:315
 msgid "Poll ID is mandatory for a poll message"
 msgstr "ID Polling wajib untuk pesan polling"
 
@@ -7943,7 +8048,7 @@ msgstr ""
 
 #: apps/web/src/components/features/message/actions/dialogs/ReadReceiptsDialog.tsx:39
 #: apps/web/src/components/features/message/actions/dialogs/ReadReceiptsDialog.tsx:57
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:466
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:467
 msgid "Read by"
 msgstr "Dibaca oleh"
 
@@ -7951,7 +8056,7 @@ msgstr "Dibaca oleh"
 msgid "Read receipts"
 msgstr "Tanda dibaca"
 
-#: raven/api/raven_message.py:753
+#: raven/api/raven_message.py:774
 msgid "Read receipts are not available for anonymous polls."
 msgstr "Tanda dibaca tidak tersedia untuk polling anonim."
 
@@ -8061,13 +8166,13 @@ msgstr "Muat ulang untuk mendapatkan versi terbaru - semuanya akan tetap seperti
 msgid "Remind At"
 msgstr ""
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:425
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:426
 msgid "Remind me"
 msgstr "Ingatkan saya"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:460
-#: apps/web/src/components/features/reminders/RemindersList.tsx:492
-#: apps/web/src/components/features/reminders/RemindersList.tsx:532
+#: apps/web/src/components/features/reminders/RemindersList.tsx:464
+#: apps/web/src/components/features/reminders/RemindersList.tsx:496
+#: apps/web/src/components/features/reminders/RemindersList.tsx:536
 msgid "Remind me again"
 msgstr "Ingatkan saya lagi"
 
@@ -8079,7 +8184,7 @@ msgstr "Ingatkan saya untuk…"
 msgid "Reminder"
 msgstr ""
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:522
+#: apps/web/src/components/features/reminders/RemindersList.tsx:526
 msgid "Reminder actions"
 msgstr "Aksi pengingat"
 
@@ -8087,18 +8192,18 @@ msgstr "Aksi pengingat"
 msgid "Reminder cannot be set in the past."
 msgstr "Pengingat tidak dapat diatur ke waktu yang sudah lewat."
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:243
+#: apps/web/src/components/features/reminders/RemindersList.tsx:247
 msgid "Reminder deleted"
 msgstr "Pengingat dihapus"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:420
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:421
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:95
-#: apps/web/src/components/features/reminders/RemindersList.tsx:258
+#: apps/web/src/components/features/reminders/RemindersList.tsx:262
 #, python-brace-format
 msgid "Reminder set for {0}"
 msgstr "Pengingat diatur untuk {0}"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:359
+#: apps/web/src/components/features/reminders/RemindersList.tsx:363
 msgid "Reminders you've opened or checked off show here."
 msgstr "Pengingat yang telah Anda buka atau tandai selesai muncul di sini."
 
@@ -8180,7 +8285,7 @@ msgstr "Hapus opsi {0}"
 msgid "Remove photo"
 msgstr "Hapus foto"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:506
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:507
 msgid "Remove preview"
 msgstr "Hapus pratinjau"
 
@@ -8323,10 +8428,11 @@ msgstr "Pulihkan kanal dan izinkan pesan baru lagi"
 msgid "Retract my vote"
 msgstr "Tarik suara saya"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:529
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:530
 msgid "Retract vote"
 msgstr "Tarik suara"
 
+#: apps/web/src/components/features/ChatInput/location/MapNotice.tsx:19
 #: apps/web/src/components/features/message/renderers/OptimisticStatus.tsx:64
 #: apps/web/src/components/features/setup/steps/ProfileStep.tsx:39
 #: apps/web/src/components/features/threads/ThreadsList.tsx:238
@@ -8336,7 +8442,7 @@ msgstr "Tarik suara"
 msgid "Retry"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:67
+#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:162
 msgid "Retry upload"
 msgstr "Coba unggah lagi"
 
@@ -8369,7 +8475,7 @@ msgstr ""
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:217
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/EditChannelDescriptionButton.tsx:271
 #: apps/web/src/components/features/channel/CustomizeSidebar/CustomizeSidebarDialog.tsx:114
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:371
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:372
 #: apps/web/src/components/features/message/renderers/EditMessageComposer.tsx:143
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:152
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:162
@@ -8495,7 +8601,7 @@ msgstr "Pesan Terjadwal"
 msgid "Scheduled Time"
 msgstr "Waktu Terjadwal"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:331
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:338
 #: apps/web/src/components/features/schedule-send/ScheduleSendDialog.tsx:99
 #, python-brace-format
 msgid "Scheduled for {0}"
@@ -8528,8 +8634,8 @@ msgstr "Waktu terjadwal harus di masa mendatang."
 msgid "Scheduler Event ID"
 msgstr "ID Event Penjadwal"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:580
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:667
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:608
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:694
 msgid "Scheduling..."
 msgstr "Menjadwalkan..."
 
@@ -8702,7 +8808,7 @@ msgstr "Cari pengguna"
 msgid "Search..."
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:52
+#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:44
 #: apps/web/src/components/features/message/renderers/AudioPlayer.tsx:78
 #: apps/web/src/components/features/message/renderers/MessageAudio.tsx:77
 #: apps/web/src/components/features/message/renderers/MessageVoiceNote.tsx:45
@@ -8967,6 +9073,10 @@ msgstr "Kirim pesan pertama Anda"
 msgid "Send invites"
 msgstr "Kirim undangan"
 
+#: apps/web/src/components/features/ChatInput/location/LocationPicker.tsx:137
+msgid "Send location"
+msgstr "Kirim lokasi"
+
 #: apps/web/src/components/features/ChatInput/SendButton.tsx:146
 #: apps/web/src/components/features/ChatInput/SendButton.tsx:174
 #: apps/web/src/components/features/settings/panels/Preferences.tsx:303
@@ -9018,12 +9128,16 @@ msgstr "Kirim tanpa suara"
 msgid "Send the message."
 msgstr "Kirim pesan."
 
+#: apps/web/src/components/features/ChatInput/location/pickerPanel.ts:28
+msgid "Send this location"
+msgstr "Kirim lokasi ini"
+
 #. Label of the send_to (Select) field in DocType 'Raven Scheduler Event'
 #: raven/raven_integrations/doctype/raven_scheduler_event/raven_scheduler_event.json:59
 msgid "Send to"
 msgstr "Kirim ke"
 
-#: apps/web/src/components/features/ChatInput/VoiceReviewRow.tsx:67
+#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:162
 msgid "Send voice note"
 msgstr "Kirim pesan suara"
 
@@ -9041,6 +9155,10 @@ msgstr "Kirim tanpa notifikasi"
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:133
 msgid "Send without notifying anyone."
 msgstr "Kirim tanpa memberi tahu siapa pun."
+
+#: apps/web/src/components/features/ChatInput/location/pickerPanel.ts:30
+msgid "Send your current location"
+msgstr "Kirim lokasi Anda saat ini"
 
 #. Label of the sender (Link) field in DocType 'Raven Document Notification'
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DocumentNotificationDetailsTab.tsx:51
@@ -9090,13 +9208,13 @@ msgstr ""
 msgid "Sent Message"
 msgstr "Pesan Terkirim"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:113
-#: apps/web/src/components/features/reminders/RemindersList.tsx:122
+#: apps/web/src/components/features/reminders/RemindersList.tsx:116
+#: apps/web/src/components/features/reminders/RemindersList.tsx:126
 msgid "Sent a file"
 msgstr "Mengirim file"
 
 #: apps/web/src/components/features/reminders/RemindersList.tsx:106
-#: apps/web/src/components/features/reminders/RemindersList.tsx:120
+#: apps/web/src/components/features/reminders/RemindersList.tsx:123
 msgid "Sent a photo"
 msgstr "Mengirim foto"
 
@@ -9165,7 +9283,7 @@ msgstr ""
 msgid "Set Value"
 msgstr ""
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:360
+#: apps/web/src/components/features/reminders/RemindersList.tsx:364
 msgid "Set a reminder from a message's actions — Remind me — or adjust your search."
 msgstr "Atur pengingat dari aksi pesan — Ingatkan saya — atau ubah pencarian Anda."
 
@@ -9256,6 +9374,13 @@ msgstr ""
 msgid "Share all ({0})"
 msgstr "Bagikan semua ({0})"
 
+#: apps/web/src/components/features/ChatInput/location/LocationPicker.tsx:145
+#: apps/web/src/components/features/ChatInput/location/LocationPicker.tsx:167
+#: apps/web/src/components/features/ChatInput/location/ShareLocationButton.tsx:8
+#: apps/web/src/components/features/ChatInput/location/ShareLocationButton.tsx:9
+msgid "Share location"
+msgstr "Bagikan lokasi"
+
 #: apps/web/src/native/SitePicker.tsx:191
 msgid "Share to"
 msgstr "Bagikan ke"
@@ -9301,7 +9426,7 @@ msgstr "Tampilkan lebih banyak"
 msgid "Show password"
 msgstr "Tampilkan kata sandi"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:506
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:507
 msgid "Show preview"
 msgstr "Tampilkan pratinjau"
 
@@ -9405,11 +9530,11 @@ msgstr "Sosial"
 msgid "Some examples:"
 msgstr "Beberapa contoh:"
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:405
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:420
 msgid "Some files failed to upload. Remove them and send again."
 msgstr "Beberapa file gagal diunggah. Hapus file tersebut lalu kirim lagi."
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:391
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:406
 msgid "Some files failed to upload. Remove them and try again."
 msgstr "Beberapa file gagal diunggah. Hapus file tersebut lalu coba lagi."
 
@@ -9437,7 +9562,7 @@ msgstr "Urutkan kanal menurut"
 msgid "SoundCloud"
 msgstr "SoundCloud"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:738
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:689
 msgid "SoundCloud player"
 msgstr "Pemutar SoundCloud"
 
@@ -9466,7 +9591,7 @@ msgstr "Spoiler — klik untuk menampilkan"
 msgid "Spotify"
 msgstr "Spotify"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:685
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:636
 msgid "Spotify player"
 msgstr "Pemutar Spotify"
 
@@ -9565,8 +9690,8 @@ msgstr "Tetap Terhubung"
 msgid "Stop accepting votes at a chosen date and time"
 msgstr "Berhenti menerima suara pada tanggal dan waktu yang dipilih"
 
-#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:162
-#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:170
+#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:138
+#: apps/web/src/components/features/ChatInput/VoiceComposer.tsx:146
 msgid "Stop recording"
 msgstr "Hentikan perekaman"
 
@@ -9943,7 +10068,7 @@ msgstr "Situs merespons dengan galat. Coba lagi sebentar lagi."
 msgid "The site is in maintenance mode. Try again in a few minutes."
 msgstr "Situs sedang dalam mode pemeliharaan. Coba lagi dalam beberapa menit."
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:466
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:481
 msgid "The site is in read-only mode right now. Please wait while the site is being updated."
 msgstr "Situs sedang dalam mode baca-saja. Harap tunggu selagi situs diperbarui."
 
@@ -10120,7 +10245,7 @@ msgstr "Pesan ini memulai utas"
 msgid "This message will be sent to {0} immediately."
 msgstr "Pesan ini akan segera dikirim ke {0}."
 
-#: raven/www/raven.py:80
+#: raven/www/raven.py:81
 msgid "This method is only meant for developer mode"
 msgstr "Metode ini hanya ditujukan untuk mode pengembang"
 
@@ -10194,7 +10319,7 @@ msgstr "Pengingat ini sudah dikirim."
 msgid "This scheduled message will be permanently deleted."
 msgstr "Pesan terjadwal ini akan dihapus permanen."
 
-#: apps/web/src/components/common/filters/providerOptions.ts:64
+#: apps/web/src/components/common/filters/providerOptions.ts:71
 msgid "This site"
 msgstr "Situs ini"
 
@@ -10558,7 +10683,7 @@ msgstr "Mengaktifkan ini akan menghapus kanal publik yang belum Anda ikuti dari 
 msgid "Type"
 msgstr ""
 
-#: apps/web/src/components/features/ChatInput/ChatInput.tsx:175
+#: apps/web/src/components/features/ChatInput/ChatInput.tsx:182
 msgid "Type a message..."
 msgstr "Ketik pesan..."
 
@@ -10640,7 +10765,7 @@ msgid "Unmute conversation"
 msgstr "Bunyikan percakapan"
 
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ChannelPins.tsx:120
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:348
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:349
 msgid "Unpin"
 msgstr "Lepas sematan"
 
@@ -10664,7 +10789,7 @@ msgstr "Hanya yang belum dibaca"
 msgid "Unreads First"
 msgstr "Belum Dibaca Dulu"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:371
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:372
 msgid "Unsave"
 msgstr "Batal simpan"
 
@@ -10693,7 +10818,7 @@ msgstr "Hingga {0}"
 msgid "Untitled"
 msgstr "Tanpa judul"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:170
+#: apps/web/src/components/features/reminders/RemindersList.tsx:174
 msgid "Upcoming"
 msgstr "Akan datang"
 
@@ -10991,7 +11116,7 @@ msgstr ""
 msgid "Variables you can use — click to copy."
 msgstr "Variabel yang dapat Anda gunakan — klik untuk menyalin."
 
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:113
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:115
 #: apps/web/src/components/features/message/actions/dialogs/MessagePreview.tsx:23
 msgid "Video"
 msgstr "Video"
@@ -10999,6 +11124,7 @@ msgstr "Video"
 #: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:133
 #: apps/web/src/components/features/message/actions/dialogs/ForwardMessageDialog.tsx:401
 #: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:126
+#: apps/web/src/components/features/message/renderers/MapLinkCard.tsx:27
 #: apps/web/src/components/features/schedule-send/ScheduledMessagesBanner.tsx:52
 msgid "View"
 msgstr ""
@@ -11028,6 +11154,10 @@ msgstr "Lihat Server Script"
 msgid "View message"
 msgstr "Lihat pesan"
 
+#: apps/web/src/components/features/message/renderers/MapLinkCard.tsx:35
+msgid "View on map"
+msgstr "Lihat di peta"
+
 #: apps/web/src/components/features/message/renderers/PollMessageContent.tsx:145
 #: apps/web/src/components/features/message/renderers/PollMessageContent.tsx:172
 msgid "View poll details"
@@ -11037,7 +11167,7 @@ msgstr "Lihat detail polling"
 msgid "View profile"
 msgstr "Lihat profil"
 
-#: apps/web/src/components/features/message/actions/useMessageActions.tsx:444
+#: apps/web/src/components/features/message/actions/useMessageActions.tsx:445
 msgid "View reactions"
 msgstr "Lihat reaksi"
 
@@ -11070,7 +11200,7 @@ msgstr "Melihat gambar"
 msgid "Vimeo"
 msgstr "Vimeo"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:724
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:675
 msgid "Vimeo video player"
 msgstr "Pemutar video Vimeo"
 
@@ -11080,10 +11210,10 @@ msgid "Voice"
 msgstr "Suara"
 
 #: apps/web/src/components/common/MessageResultBlock/searchResultToMessage.ts:51
-#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:119
+#: apps/web/src/components/features/ChatInput/MobileComposerActions.tsx:121
 #: apps/web/src/components/features/message/renderers/voiceNoteLabel.ts:8
 #: apps/web/src/components/features/reminders/RemindersList.tsx:109
-#: apps/web/src/components/features/reminders/RemindersList.tsx:121
+#: apps/web/src/components/features/reminders/RemindersList.tsx:124
 #: apps/web/src/utils/messageUtils.ts:117
 msgid "Voice note"
 msgstr "Pesan suara"
@@ -11110,6 +11240,10 @@ msgstr "Pemilih dapat memilih lebih dari satu opsi"
 #: raven/raven_messaging/doctype/raven_poll_option/raven_poll_option.json:32
 msgid "Votes"
 msgstr "Suara"
+
+#: apps/web/src/native/openMaps.ts:40
+msgid "Waze"
+msgstr "Waze"
 
 #. Option for the 'Environment' (Select) field in DocType 'Raven Push Token'
 #: raven/raven/doctype/raven_push_token/raven_push_token.json:31
@@ -11390,7 +11524,7 @@ msgstr "Mulai jam kerja"
 #. Workspaces'
 #. Label of the workspace (Link) field in DocType 'Raven Workspace Member'
 #. Label of the workspace (Link) field in DocType 'Raven Channel'
-#: apps/web/src/components/common/filters/providerOptions.ts:61
+#: apps/web/src/components/common/filters/providerOptions.ts:68
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:49
 #: apps/web/src/components/features/settings/panels/FrappeHR.tsx:99
 #: raven/raven/doctype/raven_user_pinned_workspaces/raven_user_pinned_workspaces.json:17
@@ -11590,7 +11724,7 @@ msgstr "Anda dapat membatasi nilai yang dapat diisi bot di field ini dengan mena
 msgid "You can now invite members to {0}"
 msgstr "Kini Anda dapat mengundang anggota ke {0}"
 
-#: raven/api/raven_message.py:260
+#: raven/api/raven_message.py:246
 msgid "You can only send files that you uploaded."
 msgstr "Anda hanya dapat mengirim file yang Anda unggah."
 
@@ -11679,7 +11813,7 @@ msgstr "Anda tidak memiliki akses ke pengingat ini."
 
 #: raven/api/chat_stream.py:159 raven/api/chat_stream.py:292
 #: raven/api/chat_stream.py:419 raven/api/raven_poll.py:45
-#: raven/api/search.py:482 raven/api/threads.py:52
+#: raven/api/search.py:482 raven/api/threads.py:51
 msgid "You do not have permission to access this channel"
 msgstr "Anda tidak memiliki izin untuk mengakses kanal ini"
 
@@ -11695,7 +11829,7 @@ msgstr "Anda tidak memiliki izin untuk mengakses polling ini"
 msgid "You do not have permission to react to this message"
 msgstr "Anda tidak memiliki izin untuk memberi reaksi pada pesan ini"
 
-#: raven/api/threads.py:30
+#: raven/api/threads.py:29
 msgid "You do not have permission to read this thread."
 msgstr "Anda tidak memiliki izin untuk membaca utas ini."
 
@@ -11703,7 +11837,7 @@ msgstr "Anda tidak memiliki izin untuk membaca utas ini."
 msgid "You do not have the \"Raven User\" role. Please contact your system administrator."
 msgstr "Anda tidak memiliki peran \"Raven User\". Hubungi administrator sistem Anda."
 
-#: raven/api/raven_message.py:1203 raven/api/raven_message.py:1282
+#: raven/api/raven_message.py:1225 raven/api/raven_message.py:1304
 msgid "You don't have permission to access this message"
 msgstr "Anda tidak memiliki izin untuk mengakses pesan ini"
 
@@ -11720,15 +11854,15 @@ msgstr "Anda tidak memiliki izin untuk menetapkan admin di kanal ini. Minta admi
 msgid "You don't have permission to modify this channel"
 msgstr "Anda tidak memiliki izin untuk mengubah kanal ini"
 
-#: raven/api/raven_message.py:501
+#: raven/api/raven_message.py:522
 msgid "You don't have permission to save this message"
 msgstr "Anda tidak memiliki izin untuk menyimpan pesan ini"
 
-#: raven/api/raven_message.py:479
+#: raven/api/raven_message.py:500
 msgid "You don't have permission to view this channel"
 msgstr "Anda tidak memiliki izin untuk melihat kanal ini"
 
-#: raven/api/raven_message.py:458 raven/api/raven_message.py:1022
+#: raven/api/raven_message.py:479 raven/api/raven_message.py:1043
 msgid "You don't have permission to view this message"
 msgstr "Anda tidak memiliki izin untuk melihat pesan ini"
 
@@ -11736,7 +11870,7 @@ msgstr "Anda tidak memiliki izin untuk melihat pesan ini"
 msgid "You have already voted in this poll."
 msgstr "Anda sudah memberi suara di polling ini."
 
-#: raven/api/raven_message.py:760
+#: raven/api/raven_message.py:781
 msgid "You have hidden your read receipts, so you can't view read receipts either."
 msgstr "Anda menyembunyikan tanda dibaca Anda, jadi Anda juga tidak dapat melihat tanda dibaca."
 
@@ -11816,7 +11950,7 @@ msgstr "Anda dapat mencari emoji ini dengan kata kunci berikut. (Opsional)"
 msgid "You will still be able to find the channel’s contents via search. And you can always unarchive the channel in the future, if you want."
 msgstr "Anda tetap dapat menemukan isi kanal melalui pencarian. Dan Anda selalu dapat membatalkan arsip kanal ini nanti, jika diinginkan."
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:582
+#: apps/web/src/components/features/reminders/RemindersList.tsx:586
 msgid "You won't be reminded about this message. This can't be undone."
 msgstr "Anda tidak akan diingatkan tentang pesan ini. Ini tidak dapat dibatalkan."
 
@@ -11882,7 +12016,7 @@ msgstr "YouTube"
 msgid "YouTube Music"
 msgstr "YouTube Music"
 
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:671
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:622
 msgid "YouTube playlist player"
 msgstr "Pemutar playlist YouTube"
 
@@ -11949,7 +12083,7 @@ msgid "Zoom in"
 msgstr "Perbesar"
 
 #: apps/web/src/components/common/LinkResultBlock/LinkResultContent.tsx:30
-#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:752
+#: apps/web/src/components/features/message/renderers/LinkPreview.tsx:703
 msgid "Zoom meeting"
 msgstr "Rapat Zoom"
 
@@ -12003,7 +12137,7 @@ msgstr "mis. pesta, rayakan, joget"
 msgid "e.g. party_parrot"
 msgstr "mis. party_parrot"
 
-#: apps/web/src/components/features/message/renderers/MessageContent.tsx:125
+#: apps/web/src/components/features/message/renderers/MessageContent.tsx:126
 msgid "edited"
 msgstr "diedit"
 
@@ -12094,7 +12228,7 @@ msgstr "kirim pesan pertama Anda."
 msgid "string"
 msgstr "string"
 
-#: apps/web/src/components/features/reminders/RemindersList.tsx:303
+#: apps/web/src/components/features/reminders/RemindersList.tsx:307
 msgid "thread"
 msgstr "utas"
 
@@ -12192,7 +12326,7 @@ msgid "{0} and {1} are typing"
 msgstr "{0} dan {1} sedang mengetik"
 
 #: apps/web/src/components/common/filters/fileTypeOptions.ts:39
-#: apps/web/src/components/common/filters/providerOptions.ts:82
+#: apps/web/src/components/common/filters/providerOptions.ts:89
 #, python-brace-format
 msgid "{0} and {1} more"
 msgstr "{0} dan {1} lainnya"

@@ -51,7 +51,7 @@ function toMessage(r: SearchResult): Message {
         return { ...base, message_type: 'Text', text: `🎤 ${_("Voice note")}` }
     }
     if (messageType === 'Location') {
-        return { ...base, message_type: 'Text', text: `<p>📍 ${_("Location")}</p>` }
+        return { ...base, message_type: 'Text', text: `📍 ${_("Location")}` }
     }
     if (messageType === 'Poll') {
         return {
