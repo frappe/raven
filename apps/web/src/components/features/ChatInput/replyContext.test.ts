@@ -38,4 +38,12 @@ describe("replyContext", () => {
         const message = { name: "m2", message_type: "Poll", owner: "a@example.com", creation: "c" } as unknown as Message
         expect(JSON.parse(replyContext(message).repliedMessageDetails!)).toMatchObject({ content: "", file: "" })
     })
+
+    it("does not carry a location's coordinates", () => {
+        const message = {
+            name: "m5", text: "<p>link</p>", message_type: "Location", owner: "a@example.com", creation: "c",
+            json: '{"latitude":1,"longitude":2}',
+        } as unknown as Message
+        expect("json" in JSON.parse(replyContext(message).repliedMessageDetails!)).toBe(false)
+    })
 })

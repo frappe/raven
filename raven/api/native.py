@@ -10,6 +10,8 @@ APP_ORIGINS = ("capacitor://localhost", "https://localhost")
 # answered by the same rule. The origin allowlist is the real boundary, and those origins only
 # exist on the user's own device.
 APP_HEADER = "X-Raven-App"
+# Features the app checks on every launch. A list so later features add entries.
+RAVEN_FEATURES = ["location_messages"]
 
 
 @frappe.whitelist()
@@ -24,6 +26,7 @@ def boot():
 	data["server_script_enabled"] = bool(frappe.conf.get("server_script_enabled", True))
 	# The app has no server page, so the boot is the only place it learns the direction.
 	data["layout_direction"] = layout_direction()
+	data["raven_features"] = RAVEN_FEATURES
 	return data
 
 
