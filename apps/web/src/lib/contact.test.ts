@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { contactDetailLine, contactHref, contactInitials, contactLabel, parseContactJson } from "./contact"
+import { contactHref, contactInitials, contactLabel, contactLabelKind, parseContactJson } from "./contact"
 
 const payload = {
     name: "Priya Sharma",
@@ -48,25 +48,6 @@ describe("contactInitials", () => {
     })
 })
 
-describe("contactDetailLine", () => {
-    const contact = (phones: { value: string }[], emails: { value: string }[]) => ({
-        name: "Priya",
-        phones,
-        emails,
-    })
-
-    it("prefers the first phone", () => {
-        expect(contactDetailLine(contact([{ value: "+91 98200 41234" }], []))).toBe("+91 98200 41234")
-        expect(
-            contactDetailLine(contact([{ value: "+91 1" }, { value: "+91 2" }], [{ value: "a@b.co" }]))
-        ).toBe("+91 1")
-    })
-
-    it("falls back to the first email", () => {
-        expect(contactDetailLine(contact([], [{ value: "a@b.co" }]))).toBe("a@b.co")
-    })
-})
-
 describe("contactHref", () => {
     it("dials only phone characters", () => {
         expect(contactHref("phone", "+91 98200-41234")).toBe("tel:+919820041234")
@@ -87,5 +68,24 @@ describe("contactLabel", () => {
         expect(contactLabel("Mobile")).toBe("Mobil")
         expect(contactLabel("Assistant")).toBe("Assistant")
         expect(contactLabel()).toBeUndefined()
+    })
+})
+
+describe("contactLabelKind", () => {
+    it("reads common words in any case", () => {
+        expect(contactLabelKind("Work")).toBe("work")
+        expect(contactLabelKind("head office")).toBe("work")
+        expect(contactLabelKind("iPhone")).toBe("mobile")
+        expect(contactLabelKind("HOME")).toBe("home")
+    })
+
+    it("calls a work fax a fax", () => {
+        expect(contactLabelKind("Work fax")).toBe("fax")
+    })
+
+    it("has no guess for other labels", () => {
+        expect(contactLabelKind("Assistant")).toBeUndefined()
+        expect(contactLabelKind("Homework")).toBeUndefined()
+        expect(contactLabelKind()).toBeUndefined()
     })
 })

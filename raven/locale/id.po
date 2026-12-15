@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Raven VERSION\n"
 "Report-Msgid-Bugs-To: support@frappe.io\n"
-"POT-Creation-Date: 2026-12-16 02:24+0553\n"
+"POT-Creation-Date: 2026-12-16 02:53+0553\n"
 "PO-Revision-Date: 2026-10-31 19:17+0553\n"
 "Last-Translator: support@frappe.io\n"
 "Language: id\n"
@@ -1781,6 +1781,7 @@ msgid "Click to apply these emojis as your quick reactions"
 msgstr "Klik untuk menjadikan emoji ini sebagai reaksi cepat Anda"
 
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:116
+#: apps/web/src/components/features/message/renderers/ContactValue.tsx:46
 msgid "Click to copy"
 msgstr "Klik untuk menyalin"
 
@@ -2026,10 +2027,6 @@ msgstr ""
 msgid "Contact Number"
 msgstr "Nomor Kontak"
 
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:159
-msgid "Contact details"
-msgstr "Detail kontak"
-
 #. Label of the content (HTML Editor) field in DocType 'Raven Scheduler Event'
 #. Label of the content (Long Text) field in DocType 'Raven Message'
 #: raven/raven_integrations/doctype/raven_scheduler_event/raven_scheduler_event.json:81
@@ -2066,7 +2063,7 @@ msgstr "ID rapat disalin"
 
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:101
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:276
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:75
+#: apps/web/src/components/features/message/renderers/ContactValue.tsx:14
 msgid "Copied to clipboard"
 msgstr "Disalin ke papan klip"
 
@@ -2114,11 +2111,6 @@ msgstr "Salin ke papan klip"
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DoctypeVariables.tsx:79
 msgid "Copy variable"
 msgstr "Salin variabel"
-
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:49
-#, python-brace-format
-msgid "Copy {0}"
-msgstr "Salin {0}"
 
 #: apps/web/src/components/features/settings/panels/Agents/AgentFunctionsTab.tsx:41
 msgid "Could not add function"
@@ -2451,7 +2443,7 @@ msgstr "Tidak dapat memutar. Ketuk untuk mencoba lagi"
 msgid "Couldn't read the shared contacts. Share them again from Contacts."
 msgstr "Tidak dapat membaca kontak yang dibagikan. Bagikan lagi dari Kontak."
 
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:84
+#: apps/web/src/components/features/message/renderers/ContactActions.tsx:103
 msgid "Couldn't save the contact. Try again."
 msgstr "Tidak dapat menyimpan kontak. Coba lagi."
 
@@ -3899,7 +3891,7 @@ msgstr "Token FCM tidak ditemukan"
 msgid "Failed"
 msgstr ""
 
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:75
+#: apps/web/src/components/features/message/renderers/ContactValue.tsx:14
 #: apps/web/src/components/features/settings/panels/ai/InstructionField.tsx:131
 msgid "Failed to copy to clipboard"
 msgstr "Gagal menyalin ke papan klip"
@@ -5991,7 +5983,7 @@ msgstr "Pesan dijadwalkan untuk {0}."
 msgid "Message sent"
 msgstr "Pesan terkirim"
 
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:118
+#: apps/web/src/components/features/message/renderers/ContactActions.tsx:85
 #, python-brace-format
 msgid "Message {0}"
 msgstr "Kirim pesan ke {0}"
@@ -8610,7 +8602,7 @@ msgstr "Simpan instruksi yang sering digunakan sebagai templat untuk bot Anda."
 msgid "Save the open settings form."
 msgstr "Simpan formulir pengaturan yang terbuka."
 
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:148
+#: apps/web/src/components/features/message/renderers/ContactActions.tsx:108
 msgid "Save to contacts"
 msgstr "Simpan ke kontak"
 
@@ -11243,7 +11235,6 @@ msgstr "Video"
 #: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:133
 #: apps/web/src/components/features/message/actions/dialogs/ForwardMessageDialog.tsx:401
 #: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:126
-#: apps/web/src/components/features/message/renderers/ContactCard.tsx:31
 #: apps/web/src/components/features/message/renderers/MapLinkCard.tsx:27
 #: apps/web/src/components/features/schedule-send/ScheduledMessagesBanner.tsx:52
 msgid "View"
@@ -11270,11 +11261,6 @@ msgstr "Lihat Pesan yang Disematkan"
 msgid "View Server Scripts"
 msgstr "Lihat Server Script"
 
-#: apps/web/src/components/features/message/renderers/ContactCard.tsx:28
-#, python-brace-format
-msgid "View contact {0}, {1}"
-msgstr "Lihat kontak {0}, {1}"
-
 #: apps/web/src/components/features/message/renderers/RavenLinkPreview.tsx:184
 msgid "View message"
 msgstr "Lihat pesan"
@@ -11289,7 +11275,7 @@ msgid "View poll details"
 msgstr "Lihat detail polling"
 
 #: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:118
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:123
+#: apps/web/src/components/features/message/renderers/ContactActions.tsx:89
 msgid "View profile"
 msgstr "Lihat profil"
 

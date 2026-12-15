@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Raven VERSION\n"
 "Report-Msgid-Bugs-To: support@frappe.io\n"
-"POT-Creation-Date: 2026-12-16 02:24+0553\n"
+"POT-Creation-Date: 2026-12-16 02:53+0553\n"
 "PO-Revision-Date: 2026-10-31 19:17+0553\n"
 "Last-Translator: support@frappe.io\n"
 "Language: zh\n"
@@ -1781,6 +1781,7 @@ msgid "Click to apply these emojis as your quick reactions"
 msgstr "点击将这些表情设为你的快捷表情回应"
 
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:116
+#: apps/web/src/components/features/message/renderers/ContactValue.tsx:46
 msgid "Click to copy"
 msgstr "点击复制"
 
@@ -2026,10 +2027,6 @@ msgstr ""
 msgid "Contact Number"
 msgstr "联系电话"
 
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:159
-msgid "Contact details"
-msgstr "联系人详情"
-
 #. Label of the content (HTML Editor) field in DocType 'Raven Scheduler Event'
 #. Label of the content (Long Text) field in DocType 'Raven Message'
 #: raven/raven_integrations/doctype/raven_scheduler_event/raven_scheduler_event.json:81
@@ -2066,7 +2063,7 @@ msgstr "已复制会议 ID"
 
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:101
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:276
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:75
+#: apps/web/src/components/features/message/renderers/ContactValue.tsx:14
 msgid "Copied to clipboard"
 msgstr "已复制到剪贴板"
 
@@ -2114,11 +2111,6 @@ msgstr "复制到剪贴板"
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DoctypeVariables.tsx:79
 msgid "Copy variable"
 msgstr "复制变量"
-
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:49
-#, python-brace-format
-msgid "Copy {0}"
-msgstr "复制 {0}"
 
 #: apps/web/src/components/features/settings/panels/Agents/AgentFunctionsTab.tsx:41
 msgid "Could not add function"
@@ -2451,7 +2443,7 @@ msgstr "无法播放。点按重试"
 msgid "Couldn't read the shared contacts. Share them again from Contacts."
 msgstr "无法读取共享的联系人。请从通讯录重新共享。"
 
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:84
+#: apps/web/src/components/features/message/renderers/ContactActions.tsx:103
 msgid "Couldn't save the contact. Try again."
 msgstr "无法保存联系人。请重试。"
 
@@ -3899,7 +3891,7 @@ msgstr "未找到 FCM token"
 msgid "Failed"
 msgstr ""
 
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:75
+#: apps/web/src/components/features/message/renderers/ContactValue.tsx:14
 #: apps/web/src/components/features/settings/panels/ai/InstructionField.tsx:131
 msgid "Failed to copy to clipboard"
 msgstr "复制到剪贴板失败"
@@ -5991,7 +5983,7 @@ msgstr "消息将于 {0} 发送。"
 msgid "Message sent"
 msgstr "消息已发送"
 
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:118
+#: apps/web/src/components/features/message/renderers/ContactActions.tsx:85
 #, python-brace-format
 msgid "Message {0}"
 msgstr "给 {0} 发消息"
@@ -8610,7 +8602,7 @@ msgstr "将常用指令保存为模板，供机器人使用。"
 msgid "Save the open settings form."
 msgstr "保存当前打开的设置表单。"
 
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:148
+#: apps/web/src/components/features/message/renderers/ContactActions.tsx:108
 msgid "Save to contacts"
 msgstr "保存到通讯录"
 
@@ -11243,7 +11235,6 @@ msgstr ""
 #: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:133
 #: apps/web/src/components/features/message/actions/dialogs/ForwardMessageDialog.tsx:401
 #: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:126
-#: apps/web/src/components/features/message/renderers/ContactCard.tsx:31
 #: apps/web/src/components/features/message/renderers/MapLinkCard.tsx:27
 #: apps/web/src/components/features/schedule-send/ScheduledMessagesBanner.tsx:52
 msgid "View"
@@ -11270,11 +11261,6 @@ msgstr "查看置顶消息"
 msgid "View Server Scripts"
 msgstr "查看 Server Script"
 
-#: apps/web/src/components/features/message/renderers/ContactCard.tsx:28
-#, python-brace-format
-msgid "View contact {0}, {1}"
-msgstr "查看联系人 {0}，{1}"
-
 #: apps/web/src/components/features/message/renderers/RavenLinkPreview.tsx:184
 msgid "View message"
 msgstr "查看消息"
@@ -11289,7 +11275,7 @@ msgid "View poll details"
 msgstr "查看投票详情"
 
 #: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:118
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:123
+#: apps/web/src/components/features/message/renderers/ContactActions.tsx:89
 msgid "View profile"
 msgstr "查看个人资料"
 

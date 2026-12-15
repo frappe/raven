@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Raven VERSION\n"
 "Report-Msgid-Bugs-To: support@frappe.io\n"
-"POT-Creation-Date: 2026-12-16 02:24+0553\n"
+"POT-Creation-Date: 2026-12-16 02:53+0553\n"
 "PO-Revision-Date: 2026-10-31 19:17+0553\n"
 "Last-Translator: support@frappe.io\n"
 "Language: hi\n"
@@ -1781,6 +1781,7 @@ msgid "Click to apply these emojis as your quick reactions"
 msgstr "इन इमोजी को अपने क्विक रिएक्शन बनाने के लिए क्लिक करें"
 
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:116
+#: apps/web/src/components/features/message/renderers/ContactValue.tsx:46
 msgid "Click to copy"
 msgstr "कॉपी करने के लिए क्लिक करें"
 
@@ -2026,10 +2027,6 @@ msgstr ""
 msgid "Contact Number"
 msgstr "संपर्क नंबर"
 
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:159
-msgid "Contact details"
-msgstr "संपर्क की जानकारी"
-
 #. Label of the content (HTML Editor) field in DocType 'Raven Scheduler Event'
 #. Label of the content (Long Text) field in DocType 'Raven Message'
 #: raven/raven_integrations/doctype/raven_scheduler_event/raven_scheduler_event.json:81
@@ -2066,7 +2063,7 @@ msgstr "मीटिंग ID कॉपी की गई"
 
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:101
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:276
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:75
+#: apps/web/src/components/features/message/renderers/ContactValue.tsx:14
 msgid "Copied to clipboard"
 msgstr "क्लिपबोर्ड पर कॉपी किया गया"
 
@@ -2114,11 +2111,6 @@ msgstr "क्लिपबोर्ड पर कॉपी करें"
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DoctypeVariables.tsx:79
 msgid "Copy variable"
 msgstr "वेरिएबल कॉपी करें"
-
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:49
-#, python-brace-format
-msgid "Copy {0}"
-msgstr "{0} कॉपी करें"
 
 #: apps/web/src/components/features/settings/panels/Agents/AgentFunctionsTab.tsx:41
 msgid "Could not add function"
@@ -2451,7 +2443,7 @@ msgstr "चल नहीं सका। फिर से कोशिश कर
 msgid "Couldn't read the shared contacts. Share them again from Contacts."
 msgstr "शेयर किए गए संपर्क पढ़े नहीं जा सके। उन्हें संपर्क ऐप से फिर से शेयर करें।"
 
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:84
+#: apps/web/src/components/features/message/renderers/ContactActions.tsx:103
 msgid "Couldn't save the contact. Try again."
 msgstr "संपर्क सेव नहीं हो सका। फिर से कोशिश करें।"
 
@@ -3899,7 +3891,7 @@ msgstr "FCM टोकन नहीं मिला"
 msgid "Failed"
 msgstr ""
 
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:75
+#: apps/web/src/components/features/message/renderers/ContactValue.tsx:14
 #: apps/web/src/components/features/settings/panels/ai/InstructionField.tsx:131
 msgid "Failed to copy to clipboard"
 msgstr "क्लिपबोर्ड पर कॉपी नहीं हो सका"
@@ -5991,7 +5983,7 @@ msgstr "संदेश {0} के लिए शेड्यूल किया 
 msgid "Message sent"
 msgstr "संदेश भेजा गया"
 
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:118
+#: apps/web/src/components/features/message/renderers/ContactActions.tsx:85
 #, python-brace-format
 msgid "Message {0}"
 msgstr "{0} को संदेश भेजें"
@@ -8610,7 +8602,7 @@ msgstr "अक्सर इस्तेमाल होने वाले न�
 msgid "Save the open settings form."
 msgstr "खुला सेटिंग्स फ़ॉर्म सेव करें।"
 
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:148
+#: apps/web/src/components/features/message/renderers/ContactActions.tsx:108
 msgid "Save to contacts"
 msgstr "संपर्कों में सेव करें"
 
@@ -11243,7 +11235,6 @@ msgstr ""
 #: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:133
 #: apps/web/src/components/features/message/actions/dialogs/ForwardMessageDialog.tsx:401
 #: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:126
-#: apps/web/src/components/features/message/renderers/ContactCard.tsx:31
 #: apps/web/src/components/features/message/renderers/MapLinkCard.tsx:27
 #: apps/web/src/components/features/schedule-send/ScheduledMessagesBanner.tsx:52
 msgid "View"
@@ -11270,11 +11261,6 @@ msgstr "पिन किए गए संदेश देखें"
 msgid "View Server Scripts"
 msgstr "Server Script देखें"
 
-#: apps/web/src/components/features/message/renderers/ContactCard.tsx:28
-#, python-brace-format
-msgid "View contact {0}, {1}"
-msgstr "संपर्क {0} देखें, {1}"
-
 #: apps/web/src/components/features/message/renderers/RavenLinkPreview.tsx:184
 msgid "View message"
 msgstr "संदेश देखें"
@@ -11289,7 +11275,7 @@ msgid "View poll details"
 msgstr "पोल की जानकारी देखें"
 
 #: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:118
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:123
+#: apps/web/src/components/features/message/renderers/ContactActions.tsx:89
 msgid "View profile"
 msgstr "प्रोफ़ाइल देखें"
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Raven VERSION\n"
 "Report-Msgid-Bugs-To: support@frappe.io\n"
-"POT-Creation-Date: 2026-12-16 02:24+0553\n"
+"POT-Creation-Date: 2026-12-16 02:53+0553\n"
 "PO-Revision-Date: 2026-10-31 19:17+0553\n"
 "Last-Translator: support@frappe.io\n"
 "Language: fr\n"
@@ -1781,6 +1781,7 @@ msgid "Click to apply these emojis as your quick reactions"
 msgstr "Cliquez pour utiliser ces emojis comme réactions rapides"
 
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:116
+#: apps/web/src/components/features/message/renderers/ContactValue.tsx:46
 msgid "Click to copy"
 msgstr "Cliquez pour copier"
 
@@ -2026,10 +2027,6 @@ msgstr "Contact"
 msgid "Contact Number"
 msgstr "Numéro de contact"
 
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:159
-msgid "Contact details"
-msgstr "Détails du contact"
-
 #. Label of the content (HTML Editor) field in DocType 'Raven Scheduler Event'
 #. Label of the content (Long Text) field in DocType 'Raven Message'
 #: raven/raven_integrations/doctype/raven_scheduler_event/raven_scheduler_event.json:81
@@ -2066,7 +2063,7 @@ msgstr "ID de réunion copié"
 
 #: apps/web/src/components/features/dm-channel/UserProfileDrawer.tsx:101
 #: apps/web/src/components/features/message/actions/useMessageActions.tsx:276
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:75
+#: apps/web/src/components/features/message/renderers/ContactValue.tsx:14
 msgid "Copied to clipboard"
 msgstr "Copié dans le presse-papiers"
 
@@ -2114,11 +2111,6 @@ msgstr "Copier dans le presse-papiers"
 #: apps/web/src/components/features/settings/panels/DocumentNotifications/DoctypeVariables.tsx:79
 msgid "Copy variable"
 msgstr "Copier la variable"
-
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:49
-#, python-brace-format
-msgid "Copy {0}"
-msgstr "Copier {0}"
 
 #: apps/web/src/components/features/settings/panels/Agents/AgentFunctionsTab.tsx:41
 msgid "Could not add function"
@@ -2451,7 +2443,7 @@ msgstr "Lecture impossible. Appuyez pour réessayer"
 msgid "Couldn't read the shared contacts. Share them again from Contacts."
 msgstr "Impossible de lire les contacts partagés. Partagez-les à nouveau depuis Contacts."
 
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:84
+#: apps/web/src/components/features/message/renderers/ContactActions.tsx:103
 msgid "Couldn't save the contact. Try again."
 msgstr "Impossible d'enregistrer le contact. Réessayez."
 
@@ -3899,7 +3891,7 @@ msgstr "Jeton FCM introuvable"
 msgid "Failed"
 msgstr ""
 
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:75
+#: apps/web/src/components/features/message/renderers/ContactValue.tsx:14
 #: apps/web/src/components/features/settings/panels/ai/InstructionField.tsx:131
 msgid "Failed to copy to clipboard"
 msgstr "Impossible de copier dans le presse-papiers"
@@ -5991,7 +5983,7 @@ msgstr "Message programmé pour {0}."
 msgid "Message sent"
 msgstr "Message envoyé"
 
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:118
+#: apps/web/src/components/features/message/renderers/ContactActions.tsx:85
 #, python-brace-format
 msgid "Message {0}"
 msgstr "Envoyer un message à {0}"
@@ -8610,7 +8602,7 @@ msgstr "Enregistrez les instructions fréquentes comme modèles pour vos bots."
 msgid "Save the open settings form."
 msgstr "Enregistrer le formulaire de paramètres ouvert."
 
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:148
+#: apps/web/src/components/features/message/renderers/ContactActions.tsx:108
 msgid "Save to contacts"
 msgstr "Enregistrer dans les contacts"
 
@@ -11243,7 +11235,6 @@ msgstr ""
 #: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:133
 #: apps/web/src/components/features/message/actions/dialogs/ForwardMessageDialog.tsx:401
 #: apps/web/src/components/features/message/actions/dialogs/RunMessageActionDialog.tsx:126
-#: apps/web/src/components/features/message/renderers/ContactCard.tsx:31
 #: apps/web/src/components/features/message/renderers/MapLinkCard.tsx:27
 #: apps/web/src/components/features/schedule-send/ScheduledMessagesBanner.tsx:52
 msgid "View"
@@ -11270,11 +11261,6 @@ msgstr "Voir les messages épinglés"
 msgid "View Server Scripts"
 msgstr "Voir les Server Scripts"
 
-#: apps/web/src/components/features/message/renderers/ContactCard.tsx:28
-#, python-brace-format
-msgid "View contact {0}, {1}"
-msgstr "Voir le contact {0}, {1}"
-
 #: apps/web/src/components/features/message/renderers/RavenLinkPreview.tsx:184
 msgid "View message"
 msgstr "Voir le message"
@@ -11289,7 +11275,7 @@ msgid "View poll details"
 msgstr "Voir les détails du sondage"
 
 #: apps/web/src/components/features/dm-channel/DMChannelHeader.tsx:118
-#: apps/web/src/components/features/message/renderers/ContactDetails.tsx:123
+#: apps/web/src/components/features/message/renderers/ContactActions.tsx:89
 msgid "View profile"
 msgstr "Voir le profil"
 

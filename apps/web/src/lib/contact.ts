@@ -43,6 +43,21 @@ const knownLabels = (): Record<string, string> => ({
 /** A known label in the reader's language. Any other label shows as the sender wrote it. */
 export const contactLabel = (label?: string): string | undefined => (label ? knownLabels()[label] ?? label : undefined)
 
+export type ContactLabelKind = "fax" | "mobile" | "work" | "home" | "school"
+
+// Checked in order, so "Work fax" is a fax.
+const LABEL_KINDS: [ContactLabelKind, RegExp][] = [
+    ["fax", /\bfax\b/i],
+    ["mobile", /\b(mobile|cell|iphone)\b/i],
+    ["work", /\b(work|office|business|company)\b/i],
+    ["home", /\b(home|house)\b/i],
+    ["school", /\b(school|college|university)\b/i],
+]
+
+/** A guess at what a label is for, from common English words. Any other label gives undefined. */
+export const contactLabelKind = (label?: string): ContactLabelKind | undefined =>
+    label ? LABEL_KINDS.find(([, pattern]) => pattern.test(label))?.[0] : undefined
+
 /** First letters of the first and last word, uppercased. */
 export const contactInitials = (name: string): string => {
     const words = name.trim().split(/\s+/).filter(Boolean)
@@ -50,10 +65,6 @@ export const contactInitials = (name: string): string => {
     const chosen = words.length === 1 ? [words[0]] : [words[0], words[words.length - 1]]
     return chosen.map((word) => String.fromCodePoint(word.codePointAt(0)!)).join("").toUpperCase()
 }
-
-/** The first phone, else the first email (counts live only in the details sheet). */
-export const contactDetailLine = (contact: ContactPayload): string =>
-    contact.phones[0]?.value ?? contact.emails[0]?.value ?? ""
 
 /** A call or mail link that only ever dials or addresses `value`: no extra headers or body. */
 export const contactHref = (kind: "phone" | "email", value: string): string =>
