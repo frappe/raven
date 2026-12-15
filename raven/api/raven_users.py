@@ -41,9 +41,9 @@ def update_raven_user(**args):
 
 @frappe.whitelist()
 @frappe.read_only()
-def get_list():
+def get_list(names: list[str] | None = None):
 	"""
-	Fetches list of all users who have the role: Raven User
+	Fetches list of all users who have the role: Raven User, or only `names`
 	"""
 
 	# Check if the user is a Raven User and has he "Raven User" role
@@ -56,30 +56,32 @@ def get_list():
 			title=_("Insufficient permissions. Please contact your administrator."),
 		)
 
+	if names:
+		return frappe.db.get_all("Raven User", filters={"name": ("in", names)}, fields=USER_FIELDS)
+
 	# Get users is cached since this won't change frequently
 	return get_users()
 
 
+USER_FIELDS = [
+	"full_name",
+	"user_image",
+	"name",
+	"user.email as email",
+	"first_name",
+	"enabled",
+	"type",
+	"availability_status",
+	"availability_expires_at",
+	"custom_status",
+	"custom_status_expires_at",
+	"contact_number",
+]
+
+
 @redis_cache()
 def get_users():
-	users = frappe.db.get_all(
-		"Raven User",
-		fields=[
-			"full_name",
-			"user_image",
-			"name",
-			"first_name",
-			"enabled",
-			"type",
-			"availability_status",
-			"availability_expires_at",
-			"custom_status",
-			"custom_status_expires_at",
-			"contact_number",
-		],
-		order_by="full_name",
-	)
-	return users
+	return frappe.db.get_all("Raven User", fields=USER_FIELDS, order_by="full_name")
 
 
 HR_DAY_STATUS_KEYS = {"On Leave": "on_leave", "Work From Home": "work_from_home"}

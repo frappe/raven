@@ -96,7 +96,7 @@ const SiteUsersList = ({ users, selected, onSelectedChange }: { users: SiteUser[
     const shown = useMemo(() => {
         const wanted = filterText.trim().toLowerCase()
         if (!wanted) return users
-        return users.filter((user) => user.full_name.toLowerCase().includes(wanted) || user.user.toLowerCase().includes(wanted))
+        return users.filter((user) => user.full_name.toLowerCase().includes(wanted) || user.email?.toLowerCase().includes(wanted))
     }, [users, filterText])
     const addable = shown.filter((user) => user.addable !== false)
     const allShownSelected = addable.length > 0 && addable.every((user) => selected.has(user.user))
@@ -186,7 +186,7 @@ const SiteUserRow = ({ user, selected, onToggle }: { user: SiteUser; selected: b
                     <div className="truncate text-xs leading-tight text-ink-gray-4">
                         {/* Not addable: a Raven Admin can't give access (that saves the User), or, on Frappe 15,
                             the person's one role profile can't take Raven's. */}
-                        {!disabled ? user.user : user.role_profile ? _("Add the Raven User role to the {0} profile first", [user.role_profile]) : _("A System Manager can add them")}
+                        {!disabled ? user.email : user.role_profile ? _("Add the Raven User role to the {0} profile first", [user.role_profile]) : _("A System Manager can add them")}
                     </div>
                 </div>
                 {/* Visual state only; the row is the control. Mirrors ui/checkbox's checked look. */}

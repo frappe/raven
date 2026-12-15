@@ -41,7 +41,7 @@ ${botVarName}.send_message(channel_id="channel-name", text="This is a test messa
 )`,
 
         sendDirectMessage: `${botVarName}.send_direct_message(
-    user_id="john.doe@example.com",
+    user_id="User ID",
     text="This is a test message."
 )`,
     }

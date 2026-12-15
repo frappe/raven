@@ -4,6 +4,7 @@ import type { PreviewDraft } from "./preview/model"
 export type SiteUser = {
     user: string
     full_name: string
+    email?: string
     user_image?: string
     in_raven?: boolean
     /** Off when their single role profile can't take Raven's (Frappe 15). */

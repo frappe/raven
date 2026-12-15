@@ -86,7 +86,7 @@ export function UserFilterRows({
                         selected={value === user.name}
                         onSelect={() => onSelect(user.name)}
                     >
-                        <UserOption user={user} secondary={isAmbiguous ? user.name : undefined} />
+                        <UserOption user={user} secondary={isAmbiguous ? (user.email ?? user.name) : undefined} />
                     </FilterComboboxItem>
                 )
             })}
