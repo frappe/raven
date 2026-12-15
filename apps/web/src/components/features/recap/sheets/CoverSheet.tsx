@@ -54,7 +54,7 @@ function ScrollHint({ frame }: { frame: Frame }) {
             </div>
         )
     }
-    const arrowKey = <span role="img" aria-label={_("the right arrow key")}><ArrowRight strokeWidth={2} aria-hidden="true" /></span>
+    const arrowKey = <kbd role="img" aria-label={_("the right arrow key")}><ArrowRight strokeWidth={2} aria-hidden="true" /></kbd>
     return (
         <div className="hint" data-in="fade" style={{ "--d": "1500ms" } as CSSProperties}>
             {withElements(_("Scroll, or press {0}"), [arrowKey])}
