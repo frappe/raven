@@ -1,3 +1,5 @@
+import _ from "./translate"
+
 /** One shared phone number or email address, with an optional label. */
 export type ContactField = { value: string; label?: string }
 
@@ -25,6 +27,21 @@ export const parseContactJson = (json: unknown): ContactPayload | null => {
     const contact = { name, phones: fields(phones), emails: fields(emails) }
     return contact.phones.length || contact.emails.length ? contact : null
 }
+
+// The labels stored in English. Read at render, so they translate after boot.
+const knownLabels = (): Record<string, string> => ({
+    Mobile: _("Mobile"),
+    // "Home" alone is the app's home tab, which is another word in most languages.
+    Home: _("Home", undefined, "Contact label"),
+    Work: _("Work"),
+    Main: _("Main"),
+    Other: _("Other"),
+    Fax: _("Fax"),
+    Pager: _("Pager"),
+})
+
+/** A known label in the reader's language. Any other label shows as the sender wrote it. */
+export const contactLabel = (label?: string): string | undefined => (label ? knownLabels()[label] ?? label : undefined)
 
 /** First letters of the first and last word, uppercased. */
 export const contactInitials = (name: string): string => {

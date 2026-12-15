@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest"
-import { contactDetailLine, contactHref, contactInitials, parseContactJson } from "./contact"
+import { afterEach, describe, expect, it, vi } from "vitest"
+import { contactDetailLine, contactHref, contactInitials, contactLabel, parseContactJson } from "./contact"
 
 const payload = {
     name: "Priya Sharma",
@@ -76,5 +76,16 @@ describe("contactHref", () => {
     it("encodes an email so it can't add headers or a body", () => {
         expect(contactHref("email", "a@b.co")).toBe("mailto:a%40b.co")
         expect(contactHref("email", "a@b.co?cc=x@evil.test&body=hi")).toBe("mailto:a%40b.co%3Fcc%3Dx%40evil.test%26body%3Dhi")
+    })
+})
+
+describe("contactLabel", () => {
+    afterEach(() => vi.unstubAllGlobals())
+
+    it("translates a known label and keeps any other as written", () => {
+        vi.stubGlobal("window", { frappe: { _messages: { Mobile: "Mobil" } } })
+        expect(contactLabel("Mobile")).toBe("Mobil")
+        expect(contactLabel("Assistant")).toBe("Assistant")
+        expect(contactLabel()).toBeUndefined()
     })
 })

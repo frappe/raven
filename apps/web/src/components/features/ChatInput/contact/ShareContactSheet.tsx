@@ -7,7 +7,7 @@ import { DrawerDescription, DrawerTitle } from "@components/ui/drawer"
 import { ResponsiveDialog } from "@components/features/message/actions/dialogs/ResponsiveDialog"
 import { ContactAvatar } from "@components/features/message/renderers/ContactAvatar"
 import { useIsMobile } from "@hooks/use-mobile"
-import type { ContactField } from "@lib/contact"
+import { contactLabel, type ContactField } from "@lib/contact"
 import _ from "@lib/translate"
 import { cn } from "@lib/utils"
 import type { PickedContact } from "../../../../native/contacts"
@@ -39,7 +39,7 @@ const FieldSection = ({ contactIndex, heading, kind, fields, ticked, onToggle }:
                             <span dir="ltr" className="block wrap-anywhere text-base text-ink-gray-8 md:text-sm">
                                 {field.value}
                             </span>
-                            {field.label && <span className="block text-sm text-ink-gray-6">{field.label}</span>}
+                            {field.label && <span className="block text-sm text-ink-gray-6">{contactLabel(field.label)}</span>}
                         </span>
                         <Checkbox checked={ticked.has(key)} onCheckedChange={() => onToggle(key)} />
                     </label>

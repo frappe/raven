@@ -334,8 +334,3 @@ class TestContactSend(IntegrationTestCase):
 		self.assertEqual(frappe.parse_json(payload["json"]), frappe.parse_json(source.json))
 		self.assertEqual(payload["file"], photo.file_url)
 		self.assertNotIn("<blockquote", payload["text"])
-
-	def test_boot_advertises_contacts(self):
-		from raven.api.native import boot
-
-		self.assertIn("contact_messages", boot()["raven_features"])

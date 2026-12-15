@@ -10,7 +10,7 @@ import { ResponsiveDialog } from "@components/features/message/actions/dialogs/R
 import { settingsDialogOpenTab } from "@components/features/settings/settingsDialogAtom"
 import { useCreateDM } from "@hooks/useCreateDM"
 import { useIsMobile } from "@hooks/use-mobile"
-import { contactHref, type ContactField, type ContactPayload } from "@lib/contact"
+import { contactHref, contactLabel, type ContactField, type ContactPayload } from "@lib/contact"
 import _ from "@lib/translate"
 import { cn } from "@lib/utils"
 import { channelDrawerAtom, pollDrawerAtom } from "@utils/channelAtoms"
@@ -38,7 +38,7 @@ const DetailRow = ({ field, kind, onCopy }: DetailRowProps) => {
                     {field.value}
                 </span>
                 {field.label && (
-                    <span className="max-w-1/3 text-end text-sm break-words text-ink-gray-6">{field.label}</span>
+                    <span className="max-w-1/3 text-end text-sm break-words text-ink-gray-6">{contactLabel(field.label)}</span>
                 )}
             </a>
             <Button

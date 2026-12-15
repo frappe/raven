@@ -13,7 +13,7 @@ import { ShareContactSheet } from "./ShareContactSheet"
 import { selectedContacts } from "./shareSelection"
 import { preloadPhoneFormatter, withCountryCodes } from "@lib/phone"
 import { renderContactPhoto } from "./contactPhoto"
-import { uploadFileWithin, type TimedUpload, type UploadToken } from "../uploadWithin"
+import { uploadFileWithin, type UploadToken } from "../uploadWithin"
 import { replyContext } from "../replyContext"
 
 const PHOTO_TIMEOUT_MS = 5000
