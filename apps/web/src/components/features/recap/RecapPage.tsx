@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ComponentType } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
+import { useAtomValue } from "jotai"
 import { Dialog as DialogPrimitive } from "radix-ui"
 import { toast } from "sonner"
 import _ from "@lib/translate"
@@ -12,6 +13,8 @@ import { RecapStage, type RecapStageHandle } from "./stage/RecapStage"
 import { Pager, RecapChrome } from "./RecapChrome"
 import { sheetShell } from "./sheets/shell"
 import { useRecapSound } from "./sound/useRecapSound"
+import { sectionAfter, sectionFor } from "./sound/sections"
+import { quizAnsweredAtom } from "./motion/quiz"
 import { CoverSheet } from "./sheets/CoverSheet"
 import { TotalSheet } from "./sheets/TotalSheet"
 import { QuietSheet } from "./sheets/QuietSheet"
@@ -87,13 +90,18 @@ function RecapSheets({ recap, year, frame, onClose }: RecapSheetsProps) {
     const thumbRef = useRef<HTMLSpanElement>(null)
     const entry = useLocation().key
     const [index, setIndex] = useState(lastShown.entry === entry ? lastShown.index : 0)
+    // The last sheet landed on: its section is the one that plays.
+    const [landedIndex, setLandedIndex] = useState(index)
     const showIndex = (next: number, landed: boolean) => {
         lastShown = { entry, index: next }
         setIndex(next)
-        if (frame === "phone" && landed && next !== index) hapticTap()
+        if (!landed) return
+        setLandedIndex(next)
+        if (frame === "phone" && next !== index) hapticTap()
     }
-    const sound = useRecapSound()
     const ids = sheetIds(recap)
+    const answered = useAtomValue(quizAnsweredAtom)
+    const sound = useRecapSound(sectionFor(ids[landedIndex] ?? "cover", answered), sectionAfter(ids, landedIndex, answered))
     const renderSheet = (id: SheetId, live: boolean) => {
         if (!recap) return <CoverSheet frame={frame} live={live} />
         if (id === "finale") return <FinaleSheet recap={recap} frame={frame} live={live} onReplay={() => stageRef.current?.go(0)} />

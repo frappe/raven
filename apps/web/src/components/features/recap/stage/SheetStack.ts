@@ -7,7 +7,7 @@ type StackOptions = {
     scroller: HTMLElement
     thumb: () => HTMLElement | null
     frame: Frame
-    /** The current sheet; `landed` is false for one a flight is passing over. */
+    /** The current sheet; `landed` is false for one a flight is passing over, which is reported again as landed if the flight ends on it. */
     onIndex: (index: number, landed: boolean) => void
     /** The indexes of the live sheets, each time one goes live or stops being live. */
     onLive: (indexes: number[]) => void
@@ -43,6 +43,8 @@ export class SheetStack {
     private vertical: boolean
     private size = 1
     private index = -1
+    /** The last sheet reported as landed on. */
+    private landed = -1
     private target = 0
     private flying = false
     private frameRequest = 0
@@ -119,11 +121,14 @@ export class SheetStack {
         this.render(position / this.size)
     }
 
-    /** Hands the scroller back to native scrolling and snapping. */
+    /** Hands the scroller back to native scrolling and snapping. A flight that ends on a sheet it was passing lands on it. */
     private endFlight = () => {
         this.loop.stop()
         this.flying = false
         this.options.scroller.style.scrollSnapType = ""
+        if (this.index === this.landed) return
+        this.landed = this.index
+        this.options.onIndex(this.index, true)
     }
 
     /** The exact size: a rounded one drifts a little further from the snap points with every sheet. */
@@ -164,7 +169,9 @@ export class SheetStack {
         this.sheets.forEach((sheet, at) => sheet.element.classList.toggle("current", at === index))
         const focusInside = this.sheets.some((sheet) => sheet.element.contains(document.activeElement))
         if (focusInside) this.sheets[index].element.focus({ preventScroll: true })
-        this.options.onIndex(index, !this.flying || index === this.target)
+        const landed = !this.flying || index === this.target
+        if (landed) this.landed = index
+        this.options.onIndex(index, landed)
     }
 
     private place(sheet: SheetState, index: number, offset: number) {

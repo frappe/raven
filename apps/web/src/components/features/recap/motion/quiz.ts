@@ -1,4 +1,8 @@
+import { atom } from "jotai"
 import type { RecapData, RecapPerson } from "../types"
+
+/** Whether the people sheet is showing its answer. */
+export const quizAnsweredAtom = atom(false)
 
 /** A quiz row: `rank` is the person's place in the payload, `shift` the whole rows it moves on the reveal. */
 export type QuizRow = { person: RecapPerson; rank: number; shift: number }

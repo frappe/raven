@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, type CSSProperties, type FocusEvent, type Ref, type TransitionEvent } from "react"
 import { Check } from "lucide-react"
+import { useSetAtom } from "jotai"
 import _ from "@lib/translate"
 import { UserAvatar } from "@components/features/message/UserAvatar"
 import type { UserData } from "@db"
 import { hapticThud } from "@utils/haptics"
 import { formatNumber } from "../format"
-import { isQuiz, quizRows, type QuizRow } from "../motion/quiz"
+import { isQuiz, quizAnsweredAtom, quizRows, type QuizRow } from "../motion/quiz"
 import type { RecapPerson, SheetProps } from "../types"
 
 /** Who the viewer messaged most: a quiz with two or more people, the answer straight away with one. */
@@ -19,6 +20,9 @@ export function PeopleSheet({ recap, frame }: SheetProps) {
     const titleRef = useRef<HTMLHeadingElement>(null)
     const focusTitle = useRef(false)
     const state = revealed ? "answer" : "ask"
+    const setQuizAnswered = useSetAtom(quizAnsweredAtom)
+
+    useEffect(() => { setQuizAnswered(revealed) }, [revealed, setQuizAnswered])
 
     useEffect(() => {
         if (!revealed || !focusTitle.current) return
