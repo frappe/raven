@@ -61,7 +61,11 @@ export function useYearRecap(enabled = true): { recap?: YearRecap; error?: unkno
             fetchRecap()
             return
         }
-        if (!shouldPoll(recap, attempts.current)) return
+        if (!shouldPoll(recap, attempts.current)) {
+            // Still being built after the last attempt: the page leaves instead of counting for good.
+            if ("pending" in recap) setError(new Error("The recap is still being built"))
+            return
+        }
         const timer = setTimeout(fetchRecap, pollDelay(recap, attempts.current))
         return () => clearTimeout(timer)
     }, [enabled, recap])
