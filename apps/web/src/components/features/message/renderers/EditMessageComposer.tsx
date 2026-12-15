@@ -10,6 +10,8 @@ import { useRavenEditor, EDITOR_MIN_H } from "@components/features/editor/useRav
 import { channelMessagesStore } from "@stores/messages/store"
 import { editingMessageAtom } from "@utils/channelAtoms"
 import _ from "@lib/translate"
+import { splitTrailingGif } from "@lib/klipy"
+import RichTextRenderer from "./RichTextRenderer"
 import type { Message } from "@raven/types/common/Message"
 import { errorResponseToast } from "@components/ui/error-banner"
 import { useIsMobile } from "@hooks/use-mobile"
@@ -23,13 +25,16 @@ type FileLikeMessage = Message & { file?: string }
  * current HTML. Save = optimistic `messageEdited` + `update_doc` (backend re-derives
  * content/mentions and flips `is_edited`); a failure reverts. Clearing all text on a
  * text-only message deletes it (v2 behaviour); on a file message it just clears the
- * caption.
+ * caption. A GIF that ends the message is not editable: it stays below the editor and
+ * is put back on save.
  */
 export const EditMessageComposer = ({ message }: { message: Message }) => {
     const channelID = message.channel_id
     const messageID = message.name
     const isMobile = useIsMobile()
     const hasFile = !!(message as FileLikeMessage).file
+    // The editor has no image node, so it only gets the text.
+    const { body, gif } = splitTrailingGif(message.text ?? "")
     const setEditing = useSetAtom(editingMessageAtom(channelID))
     const { updateDoc } = useFrappeUpdateDoc()
     const { call } = useContext(FrappeContext) as FrappeConfig
@@ -68,7 +73,7 @@ export const EditMessageComposer = ({ message }: { message: Message }) => {
         submitRef,
         cancelReplyRef: cancelRef,
         linkRef,
-        content: message.text,
+        content: body,
         autofocus: true,
         placeholder: _("Edit message..."),
     })
@@ -77,7 +82,7 @@ export const EditMessageComposer = ({ message }: { message: Message }) => {
         if (!editor) return
         // Same send-time linkify as ChatInput — edits paste links on mobile too.
         if (!editor.isEmpty) linkifyBeforeSend(editor)
-        const newHTML = editor.isEmpty ? "" : editor.getHTML()
+        const newHTML = (editor.isEmpty ? "" : editor.getHTML()) + gif
         close()
 
         // No change → nothing to do.
@@ -130,7 +135,7 @@ export const EditMessageComposer = ({ message }: { message: Message }) => {
                         <EditorContent editor={editor} />
                     </div>
                     <div className="flex items-center md:justify-start justify-end gap-2 px-1.5 pb-1.5">
-                        <span className="mr-auto px-1 text-xs text-ink-gray-4 hidden md:block">{_("Esc to cancel")}</span>
+                        <span className="me-auto px-1 text-xs text-ink-gray-4 hidden md:block">{_("Esc to cancel")}</span>
                         <Button type="button" variant="ghost" size="sm" onClick={close}>
                             {_("Cancel")}
                         </Button>
@@ -140,6 +145,7 @@ export const EditMessageComposer = ({ message }: { message: Message }) => {
                     </div>
                 </TooltipProvider>
             </div>
+            {gif && <RichTextRenderer html={gif} />}
         </div>
     )
 }

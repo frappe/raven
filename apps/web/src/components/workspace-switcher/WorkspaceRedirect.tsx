@@ -6,6 +6,10 @@ import { useChannels } from "@stores/channels/useChannelList"
 import { useGroupedChannels } from "@raven/lib/hooks/useGroupedChannels"
 import useCurrentRavenUser from "@raven/lib/hooks/useCurrentRavenUser"
 import { lastChannelAtom, lastWorkspaceAtom } from "@utils/lastVisitedAtoms"
+import { openChannelAutomaticallyAtom } from "@utils/preferences"
+import { NoConversationOpen } from "@components/layout/NoConversationOpen"
+import { Hash } from "lucide-react"
+import _ from "@lib/translate"
 
 /**
  * Redirects a workspace's index route to a channel: the last channel visited in
@@ -13,12 +17,15 @@ import { lastChannelAtom, lastWorkspaceAtom } from "@utils/lastVisitedAtoms"
  * display order (Favorites → groups → ungrouped). No hardcoded "general" — that
  * channel may not exist in the workspace, and the first listed channel is what
  * the user expects when switching.
+ *
+ * Users who turned automatic opening off get a "Select a channel" page instead.
  */
 export const WorkspaceRedirect = () => {
     const { workspaceID } = useParams<{ workspaceID: string }>()
     const isMobile = useIsMobile()
     const lastWorkspace = useAtomValue(lastWorkspaceAtom)
     const lastChannel = useAtomValue(lastChannelAtom)
+    const openAutomatically = useAtomValue(openChannelAutomaticallyAtom)
     const { channels } = useChannels()
     const { myProfile } = useCurrentRavenUser()
     const { groupedChannels, ungroupedChannels } = useGroupedChannels(channels, myProfile, workspaceID)
@@ -54,6 +61,16 @@ export const WorkspaceRedirect = () => {
     // sidebar shows its empty state). Either way, don't redirect to a 404.
     if (!target) {
         return null
+    }
+
+    if (!openAutomatically) {
+        return (
+            <NoConversationOpen
+                icon={<Hash />}
+                title={_("Select a channel")}
+                description={_("Choose a channel from the sidebar to start chatting.")}
+            />
+        )
     }
 
     return <Navigate to={`/${encodeURIComponent(workspaceID)}/${encodeURIComponent(target)}`} replace />

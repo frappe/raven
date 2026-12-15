@@ -25,6 +25,7 @@ import { lazy, Suspense, useContext, useEffect } from "react"
 import AppShell from "@components/layout/AppShell"
 import { useAtomValue } from "jotai"
 import { lastChannelAtom, lastWorkspaceAtom } from "@utils/lastVisitedAtoms"
+import { openChannelAutomaticallyAtom } from "@utils/preferences"
 import { useIsMobile } from "@hooks/use-mobile"
 import { useWorkspaces } from "@hooks/useWorkspaces"
 import WorkspaceLayout from "@pages/workspace/WorkspaceLayout"
@@ -56,13 +57,14 @@ const IndexRedirect = () => {
   const lastWorkspace = useAtomValue(lastWorkspaceAtom)
   const lastChannel = useAtomValue(lastChannelAtom)
   const isMobile = useIsMobile()
+  const openAutomatically = useAtomValue(openChannelAutomaticallyAtom)
   const { workspaces, isLoading, error } = useWorkspaces()
 
   // Decide only on a list the fetch proved: a failed fetch also leaves it empty,
   // and that must not read as "in no workspace".
   if (isLoading || (error && workspaces.length === 0)) return null
 
-  const target = getIndexTarget({ lastWorkspace, lastChannel, workspaces, isMobile })
+  const target = getIndexTarget({ lastWorkspace, lastChannel, workspaces, reopenChannel: !isMobile && openAutomatically })
   return target ? <Navigate to={target} replace /> : <NoWorkspace />
 }
 
@@ -198,7 +200,7 @@ function App({ native }: { native?: NativeProvider }) {
           url={native?.url ?? (import.meta.env.VITE_FRAPPE_PATH ?? '')}
           tokenParams={native ? { useToken: true, type: "Bearer", token: native.getToken } : undefined}
           customHeaders={native ? APP_HEADERS : undefined}
-          socketPort={import.meta.env.VITE_SOCKET_PORT ? import.meta.env.VITE_SOCKET_PORT : undefined}
+          socketPort={getSocketPort()}
           swrConfig={{
             // NO global errorRetryCount: SWR's default retry is UNLIMITED
             // exponential backoff, and that's what we want for the fetches
@@ -280,6 +282,17 @@ const getSiteName = () => {
   else {
     return window.frappe?.boot?.sitename ?? import.meta.env.VITE_SITE_NAME
   }
+}
+
+// Same rule as desk: socket.io is proxied on the page's origin, except under
+// `bench start` or Vite dev, where it listens on its own port.
+const getSocketPort = (): string | undefined => {
+  if (import.meta.env.VITE_SOCKET_PORT) return import.meta.env.VITE_SOCKET_PORT
+  // A remote backend keeps its own default port; the SDK swaps in any port given here.
+  if (import.meta.env.VITE_FRAPPE_PATH) return undefined
+  const boot = window.frappe?.boot
+  if (boot?.dev_server || import.meta.env.DEV) return String(boot?.socketio_port ?? 9000)
+  return window.location.port || undefined
 }
 
 

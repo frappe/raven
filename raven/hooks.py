@@ -193,6 +193,7 @@ scheduler_events = {
 			"raven.scheduler.close_expired_polls.close_expired_polls",
 			"raven.scheduler.send_reminders.send_due_reminders",
 			"raven.scheduler.send_scheduled_messages.send_due_messages",
+			"raven.scheduler.clear_expired_statuses.clear_expired_statuses",
 		],
 	},
 }
@@ -206,7 +207,9 @@ default_log_clearing_doctypes = {
 # Testing
 # -------
 
-# before_tests = "raven.install.before_tests"
+before_tests = "raven.tests.before_tests"
+# Raven tests still find users by email. Frappe 17 gives new users random IDs.
+email_as_user_id_in_tests = True
 
 # Overriding Methods
 # ------------------------------
@@ -306,11 +309,6 @@ export_python_type_annotations = True
 require_type_annotated_api_methods = True
 
 raven_document_link_override = "raven.api.document_link.get_new_app_document_links"
-
-# Translation
-# ------------
-# List of apps whose translatable strings should be excluded from this app's translations.
-ignore_translatable_strings_from = ["frappe"]
 
 sqlite_search = ["raven.api.search.RavenSearch"]
 

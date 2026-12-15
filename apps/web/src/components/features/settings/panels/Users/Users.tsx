@@ -1,7 +1,7 @@
 import { useCallback, useDeferredValue, useMemo, useState, useSyncExternalStore } from "react"
 import { useFrappePostCall } from "frappe-react-sdk"
 import { toast } from "sonner"
-import { CircleCheckIcon, CircleOffIcon, EllipsisVertical, KeyRoundIcon, SearchIcon, UsersIcon } from "lucide-react"
+import { CircleCheckIcon, CircleOffIcon, EllipsisVertical, KeyRoundIcon, MailIcon, SearchIcon, UsersIcon } from "lucide-react"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@components/ui/empty"
 import {
     SettingsPanelContent,
@@ -22,9 +22,10 @@ import { usersStore } from "@stores/usersStore"
 import { useUserCookieData } from "@hooks/useUserCookieData"
 import { errorResponseToast } from "@components/ui/error-banner"
 import { hasRole } from "@lib/permissions"
-import { isRavenSettingsAdmin } from "../AdminSettingsForm"
+import { isRavenSettingsAdmin } from "@lib/permissions"
 import _ from "@lib/translate"
 import type { UserData } from "@db"
+import { useEffectiveStatus } from "@hooks/useEffectiveStatus"
 import AddUserDialog from "./AddUserDialog"
 import ManageAccessDialog from "./ManageAccessDialog"
 import DisableUserDialog from "./DisableUserDialog"
@@ -58,17 +59,26 @@ export const Users = () => {
             .catch((error) => errorResponseToast(_("Could not enable user"), error))
     }, [enableUser])
 
+    // Frappe's own endpoint, as Desk's User form uses. It limits how many emails go out per hour.
+    const { call: sendResetLink } = useFrappePostCall("frappe.core.doctype.user.user.reset_password")
+    const sendReset = useCallback((user: UserData) => {
+        sendResetLink({ user: user.name })
+            .then(() => toast.success(_("Password reset email sent to {0}", [user.name])))
+            .catch((error) => errorResponseToast(_("Could not send reset email"), error))
+    }, [sendResetLink])
+
     const columns = useMemo<ColumnDef<UserData>[]>(() => {
         if (!canManageAccess) return userColumns()
         const actions: RowActions = {
             onManageAccess: openAccess,
+            onSendReset: sendReset,
             // You can't disable yourself: that would log you out mid-click.
             onEnable: canEditAccounts ? enable : undefined,
             onDisable: canEditAccounts ? openDisable : undefined,
             currentUser,
         }
         return [...userColumns(), actionsColumn(actions)]
-    }, [canManageAccess, canEditAccounts, openAccess, enable, openDisable, currentUser])
+    }, [canManageAccess, canEditAccounts, openAccess, sendReset, enable, openDisable, currentUser])
     const [search, setSearch] = useState("")
     // Filtering is in memory. Deferring keeps typing smooth on big user lists.
     const query = useDeferredValue(search.trim().toLowerCase())
@@ -97,11 +107,11 @@ export const Users = () => {
             </SettingsPanelHeader>
             <SettingsPanelContent className="min-h-0 gap-2">
                 <div className="relative">
-                    <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-gray-4" aria-hidden="true" />
+                    <SearchIcon className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-gray-4" aria-hidden="true" />
                     <Input
                         inputSize="sm"
                         type="search"
-                        className="pl-9"
+                        className="ps-9"
                         placeholder={_("Search by name or email")}
                         aria-label={_("Search users")}
                         value={search}
@@ -170,17 +180,23 @@ const userColumns = (): ColumnDef<UserData>[] => [
         // ellipsis. max-w-full caps `fit-content` at the cell — a shrink factor does nothing
         // here, since the ListView cell is a block, not a flex container — and the inner
         // span carries the ellipsis, which the badge's own inline-flex box can't render.
-        cell: ({ row }) =>
-            row.original.custom_status ? (
-                <Badge variant="subtle" className="max-w-full">
-                    <span className="truncate">{row.original.custom_status}</span>
-                </Badge>
-            ) : null,
+        cell: ({ row }) => <CustomStatusCell user={row.original} />,
     },
 ]
 
+/** The written status, empty once past its end time. */
+const CustomStatusCell = ({ user }: { user: UserData }) => {
+    const customStatus = useEffectiveStatus(user)?.customStatus
+    return customStatus ? (
+        <Badge variant="subtle" className="max-w-full">
+            <span className="truncate">{customStatus}</span>
+        </Badge>
+    ) : null
+}
+
 type RowActions = {
     onManageAccess: (user: UserData) => void
+    onSendReset: (user: UserData) => void
     /** Account actions are only given to System Managers. */
     onEnable?: (user: UserData) => void
     onDisable?: (user: UserData) => void
@@ -226,6 +242,13 @@ const actionsColumn = (actions: RowActions): ColumnDef<UserData> => ({
                     <KeyRoundIcon />
                     {_("Manage access")}
                 </DropdownMenuItem>
+                {/* Your own password is changed from Profile; Administrator has no reset email. */}
+                {row.original.enabled && row.original.name !== actions.currentUser && row.original.name !== "Administrator" && (
+                    <DropdownMenuItem onClick={() => actions.onSendReset(row.original)}>
+                        <MailIcon />
+                        {_("Send password reset email")}
+                    </DropdownMenuItem>
+                )}
                 <AccountMenuItem user={row.original} actions={actions} />
             </DropdownMenuContent>
         </DropdownMenu>

@@ -7,7 +7,6 @@ import { sessionUser } from "@lib/sessionUser"
 import _ from "@lib/translate"
 import { randomUUID } from "@lib/uuid"
 import { enqueueSend } from "@stores/messages/messageSender"
-import { buildReplySnapshot } from "@utils/replySnapshot"
 import { needsFieldChoice, pickContact, type PickedContact } from "../../../../native/contacts"
 import { ContactFieldChooser } from "./ContactFieldChooser"
 import { ShareContactSheet } from "./ShareContactSheet"
@@ -15,6 +14,7 @@ import { selectedContacts } from "./shareSelection"
 import { preloadPhoneFormatter, withCountryCodes } from "@lib/phone"
 import { renderContactPhoto } from "./contactPhoto"
 import { uploadFileWithin, type TimedUpload, type UploadToken } from "../uploadWithin"
+import { replyContext } from "../replyContext"
 
 const PHOTO_TIMEOUT_MS = 5000
 
@@ -129,8 +129,7 @@ export const useContactShare = ({ channelID, quietSendMode, stopTyping, replyTo,
                 files: uploaded ? [uploaded.file] : [],
                 contact: { name: contact.name, phones: contact.phones, emails: contact.emails },
                 // The reply rides the first contact only.
-                linkedMessage: index === 0 ? reply?.name : undefined,
-                repliedMessageDetails: index === 0 ? buildReplySnapshot(reply) : undefined,
+                ...(index === 0 ? replyContext(reply) : {}),
                 sendSilently: quietSendMode === "auto" ? true : undefined,
                 after: sendQueue.current,
             })

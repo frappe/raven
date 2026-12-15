@@ -2,13 +2,16 @@ import { Message, BaseMessage } from "@raven/types/common/Message"
 import { SearchResult } from "@hooks/useSqliteSearch"
 import { escapeHtml } from "@utils/htmlUtils"
 import _ from "@lib/translate"
+import type { SearchSnippetMessage } from "@components/features/message/renderers/searchSnippet"
 
 /**
  * Map a sqlite-search row to a Message so MessageContent + MessageResultBlock
- * can render it uniformly.
- *
+ * can render it uniformly. Marked as a snippet, so its text always renders as plain text.
  */
-export function searchResultToMessage(r: SearchResult): Message {
+export const searchResultToMessage = (r: SearchResult): SearchSnippetMessage =>
+    ({ ...toMessage(r), _searchSnippet: true }) as SearchSnippetMessage
+
+function toMessage(r: SearchResult): Message {
     const messageType = (r.message_type as BaseMessage['message_type']) ?? 'Text'
 
     const base: BaseMessage = {
@@ -46,10 +49,10 @@ export function searchResultToMessage(r: SearchResult): Message {
     }
     // The search index has neither the audio nor its payload; a label beats a blank row.
     if (messageType === 'Voice') {
-        return { ...base, message_type: 'Text', text: `<p>🎤 ${_("Voice note")}</p>` }
+        return { ...base, message_type: 'Text', text: `🎤 ${_("Voice note")}` }
     }
     if (messageType === 'Location') {
-        return { ...base, message_type: 'Text', text: `<p>📍 ${_("Location")}</p>` }
+        return { ...base, message_type: 'Text', text: `📍 ${_("Location")}` }
     }
     if (messageType === 'Contact') {
         return { ...base, message_type: 'Text', text: `<p>👤 ${escapeHtml(r.content?.trim() || _("Contact"))}</p>` }

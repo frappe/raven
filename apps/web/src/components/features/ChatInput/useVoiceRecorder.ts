@@ -34,15 +34,15 @@ const LEVEL_SAMPLES = 256
 /** Only one composer may hold the mic, from the permission prompt on; a new start pre-empts it. */
 let active: Claim | null = null
 
-/** Loudest sample in the analyser window, 0–1: the measure the final waveform's bars use. */
-const readPeak = (session: Session) => {
+/** Loudness (RMS) of the analyser window, 0–1: the measure the final waveform's bars use. */
+const readLoudness = (session: Session) => {
     session.analyser.getByteTimeDomainData(session.levelBuffer)
-    let peak = 0
+    let energy = 0
     for (const value of session.levelBuffer) {
-        const magnitude = Math.abs(value - 128) / 128
-        if (magnitude > peak) peak = magnitude
+        const sample = (value - 128) / 128
+        energy += sample * sample
     }
-    return peak
+    return Math.sqrt(energy / session.levelBuffer.length)
 }
 
 const stopTracks = (stream: MediaStream) => stream.getTracks().forEach((track) => track.stop())
@@ -50,7 +50,8 @@ const stopTracks = (stream: MediaStream) => stream.getTracks().forEach((track) =
 const openSession = (stream: MediaStream, format: RecordingFormat): Session => {
     const recorder = new MediaRecorder(stream, { mimeType: format.mimeType })
     const analyser = getAudioContext().createAnalyser()
-    analyser.fftSize = 512
+    // About 85 ms at 48 kHz: most of a tick, so a bar shows the whole tick and not one instant of it.
+    analyser.fftSize = 4096
     const source = getAudioContext().createMediaStreamSource(stream)
     source.connect(analyser)
     return { stream, recorder, source, analyser, levelBuffer: new Uint8Array(analyser.fftSize), format, chunks: [], startedAt: Date.now(), timer: 0 }
@@ -167,7 +168,7 @@ export const useVoiceRecorder = (onFinish: (file: File | null, reason: Recording
             own.recorder.start(1000)
             own.timer = window.setInterval(() => {
                 const ms = Date.now() - own.startedAt
-                meter.tick(ms, readPeak(own))
+                meter.tick(ms, readLoudness(own))
                 if (ms >= MAX_RECORDING_MS) finish("limit")
             }, TICK_MS)
         } catch {

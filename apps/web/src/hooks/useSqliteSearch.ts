@@ -1,15 +1,10 @@
-import { useFrappeGetCall } from "frappe-react-sdk"
-import { useMemo } from "react"
-import { expandFileTypeGroups } from "@components/common/filters/FileTypeFilter"
+import { expandFileTypeGroups } from "@components/common/filters/fileTypeOptions"
 import { SearchFilters } from "@components/features/search/types";
+import { useCursorPages } from "@hooks/useCursorPages"
 
 export type SearchResult = {
     name: string;
     id: string;
-    score: number;
-    original_rank: number;
-    modified_rank: number;
-    bm25_score: number | null;
     title: string;
     content: string;
     author: string;
@@ -53,58 +48,24 @@ const normalizeFilters = (filters: SearchFilters): ApiFilters => {
 }
 
 /**
- * Hook to search messages, files, links, polls and threads via the sqlite FTS index.
+ * Messages, files, polls and threads from the sqlite FTS index, newest first,
+ * one page at a time: call `loadMore` as the list nears its end.
  *
- * The index is the single source of results: every query goes to the server as typed.
- * Short queries therefore behave as sqlite FTS defines them — tokens under 4 chars match
+ * Short queries behave as sqlite FTS defines them — tokens under 4 chars match
  * exactly rather than by prefix.
  *
- * @param query - User search input. `query` is used AS GIVEN — no debounce here;
+ * @param query - User search input, used AS GIVEN — no debounce here;
  *                callers own debouncing (see useLinkSearch for the reasoning).
  * @param filters - Server-side filters (channel, author, message_type, etc.).
- * @param limit - Max rows fetched. Default 20.
  */
-export const useSqliteSearch = (
-    query?: string,
-    filters?: SearchFilters,
-    limit: number = 20,
-) => {
-    const searchText = query ?? ''
-
-    const apiFilters = useMemo(() => {
-        if (filters) {
-            return normalizeFilters(filters)
-        }
-    }, [JSON.stringify(filters)])
-
-    const swrKey = useMemo(() =>
-        `raven.api.search.sqlite_search?query=${searchText}&filters=${JSON.stringify(apiFilters)}&limit=${limit}`,
-        [searchText, apiFilters, limit]
-    )
-
-    const { data, error, isLoading, mutate } = useFrappeGetCall<{
-        message: SearchResult[]
-    }>(
-        'raven.api.search.sqlite_search',
+export const useSqliteSearch = (query?: string, filters?: SearchFilters) => {
+    const normalized = filters ? normalizeFilters(filters) : {}
+    return useCursorPages<SearchResult>(
+        "raven.api.search.sqlite_search",
         {
-            query: searchText,
-            filters: apiFilters,
-            limit
+            query: query ?? "",
+            filters: Object.keys(normalized).length ? JSON.stringify(normalized) : undefined,
         },
-        swrKey,
-        {
-            revalidateOnFocus: false,
-            revalidateIfStale: false,
-            revalidateOnReconnect: true
-        }
+        "id",
     )
-
-    const results = data?.message || []
-
-    return {
-        results,
-        error,
-        isLoading,
-        mutate
-    }
 }

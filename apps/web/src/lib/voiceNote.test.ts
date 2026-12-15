@@ -1,29 +1,29 @@
 import { describe, expect, it } from "vitest"
-import { WAVEFORM_BARS, downsamplePeaks, parseVoiceJson } from "./voiceNote"
+import { WAVEFORM_BARS, parseVoiceJson, waveformBars } from "./voiceNote"
 
-describe("downsamplePeaks", () => {
+describe("waveformBars", () => {
     it("returns zeros for silence and for empty input", () => {
-        expect(downsamplePeaks(new Float32Array(4800))).toEqual(new Array(WAVEFORM_BARS).fill(0))
-        expect(downsamplePeaks(new Float32Array(0))).toEqual(new Array(WAVEFORM_BARS).fill(0))
+        expect(waveformBars(new Float32Array(4800))).toEqual(new Array(WAVEFORM_BARS).fill(0))
+        expect(waveformBars(new Float32Array(0))).toEqual(new Array(WAVEFORM_BARS).fill(0))
     })
 
-    it("puts a single spike in its bucket at full height", () => {
+    it("draws a lone sound tallest in its own bar, with a little in the bars beside it", () => {
         const samples = new Float32Array(4800)
-        samples[2400] = 0.5
-        const peaks = downsamplePeaks(samples)
-        expect(peaks[24]).toBe(100)
-        expect(peaks.filter((p) => p > 0)).toHaveLength(1)
+        samples.fill(0.5, 2400, 2500)
+        const bars = waveformBars(samples)
+        expect(bars.slice(23, 26)).toEqual([50, 100, 50])
+        expect(bars.filter((bar) => bar > 0)).toHaveLength(3)
     })
 
-    it("normalizes to the loudest bucket and uses absolute values", () => {
-        const samples = new Float32Array(200)
-        samples.fill(0.25, 0, 100)
-        samples.fill(-0.5, 100, 200)
-        expect(downsamplePeaks(samples, 2)).toEqual([50, 100])
+    it("measures loudness whichever way the signal swings, against the loudest bar", () => {
+        const samples = new Float32Array(400)
+        samples.fill(0.25, 0, 200)
+        samples.fill(-0.5, 200, 400)
+        expect(waveformBars(samples, 4)).toEqual([50, 63, 88, 100])
     })
 
     it("handles input shorter than the bar count", () => {
-        expect(downsamplePeaks(new Float32Array([0.5]), 4)).toEqual([100, 100, 100, 100])
+        expect(waveformBars(new Float32Array([0.5]), 4)).toEqual([100, 100, 100, 100])
     })
 })
 

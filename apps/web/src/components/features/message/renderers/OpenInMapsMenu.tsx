@@ -63,7 +63,7 @@ export const MapsSheet = ({
             <DrawerDescription className="sr-only">{_("Choose a maps app")}</DrawerDescription>
             <div className="flex flex-col gap-1 p-3 pb-6">
                 {/* Section heading style, as in the schedule-send sheet. */}
-                <DrawerTitle className="px-3 pb-1 pt-2 text-left text-xs font-medium uppercase tracking-wide text-ink-gray-5">
+                <DrawerTitle className="px-3 pb-1 pt-2 text-start text-xs font-medium uppercase tracking-wide text-ink-gray-5">
                     {_("Open in")}
                 </DrawerTitle>
                 {options.map((option) => (

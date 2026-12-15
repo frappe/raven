@@ -1,6 +1,7 @@
 import type { BaseMessage, Message } from '@raven/types/common/Message'
 import { pollPreviewHtml } from '@components/common/MessageResultBlock/pollPreviewHtml'
 
+/** Row shape returned by raven.api.raven_message.get_saved_messages (v2 API). */
 export type SavedMessageRow = {
     name: string
     owner: string
@@ -21,6 +22,8 @@ export type SavedMessageRow = {
     thumbnail_height?: number
     is_bot_message?: 0 | 1
     bot?: string
+    /** 1 when the sender removed the message's link preview. Missing on an older server. */
+    hide_link_preview?: 0 | 1
     /** Real channel the message (or its thread root) belongs to. */
     parent_channel_id?: string
 }
@@ -43,6 +46,7 @@ export function savedRowToMessage(r: SavedMessageRow): Message {
         is_forwarded: 0,
         is_thread: 0,
         is_pinned: 0,
+        hide_link_preview: r.hide_link_preview,
     }
 
     if (messageType === 'Voice') {

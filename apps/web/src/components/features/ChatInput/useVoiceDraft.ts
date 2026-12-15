@@ -1,6 +1,7 @@
 import { useContext, useEffect, useRef, useState } from "react"
 import { FrappeContext, type FrappeConfig } from "frappe-react-sdk"
 import { toast } from "sonner"
+import { errorResponseToast } from "@components/ui/error-banner"
 import type { VoiceNoteMeta } from "@lib/voiceNote"
 import _ from "@lib/translate"
 import type { OutgoingFile } from "@stores/messages/messageSender"
@@ -95,7 +96,7 @@ export const useVoiceDraft = () => {
                 }
                 patch(file, { upload: uploaded })
             })
-            .catch(() => {
+            .catch((error) => {
                 const wasSending = !!pendingSend.current
                 pendingSend.current = null
                 if (!mounted.current) {
@@ -104,6 +105,8 @@ export const useVoiceDraft = () => {
                     return
                 }
                 setSending(false)
+                // Shows the server's reason, e.g. a file type or size the site does not allow.
+                errorResponseToast(_("Could not upload the voice note"), error)
                 patch(file, { upload: { status: "failed" } })
             })
     }

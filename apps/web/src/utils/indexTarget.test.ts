@@ -5,16 +5,16 @@ import { getIndexTarget } from "./indexTarget"
 const member = (name: string): WorkspaceFields => ({ name, workspace_name: name, type: "Public", workspace_member_name: `m-${name}` })
 const nonMember = (name: string): WorkspaceFields => ({ name, workspace_name: name, type: "Public" })
 
-const base = { lastWorkspace: "", lastChannel: "", workspaces: [] as WorkspaceFields[], isMobile: false }
+const base = { lastWorkspace: "", lastChannel: "", workspaces: [] as WorkspaceFields[], reopenChannel: true }
 
 describe("getIndexTarget", () => {
-    it("reopens the remembered channel on desktop", () => {
+    it("reopens the remembered channel", () => {
         expect(getIndexTarget({ ...base, lastWorkspace: "Eng", lastChannel: "general", workspaces: [member("Eng")] }))
             .toBe("/Eng/general")
     })
 
-    it("opens the remembered workspace's list on mobile", () => {
-        expect(getIndexTarget({ ...base, lastWorkspace: "Eng", lastChannel: "general", workspaces: [member("Eng")], isMobile: true }))
+    it("opens the remembered workspace alone on mobile, or with automatic opening off", () => {
+        expect(getIndexTarget({ ...base, lastWorkspace: "Eng", lastChannel: "general", workspaces: [member("Eng")], reopenChannel: false }))
             .toBe("/Eng")
     })
 

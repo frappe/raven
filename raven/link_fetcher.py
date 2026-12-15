@@ -11,6 +11,7 @@ Every request goes through safe_fetch. Only the background job in
 raven/links.py calls this — never a request handler.
 """
 
+import html
 import json
 import re
 from datetime import datetime, timezone
@@ -164,9 +165,10 @@ def _measure_image_if_needed(data: dict):
 
 
 def _apply(preview, data: dict):
-	preview.title = (data.get("title") or "")[:400]
-	preview.description = (data.get("description") or "")[:1000]
-	preview.site_name = (data.get("site_name") or "")[:400]
+	# Some sites encode meta tags twice: the parser's one decode still leaves "&#39;".
+	preview.title = html.unescape(data.get("title") or "")[:400]
+	preview.description = html.unescape(data.get("description") or "")[:1000]
+	preview.site_name = html.unescape(data.get("site_name") or "")[:400]
 
 	# The image column caps at 500 chars. A longer URL can't be truncated
 	# without breaking it, so drop it.

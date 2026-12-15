@@ -66,6 +66,61 @@ def send_notification_for_message(message):
 		message.send_notification_for_channel_message()
 
 
+def get_push_recipients(channel_doc, channel_members: dict) -> list[str]:
+	"""
+	The members whose push is on for this channel. In a DM or a DM thread that is
+	everyone. In a channel, those who kept notifications on.
+	"""
+	is_dm_or_dm_thread = channel_doc.is_direct_message or channel_doc.is_dm_thread
+	return [
+		member.get("user_id")
+		for member in channel_members.values()
+		if is_dm_or_dm_thread or member.get("allow_notifications") == 1
+	]
+
+
+def get_replied_to(message) -> str | None:
+	"""The owner of the message this one replies to."""
+	if not message.linked_message:
+		return None
+
+	details = message.replied_message_details
+	if isinstance(details, str):
+		details = json.loads(details)
+	return details.get("owner") if details else None
+
+
+def group_push_recipients(message, channel_doc, channel_members: dict) -> tuple[list, list, list]:
+	"""
+	Who gets a push for this message, grouped by the title they see: replied to,
+	mentioned, and everyone else.
+
+	A member who muted the channel is only in the first two groups: a reply or a
+	mention still reaches them, other messages do not.
+	"""
+	users = get_push_recipients(channel_doc, channel_members)
+	# A bot posts as its owner, and the owner still gets the bot's push.
+	if not message.is_bot_message:
+		users = [user for user in users if user != message.owner]
+
+	muted = {user for user, member in channel_members.items() if member.get("muted")}
+	mentions = {mention.get("user") for mention in message.mentions}
+	replied_to = get_replied_to(message)
+
+	replied = [user for user in users if user == replied_to]
+	mentioned = [user for user in users if user in mentions and user != replied_to]
+	others = [user for user in users if user not in {replied_to, *mentions, *muted}]
+	return replied, mentioned, others
+
+
+def get_muted_members_to_notify(message) -> list[str]:
+	"""Members who muted the channel and are replied to or mentioned in this message."""
+	channel_doc = frappe.get_cached_doc("Raven Channel", message.channel_id)
+	members = get_channel_members(message.channel_id)
+	replied, mentioned, _others = group_push_recipients(message, channel_doc, members)
+	return [user for user in replied + mentioned if members[user].get("muted")]
+
+
 def send_push_notification_via_raven_cloud(message, raven_settings):
 	"""
 	Send a push notification via the Raven Cloud API
@@ -76,53 +131,9 @@ def send_push_notification_via_raven_cloud(message, raven_settings):
 		return
 
 	try:
-		channel_members = get_channel_members(message.channel_id)
-
-		users = []
-
-		# Loop over the channel members and add the users who have subscribed to push notifications
-		for member in channel_members.values():
-			is_dm_or_dm_thread = channel_doc.is_direct_message or channel_doc.is_dm_thread
-			# if the channel is a DM or DM thread, then we should add all the users to the list
-			# by default. The allow notifications field would be used in future when we expose
-			# this setting in the UI to provide an option to the user to opt-out of push
-			# notifications for a certain DM user
-			if is_dm_or_dm_thread or member.get("allow_notifications") == 1:
-				users.append(member.get("user_id"))
-
-		if not users:
-			return
-
-		mentions = [user.get("user") for user in message.mentions]
-
-		replied_to = None
-
-		if message.linked_message:
-			replied_message_details = message.replied_message_details
-
-			if isinstance(replied_message_details, str):
-				replied_message_details = json.loads(message.replied_message_details)
-
-			replied_to = replied_message_details.get("owner")
-
-		mentioned_users = []
-		replied_users = []
-		final_users = []
-
-		# If this is a bot message, then we should not filter out the push tokens of the
-		# message owner since we need to send the notification to the owner as well
-		# (it's coming from the bot)
-		if not message.is_bot_message:
-			# Filter out the push tokens of the message owner
-			users = [user for user in users if user != message.owner]
-
-		for user in users:
-			if user == replied_to:
-				replied_users.append(user)
-			elif user in mentions:
-				mentioned_users.append(user)
-			else:
-				final_users.append(user)
+		replied_users, mentioned_users, final_users = group_push_recipients(
+			message, channel_doc, get_channel_members(message.channel_id)
+		)
 
 		# We now need to construct the payload for the push notification
 

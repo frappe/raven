@@ -1,4 +1,4 @@
-import type { ReactNode } from "react"
+import { useRef, type ReactNode } from "react"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@components/ui/dialog"
 import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from "@components/ui/drawer"
 import { useIsMobile } from "@hooks/use-mobile"
@@ -6,9 +6,9 @@ import { useNoDragWhileScrolled } from "@hooks/useNoDragWhileScrolled"
 import { cn } from "@lib/utils"
 
 /**
- * A centred Dialog on desktop, a bottom sheet on mobile: a centred modal reads
- * wrong on a phone and fights the keyboard. Children render once and fit either
- * shell; a `footer` stays in view below the scrolling body in both.
+ * A centred Dialog on desktop and a bottom sheet on mobile, for the message-action,
+ * reminder and status end-time dialogs. Pair with ResponsiveDialogHeader for the title.
+ * A `footer` stays in view below the scrolling body in both.
  */
 export const ResponsiveDialog = ({
     open,
@@ -29,6 +29,7 @@ export const ResponsiveDialog = ({
 }) => {
     const isMobile = useIsMobile()
     const noDragProps = useNoDragWhileScrolled()
+    const returnFocusTo = useRef<HTMLElement | null>(null)
 
     if (isMobile) {
         return (
@@ -50,7 +51,19 @@ export const ResponsiveDialog = ({
 
     return (
         <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
-            <DialogContent className={cn(footer && "overflow-hidden", dialogClassName)}>
+            <DialogContent
+                className={cn(footer && "overflow-hidden", dialogClassName)}
+                // Radix returns focus to a DialogTrigger, which these dialogs don't have; without
+                // this it lands on <body>. Focus goes back to what had it when the dialog opened.
+                onOpenAutoFocus={() => {
+                    returnFocusTo.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+                }}
+                onCloseAutoFocus={(event) => {
+                    if (!returnFocusTo.current?.isConnected) return
+                    event.preventDefault()
+                    returnFocusTo.current.focus({ preventScroll: true })
+                }}
+            >
                 {footer ? (
                     <div className="flex min-h-0 flex-col gap-[inherit] overflow-y-auto">{children}</div>
                 ) : (
@@ -82,7 +95,7 @@ export const ResponsiveDialogHeader = ({
     if (isMobile) {
         return (
             <div className="flex flex-col gap-1">
-                <DrawerTitle className="text-left">{title}</DrawerTitle>
+                <DrawerTitle className="text-start">{title}</DrawerTitle>
                 <DrawerDescription className={hideDescription ? "sr-only" : undefined}>{description}</DrawerDescription>
             </div>
         )

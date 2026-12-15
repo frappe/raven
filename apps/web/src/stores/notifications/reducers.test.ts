@@ -5,6 +5,7 @@ import {
     markLoading,
     mergePage,
     patchAllRead,
+    patchMessage,
     patchRead,
     type NotificationObject,
 } from "./reducers"
@@ -24,6 +25,7 @@ const n = (
     text: "t",
     content: "c",
     message_type: "Text",
+    hide_link_preview: 0,
     channel_type: "Public",
     channel_name: "general",
     is_thread: 0,
@@ -48,6 +50,30 @@ describe("notification reducers", () => {
         expect(same).toBe(base)
         const merged = mergePage(base, [n("b", "2026-06-26 11:00:00.000000")], false)
         expect(merged.order).toEqual(["b", "a"])
+    })
+
+    it("mergePage keeps a refetched row whose text or removed preview changed", () => {
+        const base = applyInitialPage(initialNotificationListState, [n("a", "2026-06-26 10:00:00.000000")], false)
+        const edited = mergePage(base, [n("a", "2026-06-26 10:00:00.000000", { text: "new" })], false)
+        expect(edited.byId.get("a")?.text).toBe("new")
+        const hidden = mergePage(base, [n("a", "2026-06-26 10:00:00.000000", { hide_link_preview: 1 })], false)
+        expect(hidden.byId.get("a")?.hide_link_preview).toBe(1)
+    })
+
+    it("patchMessage applies an edit to every row of that message; same ref when nothing changed", () => {
+        const base = applyInitialPage(initialNotificationListState, [
+            n("a", "2026-06-26 10:00:00.000000", { message_id: "m1" }),
+            n("b", "2026-06-26 11:00:00.000000", { message_id: "m1", notification_type: "reaction" }),
+            n("c", "2026-06-26 12:00:00.000000", { message_id: "m2" }),
+        ], false)
+        const next = patchMessage(base, "m1", { text: "new", hide_link_preview: 1 })
+        expect(next.byId.get("a")).toMatchObject({ text: "new", hide_link_preview: 1 })
+        expect(next.byId.get("b")).toMatchObject({ text: "new", hide_link_preview: 1 })
+        expect(next.byId.get("c")).toBe(base.byId.get("c"))
+        expect(patchMessage(next, "m1", { text: "new", hide_link_preview: 1 })).toBe(next)
+        // An edit event may carry only some fields; the rest stay.
+        expect(patchMessage(next, "m1", { hide_link_preview: 0 }).byId.get("a")?.text).toBe("new")
+        expect(patchMessage(base, "nope", { text: "new" })).toBe(base)
     })
 
     it("mergePage with empty rows but a hasMore change updates flags; identical flags no-op", () => {

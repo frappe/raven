@@ -4,6 +4,7 @@ import type { Message } from "@raven/types/common/Message"
 import { firstLink } from "@lib/firstLink"
 import type { StreamBlock } from "@stores/messages/types"
 import { linkPreviewStore, type LinkPreviewData, type LinkPreviewEntry } from "./store"
+import { broadcastLinkPreviewsUpdated } from "./linkPreviewEvents"
 
 /**
  * The stored preview for one link, as the message wrote it (raw url).
@@ -64,10 +65,12 @@ type LinkPreviewsUpdatedEvent = {
 /**
  * App-level wiring for `link_previews_updated` (mount once, next to
  * useMessagesRealtime). The event carries whole previews, so the store
- * patches without a refetch.
+ * patches without a refetch. This is the only socket listener for the event;
+ * the link lists hear about it through linkPreviewEvents.
  */
 export const useLinkPreviewsRealtime = () => {
     useFrappeEventListener("link_previews_updated", (event: LinkPreviewsUpdatedEvent) => {
         if (event?.previews?.length) linkPreviewStore.applyRealtime(event.previews)
+        if (event?.channel_id) broadcastLinkPreviewsUpdated(event.channel_id)
     })
 }

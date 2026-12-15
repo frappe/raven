@@ -8,7 +8,7 @@ import { sessionUser } from "@lib/sessionUser"
 import { randomUUID } from "@lib/uuid"
 import { enqueueSend } from "@stores/messages/messageSender"
 import { escapeHtml } from "@utils/htmlUtils"
-import { buildReplySnapshot } from "@utils/replySnapshot"
+import { replyContext } from "../replyContext"
 import type { FileRef } from "../uploadWithin"
 
 /** The link an older site shows in place of a Location message. */
@@ -38,8 +38,7 @@ export const useLocationShare = ({ channelID, quietSendMode, stopTyping, replyTo
             owner: sessionUser().name,
             content: supported ? "" : locationFallbackHtml(location),
             files: snapshot ? [snapshot] : [],
-            linkedMessage: replyTo?.name,
-            repliedMessageDetails: buildReplySnapshot(replyTo),
+            ...replyContext(replyTo),
             sendSilently: quietSendMode === "auto" ? true : undefined,
             ...(supported ? { location } : {}),
         })

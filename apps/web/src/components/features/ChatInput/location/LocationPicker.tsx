@@ -116,7 +116,7 @@ const LocationPickerContent = ({ isMobile, onClose, onSend }: LocationPickerCont
                     onClick={handleRecenter}
                     aria-label={_("Back to my location")}
                     className={cn(
-                        "absolute right-2.5 bottom-7 z-700 rounded-full shadow",
+                        "absolute end-2.5 bottom-7 z-700 rounded-full shadow",
                         dragged ? "text-ink-gray-6" : "text-ink-blue-6",
                     )}
                 >

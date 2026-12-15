@@ -6,6 +6,7 @@ import ChannelMembers from "./ChannelMembers"
 import ChannelMenu from "./ChannelMenu"
 import { useAtomValue } from "jotai"
 import { channelDrawerAtom } from "@utils/channelAtoms"
+import { isThreadOpen } from "@utils/routes"
 import { useOpenChannelDrawer } from "@hooks/useChannelDrawer"
 import { useLocation, useParams } from "react-router-dom"
 import { useChannel } from "@hooks/useChannel"
@@ -42,7 +43,7 @@ const ChannelHeader = ({ channelID, showActions = true, onOpenChannel }: Channel
     const paneHost = PANE_HOSTS.find((p) => pathname.startsWith(p + "/"))
     // With a thread open ON TOP (mobile layer), the thread header owns the cold-start
     // stack repair (its parent is the threads page) — this covered header stands down.
-    const threadOnTop = pathname.includes("/thread/")
+    const threadOnTop = isThreadOpen(pathname)
     const goBack = useMobileBack(paneHost ?? `/${workspaceID ?? ""}`, { repairStack: !threadOnTop })
 
     const pinnedCount = channel?.pinned_messages_string ? channel.pinned_messages_string.split("\n").length : 0
@@ -120,7 +121,7 @@ const ChannelHeader = ({ channelID, showActions = true, onOpenChannel }: Channel
             </div>
 
             {/* Right side */}
-            <div className="flex items-center gap-1 ml-auto shrink-0 pl-1">
+            <div className="flex items-center gap-1 ms-auto shrink-0 ps-1">
                 {onOpenChannel && !isMobile && (
                     <Tooltip>
                         <TooltipTrigger asChild>

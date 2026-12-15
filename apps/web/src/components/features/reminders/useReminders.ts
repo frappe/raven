@@ -21,6 +21,8 @@ export type ReminderRow = {
     message_bot?: string | null
     message_creation?: string | null
     message_file?: string | null
+    /** 1 when the sender removed the message's link preview. */
+    message_hide_link_preview?: 0 | 1 | null
 }
 
 /** Explicit SWR keys so unread-changing actions and the realtime listener can

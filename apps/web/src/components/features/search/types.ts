@@ -14,4 +14,6 @@ export interface SearchFilters {
     link_provider?: string[],
     /** Only the channel's thread list sets this. */
     is_thread?: 1 | 0 | null,
+    /** Only the channel drawer sets this, with a person picked. Thread search needs [0]: it skips a falsy scalar. */
+    is_bot_message?: number | number[],
 }

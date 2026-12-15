@@ -21,6 +21,7 @@ export interface NotificationObject {
     text: string
     content: string
     message_type: RavenMessage["message_type"]
+    hide_link_preview: 0 | 1
     channel_type: RavenChannel["type"]
     channel_name: string
     workspace?: string
@@ -93,7 +94,7 @@ export const applyInitialPage = (
 /**
  * Upsert rows into the window and re-sort, keeping already-loaded ids.
  * Used for pagination (append) AND page-0 reconcile after a live event.
- * Same reference when no row was added or changed.
+ * Same reference when no row was added or changed (read state, time, text or removed preview).
  */
 export const mergePage = (
     state: NotificationListState,
@@ -113,7 +114,13 @@ export const mergePage = (
     let changed = false
     for (const r of rows) {
         const prev = byId.get(r.name)
-        if (!prev || prev.is_read !== r.is_read || prev.creation !== r.creation) {
+        if (
+            !prev ||
+            prev.is_read !== r.is_read ||
+            prev.creation !== r.creation ||
+            prev.text !== r.text ||
+            prev.hide_link_preview !== r.hide_link_preview
+        ) {
             changed = true
         }
         byId.set(r.name, r)
@@ -137,6 +144,28 @@ export const patchRead = (state: NotificationListState, messageId: string): Noti
             if (!byId) byId = new Map(state.byId)
             byId.set(name, { ...row, is_read: 1 })
         }
+    }
+    if (!byId) return state
+    return { ...state, byId }
+}
+
+/** What a message edit can change in its notification rows. Missing fields stay as they are. */
+export type NotificationMessageEdit = Partial<Pick<NotificationObject, "text" | "hide_link_preview">>
+
+/** Apply a message edit to every row whose message_id matches. Same ref if none changed. */
+export const patchMessage = (
+    state: NotificationListState,
+    messageId: string,
+    edit: NotificationMessageEdit,
+): NotificationListState => {
+    let byId: Map<string, NotificationObject> | null = null
+    for (const [name, row] of state.byId) {
+        if (row.message_id !== messageId) continue
+        const text = edit.text ?? row.text
+        const hide_link_preview = edit.hide_link_preview ?? row.hide_link_preview
+        if (text === row.text && hide_link_preview === row.hide_link_preview) continue
+        if (!byId) byId = new Map(state.byId)
+        byId.set(name, { ...row, text, hide_link_preview })
     }
     if (!byId) return state
     return { ...state, byId }
