@@ -5,6 +5,7 @@ import { Dialog as DialogPrimitive } from "radix-ui"
 import { toast } from "sonner"
 import _ from "@lib/translate"
 import { useIsMobile } from "@hooks/use-mobile"
+import { useMobileBack } from "@hooks/useMobileBack"
 import { hapticTap } from "@utils/haptics"
 import { useMarkRecapViewed, useYearRecap } from "@hooks/useYearRecap"
 import { sheetIds, type SheetId } from "./sheets"
@@ -49,8 +50,7 @@ const SHEETS: Record<Exclude<SheetId, "finale">, ComponentType<SheetProps>> = {
 export default function RecapPage() {
     const { recap, error } = useYearRecap()
     const frame: Frame = useIsMobile() ? "phone" : "desktop"
-    const navigate = useNavigate()
-    const close = () => navigate("/")
+    const close = useMobileBack("/", { repairStack: false })
     const contentRef = useRef<HTMLDivElement>(null)
     useLeaveWhenUnavailable(recap, error)
     const ready = readyRecap(recap)
