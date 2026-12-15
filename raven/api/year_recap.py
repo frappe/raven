@@ -1,4 +1,5 @@
 from datetime import datetime
+from itertools import islice
 from zoneinfo import ZoneInfo
 
 import frappe
@@ -72,7 +73,8 @@ def _opens_at(year: int) -> str:
 
 
 def _member_threads(threads: list[dict]) -> list[dict]:
-	return [thread for thread in threads if _is_public_thread(thread)][:SHOWN_THREADS]
+	public = (thread for thread in threads if _is_public_thread(thread))
+	return list(islice(public, SHOWN_THREADS))
 
 
 def _is_public_thread(thread: dict) -> bool:
@@ -110,6 +112,6 @@ def _store(row, filters: dict, stats: dict, started) -> None:
 	doc.computed_on = started
 	try:
 		doc.save()
-	except (frappe.DuplicateEntryError, frappe.UniqueValidationError, frappe.TimestampMismatchError):
+	except (frappe.UniqueValidationError, frappe.TimestampMismatchError):
 		# A concurrent request already stored equivalent stats.
 		pass

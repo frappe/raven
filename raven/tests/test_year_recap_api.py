@@ -97,7 +97,6 @@ class TestYearRecapApi(IntegrationTestCase):
 			"thread": root,
 			"title": "t",
 			"channel_name": "c",
-			"workspace": self.workspace.name,
 			"replies": 2,
 			"participants": [],
 		}
@@ -335,6 +334,6 @@ class TestYearRecapRoleGate(IntegrationTestCase):
 		frappe.db.rollback()
 
 	def test_users_without_the_raven_user_role_are_rejected(self):
-		for endpoint in (get_year_recap, will_have_recap):
+		for endpoint in (get_year_recap, mark_year_recap_viewed, will_have_recap):
 			with self.assertRaises(frappe.PermissionError):
 				endpoint()

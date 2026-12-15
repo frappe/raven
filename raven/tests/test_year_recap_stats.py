@@ -135,9 +135,10 @@ class TestUserStats(IntegrationTestCase):
 		self._message(self._dm(ME, ME, is_self_message=1))
 		self._message(self._dm(ME, BOT), owner=BOT)
 		frappe.db.set_value("Raven User", BOT, "type", "Bot")
-		people = build_user_stats(ME, YEAR)["people"]
-		self.assertEqual([person["user"] for person in people], [PERSON_A, PERSON_B])
-		self.assertEqual([person["count"] for person in people], [5, 2])
+		stats = build_user_stats(ME, YEAR)
+		self.assertEqual([person["user"] for person in stats["people"]], [PERSON_A, PERSON_B])
+		self.assertEqual([person["count"] for person in stats["people"]], [5, 2])
+		self.assertEqual(stats["channels"], [])
 
 	def test_people_tie_goes_to_most_recent_activity(self):
 		dm_a = self._dm(ME, PERSON_A)
