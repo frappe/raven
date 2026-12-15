@@ -223,7 +223,7 @@ export class SheetStack {
 
     /** On desktop a wheel notch moves one sheet; a sideways trackpad swipe scrolls natively. */
     private onWheel = (event: WheelEvent) => {
-        if (this.vertical) return
+        if (this.vertical || event.ctrlKey) return
         if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return this.endFlight()
         event.preventDefault()
         const now = performance.now()
