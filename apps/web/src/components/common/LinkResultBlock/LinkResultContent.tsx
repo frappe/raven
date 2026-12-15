@@ -5,6 +5,7 @@ import { SearchHighlightedText } from '@components/features/message/renderers/Se
 import { BRAND, BrandIcon, PROVIDER_BRAND, type BrandSpec } from '@components/features/message/renderers/BrandIcons'
 import { matchFrappeMeet, matchGoogleMeet, matchZoom } from '@components/features/message/renderers/LinkPreview'
 import { cn } from '@lib/utils'
+import { SAFE_HREF } from '@utils/htmlUtils'
 
 /**
  * The link itself, as one block: image or brand tile, title, source line,
@@ -23,10 +24,27 @@ import { cn } from '@lib/utils'
  * the meeting's human identity (number / room / code) parsed from the URL
  * by the same matchers the chat embeds use.
  */
-const MEETING_ROWS: Record<string, { brand: BrandSpec; label: string; match: (href: string) => { detail: string } | null }> = {
+const meetingRows = (): Record<string, { brand: BrandSpec; label: string; match: (href: string) => { detail: string } | null }> => ({
     'Frappe Meet': { brand: BRAND.frappeMeet, label: 'Frappe Meet', match: matchFrappeMeet },
     'Google Meet': { brand: BRAND.googleMeet, label: 'Google Meet', match: matchGoogleMeet },
-    'Zoom': { brand: BRAND.zoom, label: 'Zoom meeting', match: matchZoom },
+    'Zoom': { brand: BRAND.zoom, label: _('Zoom meeting'), match: matchZoom },
+})
+
+/** Opens the page itself; the row's RowButton opens the message. A bigger hit area on touch, same glyph. */
+const OpenLink = ({ url }: { url: string }) => {
+    // The stored href is whatever the sender typed; only a safe scheme becomes a link.
+    if (!SAFE_HREF.test(url)) return null
+    return (
+        <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={_("Open link")}
+            className="relative z-10 -m-2 shrink-0 rounded p-2 md:-m-0.5 md:p-0.5 text-ink-gray-4 transition-opacity hover:text-ink-gray-8 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100"
+        >
+            <ExternalLink className="size-3" aria-hidden="true" />
+        </a>
+    )
 }
 
 export const LinkResultContent = ({ link, compact = false }: {
@@ -40,15 +58,10 @@ export const LinkResultContent = ({ link, compact = false }: {
 }) => {
     const url = link.url
     const hostname = (() => { try { return new URL(url).hostname } catch { return url } })()
-    const meeting = MEETING_ROWS[link.provider ?? '']
+    const meeting = meetingRows()[link.provider ?? '']
     // No favicon service (it leaked every reader's result list to a third
     // party). Known providers show their brand glyph; the rest a plain box.
     const brand = PROVIDER_BRAND[link.provider ?? '']
-
-    const openExternal = (e: React.MouseEvent) => {
-        e.stopPropagation()
-        window.open(url, '_blank', 'noopener,noreferrer')
-    }
 
     if (meeting) {
         return (
@@ -63,11 +76,8 @@ export const LinkResultContent = ({ link, compact = false }: {
                 </div>
                 <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
-                        <h3 className="truncate text-p-base-medium text-ink-gray-8">{_(meeting.label)}</h3>
-                        <ExternalLink
-                            className="h-3 w-3 shrink-0 text-ink-gray-4 opacity-0 transition-opacity group-hover:opacity-100 hover:text-ink-gray-8"
-                            onClick={openExternal}
-                        />
+                        <h3 className="truncate text-p-base-medium text-ink-gray-8">{meeting.label}</h3>
+                        <OpenLink url={url} />
                     </div>
                     {/* The meeting's identity — a formatted number, a room, a
                         code — or the host when the URL shape is unknown. */}
@@ -124,10 +134,7 @@ export const LinkResultContent = ({ link, compact = false }: {
                     <h3 className="text-p-base-medium text-ink-gray-8 truncate">
                         {link.title ? <SearchHighlightedText content={link.title} /> : url}
                     </h3>
-                    <ExternalLink
-                        className="h-3 w-3 text-ink-gray-4 opacity-0 group-hover:opacity-100 hover:text-ink-gray-8 transition-opacity shrink-0"
-                        onClick={openExternal}
-                    />
+                    <OpenLink url={url} />
                 </div>
                 <div className="flex items-center gap-1.5 text-sm text-ink-gray-5 mt-1">
                     {brand && <BrandIcon brand={brand} className="size-3.5 shrink-0" />}

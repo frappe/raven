@@ -24,7 +24,8 @@ const ChannelContextDrawer = () => {
 
     if (drawerType === "members") return <ChannelMembersDrawer />
     if (SETTINGS_DRAWER_TYPES.includes(drawerType)) {
-        return <ChannelSettingsDrawer peerUser={peerUser ?? undefined} />
+        // Keyed by channel: its search filters start fresh in each channel.
+        return <ChannelSettingsDrawer key={channelID} peerUser={peerUser ?? undefined} />
     }
     return null
 }

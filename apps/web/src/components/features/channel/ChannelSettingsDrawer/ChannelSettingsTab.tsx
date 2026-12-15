@@ -36,10 +36,9 @@ const ChannelSettingsTab = ({ channelID }: { channelID: string }) => {
     const canLeave = channel.type !== 'Open'
 
     return (
-        // No filters to pin, so the whole panel is the scroller (fade +
-        // safe-area padding inside the scroll — the drawer wrapper no longer
-        // scrolls). pt-2 replaces the old py-2: the bottom comes from
-        // TAB_SCROLLER's padding.
+        // No filters to pin, so the whole panel is the scroller (fade + safe-area
+        // padding inside the scroll; the drawer wrapper doesn't scroll). pt-2 only:
+        // the bottom comes from TAB_SCROLLER's padding.
         <div className={`flex flex-col gap-6 px-1 pt-2 ${TAB_SCROLLER}`}>
             <PrefSection title={_('Notifications')}>
                 <PushNotificationsRow />

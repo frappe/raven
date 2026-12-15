@@ -1,12 +1,16 @@
-import { useState } from 'react'
-import { Search, SearchIcon } from 'lucide-react'
 import { useSetAtom } from 'jotai'
+import { useEffect, useMemo, useState } from 'react'
+import { Virtuoso } from 'react-virtuoso'
+import { RowButton } from '@components/common/RowButton'
+import { cn } from '@lib/utils'
+import { NoResults, NothingYet } from '@components/common/ResultsEmpty'
+import { LinkIcon } from 'lucide-react'
+import { SearchField } from '@components/common/SearchField'
 import { LinkResultContent } from '@components/common/LinkResultBlock/LinkResultContent'
-import { ProviderFilter } from '@components/common/filters/ProviderFilter'
 import { channelDrawerAtom, makeMessageTarget, messageTargetAtom } from '@utils/channelAtoms'
 import { useIsMobile } from '@hooks/use-mobile'
 import { useDebounceValue } from 'usehooks-ts'
-import { useFrappeEventListener } from 'frappe-react-sdk'
+import { subscribeToLinkPreviewsUpdated } from '@stores/linkPreviews/linkPreviewEvents'
 import _ from '@lib/translate'
 import { Skeleton } from '@components/ui/skeleton'
 import { ChannelMemberData, useChannelMembers } from '@hooks/useChannelMembers'
@@ -14,19 +18,19 @@ import { UserAvatar } from '@components/features/message/UserAvatar'
 import { formatRelativeDate } from '@lib/date'
 import ErrorBanner from '@components/ui/error-banner'
 import { LinkSearchResult, useLinkSearch } from '@hooks/useLinkSearch'
-import { Input } from '@components/ui/input'
-import { TAB_SCROLLER } from './tabPanel'
-import { InputGroup, InputGroupAddon } from '@components/ui/input-group'
+import { DRAWER_CARD, TAB_SCROLLER } from './tabPanel'
+import { DrawerFilterButton } from './DrawerFilterButton'
+import { ownerParam, type DrawerTabProps } from './drawerFilters'
 
-const ChannelLinks = ({ channelID }: { channelID: string }) => {
+const ChannelLinks = ({ channelID, filters, onFiltersChange }: DrawerTabProps) => {
     const { members } = useChannelMembers(channelID)
-    // Debounced at the INPUT (uncontrolled below): keystrokes render nothing;
-    // the tab re-renders once per settled query. The search hooks no longer
-    // debounce internally — this is the one debounce.
+    const membersByName = useMemo(() => new Map(members.map((member) => [member.name, member])), [members])
+    const [scrollerEl, setScrollerEl] = useState<HTMLDivElement | null>(null)
+    // SearchField keeps its own text, so a keystroke re-renders only the field; the tab
+    // re-renders once per settled query. The search hooks don't debounce, so this is the one.
     const [searchQuery, setSearchQuery] = useDebounceValue('', 200)
-    // Same picker as the search page's links tab. Local state — the
-    // drawer has no URL to keep it in.
-    const [providers, setProviders] = useState<string[]>([])
+    const owner = ownerParam(filters.owner)
+    const providers = filters.link_provider ?? []
     const isMobile = useIsMobile()
 
     const setMessageTarget = useSetAtom(messageTargetAtom(channelID))
@@ -47,58 +51,50 @@ const ChannelLinks = ({ channelID }: { channelID: string }) => {
     const { results, isLoading, error, mutate } = useLinkSearch(searchQuery, {
         channel_id: channelID,
         link_provider: providers,
+        owner,
+        // A bot's message is stored under whoever triggered the bot.
+        is_bot_message: owner ? 0 : undefined,
     }, 100)
 
-    useFrappeEventListener("link_previews_updated", (data: { channel_id: string }) => {
-        if (data.channel_id === channelID) {
-            mutate()
-        }
-    })
+    // Through the in-app bus, not a socket listener of its own (see linkPreviewEvents).
+    useEffect(() => {
+        return subscribeToLinkPreviewsUpdated((updatedChannelID) => {
+            if (updatedChannelID === channelID) mutate()
+        })
+    }, [channelID, mutate])
 
     return (
         // Flex column: the filter row stays pinned; only the list below scrolls.
         <div className="flex flex-1 min-h-0 flex-col gap-3">
-            {/* Search bar + source picker */}
+            {/* Search + filters */}
             <div className="flex shrink-0 items-center gap-2">
-                <InputGroup>
-                    <InputGroupAddon>
-                        <SearchIcon />
-                    </InputGroupAddon>
-                    <Input
-                        inputSize="sm"
-                        placeholder={_("Search...")}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                    />
-                </InputGroup>
-                {/* Icon trigger: a labeled trigger's width changes with the
-                    selection and would squeeze the search box beside it. */}
-                <ProviderFilter
-                    value={providers}
-                    onValueChange={setProviders}
-                    iconTrigger
-                    // size-8 matches the search field beside it.
-                    triggerClassName="size-8"
-                    className="shrink-0"
-                />
+                <SearchField onChange={setSearchQuery} />
+                <DrawerFilterButton channelID={channelID} filters={filters} onChange={onFiltersChange} showProviderFilter />
             </div>
             {error && <ErrorBanner error={error} />}
-            {/* Links List — the tab's one scroller (fade + safe-area padding). */}
-            <div className={TAB_SCROLLER}>
+            {/* Virtuoso scrolls THIS element (customScrollParent), so the tab keeps its
+                scroller: scroll-fade, safe-area padding and the drawer's drag handling. */}
+            <div ref={setScrollerEl} className={TAB_SCROLLER}>
                 {isLoading ? <LinkPreviewSkeletonList /> :
-                    results.length === 0 ? <div className="text-sm text-ink-gray-4 text-center py-8">{searchQuery || providers.length > 0 ? _("No links found matching your search.") : _("No links shared in this channel yet.")}</div> :
-                        <div className='space-y-2'>
-                            {results.map((link) => {
-                                const member = members.find((m) => m.name === link.author)
-                                return (
-                                    <LinkPreviewCard
-                                        key={`${link.id}-${link.url}`}
-                                        link={link}
-                                        member={member}
-                                        onClick={() => jumpToMessage(link.id)}
-                                    />
-                                )
-                            })}
-                        </div>}
+                    results.length === 0 ? (searchQuery || owner || providers.length > 0 ? <NoResults title={_("No links found")} /> : <NothingYet icon={LinkIcon} title={_("No links shared in this channel yet")} />) :
+                        scrollerEl && (
+                            <Virtuoso
+                                customScrollParent={scrollerEl}
+                                data={results}
+                                overscan={200}
+                                computeItemKey={(_index, link) => `${link.id}-${link.url}`}
+                                itemContent={(_index, link) => (
+                                    // Row gap lives INSIDE the item (padding, not margin) so Virtuoso measures it.
+                                    <div className="pb-2">
+                                        <LinkPreviewCard
+                                            link={link}
+                                            member={membersByName.get(link.author)}
+                                            onClick={() => jumpToMessage(link.id)}
+                                        />
+                                    </div>
+                                )}
+                            />
+                        )}
             </div>
         </div>
     )
@@ -108,7 +104,7 @@ const LinkPreviewSkeleton = ({ i = 0 }: { i?: number }) => {
     // Mirrors the real card: shared-by line, then the compact link block
     // (small thumb beside text).
     return (
-        <div className="w-full rounded-lg border border-outline-gray-2 p-3 space-y-2">
+        <div className={cn(DRAWER_CARD, "w-full space-y-2 p-3")}>
             <div className="flex items-center gap-1.5">
                 <Skeleton className="size-4 rounded-full shrink-0" />
                 <Skeleton className="h-3 w-20" />
@@ -142,13 +138,8 @@ const LinkPreviewCard = ({ link, member, onClick }: {
     onClick: () => void,
 }) => {
     return (
-        <div
-            className="group border border-outline-gray-2 rounded-lg hover:bg-surface-gray-1 transition-colors cursor-pointer overflow-hidden w-full p-3"
-            tabIndex={0}
-            role="button"
-            onClick={onClick}
-            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick() } }}
-            aria-label={_('Jump to message with link: {0}', [link.title || link.url])}>
+        <div className={cn(DRAWER_CARD, "group relative w-full p-3 transition-colors hover:bg-surface-gray-1")}>
+            <RowButton label={_('Jump to message with link: {0}', [link.title || link.url])} onClick={onClick} />
 
             <div className="space-y-2">
                 {/* Who shared it and when — the link block below is the same

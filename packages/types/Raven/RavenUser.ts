@@ -40,8 +40,12 @@ export interface RavenUser {
 	grouped_channels?: RavenGroupedChannels[]
 	/**	Availability Status : Select	*/
 	availability_status?: "" | "Available" | "Away" | "Do not disturb" | "Invisible"
+	/**	Availability Expires At : Datetime	*/
+	availability_expires_at?: string
 	/**	Custom Status : Data	*/
 	custom_status?: string
+	/**	Custom Status Expires At : Datetime	*/
+	custom_status_expires_at?: string
 	/**	Chat Style : Select	*/
 	chat_style?: "Simple" | "Left-Right"
 	/**	Contact Number : Data	*/
@@ -60,6 +64,10 @@ export interface RavenUser {
 	hide_read_receipts?: 0 | 1
 	/**	Quiet Hours Nudge : Select	*/
 	quiet_hours_nudge?: "Nudge" | "No Nudge" | "Auto Silent"
+	/**	Open a channel automatically : Check	*/
+	open_channel_automatically?: 0 | 1
+	/**	Open a direct message automatically : Check	*/
+	open_direct_message_automatically?: 0 | 1
 	/**	Onboarded : Check - Set once the user finishes the profile step in the web app	*/
 	onboarded?: 0 | 1
 }

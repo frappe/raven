@@ -7,7 +7,7 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 
-from raven.api.reactions import calculate_message_reaction
+from raven.api.reactions import calculate_message_reaction, notify_message_owner
 
 
 class RavenMessageReaction(Document):
@@ -29,31 +29,14 @@ class RavenMessageReaction(Document):
 	def after_insert(self):
 		# Update the count for the current reaction
 		calculate_message_reaction(self.message, self.channel_id)
-		message_owner = frappe.get_cached_value("Raven Message", self.message, "owner")
-		if message_owner and message_owner != frappe.session.user:
-			# A NEW unread reaction — the owner's client adds message_id to its
-			# unread-notification set (badge + mark-read-on-view).
-			frappe.publish_realtime(
-				"raven_reaction_notification",
-				{"message_id": self.message},
-				user=message_owner,
-				after_commit=True,
-			)
+		# A NEW unread reaction — the owner's client adds message_id to its
+		# unread-notification set (badge + mark-read-on-view).
+		notify_message_owner(self.message)
 
 	def after_delete(self):
 		# Update the count for the current reaction
 		calculate_message_reaction(self.message, self.channel_id)
-		message_owner = frappe.get_cached_value("Raven Message", self.message, "owner")
-		if message_owner and message_owner != frappe.session.user:
-			# `removed`: the client can't know locally whether the message still has
-			# OTHER unread reactions, so it reconciles its unread set instead of
-			# blindly deleting the id.
-			frappe.publish_realtime(
-				"raven_reaction_notification",
-				{"message_id": self.message, "removed": True},
-				user=message_owner,
-				after_commit=True,
-			)
+		notify_message_owner(self.message, removed=True)
 
 
 def on_doctype_update():

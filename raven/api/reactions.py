@@ -54,17 +54,8 @@ def react(message_id: str, reaction: str, is_custom: bool = False, emoji_name: s
 		# RavenMessageReaction.after_delete never fires on this path and the
 		# message owner's client was never told to update its notification
 		# badge (the count stuck until the next focus/reconnect reconcile).
-		# Publish the same event here. `removed`: the client can't know locally
-		# whether the message still has OTHER unread reactions, so it refetches
-		# its unread set instead of blindly deleting the id.
-		message_owner = frappe.get_cached_value("Raven Message", message_id, "owner")
-		if message_owner and message_owner != user:
-			frappe.publish_realtime(
-				"raven_reaction_notification",
-				{"message_id": message_id, "removed": True},
-				user=message_owner,
-				after_commit=True,
-			)
+		# Publish the same event here.
+		notify_message_owner(message_id, removed=True)
 
 		# Hook to trigger when delete reaction
 		for fn in frappe.get_hooks("raven_message_reaction_after_delete"):
@@ -75,6 +66,31 @@ def react(message_id: str, reaction: str, is_custom: bool = False, emoji_name: s
 		return "Ok"
 	except Exception as e:
 		frappe.throw(_("Error reacting to message {0}").format(str(e)))
+
+
+def notify_message_owner(message_id: str, removed: bool = False):
+	"""
+	Tell the owner of a message that someone else reacted to it, or took a reaction back.
+	Their client keeps the notification badge from these events.
+
+	A bot message gets no event. Its owner is the user the bot posts as, and
+	reactions to it are not that user's notifications.
+
+	`removed`: the client can't know whether the message still has other unread
+	reactions, so it fetches its unread set again instead of dropping the id.
+	"""
+	message = frappe.get_cached_value(
+		"Raven Message", message_id, ["owner", "is_bot_message"], as_dict=True
+	)
+	if not message or message.is_bot_message or message.owner == frappe.session.user:
+		return
+
+	frappe.publish_realtime(
+		"raven_reaction_notification",
+		{"message_id": message_id, "removed": True} if removed else {"message_id": message_id},
+		user=message.owner,
+		after_commit=True,
+	)
 
 
 def calculate_message_reaction(message_id, channel_id: str = None, do_not_publish: bool = False):

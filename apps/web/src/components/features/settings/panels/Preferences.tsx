@@ -4,11 +4,12 @@ import { Separator } from "@components/ui/separator"
 import { SettingsPanelDescription, SettingsPanelHeader, SettingsPanelTitle, SettingsPanelContent, SettingsFormLabel, SettingsFormDescription, SettingsFormRow, SettingsSectionHeader } from "@components/ui/settings-dialog"
 import { Switch } from "@components/ui/switch"
 import { useAtom, useAtomValue } from "jotai"
-import { EnterKeyBehaviourAtom, QuickEmojisAtom, QuietHoursNudge, hideReadReceiptsAtom, quietHoursConfigAtom, quietHoursNudgeAtom, timeFormatAtom } from "@utils/preferences"
+import { EnterKeyBehaviourAtom, QuickEmojisAtom, QuietHoursNudge, hideReadReceiptsAtom, openChannelAutomaticallyAtom, openDirectMessageAutomaticallyAtom, quietHoursConfigAtom, quietHoursNudgeAtom, timeFormatAtom } from "@utils/preferences"
 import { useQuickEmojiSuggestions } from "@utils/reactionUsage"
 import { EmojiFace } from "@components/common/EmojiFace"
 import { formatWorkingHoursRange } from "@utils/quietHours"
 import { hasRole } from "@lib/permissions"
+import { useIsMobile } from "@hooks/use-mobile"
 import _ from "@lib/translate"
 import { useFrappePostCall } from "frappe-react-sdk"
 import { toast } from "sonner"
@@ -22,6 +23,7 @@ import Picker from "@emoji-mart/react"
 import { errorResponseToast } from "@components/ui/error-banner"
 import { LinkSettingsAdminSection } from "./LinkSettingsAdminSection"
 import { QuietHoursAdminSection } from "./QuietHoursAdminSection"
+import { FileUploadsAdminSection } from "./FileUploadsAdminSection"
 import { Fragment } from "react"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@components/ui/tooltip"
 
@@ -34,6 +36,10 @@ const Preferences = () => {
     // Read + write the atom (boot-seeded) — hot paths read it instead of the profile cache.
     const [hideReadReceipts, setHideReadReceipts] = useAtom(hideReadReceiptsAtom)
     const [quietHoursNudge, setQuietHoursNudge] = useAtom(quietHoursNudgeAtom)
+    const [openChannelAutomatically, setOpenChannelAutomatically] = useAtom(openChannelAutomaticallyAtom)
+    const [openDirectMessageAutomatically, setOpenDirectMessageAutomatically] = useAtom(openDirectMessageAutomaticallyAtom)
+    // A phone never opens a channel on its own: the list is the page. The rows would do nothing there.
+    const isMobile = useIsMobile()
     // Working hours in the copy below render in the user's chosen time format.
     const timeFormat = useAtomValue(timeFormatAtom)
 
@@ -50,6 +56,12 @@ const Preferences = () => {
             }
             if (fieldname === 'quiet_hours_nudge') {
                 setQuietHoursNudge(value as QuietHoursNudge)
+            }
+            if (fieldname === 'open_channel_automatically') {
+                setOpenChannelAutomatically(value === 1)
+            }
+            if (fieldname === 'open_direct_message_automatically') {
+                setOpenDirectMessageAutomatically(value === 1)
             }
             mutate()
             toast.success(_("Settings updated"), { id: SAVE_TOAST_ID })
@@ -109,6 +121,50 @@ const Preferences = () => {
                         <Separator />
 
                         <QuickEmojis />
+
+                        {!isMobile && (
+                            <>
+                                <SettingsSectionHeader>{_("Navigation")}</SettingsSectionHeader>
+
+                                <SettingsFormRow>
+                                    <div className="flex flex-col">
+                                        <SettingsFormLabel htmlFor="open_channel_automatically">{_("Open a channel automatically")}</SettingsFormLabel>
+                                        <SettingsFormDescription>
+                                            {_("When you go to a workspace or start Raven, the last channel you were in opens. When off, nothing opens until you pick a channel.")}
+                                        </SettingsFormDescription>
+                                    </div>
+                                    <div className="flex justify-end">
+                                        <Switch
+                                            size="md"
+                                            id="open_channel_automatically"
+                                            className="dark:disabled:bg-surface-gray-2"
+                                            checked={openChannelAutomatically}
+                                            onCheckedChange={(checked) => updateValue("open_channel_automatically", checked ? 1 : 0)}
+                                        />
+                                    </div>
+                                </SettingsFormRow>
+
+                                <Separator />
+
+                                <SettingsFormRow>
+                                    <div className="flex flex-col">
+                                        <SettingsFormLabel htmlFor="open_direct_message_automatically">{_("Open a direct message automatically")}</SettingsFormLabel>
+                                        <SettingsFormDescription>
+                                            {_("When you go to your direct messages, the most recent conversation opens. When off, nothing opens until you pick one.")}
+                                        </SettingsFormDescription>
+                                    </div>
+                                    <div className="flex justify-end">
+                                        <Switch
+                                            size="md"
+                                            id="open_direct_message_automatically"
+                                            className="dark:disabled:bg-surface-gray-2"
+                                            checked={openDirectMessageAutomatically}
+                                            onCheckedChange={(checked) => updateValue("open_direct_message_automatically", checked ? 1 : 0)}
+                                        />
+                                    </div>
+                                </SettingsFormRow>
+                            </>
+                        )}
 
                         {/* ---- Filtering & sorting ---- */}
                         <SettingsSectionHeader>{_("Filtering & sorting")}</SettingsSectionHeader>
@@ -212,6 +268,10 @@ const Preferences = () => {
                         {/* ---- Link previews (admin-only rows; header gated the same) ---- */}
                         {isAdmin && <SettingsSectionHeader>{_("Link previews")}</SettingsSectionHeader>}
                         <LinkSettingsAdminSection withLeadingSeparator={false} />
+
+                        {/* ---- File uploads (System Manager only; header gated the same) ---- */}
+                        {hasRole("System Manager") && <SettingsSectionHeader>{_("File uploads")}</SettingsSectionHeader>}
+                        <FileUploadsAdminSection withLeadingSeparator={false} />
                     </div>
 
                 </div>

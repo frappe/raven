@@ -13,8 +13,7 @@ import { scheduledMessagesDialogOpenAtom, useChannelScheduledMessages } from "./
  * Heads-up above the composer when this channel has messages scheduled for later,
  * so nobody sends the same thing twice or wonders whether it went out. Same idiom as
  * the quiet hours banner. View opens the scheduled messages dialog on desktop and
- * the scheduled messages page on mobile. Not rendered for thread composers, which
- * cannot schedule.
+ * the scheduled messages page on mobile.
  */
 export const ScheduledMessagesBanner = ({ channelID }: { channelID: string }) => {
     const rows = useChannelScheduledMessages(channelID)
@@ -42,7 +41,7 @@ export const ScheduledMessagesBanner = ({ channelID }: { channelID: string }) =>
     }
 
     return (
-        <div className="flex items-center gap-1.5 rounded-md bg-surface-gray-2 dark:bg-surface-elevation-2 py-1 pl-3 pr-1 md:mx-0 mx-1">
+        <div className="flex items-center gap-1.5 rounded-md bg-surface-gray-2 dark:bg-surface-elevation-2 py-1 ps-3 pe-1 md:mx-0 mx-1">
             <span className="flex h-lh shrink-0 items-center" aria-hidden="true">
                 {failed > 0
                     ? <CircleAlertIcon className="size-4 text-ink-red-5" />

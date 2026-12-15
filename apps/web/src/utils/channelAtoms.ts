@@ -1,6 +1,7 @@
 import { atom } from "jotai";
 import { atomFamily } from 'jotai-family'
 import type { Message } from "@raven/types/common/Message";
+import type { KlipyGif } from "@lib/klipy";
 
 export type DrawerType = '' | 'members' | 'files' | 'pins' | 'links' | 'threads' | 'settings'
 
@@ -69,6 +70,16 @@ export type LinkedDocument = { doctype: string; docname: string }
  * clears this on send or remove. One document per message — picking again replaces.
  */
 export const linkedDocumentAtom = atomFamily((_channelID: string) => atom<LinkedDocument | null>(null))
+
+/** A picked GIF and the search that found it. KLIPY is told both when the GIF is sent. */
+export type StagedGif = { gif: KlipyGif; query: string }
+
+/**
+ * The GIF added to the composer's draft, per channel. Set by the GIF picker. The composer
+ * shows a preview, sends the GIF below the text, then clears this on send or remove.
+ * One GIF per message. Picking again replaces it.
+ */
+export const stagedGifAtom = atomFamily((_channelID: string) => atom<StagedGif | null>(null))
 
 /**
  * The message currently being edited inline, per channel (its id, or null). The

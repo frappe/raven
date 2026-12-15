@@ -31,6 +31,8 @@ type UnreadChannelEvent = {
     last_visit?: string
     /** Sent by mark_channel_as_unread — the unread count to set directly on the badge. */
     unread_count?: number
+    /** Sent by mark_channel_as_unread. The POST reply carries the same id. */
+    mark_id?: string
 }
 
 /**
@@ -88,12 +90,14 @@ export const useUnreadRealtime = () => {
             // Mark-unread: deliberate backward watermark. markRead is forward-only and
             // would drop it, so route to markUnread with the server-computed count.
             if (event.event_type === "mark_unread" && event.last_visit) {
-                channelUnreadStore.markUnread(event.channel_id, event.last_visit, event.unread_count ?? 0)
+                channelUnreadStore.markUnread(event.channel_id, event.last_visit, event.unread_count ?? 0, event.mark_id)
             } else if (event.last_visit) {
                 channelUnreadStore.markRead(event.channel_id, event.last_visit, false)
             }
 
             if (event.event_type && event.event_type === "new_message" && event.last_message_timestamp) {
+                // A send from another device reads the channel here too.
+                channelUnreadStore.releaseRead(event.channel_id)
                 channelUnreadStore.markRead(event.channel_id, event.last_message_timestamp, true)
             }
         } else {

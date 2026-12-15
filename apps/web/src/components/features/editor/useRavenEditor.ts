@@ -14,6 +14,7 @@ import { UserMention } from "./userMention"
 import { ChannelMention } from "./channelMention"
 import { CustomEmoji } from "./customEmoji"
 import { Spoiler } from "./spoiler"
+import { AutoDirection } from "./autoDirection"
 import { EmojiSuggestion } from "./emoji"
 import { isSuggestionPopupOpen } from "./suggestion"
 import { convertFenceLineToCodeBlock } from "./codeBlockFence"
@@ -46,11 +47,17 @@ interface UseRavenEditorOptions {
     /** Invoked when files are pasted/dropped into the editor (omit to disable, e.g. inline edit). */
     filesRef?: MutableRefObject<(files: File[]) => void>
     /**
-     * Try to cancel the active reply. Called on Escape, and on Backspace when the
-     * editor is empty. Returns true if it cancelled something (so the key is consumed),
+     * Try to cancel the active reply. Called on Escape, and on a fresh Backspace press when
+     * the editor is empty. Returns true if it cancelled something (so the key is consumed),
      * false otherwise (key falls through to default behaviour).
      */
     cancelReplyRef?: MutableRefObject<() => boolean>
+    /**
+     * Try to remove what is added above the editor (the picked GIF). Called on a fresh
+     * Backspace press when the editor is empty, before the reply is cancelled.
+     * Returns true if it removed something.
+     */
+    removeStagedRef?: MutableRefObject<() => boolean>
     /**
      * Try to edit the last message (Up arrow on an EMPTY editor). Returns true if it
      * started an edit (key consumed), false otherwise. The main composer wires this;
@@ -77,7 +84,7 @@ export const EDITOR_MIN_H = "min-h-14 md:min-h-16"
 
 const EDITOR_CLASS = `tiptap ${EDITOR_MIN_H} max-h-[40vh] overflow-y-auto px-3 py-2.5 focus:outline-none`
 
-export const useRavenEditor = ({ mode = "chat", onUpdate, submitRef, linkRef, filesRef, cancelReplyRef, editLastRef, content, autofocus = false, placeholder }: UseRavenEditorOptions): Editor | null => {
+export const useRavenEditor = ({ mode = "chat", onUpdate, submitRef, linkRef, filesRef, cancelReplyRef, removeStagedRef, editLastRef, content, autofocus = false, placeholder }: UseRavenEditorOptions): Editor | null => {
     // Emoji `:` autocomplete is desktop-only — mobile keyboards have their own emoji,
     // and a popup on every ":" is noise. Captured at mount (a breakpoint flip
     // mid-session won't reconfigure the live editor, which is fine).
@@ -98,7 +105,7 @@ export const useRavenEditor = ({ mode = "chat", onUpdate, submitRef, linkRef, fi
     // are disabled — not wanted in chat.
     //
     // FileHandler (paste/drop → upload as attachments) is added only when the caller
-    // wires filesRef — the composer does, inline edit doesn't.
+    // wires filesRef — the composer and scheduled-message edit do, message edit doesn't.
     //
     // Deliberately NOT added: text-align + headings (not wanted), code-block-lowlight
     // (StarterKit's code block is enough; the renderer highlights on display — avoids
@@ -123,6 +130,7 @@ export const useRavenEditor = ({ mode = "chat", onUpdate, submitRef, linkRef, fi
         TableKit,
         CustomEmoji,
         Spoiler,
+        AutoDirection,
     ]
     // Mentions are a chat thing: a form-edited document has nobody to notify.
     if (mode === "chat") extensions.push(UserMention, ChannelMention)
@@ -217,9 +225,13 @@ export const useRavenEditor = ({ mode = "chat", onUpdate, submitRef, linkRef, fi
                     }
                 }
 
-                // Backspace in an empty composer cancels the active reply (v2 parity).
+                // Backspace in an empty composer removes the picked GIF first.
+                // The next one cancels the active reply (v2 parity).
                 if (event.key === "Backspace") {
-                    if (editorRef.current?.isEmpty && cancelReplyRef?.current()) {
+                    if (!editorRef.current?.isEmpty) return false
+                    // A held key stops at the empty editor. Clearing the text keeps the GIF and the reply.
+                    if (event.repeat) return false
+                    if (removeStagedRef?.current() || cancelReplyRef?.current()) {
                         event.preventDefault()
                         return true
                     }

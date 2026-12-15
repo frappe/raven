@@ -144,6 +144,8 @@ const FileItem = ({ file, onRemove, onPreview }: { file: FileItemType, onRemove:
                     </div>}
                 {file.status === 'uploaded' && (
                     <Button
+                        // Not a submit button: this sits inside the composer's form.
+                        type="button"
                         variant="ghost"
                         size={isMobile ? "lg" : "sm"}
                         isIconButton
@@ -155,6 +157,7 @@ const FileItem = ({ file, onRemove, onPreview }: { file: FileItemType, onRemove:
                 )}
                 {file.status === 'error' && (
                     <Button
+                        type="button"
                         variant="ghost"
                         size={isMobile ? "lg" : "sm"}
                         isIconButton

@@ -9,10 +9,14 @@ import {
 } from "@components/ui/dropdown-menu"
 import { UserAvatar } from "@components/features/message/UserAvatar"
 import { OnLeaveBadge } from "@components/common/OnLeaveBadge"
+import { WorkFromHomeBadge } from "@components/common/WorkFromHomeBadge"
+import { useStatusUntilLabel } from "@components/common/StatusUntil"
+import { useEffectiveStatus } from "@hooks/useEffectiveStatus"
 import { ArrowUpRight, Bot, ChevronDown, ChevronLeft, Files, Link, MessageSquareText, Pin, User, UserX } from "lucide-react"
 import { useLocation } from "react-router-dom"
 import { PANE_HOSTS, useMobileBack } from "@hooks/useMobileBack"
 import { type DrawerType } from "@utils/channelAtoms"
+import { isThreadOpen } from "@utils/routes"
 import { useOpenChannelDrawer } from "@hooks/useChannelDrawer"
 import { UserData } from "@db"
 import _ from "@lib/translate"
@@ -44,13 +48,15 @@ export function DMChannelHeader({ peer, channelID, showActions = true, onOpenCha
     const paneHost = PANE_HOSTS.find((p) => pathname.startsWith(p + "/"))
     // With a thread open ON TOP (mobile layer), the thread header owns the cold-start
     // stack repair (its parent is the threads page) — this covered header stands down.
-    const threadOnTop = pathname.includes("/thread/")
+    const threadOnTop = isThreadOpen(pathname)
     const goBack = useMobileBack(paneHost ?? "/dm-channel", { repairStack: !threadOnTop })
     const displayName = peer.full_name || peer.name
     const setDrawerType = useOpenChannelDrawer(channelID)
     const { dmChannel } = useChannel(channelID)
     const pinnedCount = dmChannel?.pinned_messages_string ? dmChannel.pinned_messages_string.split("\n").length : 0
-    const customStatus = peer.custom_status?.trim() || ""
+    const status = useEffectiveStatus(peer)
+    const customStatus = status?.customStatus.trim() || ""
+    const customStatusUntil = useStatusUntilLabel(status?.customStatusEndsAt)
     const isBot = peer.type === "Bot"
     const isDisabled = peer.enabled === 0
 
@@ -159,9 +165,10 @@ export function DMChannelHeader({ peer, channelID, showActions = true, onOpenCha
                             </Badge>
                         )}
                         <OnLeaveBadge userID={peer.name} size="md" />
+                        <WorkFromHomeBadge userID={peer.name} size="md" />
                         {customStatus && !isMobile && (
                             // The text needs its own box: an ellipsis doesn't apply to a flex container's bare text.
-                            <Badge size="md" variant="subtle" theme="gray" title={customStatus} className="hidden min-w-0 max-w-96 shrink justify-start md:flex">
+                            <Badge size="md" variant="subtle" theme="gray" title={customStatusUntil ? `${customStatus} · ${customStatusUntil}` : customStatus} className="hidden min-w-0 max-w-96 shrink justify-start md:flex">
                                 <span className="truncate">{customStatus}</span>
                             </Badge>
                         )}
@@ -185,7 +192,7 @@ export function DMChannelHeader({ peer, channelID, showActions = true, onOpenCha
             </div>
 
             {/* Right: Open channel (panes) + command menu (mobile) + Call */}
-            {onOpenChannel && !isMobile && <div className="items-center gap-1 ml-auto flex">
+            {onOpenChannel && !isMobile && <div className="items-center gap-1 ms-auto flex">
                 <Tooltip>
                     <TooltipTrigger asChild>
                         <Button variant="ghost" size="sm" isIconButton onClick={onOpenChannel} aria-label={_("Open channel")}>

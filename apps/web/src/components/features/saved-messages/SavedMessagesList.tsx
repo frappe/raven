@@ -24,9 +24,6 @@ interface SavedMessagesListProps {
     selectedID?: string
 }
 
-/** Row shape returned by raven.api.raven_message.get_saved_messages (v2 API). */
-
-
 type SavedMessagesResponse = { message: SavedMessageRow[] }
 
 /** Server page size; scrolling to the end grows the window by another page. */
