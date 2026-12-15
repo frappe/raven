@@ -107,6 +107,8 @@ export function useLogout(): { logout: () => Promise<void>; isLoggingOut: boolea
             // Native: revoke the tokens, wipe the site's local data, back to the picker. The site
             // stays saved, signed out; clearing the default keeps the picker from reopening it.
             const [{ signOut }, { setDefaultSite }] = await Promise.all([import("../native/auth"), import("../native/sites")])
+            // The recap notification is scheduled on the device: a signed-out site must not post it.
+            await import("../native/recapNotification").then((m) => m.cancelRecapNotification())
             await signOut(siteOrigin())
             await setDefaultSite(null)
             // Logged out as far as the beforeunload cache writer is concerned; it wipes instead of persisting.
