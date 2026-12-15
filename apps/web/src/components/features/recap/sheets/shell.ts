@@ -7,7 +7,7 @@ type SheetShell = { label: string; layout: string }
 export function sheetShell(id: SheetId): SheetShell {
     switch (id) {
         case "cover":
-            return { label: _("Your year on Raven"), layout: "split cover" }
+            return { label: _("Your year on Raven"), layout: "split" }
         case "total":
             return { label: _("Messages this year"), layout: "split" }
         case "people":
