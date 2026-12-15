@@ -20,7 +20,7 @@ export function CoverSheet({ recap, frame }: CoverSheetProps) {
         <>
             <div className="copy" data-state={counting ? "counting" : "ready"}>
                 <h2 className="title xl" data-in="blur" style={{ "--d": "500ms" } as CSSProperties}>{_("Your year on Raven")}</h2>
-                <p className="note swap" data-in="blur" style={{ "--d": "650ms" } as CSSProperties}>
+                <p className="note swap" role="status" data-in="blur" style={{ "--d": "650ms" } as CSSProperties}>
                     <span className="wait" aria-hidden={counting ? undefined : true}>{_("Counting your year…")}</span>
                     <span className="ready">{recap && <CoverNote recap={recap} />}</span>
                 </p>
