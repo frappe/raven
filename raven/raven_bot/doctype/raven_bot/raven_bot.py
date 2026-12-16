@@ -139,9 +139,7 @@ class RavenBot(Document):
 		frappe.db.set_value("Raven Bot AI Prompt", {"raven_bot": self.name}, "raven_bot", None)
 
 		if self.raven_user:
-			frappe.db.set_value("Raven User", self.raven_user, "bot", None)
-			self.db_set("raven_user", None)
-			frappe.delete_doc("Raven User", self.raven_user)
+			frappe.get_doc("Raven User", self.raven_user).disable_deleted_bot()
 
 	def create_openai_assistant(self):
 		# Create an OpenAI Assistant for the bot (legacy - being phased out for Agents SDK)
