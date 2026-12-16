@@ -237,3 +237,16 @@ export const selectCurrentMessage = (state: ChannelMessagesState, message: Messa
     }
     return undefined
 }
+
+/**
+ * True when a live-edge window should hold a message created at `timestamp` but
+ * its newest server message is older. Frappe datetimes compare lexicographically.
+ */
+export const selectIsMissingMessage = (state: ChannelMessagesState, timestamp: string): boolean => {
+    if (state.status !== "ready" || state.hasNewerMessages) return false
+    for (let i = state.order.length - 1; i >= 0; i--) {
+        const message = state.byId.get(state.order[i])
+        if (message && !isOptimistic(message)) return message.creation < timestamp
+    }
+    return true
+}
