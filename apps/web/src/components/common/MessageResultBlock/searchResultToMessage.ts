@@ -50,6 +50,12 @@ function toMessage(r: SearchResult): Message {
     if (messageType === 'Voice') {
         return { ...base, message_type: 'Text', text: `🎤 ${_("Voice note")}` }
     }
+    if (messageType === 'Location') {
+        return { ...base, message_type: 'Text', text: `📍 ${_("Location")}` }
+    }
+    if (messageType === 'Contact') {
+        return { ...base, message_type: 'Text', text: `👤 ${r.content?.trim() || _("Contact")}` }
+    }
     if (messageType === 'Poll') {
         return {
             ...base,

@@ -1,11 +1,30 @@
 declare global {
-    interface Window { Capacitor?: { isNativePlatform(): boolean; getPlatform(): string } }
+    interface Window {
+        Capacitor?: {
+            isNativePlatform(): boolean
+            getPlatform(): string
+            isPluginAvailable?(name: string): boolean
+        }
+    }
 }
 
 // Reads the bridge global only — never imports @capacitor/core, so browser
 // bundles stay free of Capacitor code.
 export const isNative = (): boolean =>
     typeof window !== "undefined" && window.Capacitor?.isNativePlatform?.() === true
+
+// Reads the bridge global: an older app binary may lack a plugin the web code knows.
+export const hasNativePlugin = (name: string): boolean =>
+    isNative() && window.Capacitor?.isPluginAvailable?.(name) === true
+
+export type RavenFeature = "location_messages" | "contact_messages"
+
+// Web is served by the site; the installed app needs the site to advertise the feature.
+export const siteHasFeature = (feature: RavenFeature): boolean => {
+    if (!isNative()) return true
+    const features = window.frappe?.boot?.raven_features
+    return Array.isArray(features) && features.includes(feature)
+}
 
 export const nativePlatform = (): "ios" | "android" | "web" => {
     const p = typeof window !== "undefined" ? window.Capacitor?.getPlatform?.() : undefined

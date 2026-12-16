@@ -1,4 +1,4 @@
-import { forwardRef, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react"
+import { forwardRef, lazy, Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react"
 import { EditorContent, useEditorState } from "@tiptap/react"
 import { FrappeConfig, FrappeContext, useSWRConfig } from "frappe-react-sdk"
 import { useAtom, useAtomValue, useSetAtom } from "jotai"
@@ -32,6 +32,16 @@ import { MobileComposerActions } from "./MobileComposerActions"
 import { VoiceNoteButton } from "./VoiceNoteButton"
 import { VoiceComposer } from "./VoiceComposer"
 import { useVoiceRecording } from "./useVoiceRecording"
+import { useLocationShare } from "./location/useLocationShare"
+import { PickerBoundary } from "./location/PickerBoundary"
+import { ShareLocationButton } from "./location/ShareLocationButton"
+import { useContactShare } from "./contact/useContactShare"
+import { ShareContactButton } from "./contact/ShareContactButton"
+import { canShareLocation } from "@lib/locationSupport"
+import { canShareContact } from "@lib/contactSupport"
+import { siteHasFeature } from "../../../native/platform"
+import { normalizePicked, type PickedContact } from "../../../native/contacts"
+import { isVCardFile, parseVCards } from "@lib/vcard"
 import { canRecordVoice } from "./recordingFormat"
 import { loadDraft, saveDraft } from "./draft"
 import { useTypingEmitter } from "@stores/typing/useTypingEmitter"
@@ -53,6 +63,9 @@ import { cn } from "@lib/utils"
 import { randomUUID } from "@lib/uuid"
 import { Separator } from "@components/ui/separator"
 import AttachFrappeDocumentDialog, { LinkedDocumentBanner } from "./AttachFrappeDocumentDialog"
+
+// The map and its dialog stay out of the composer's initial chunk until first open.
+const LocationPicker = lazy(() => import("./location/LocationPicker").then((m) => ({ default: m.LocationPicker })))
 
 /** The picked GIF as message HTML, or "" when there is none. */
 const toGifHtml = (staged: StagedGif | null) => (staged && buildGifHtml(staged.gif)) || ""
@@ -92,6 +105,28 @@ interface ChatInputProps {
 // Inert composer parts while recording: they read as disabled.
 const RECORDING_DISABLED = "[&_*]:text-ink-gray-4 [&_button]:bg-transparent!"
 
+// A share sends one message per contact, so a whole exported address book must not flood the channel.
+const MAX_SHARED_CONTACTS = 10
+const MAX_VCARD_BYTES = 10 * 1024 * 1024
+
+/** Each shared .vcf's usable contacts in file order, with counts of what was dropped and why. */
+const readSharedContacts = async (files: File[]) => {
+    const contacts: PickedContact[] = []
+    let empty = 0
+    let unreadable = 0
+    for (const file of files) {
+        const text = file.size > MAX_VCARD_BYTES ? "" : await file.text().catch(() => "")
+        const cards = parseVCards(text)
+        if (!cards.length) unreadable++
+        for (const card of cards) {
+            const contact = normalizePicked(card)
+            if (contact) contacts.push(contact)
+            else empty++
+        }
+    }
+    return { contacts, empty, unreadable }
+}
+
 const ChatInput = forwardRef<HTMLFormElement, ChatInputProps>(({ channelID, isDirectMessage, parentChannelID, covered = false }, ref) => {
     const { call } = useContext(FrappeContext) as FrappeConfig
     const [files, setFiles] = useAtom(uploadedFilesAtom(channelID))
@@ -126,11 +161,6 @@ const ChatInput = forwardRef<HTMLFormElement, ChatInputProps>(({ channelID, isDi
         setLinkSignal((n) => n + 1)
     }
     const onAddFile = useAttachFile(channelID)
-    // Files from an OS share, held by ShareTarget for the channel the user picked: this one only.
-    useEffect(() => {
-        const files = consumeSharedFiles(channelID)
-        if (files.length) onAddFile(files)
-    }, [channelID])
     const filesRef = useRef<(files: File[]) => void>(() => { })
     filesRef.current = onAddFile
     // Escape, or a fresh Backspace press when empty, cancels the active reply (reads the latest replyTo).
@@ -343,6 +373,48 @@ const ChatInput = forwardRef<HTMLFormElement, ChatInputProps>(({ channelID, isDi
 
     const voice = useVoiceRecording({ channelID, editor, quietSendMode, stopTyping, covered })
     const { recording } = voice
+    const clearReply = useCallback(() => setReplyTo(null), [setReplyTo])
+    const share = useLocationShare({ channelID, quietSendMode, stopTyping, replyTo, clearReply })
+    const contactShare = useContactShare({ channelID, quietSendMode, stopTyping, replyTo, clearReply })
+    const contactSharingEnabled = canShareContact() && siteHasFeature("contact_messages")
+
+    // A shared file is handed over once for this channel: .vcf cards open the contact sheet.
+    useEffect(() => {
+        const shared = consumeSharedFiles(channelID)
+        if (!shared.length) return
+        if (!siteHasFeature("contact_messages")) {
+            onAddFile(shared)
+            return
+        }
+        const vcards = shared.filter(isVCardFile)
+        const attachments = shared.filter((file) => !isVCardFile(file))
+        if (attachments.length) onAddFile(attachments)
+        if (!vcards.length) return
+        const unreadable = () => toast.error(_("Couldn't read the shared contacts. Share them again from Contacts."))
+        void readSharedContacts(vcards)
+            .then(({ contacts, empty, unreadable: unread }) => {
+                if (!contacts.length) {
+                    if (unread) return unreadable()
+                    return toast.error(
+                        empty === 1
+                            ? _("This contact has no phone number or email to share. Add one in Contacts, then share again.")
+                            : _("These contacts have no phone number or email to share. Add one in Contacts, then share again."),
+                    )
+                }
+                if (empty === 1) toast.info(_("1 contact had no phone number or email and was left out"))
+                else if (empty > 1) toast.info(_("{0} contacts had no phone number or email and were left out", [String(empty)]))
+                if (contacts.length > MAX_SHARED_CONTACTS)
+                    toast.info(_("Only the first {0} contacts were added. Share the rest in another message.", [String(MAX_SHARED_CONTACTS)]))
+                contactShare.share(contacts.slice(0, MAX_SHARED_CONTACTS))
+            })
+            .catch(unreadable)
+    }, [channelID])
+
+    // Contains a failed picker load here; a lazy rejection stays cached until reload.
+    const handlePickerError = useCallback(() => {
+        share.setOpen(false)
+        toast.error(_("Couldn't open location. Reload the page and try again."))
+    }, [share.setOpen])
 
     /** Desktop: a picked GIF is added to the draft. It goes out with the next send, like a file. */
     const stageGif = useCallback((gif: KlipyGif, query: string) => {
@@ -497,6 +569,15 @@ const ChatInput = forwardRef<HTMLFormElement, ChatInputProps>(({ channelID, isDi
                 } : undefined}
                 busy={scheduleBusy}
             />
+            {/* Mounted only while open, so Leaflet stays off the typing path. */}
+            {share.open && (
+                <PickerBoundary onError={handlePickerError}>
+                    <Suspense fallback={null}>
+                        <LocationPicker open onOpenChange={share.setOpen} onSend={share.send} />
+                    </Suspense>
+                </PickerBoundary>
+            )}
+            {contactShare.sheet}
             <QuietHoursBanner mode={quietSendMode} />
             {/* Pending scheduled messages for this channel or thread. */}
             <ScheduledMessagesBanner channelID={channelID} />
@@ -558,7 +639,13 @@ const ChatInput = forwardRef<HTMLFormElement, ChatInputProps>(({ channelID, isDi
                             */}
                             <div className={cn("flex items-end gap-0 pe-2 ps-1 py-2 border-t border-outline-gray-2 bg-surface-base mb-[var(--keyboard-height,0px)]", isMobile && !keyboardOpen && "standalone:pb-[max(var(--inset-bottom),0.75rem)]", recording && "hidden")}>
                                 <div className="flex items-center justify-center h-10">
-                                    <MobileComposerActions channelID={channelID} onPickGif={klipyEnabled ? sendGif : undefined} onRecord={canRecordVoice() ? voice.start : undefined} />
+                                    <MobileComposerActions
+                                        channelID={channelID}
+                                        onPickGif={klipyEnabled ? sendGif : undefined}
+                                        onRecord={canRecordVoice() ? voice.start : undefined}
+                                        onShareLocation={canShareLocation() ? share.openPicker : undefined}
+                                        onShareContact={contactSharingEnabled ? contactShare.start : undefined}
+                                    />
                                 </div>
                                 <div className="flex-1 min-w-0 dark:bg-surface-elevation-2 bg-surface-gray-1 rounded-2xl [&_.tiptap]:min-h-10 [&_.tiptap]:max-h-64 [&_.tiptap]:overflow-y-auto [&_.tiptap]:py-2">
                                     <EditorContent editor={editor} />
@@ -644,12 +731,12 @@ const ChatInput = forwardRef<HTMLFormElement, ChatInputProps>(({ channelID, isDi
                                         <Separator orientation="vertical" className="mx-1 h-4!" />
                                         <CreatePollDialog channelID={channelID} />
                                         <AttachFrappeDocumentDialog channelID={channelID} />
-                                        {canRecordVoice() && (
-                                            <>
-                                                <Separator orientation="vertical" className="mx-1 h-4!" />
-                                                <VoiceNoteButton onRecord={voice.start} />
-                                            </>
+                                        {(canRecordVoice() || canShareLocation() || contactSharingEnabled) && (
+                                            <Separator orientation="vertical" className="mx-1 h-4!" />
                                         )}
+                                        {canRecordVoice() && <VoiceNoteButton onRecord={voice.start} />}
+                                        {canShareLocation() && <ShareLocationButton onClick={share.openPicker} />}
+                                        {contactSharingEnabled && <ShareContactButton onClick={contactShare.start} />}
                                     </div>
                                     <div className="flex-1" />
                                     {recording ? (
