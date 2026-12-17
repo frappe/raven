@@ -43,7 +43,7 @@ jobs:
               frappe_sha=$(git ls-remote https://github.com/frappe/frappe.git refs/heads/develop | awk '{print substr($1, 1, 12)}')
               schema_hash=$(git ls-files -s -- 'raven/**/doctype/**/*.json' 'raven/patches.txt' 'raven/hooks.py' | sha256sum | awk '{print substr($1, 1, 16)}')
               deps_hash=$(sha256sum pyproject.toml | awk '{print substr($1, 1, 16)}')
-              echo "bench_key=raven-bench-v1-${{ runner.os }}-py3.14-${frappe_sha}-${deps_hash}" >> "$GITHUB_OUTPUT"
+              echo "bench_key=raven-bench-v2-${{ runner.os }}-py3.14-${frappe_sha}-${deps_hash}" >> "$GITHUB_OUTPUT"
               echo "site_key=raven-site-v1-${{ runner.os }}-${frappe_sha}-${schema_hash}" >> "$GITHUB_OUTPUT"
 
           - name: Install system dependencies
@@ -88,10 +88,14 @@ jobs:
         run: |
           export PATH="$HOME/pilot/bin:$HOME/.local/bin:$PATH"
           printf '%s\n' "$HOME/pilot/bin" "$HOME/.local/bin" >> "$GITHUB_PATH"
-          printf '[client]\nskip-ssl\n' > "$HOME/.my.cnf"
-          mariadb -h 127.0.0.1 -u root -proot -e "SET GLOBAL character_set_server = 'utf8mb4', GLOBAL collation_server = 'utf8mb4_unicode_ci'"
+          bench_dir="$HOME/pilot/benches/frappe-bench"
 
-          if [ "$BENCH_HIT" != "true" ] || [ ! -x "$HOME/pilot/bin/pilot" ]; then
+          if [ "$BENCH_HIT" = "true" ] && [ -d "$bench_dir/env" ] && [ -d "$bench_dir/apps/raven" ]; then
+            cd "$bench_dir"
+            git -C apps/raven fetch --no-tags --depth 1 "$GITHUB_WORKSPACE" HEAD
+            git -C apps/raven checkout -f FETCH_HEAD
+            git -C apps/raven clean -fdx
+          else
             curl -fsSL https://raw.githubusercontent.com/frappe/pilot/develop/install.sh | sh -s -- --ci
             pilot new frappe-bench --frappe-branch develop
             pilot -b frappe-bench set-bench-config python 3.14
@@ -103,8 +107,13 @@ jobs:
             pilot -b frappe-bench set-bench-config mariadb_admin_user root
             pilot -b frappe-bench set-bench-config mariadb_password root
             pilot -b frappe-bench init --skip-frontend
-            uv pip install --python "$HOME/pilot/benches/frappe-bench/env/bin/python" -e "$HOME/pilot/benches/frappe-bench/apps/frappe[test]"
+            cd "$bench_dir"
+            uv pip install --python env/bin/python -e "apps/frappe[test]"
+            pilot get-app "$GITHUB_WORKSPACE" --branch "$GITHUB_SHA" --skip-assets
           fi
+
+          printf '[client]\nskip-ssl\n' > "$HOME/.my.cnf"
+          mariadb -h 127.0.0.1 -u root -proot -e "SET GLOBAL character_set_server = 'utf8mb4'; SET GLOBAL collation_server = 'utf8mb4_unicode_ci'; SET GLOBAL innodb_snapshot_isolation = OFF; SET GLOBAL innodb_flush_log_at_trx_commit = 0; SET GLOBAL sync_binlog = 0; SET GLOBAL innodb_buffer_pool_size = 536870912; SET GLOBAL table_open_cache = 4000; SET GLOBAL innodb_adaptive_hash_index = OFF; SET GLOBAL innodb_stats_on_metadata = OFF"
 
       - name: Save Pilot bench cache
         if: steps.bench-cache.outputs.cache-hit != 'true'
@@ -113,13 +122,11 @@ jobs:
           path: /home/runner/pilot
           key: ${{ steps.cache-keys.outputs.bench_key }}
 
-      - name: Install Raven and create site
+      - name: Create site
         working-directory: /home/runner/pilot/benches/frappe-bench
         env:
           SITE_HIT: ${{ steps.site-cache.outputs.cache-hit }}
         run: |
-          rm -rf apps/raven
-          pilot get-app "$GITHUB_WORKSPACE" --branch "$GITHUB_SHA" --skip-assets
           mkdir -p sites/assets
           [ -f sites/assets/assets.json ] || echo '{}' > sites/assets/assets.json
 
