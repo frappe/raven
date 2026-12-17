@@ -89,12 +89,34 @@ jobs:
           pilot build --apps frappe
           pilot build --apps raven --force
 
+      - name: Restore test timings
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/test-timings.json
+          key: raven-test-timings-${{ github.run_id }}
+          restore-keys: raven-test-timings-
+
       - name: Run Tests
         run: |
+          pilot -b frappe-bench frappe set-config -g root_login root
+          pilot -b frappe-bench frappe set-config -g root_password root
           pilot -b frappe-bench frappe --site test_site set-config -p allow_tests True
-          pilot -b frappe-bench frappe --site test_site run-tests --app raven
+          pilot -b frappe-bench frappe --site test_site run-tests \
+            --app raven \
+            --workers 3 \
+            --retries 1 \
+            --timings-path "$RUNNER_TEMP/test-timings.json" \
+            --write-timings "$RUNNER_TEMP/test-timings.json"
         env:
           TYPE: server
+
+      - name: Save test timings
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/test-timings.json
+          key: raven-test-timings-${{ github.run_id }}
 
       - name: Show Pilot output
         if: ${{ failure() }}
