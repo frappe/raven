@@ -43,7 +43,7 @@ jobs:
               frappe_sha=$(git ls-remote https://github.com/frappe/frappe.git refs/heads/develop | awk '{print substr($1, 1, 12)}')
               schema_hash=$(git ls-files -s -- 'raven/**/doctype/**/*.json' 'raven/patches.txt' 'raven/hooks.py' | sha256sum | awk '{print substr($1, 1, 16)}')
               deps_hash=$(sha256sum pyproject.toml | awk '{print substr($1, 1, 16)}')
-              echo "bench_key=raven-bench-v2-${{ runner.os }}-py3.14-${frappe_sha}-${deps_hash}" >> "$GITHUB_OUTPUT"
+              echo "bench_key=raven-bench-v3-${{ runner.os }}-py3.14-${frappe_sha}-${deps_hash}" >> "$GITHUB_OUTPUT"
               echo "site_key=raven-site-v1-${{ runner.os }}-${frappe_sha}-${schema_hash}" >> "$GITHUB_OUTPUT"
 
           - name: Install system dependencies
@@ -54,7 +54,9 @@ jobs:
             id: bench-cache
             uses: actions/cache/restore@v4
             with:
-              path: /home/runner/pilot
+              path: |
+                /home/runner/pilot
+                ~/.local/share/uv/python
               key: ${{ steps.cache-keys.outputs.bench_key }}
 
           - name: Restore uv/pip cache
@@ -119,7 +121,9 @@ jobs:
         if: steps.bench-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
-          path: /home/runner/pilot
+          path: |
+            /home/runner/pilot
+            ~/.local/share/uv/python
           key: ${{ steps.cache-keys.outputs.bench_key }}
 
       - name: Create site
