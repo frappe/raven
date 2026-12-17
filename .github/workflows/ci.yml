@@ -57,6 +57,7 @@ jobs:
               path: |
                 /home/runner/pilot
                 ~/.local/share/uv/python
+                ~/.local/bin/uv
               key: ${{ steps.cache-keys.outputs.bench_key }}
 
           - name: Restore uv/pip cache
@@ -97,6 +98,7 @@ jobs:
             git -C apps/raven fetch --no-tags --depth 1 "$GITHUB_WORKSPACE" HEAD
             git -C apps/raven checkout -f FETCH_HEAD
             git -C apps/raven clean -fdx
+            command -v uv >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh
           else
             curl -fsSL https://raw.githubusercontent.com/frappe/pilot/develop/install.sh | sh -s -- --ci
             pilot new frappe-bench --frappe-branch develop
@@ -124,6 +126,7 @@ jobs:
           path: |
             /home/runner/pilot
             ~/.local/share/uv/python
+            ~/.local/bin/uv
           key: ${{ steps.cache-keys.outputs.bench_key }}
 
       - name: Create site
