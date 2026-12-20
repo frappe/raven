@@ -1,4 +1,4 @@
-import { LogOut, Bell, SettingsIcon, Loader2, CreditCard } from "lucide-react"
+import { LogOut, Bell, SettingsIcon, Loader2, CreditCard, Sparkles } from "lucide-react"
 import { useLogout } from "@hooks/useLogout"
 import { UserAvatar } from "@components/features/message/UserAvatar"
 import { Button } from "@components/ui/button"
@@ -21,6 +21,14 @@ import { FrappeError } from "frappe-react-sdk"
 import { useIsPushNotificationEnabled } from "@hooks/fetchers/useIsPushNotificationEnabled"
 import { Spinner } from "@components/ui/spinner"
 import { useCloudSettings } from "@hooks/useCloudSettings"
+import { useRecapEntry, useRecapHint } from "@hooks/useYearRecap"
+import { Link } from "react-router-dom"
+
+/** Keeps the text the tooltip opened with: the recap hint can end while the tooltip fades out. */
+const TooltipText = ({ text }: { text: string }) => {
+    const [openedWith] = useState(text)
+    return <p>{openedWith}</p>
+}
 
 const NavUserMenu = () => {
 
@@ -47,6 +55,11 @@ const NavUserMenu = () => {
     }, [myProfile, userCookieData])
 
     const { logout, isLoggingOut } = useLogout()
+
+    const recapEntry = useRecapEntry()
+    // After the recap banner is dismissed, the avatar's tooltip opens by itself to say where the recap is.
+    const recapHint = useRecapHint()
+    const [tooltipOpen, setTooltipOpen] = useState(false)
 
     const isPushAvailable = useIsPushNotificationEnabled()
 
@@ -82,19 +95,20 @@ const NavUserMenu = () => {
 
     return (
         <>
-            <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="sm" isIconButton>
-                        <Tooltip>
-                            <TooltipTrigger asChild>
+            <DropdownMenu onOpenChange={(open) => { if (open) recapHint.hide() }}>
+                {/* The button is the tooltip's anchor: UserAvatar takes no ref. */}
+                <Tooltip open={tooltipOpen || recapHint.shown} onOpenChange={setTooltipOpen}>
+                    <TooltipTrigger asChild>
+                        <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="sm" isIconButton>
                                 <UserAvatar user={userData} size="md" className="rounded-lg" showStatusIndicator={true} showBotIndicator={false} addColoredFallback={false} />
-                            </TooltipTrigger>
-                            <TooltipContent>
-                                <p>{_("Your Profile")}</p>
-                            </TooltipContent>
-                        </Tooltip>
-                    </Button>
-                </DropdownMenuTrigger>
+                            </Button>
+                        </DropdownMenuTrigger>
+                    </TooltipTrigger>
+                    <TooltipContent side="right">
+                        <TooltipText text={recapHint.shown ? _("You can view your recap here") : _("Your Profile")} />
+                    </TooltipContent>
+                </Tooltip>
                 <DropdownMenuContent
                     className="w-[--radix-dropdown-menu-trigger-width] min-w-56"
                     side="right"
@@ -118,6 +132,12 @@ const NavUserMenu = () => {
                     </DropdownMenuLabel>
                     <DropdownMenuSeparator />
                     <StatusSubMenu onChooseEnd={setPendingEndFor} />
+                    {recapEntry.link && recapEntry.year && <DropdownMenuItem asChild>
+                        <Link to="/recap">
+                            <Sparkles />
+                            <span>{_("Your {0} recap", [String(recapEntry.year)])}</span>
+                        </Link>
+                    </DropdownMenuItem>}
                     <DropdownMenuItem onClick={() => setOpenSettingsDialog("profile")}>
                         <SettingsIcon />
                         <span>{_("Settings")}</span>

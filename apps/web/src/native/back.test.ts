@@ -6,7 +6,7 @@ describe("isRootPath", () => {
         for (const p of ["/", "/Frappe", "/dm-channel", "/threads", "/notifications", "/profile"]) expect(isRootPath(p)).toBe(true)
     })
     it("keeps single-segment subpages and deeper pages as non-roots", () => {
-        for (const p of ["/search", "/saved-messages", "/share-target", "/Frappe/general", "/dm-channel/x", "/settings/profile"]) {
+        for (const p of ["/search", "/saved-messages", "/share-target", "/recap", "/Frappe/general", "/dm-channel/x", "/settings/profile"]) {
             expect(isRootPath(p)).toBe(false)
         }
     })

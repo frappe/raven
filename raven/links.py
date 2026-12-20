@@ -328,7 +328,7 @@ def process_message_links(message_id: str):
 	newly fetched previews. In tests only the shells are created — no
 	network.
 	"""
-	from raven.link_fetcher import SKIP_PREVIEW_PROVIDERS, fill_preview
+	from raven.link_fetcher import fill_preview
 
 	rows = frappe.get_all(
 		"Raven Message Links",
@@ -340,29 +340,12 @@ def process_message_links(message_id: str):
 	fetched = []
 	for row in rows:
 		url = row.normalized_url
-		if not url or url in seen or len(url) > MAX_PREVIEW_URL_LENGTH:
-			continue
-		if row.provider in SKIP_PREVIEW_PROVIDERS:
-			continue
-		if is_preview_blocked(url):
+		if not url or url in seen:
 			continue
 		seen.add(url)
 
-		preview_name = frappe.db.get_value("Raven Link Preview", {"url": url})
-		if preview_name:
-			preview = frappe.get_doc("Raven Link Preview", preview_name)
-		else:
-			preview = frappe.new_doc("Raven Link Preview")
-			preview.url = url
-			preview.provider = row.provider or "Other"
-			preview.status = "Pending"
-			try:
-				preview.insert(ignore_permissions=True)
-			except (frappe.DuplicateEntryError, frappe.UniqueValidationError):
-				# Another job inserted the same URL first. Use theirs.
-				preview = frappe.get_doc("Raven Link Preview", {"url": url})
-
-		if frappe.flags.in_test or not _needs_fetch(preview):
+		preview = _preview_to_fetch(url, row.provider)
+		if not preview:
 			continue
 
 		if fill_preview(preview):
@@ -373,6 +356,55 @@ def process_message_links(message_id: str):
 
 	if fetched:
 		_publish_fetched_previews(message_id, fetched)
+
+
+def fetch_missing_preview(url: str, provider: str | None) -> None:
+	"""
+	Fetches the link's preview now if it still needs one. For a link shared
+	before previews existed. `url` must be a normalized URL the server took
+	from a message.
+	"""
+	from raven.link_fetcher import fill_preview
+
+	preview = _preview_to_fetch(url, provider)
+	if preview:
+		fill_preview(preview)
+
+
+def _preview_to_fetch(url: str, provider: str | None):
+	"""
+	The link's preview doc when it still has to be fetched. The doc is
+	created if the link has none. None when there is nothing to fetch. In
+	tests only the shell is created — no network.
+	"""
+	from raven.link_fetcher import SKIP_PREVIEW_PROVIDERS
+
+	if len(url) > MAX_PREVIEW_URL_LENGTH or provider in SKIP_PREVIEW_PROVIDERS:
+		return None
+	if is_preview_blocked(url):
+		return None
+
+	preview = _get_or_create_preview(url, provider)
+	if frappe.flags.in_test or not _needs_fetch(preview):
+		return None
+	return preview
+
+
+def _get_or_create_preview(url: str, provider: str | None):
+	preview_name = frappe.db.get_value("Raven Link Preview", {"url": url})
+	if preview_name:
+		return frappe.get_doc("Raven Link Preview", preview_name)
+
+	preview = frappe.new_doc("Raven Link Preview")
+	preview.url = url
+	preview.provider = provider or "Other"
+	preview.status = "Pending"
+	try:
+		preview.insert(ignore_permissions=True)
+	except (frappe.DuplicateEntryError, frappe.UniqueValidationError):
+		# Another job inserted the same URL first. Use theirs.
+		preview = frappe.get_doc("Raven Link Preview", {"url": url})
+	return preview
 
 
 def _needs_fetch(preview) -> bool:

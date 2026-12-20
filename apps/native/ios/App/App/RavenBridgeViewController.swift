@@ -10,6 +10,7 @@ class RavenBridgeViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(RavenSocketPlugin())
         bridge?.registerPluginInstance(RavenDownloadPlugin())
         bridge?.registerPluginInstance(RavenMediaPlugin())
+        bridge?.registerPluginInstance(RavenMotionPlugin())
         bridge?.registerPluginInstance(RavenContactsPlugin())
     }
 

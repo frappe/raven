@@ -466,6 +466,16 @@ def raven_poll_query(user):
 	return f"`tabRaven Poll`.owner = {frappe.db.escape(user)}"
 
 
+def raven_year_recap_query(user=None):
+	"""A recap is private to the user it is for."""
+	user = user or frappe.session.user
+	return f"`tabRaven Year Recap`.user = {frappe.db.escape(user)}"
+
+
+def raven_year_recap_has_permission(doc, user=None, ptype=None):
+	return doc.user == (user or frappe.session.user)
+
+
 def raven_poll_vote_query(user):
 	if not user:
 		user = frappe.session.user

@@ -5,7 +5,7 @@ import { useEffect, useReducer, useRef, useState } from "react"
  *  reads as a bug. */
 const LEAVE_LINGER_MS = 700
 /** Row exit animation length — must match LeavingRow's CSS `duration-300`. */
-const LEAVE_EXIT_MS = 300
+export const LEAVE_EXIT_MS = 300
 
 type Options<T> = {
     /** Changing it resets everything synchronously (kept rows, pending exits). */

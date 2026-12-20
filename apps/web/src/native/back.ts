@@ -2,7 +2,7 @@ import { hasOpenOverlay } from "@hooks/useHistoryBackClose"
 import { listenNative, nativePlatform } from "./platform"
 
 // Single-segment pages that are not footer roots (App.tsx routes).
-const SUBPAGES = new Set(["search", "saved-messages", "share-target"])
+const SUBPAGES = new Set(["search", "saved-messages", "share-target", "recap"])
 
 // Root pages of the mobile app: the footer tabs and a workspace home, all one segment.
 export const isRootPath = (pathname: string) => {
