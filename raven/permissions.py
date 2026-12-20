@@ -467,13 +467,19 @@ def raven_poll_query(user):
 
 
 def raven_year_recap_query(user=None):
-	"""A recap is private to the user it is for."""
+	"""A recap is private to the user it is for. A System Manager lists every row, to refresh one."""
 	user = user or frappe.session.user
+	if "System Manager" in frappe.get_roles(user):
+		return ""
 	return f"`tabRaven Year Recap`.user = {frappe.db.escape(user)}"
 
 
 def raven_year_recap_has_permission(doc, user=None, ptype=None):
-	return doc.user == (user or frappe.session.user)
+	"""Only the user a recap is for can change it. A System Manager can open it, without its data."""
+	user = user or frappe.session.user
+	if doc.user == user:
+		return True
+	return ptype == "read" and "System Manager" in frappe.get_roles(user)
 
 
 def raven_poll_vote_query(user):
