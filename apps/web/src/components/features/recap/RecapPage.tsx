@@ -7,7 +7,7 @@ import _ from "@lib/translate"
 import { useIsMobile } from "@hooks/use-mobile"
 import { useMobileBack } from "@hooks/useMobileBack"
 import { hapticTap } from "@utils/haptics"
-import { useMarkRecapViewed, useYearRecap } from "@hooks/useYearRecap"
+import { useMarkRecapViewed, useRecordRecapEvent, useYearRecap } from "@hooks/useYearRecap"
 import { sheetIds, type SheetId } from "./sheets"
 import type { Frame, RecapData, SheetProps, YearRecap } from "./types"
 import { RecapStage, type RecapStageHandle } from "./stage/RecapStage"
@@ -21,10 +21,13 @@ import { TotalSheet } from "./sheets/TotalSheet"
 import { QuietSheet } from "./sheets/QuietSheet"
 import { PeopleSheet } from "./sheets/PeopleSheet"
 import { ChannelsSheet } from "./sheets/ChannelsSheet"
-import { ThreadsSheet } from "./sheets/ThreadsSheet"
+import { ThreadsSheet, YourThreadsSheet } from "./sheets/ThreadsSheet"
 import { ImagesSheet } from "./sheets/ImagesSheet"
+import { MemesSheet } from "./sheets/MemesSheet"
 import { LinksSheet } from "./sheets/LinksSheet"
+import { MusicSheet } from "./sheets/MusicSheet"
 import { PollsSheet } from "./sheets/PollsSheet"
+import { TopPollsSheet } from "./sheets/TopPollsSheet"
 import { ReactedSheet } from "./sheets/ReactedSheet"
 import { UpdatesSheet } from "./sheets/UpdatesSheet"
 import { FinaleSheet } from "./finale/FinaleSheet"
@@ -38,9 +41,13 @@ const SHEETS: Record<Exclude<SheetId, "finale">, ComponentType<SheetProps>> = {
     people: PeopleSheet,
     channels: ChannelsSheet,
     threads: ThreadsSheet,
+    "your-threads": YourThreadsSheet,
     images: ImagesSheet,
+    memes: MemesSheet,
     links: LinksSheet,
+    music: MusicSheet,
     polls: PollsSheet,
+    "top-polls": TopPollsSheet,
     reacted: ReactedSheet,
     quiet: QuietSheet,
     updates: UpdatesSheet,
@@ -54,7 +61,8 @@ export default function RecapPage() {
     const contentRef = useRef<HTMLDivElement>(null)
     useLeaveWhenUnavailable(recap, error)
     const ready = readyRecap(recap)
-    useMarkViewedOnce(ready)
+    const markViewed = useMarkViewedOnce(ready)
+    useRecordOpened(ready)
 
     return (
         <DialogPrimitive.Root open onOpenChange={(open) => { if (!open) close() }}>
@@ -72,34 +80,41 @@ export default function RecapPage() {
                     }}
                 >
                     <DialogPrimitive.Title className="sr-only">{_("Your year on Raven")}</DialogPrimitive.Title>
-                    <RecapSheets recap={ready} year={recap?.available ? recap.year : undefined} frame={frame} onClose={close} />
+                    <RecapSheets recap={ready} year={recap?.available ? recap.year : undefined} frame={frame} onClose={close} onFinish={markViewed} />
                 </DialogPrimitive.Content>
             </DialogPrimitive.Portal>
         </DialogPrimitive.Root>
     )
 }
 
-type RecapSheetsProps = { recap?: RecapData; year?: number; frame: Frame; onClose: () => void }
+type RecapSheetsProps = { recap?: RecapData; year?: number; frame: Frame; onClose: () => void; onFinish: () => void }
 
 /** The sheet last shown, by history entry. The app shell remounts its page when the width crosses the phone boundary, and the recap carries on from here. */
 let lastShown = { entry: "", index: 0 }
 
 /** The stack of sheets; until the recap is ready, the cover alone, counting, with no way forward. */
-function RecapSheets({ recap, year, frame, onClose }: RecapSheetsProps) {
+function RecapSheets({ recap, year, frame, onClose, onFinish }: RecapSheetsProps) {
     const stageRef = useRef<RecapStageHandle>(null)
     const thumbRef = useRef<HTMLSpanElement>(null)
     const entry = useLocation().key
     const [index, setIndex] = useState(lastShown.entry === entry ? lastShown.index : 0)
     // The last sheet landed on: its section is the one that plays.
     const [landedIndex, setLandedIndex] = useState(index)
+    const ids = sheetIds(recap)
+    const recordEvent = useRecordRecapEvent()
+    // Reaching the last sheet marks the recap viewed and is reported once, however often it is watched again.
+    const finished = useRef(false)
     const showIndex = (next: number, landed: boolean) => {
         lastShown = { entry, index: next }
         setIndex(next)
         if (!landed) return
         setLandedIndex(next)
         if (frame === "phone" && next !== index) hapticTap()
+        if (ids[next] !== "finale" || finished.current) return
+        finished.current = true
+        recordEvent("finished")
+        onFinish()
     }
-    const ids = sheetIds(recap)
     const answered = useAtomValue(quizAnsweredAtom)
     const sound = useRecapSound(sectionFor(ids[landedIndex] ?? "cover", answered), sectionAfter(ids, landedIndex, answered))
     const renderSheet = (id: SheetId, live: boolean) => {
@@ -119,7 +134,7 @@ function RecapSheets({ recap, year, frame, onClose }: RecapSheetsProps) {
 }
 
 function readyRecap(recap: YearRecap | undefined): RecapData | undefined {
-    return recap && recap.available && !("pending" in recap) ? recap : undefined
+    return recap?.available ? recap : undefined
 }
 
 /** Sends the viewer home when the recap is unavailable or fails to load. */
@@ -133,14 +148,28 @@ function useLeaveWhenUnavailable(recap: YearRecap | undefined, error: unknown) {
     }, [error, unavailable])
 }
 
-/** Marks the recap viewed the first time a qualifying, unviewed recap is on screen. */
-function useMarkViewedOnce(recap: RecapData | undefined) {
+/** Marks a qualifying, unviewed recap viewed. The caller runs it when the last sheet is reached; it acts once. */
+function useMarkViewedOnce(recap: RecapData | undefined): () => void {
     const markViewed = useMarkRecapViewed()
     const marked = useRef(false)
     const shouldMark = !!recap && recap.qualifies && !recap.viewed
-    useEffect(() => {
+    return () => {
         if (!shouldMark || marked.current) return
         marked.current = true
         markViewed()
-    }, [shouldMark])
+    }
+}
+
+/** Set once the open is reported. The page can mount more than once in a visit. */
+let openReported = false
+
+/** Reports that a qualifying recap was opened, once each time the app loads. */
+function useRecordOpened(recap: RecapData | undefined) {
+    const recordEvent = useRecordRecapEvent()
+    const opened = !!recap && recap.qualifies
+    useEffect(() => {
+        if (!opened || openReported) return
+        openReported = true
+        recordEvent("opened")
+    }, [opened])
 }

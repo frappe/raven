@@ -46,7 +46,8 @@ export function shareLayout(rows: CardTile[][], heroEms: number): ShareLayout {
     }
 }
 
-function lockupLayout(): ShareLayout["lockup"] {
+/** Where the Raven mark, the name and the year sit at the top of a recap picture. */
+export function lockupLayout(): ShareLayout["lockup"] {
     const x = PADDING + LOOSE_INSET
     const y = PADDING + HEAD_TOP
     const name = { x: x + LOGO + LOCKUP.gap, y: y + (LOGO - LOCKUP.size) / 2, width: HERO.width - LOGO - LOCKUP.gap, height: LOCKUP.size, size: LOCKUP.size, weight: LOCKUP.weight, tracking: 0, ellipsis: false }

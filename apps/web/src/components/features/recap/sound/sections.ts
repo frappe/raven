@@ -1,6 +1,10 @@
 import type { SheetId } from "../sheets"
 
-export type SectionId = SheetId | "people-answer"
+/** Sheets without music of their own. Each plays the section of the sheet it follows, so the loop carries on. */
+const BORROWED = { "your-threads": "threads", memes: "images", music: "links", "top-polls": "polls" } as const
+type BorrowingSheet = keyof typeof BORROWED
+
+export type SectionId = Exclude<SheetId, BorrowingSheet> | "people-answer"
 
 const SECTION_URLS = import.meta.glob<string>("./sections/*.mp3", { eager: true, query: "?url", import: "default" })
 
@@ -19,7 +23,8 @@ export function sectionUrl(section: SectionId): string {
 
 /** The section a sheet plays; the people sheet has a second one for its answer. */
 export function sectionFor(sheet: SheetId, quizAnswered: boolean): SectionId {
-    return sheet === "people" && quizAnswered ? "people-answer" : sheet
+    if (sheet === "people" && quizAnswered) return "people-answer"
+    return sheet in BORROWED ? BORROWED[sheet as BorrowingSheet] : (sheet as SectionId)
 }
 
 /** The section to have ready next: the quiz's answer while it is asking, otherwise the following sheet's. */

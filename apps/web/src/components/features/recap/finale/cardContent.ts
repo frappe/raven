@@ -1,6 +1,5 @@
 import _ from "@lib/translate"
-import { compactNumber, formatNumber } from "../format"
-import { firstName } from "../sheets/PeopleSheet"
+import { compactNumber, firstName, formatNumber } from "../format"
 import type { RecapChannel, RecapData, RecapPerson, RecapReaction } from "../types"
 
 /** One tile of the share card: its text, and the data its picture is drawn from. */

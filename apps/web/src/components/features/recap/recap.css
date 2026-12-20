@@ -25,7 +25,6 @@
   --card-2: var(--surface-gray-2);
   --card-ink: var(--surface-gray-10);
   --card-muted: var(--surface-gray-8);
-  --skeleton: var(--surface-gray-4);
   --focus: var(--surface-blue-9);
   --elev-sm: var(--elevation-sm);
   --elev: var(--elevation-lg);
@@ -143,6 +142,10 @@
 .recap .title { font-size: var(--fs-title); line-height: 1.1; font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; }
 .recap .title.xl { overflow-wrap: anywhere; font-size: var(--fs-xl); line-height: 1.06; letter-spacing: -0.03em; }
 .recap .title.sm { font-size: var(--fs-sm); line-height: 1.2; letter-spacing: -0.018em; }
+/* A big number with its one closing word beside it, on the number's baseline. A long number shrinks to leave the word --words of room. */
+.recap .stat { --words: calc(5.5 * var(--fs-sm)); --stat-gap: calc(12 * var(--u)); display: flex; align-items: baseline; align-items: last baseline; gap: var(--stat-gap); }
+.recap .stat > .numeral { font-size: min(var(--fs-num), calc((var(--copy-w) - var(--words) - var(--stat-gap)) / var(--ems, 1))); }
+.recap .stat > .title { min-width: 0; }
 /* A count too long for the copy column shrinks to fit it. */
 .recap .numeral { font-size: min(var(--fs-num), calc(var(--copy-w) / var(--ems, 1))); line-height: 1; font-weight: 600; letter-spacing: -0.03em; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .recap .note { font-size: var(--fs-note); line-height: 1.5; font-weight: 420; letter-spacing: 0; color: var(--ink-2); max-width: 38ch; text-wrap: pretty; }

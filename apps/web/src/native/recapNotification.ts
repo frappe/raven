@@ -6,7 +6,7 @@ type RecapForecast = { year: number; qualifies: boolean; viewed: boolean; opens_
 
 const DECEMBER = 11
 // The December day the recap opens on (OPENING_DAY in raven/year_recap/window.py).
-const OPENING_DAY = 20
+const OPENING_DAY = 21
 const NOTIFICATION_HOUR = 10
 
 /** The later of 10:00 on the opening day and the opening time, both in device time; null when it is not after `now`. */

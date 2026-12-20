@@ -30,7 +30,8 @@ export async function loadPictures(card: HTMLElement, recap: RecapData): Promise
     return { logo: logo?.naturalWidth ? logo : undefined, glyph: path ? new Path2D(path) : undefined, avatar, emoji: new Map(loaded) }
 }
 
-async function loadAvatar(card: HTMLElement, person: RecapPerson): Promise<Avatar> {
+/** The person's picture from the site, or their initial on their avatar colour. */
+export async function loadAvatar(card: HTMLElement, person: RecapPerson): Promise<Avatar> {
     const image = person.image ? await loadBitmap(person.image) : null
     if (image) return { image }
     const name = person.full_name || person.user

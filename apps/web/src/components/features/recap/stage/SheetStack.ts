@@ -240,6 +240,8 @@ export class SheetStack {
     private onKeyDown = (event: KeyboardEvent) => {
         const target = event.target as HTMLElement | null
         if (target?.closest?.("input, textarea, select, [contenteditable]") || event.metaKey || event.ctrlKey || event.altKey) return
+        // A dialog opened over the recap, such as the media viewer, hides the recap from the page. The keys are then the dialog's.
+        if (this.options.scroller.closest('[aria-hidden="true"]')) return
         const step = KEY_STEPS[event.key]
         const destination = step ? this.heading() + step : event.key === "Home" ? 0 : event.key === "End" ? this.sheets.length - 1 : null
         if (destination === null) return

@@ -25,3 +25,8 @@ export function numeralEms(value: number): number {
 export function compactNumber(value: number): string {
     return new Intl.NumberFormat(undefined, { notation: "compact" }).format(value)
 }
+
+/** What to call a person in a sentence. */
+export function firstName(person: { first_name?: string | null; full_name: string }): string {
+    return person.first_name || person.full_name
+}

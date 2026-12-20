@@ -28,7 +28,8 @@ export const SidebarCard = ({ theme, icon: Icon, title, description, onDismiss, 
         theme={theme}
         // A notice, not an announcement: no live region.
         role={undefined}
-        className="rounded-6 border-outline-gray-1 bg-surface-base p-3 has-[>svg]:gap-x-1.5"
+        // The icon is as tall as one line of the title, so it sits on the first line when the title wraps.
+        className="rounded-6 border-outline-gray-1 bg-surface-base p-3 has-[>svg]:gap-x-1.5 [&>svg]:h-[1lh] [&>svg]:self-start [&>svg]:text-p-sm"
     >
         <Icon aria-hidden />
         <AlertTitle className={cn("text-p-sm-medium text-ink-gray-8", onDismiss && "pe-6")}>{title}</AlertTitle>

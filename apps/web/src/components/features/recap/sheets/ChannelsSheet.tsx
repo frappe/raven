@@ -15,7 +15,7 @@ export function ChannelsSheet({ recap }: SheetProps) {
             <div className="copy">
                 <Statement sentence={_("You spent most of your year in {0}")} figure={<ChannelTitle channel={top} />} tailDelay="320ms" />
                 <p className="note" data-in="blur" style={{ "--d": "480ms" } as CSSProperties}>
-                    <ChannelNote count={top.count} listed={channels.length} />
+                    <ChannelNote count={top.count} />
                 </p>
             </div>
             <div className="figure">
@@ -43,15 +43,10 @@ function ChannelTitle({ channel }: { channel: RecapChannel }) {
     )
 }
 
-/** The top channel's count in bold, then a sentence about the list when it holds more than one channel. */
-function ChannelNote({ count, listed }: { count: number; listed: number }) {
+/** The top channel's count in bold. */
+function ChannelNote({ count }: { count: number }) {
     const bold = <strong>{formatNumber(count)}</strong>
-    return (
-        <>
-            {count === 1 ? withElements(_("{0} message or reaction there."), [bold]) : withElements(_("{0} messages and reactions there."), [bold])}
-            {listed > 1 && ` ${listed === 5 ? _("The rest of your top five follow.") : _("Here are your top channels.")}`}
-        </>
-    )
+    return count === 1 ? withElements(_("{0} message or reaction there."), [bold]) : withElements(_("{0} messages and reactions there."), [bold])
 }
 
 /** Only the lock is named for a screen reader; the other icons are decoration. */

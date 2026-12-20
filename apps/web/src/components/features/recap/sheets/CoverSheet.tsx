@@ -1,6 +1,7 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react"
 import { ArrowRight, ChevronDown, Sparkles } from "lucide-react"
 import _, { withElements } from "@lib/translate"
+import useCurrentRavenUser from "@raven/lib/hooks/useCurrentRavenUser"
 import { compactNumber } from "../format"
 import { riffle } from "../motion/riffle"
 import type { Frame, RecapData, SheetProps } from "../types"
@@ -40,9 +41,12 @@ export function CoverSheet({ recap, frame }: CoverSheetProps) {
     )
 }
 
+/** Greets the viewer by first name, when the profile has one. */
 function CoverNote({ recap }: { recap: RecapData }) {
+    const { myProfile } = useCurrentRavenUser()
+    const name = myProfile?.first_name || myProfile?.full_name
     const year = String(recap.year)
-    return recap.qualifies ? _("{0} in messages, people and channels. It takes about a minute.", [year]) : _("A look back at {0}.", [year])
+    return name ? _("Hi {0}, here's a look back at your {1}.", [name, year]) : _("Here's a look back at your {0}.", [year])
 }
 
 function ScrollHint({ frame }: { frame: Frame }) {

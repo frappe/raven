@@ -187,9 +187,9 @@ scheduler_events = {
 		"raven.raven_cloud_notifications.sync_users_tokens_to_raven_cloud",
 	],
 	"cron": {
-		# Recap window days; each entry needs its own method path.
-		"0 0 20-31 12 *": ["raven.year_recap.site_stats.warm_december"],
-		"0 0 1-5 1 *": ["raven.year_recap.site_stats.warm_january"],
+		# 2 AM on each day of the recap window; each entry needs its own method path.
+		"0 2 21-31 12 *": ["raven.year_recap.build.build_in_december"],
+		"0 2 1-5 1 *": ["raven.year_recap.build.build_in_january"],
 		# run every 5 minutes. Reminder and scheduled message times are aligned to this
 		# grid in their validate methods, so both fire on time.
 		"*/5 * * * *": [

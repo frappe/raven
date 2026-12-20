@@ -2,7 +2,8 @@ import { useEffect, useRef, type CSSProperties, type RefObject } from "react"
 import { Download, RotateCcw, Share } from "lucide-react"
 import { toast } from "sonner"
 import _ from "@lib/translate"
-import { canShareFiles, shareBlob } from "@lib/file"
+import { canShareFiles, downloadBlob, shareBlob } from "@lib/file"
+import { useRecordRecapEvent } from "@hooks/useYearRecap"
 import { Button } from "@components/ui/button"
 import { formatNumber } from "../format"
 import { FEW_MESSAGES } from "../sheets"
@@ -19,8 +20,9 @@ const ACTIONS_DELAY_MS = 1500
 export function FinaleSheet({ recap, frame, live, onReplay }: FinaleSheetProps) {
     const yours = recap.your_messages ?? 0
     const cardRef = useRef<HTMLDivElement>(null)
-    const share = useShareImage(cardRef, recap, live)
-    const shares = canShareFiles()
+    // The desktop layout downloads the image. A phone, and the app on any screen, hands it to the share sheet.
+    const shares = (frame === "phone" || !!import.meta.env.VITE_NATIVE) && canShareFiles()
+    const share = useShareImage(cardRef, recap, live, shares)
     const ShareIcon = shares ? Share : Download
     return (
         <>
@@ -55,9 +57,10 @@ export function FinaleSheet({ recap, frame, live, onReplay }: FinaleSheetProps) 
  * Draws the share image once the card's entrance has played, so a tap hands a finished file to the share sheet:
  * Safari refuses a share that outlives the tap. A tap while one is in flight does nothing.
  */
-function useShareImage(cardRef: RefObject<HTMLDivElement | null>, recap: RecapData, live: boolean) {
+function useShareImage(cardRef: RefObject<HTMLDivElement | null>, recap: RecapData, live: boolean, shares: boolean) {
     const image = useRef<Promise<Blob> | null>(null)
     const sharing = useRef(false)
+    const recordEvent = useRecordRecapEvent()
     useEffect(() => {
         if (!live) return
         // The tap reports a failure; this only keeps it from going unhandled until then.
@@ -69,15 +72,22 @@ function useShareImage(cardRef: RefObject<HTMLDivElement | null>, recap: RecapDa
         if (sharing.current || !cardRef.current) return
         sharing.current = true
         try {
-            const result = await shareBlob(await drawOnce(image, cardRef.current, recap), `raven-recap-${recap.year}.png`)
+            const result = await (shares ? shareBlob : saveBlob)(await drawOnce(image, cardRef.current, recap), `raven-recap-${recap.year}.png`)
             if (result === "downloaded") toast.success(_("Image downloaded"))
             if (result === "failed") toast.error(_("Couldn't share your recap. Try again."))
+            else recordEvent(result)
         } catch {
             toast.error(_("Couldn't share your recap. Try again."))
         } finally {
             sharing.current = false
         }
     }
+}
+
+/** Downloads the image, and answers as `shareBlob` does. */
+async function saveBlob(blob: Blob, fileName: string): Promise<"downloaded"> {
+    downloadBlob(blob, fileName)
+    return "downloaded"
 }
 
 /** The image, drawn once. A failed draw is dropped, so the next tap draws again. */

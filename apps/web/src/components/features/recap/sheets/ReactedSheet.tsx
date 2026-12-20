@@ -9,6 +9,7 @@ import { TeaserText } from "@components/common/TeaserText"
 import { formatNumber } from "../format"
 import { PileCanvas } from "../motion/PileCanvas"
 import type { Frame, RecapMostReacted, RecapReaction, SheetProps } from "../types"
+import { messageUrl, Opens } from "../links"
 import { RecapAvatar } from "./PeopleSheet"
 import { Statement } from "./Statement"
 
@@ -36,7 +37,7 @@ export function ReactedSheet({ recap, live, frame }: SheetProps) {
                 />
             </div>
             <div ref={figureRef} className="figure">
-                {(reacted.text || reacted.file) && <MessageCard text={reacted.text} file={reacted.file} />}
+                {(reacted.text || reacted.file) && <MessageCard message={reacted.message} text={reacted.text} file={reacted.file} frame={frame} />}
                 <div className="badges" role="group" aria-label={_("Message reactions")}>
                     <ReactionBadges reactions={reacted.reactions} />
                 </div>
@@ -46,10 +47,10 @@ export function ReactedSheet({ recap, live, frame }: SheetProps) {
 }
 
 /** The message as a row: the viewer's avatar, "You", its picture and the text, clamped to four lines. */
-function MessageCard({ text, file }: { text: string; file: string | null }) {
+function MessageCard({ message, text, file, frame }: { message: string; text: string; file: string | null; frame: Frame }) {
     const { myProfile } = useCurrentRavenUser()
     return (
-        <div className="card message" data-in="rise" style={{ "--d": "380ms" } as CSSProperties}>
+        <Opens href={messageUrl(message)} frame={frame} className="card message" data-in="rise" style={{ "--d": "380ms" } as CSSProperties}>
             {myProfile && <RecapAvatar user={myProfile} />}
             <div className="m-body">
                 <b className="m-head">{_("You")}</b>
@@ -60,7 +61,7 @@ function MessageCard({ text, file }: { text: string; file: string | null }) {
                 )}
                 {text && <p className="m-text" dir={textDirection(text)}><TeaserText text={text} /></p>}
             </div>
-        </div>
+        </Opens>
     )
 }
 

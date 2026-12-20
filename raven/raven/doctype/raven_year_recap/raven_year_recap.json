@@ -4,14 +4,16 @@
  "autoname": "hash",
  "creation": "2026-12-07 00:00:00.000000",
  "doctype": "DocType",
- "description": "One person's year recap. Built on first open during the holiday window.",
+ "description": "One person's year recap. Built once by the nightly job during the holiday window.",
  "engine": "InnoDB",
  "field_order": [
   "year",
   "user",
   "data",
   "computed_on",
-  "viewed"
+  "viewed",
+  "dismissed_on_web",
+  "dismissed_on_mobile"
  ],
  "fields": [
   {
@@ -32,7 +34,8 @@
   {
    "fieldname": "data",
    "fieldtype": "JSON",
-   "label": "Data"
+   "label": "Data",
+   "permlevel": 1
   },
   {
    "fieldname": "computed_on",
@@ -44,11 +47,23 @@
    "fieldname": "viewed",
    "fieldtype": "Check",
    "label": "Viewed"
+  },
+  {
+   "default": "0",
+   "fieldname": "dismissed_on_web",
+   "fieldtype": "Check",
+   "label": "Dismissed on Web"
+  },
+  {
+   "default": "0",
+   "fieldname": "dismissed_on_mobile",
+   "fieldtype": "Check",
+   "label": "Dismissed on Mobile"
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-08 10:00:00.000000",
+ "modified": "2026-12-21 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Raven",
  "name": "Raven Year Recap",
@@ -61,6 +76,10 @@
    "read": 1,
    "role": "Raven User",
    "write": 1
+  },
+  {
+   "read": 1,
+   "role": "System Manager"
   }
  ],
  "row_format": "Dynamic",

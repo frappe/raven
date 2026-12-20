@@ -16,8 +16,16 @@ export function sheetShell(id: SheetId): SheetShell {
             return { label: _("Your top channels"), layout: "split" }
         case "threads":
             return { label: _("The longest threads"), layout: "split" }
+        case "your-threads":
+            return { label: _("Threads you were part of"), layout: "split" }
         case "images":
             return { label: _("Images you shared"), layout: "split" }
+        case "memes":
+            return { label: _("The top memes"), layout: "split" }
+        case "music":
+            return { label: _("The top music links"), layout: "split" }
+        case "top-polls":
+            return { label: _("The biggest polls"), layout: "split" }
         case "links":
             return { label: _("Links you shared"), layout: "split" }
         case "polls":

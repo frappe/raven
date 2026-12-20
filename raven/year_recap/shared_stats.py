@@ -4,9 +4,9 @@ from collections import Counter
 import frappe
 from frappe.query_builder import DocType
 from frappe.query_builder.functions import Count, IfNull
+from frappe.utils import cint
 
 from raven.links import detect_provider, normalize_url
-from raven.year_recap.channels import readable_channels
 from raven.year_recap.window import human_messages
 
 IMAGE_LIMIT = 5
@@ -23,31 +23,36 @@ RAVEN_PROVIDER = "Raven Link"
 LEGACY_LINK_SEPARATOR = re.compile(r"[|\n]")
 
 
-def shared_images(user: str, window) -> dict | None:
-	"""Images the user sent in the window, with the best-looking ones in channels they can still read."""
-	message = DocType("Raven Message")
-	count_query = (
-		frappe.qb.from_(message).select(Count(message.name)).where(_own_images(message, user))
-	)
-	count = human_messages(count_query, message, window).run()[0][0]
-	if not count:
+def shared_images(user: str, shared) -> dict | None:
+	"""Images the user sent in the year, with the best-looking ones in channels they can still read."""
+	images = _image_rows(user, shared.window)
+	if not images:
 		return None
-	return {"count": count, "picks": _picked_images(user, window)}
+	return {"count": len(images), "picks": _picked_images(user, shared, images)}
 
 
-def _picked_images(user: str, window) -> list[dict]:
+def _picked_images(user: str, shared, images: list[dict]) -> list[dict]:
 	"""Readable images that fit a tile, best first, at most two a day, the first big one leading."""
-	candidates = [image for image in _image_rows(user, window) if _fits_a_tile(image)]
-	channels = {image["channel"] for image in candidates}
-	readable = readable_channels(list(channels), user)
-	reactors = _reactor_counts(user, window)
+	candidates = [image for image in images if _fits_a_tile(image)]
+	shared.channels.load({image["channel"] for image in candidates})
+	reactors = _reactor_counts(user, shared.window)
 	ranked = sorted(
-		(image for image in candidates if image["channel"] in readable),
+		(image for image in candidates if shared.can_read(user, image["channel"])),
 		key=lambda image: _rank(image, reactors.get(image["name"], 0)),
 	)
-	return [
-		{"message": image["name"], "file": image["file"]} for image in _lead_with_big(_spread(ranked))
-	]
+	return [_pick(user, image) for image in _lead_with_big(_spread(ranked))]
+
+
+def _pick(user: str, image: dict) -> dict:
+	"""What the slide draws, and what the media viewer needs to open it."""
+	return {
+		"message": image["name"],
+		"file": image["file"],
+		"width": cint(image["image_width"]),
+		"height": cint(image["image_height"]),
+		"owner": user,
+		"creation": image["creation"],
+	}
 
 
 def _image_rows(user: str, window) -> list[dict]:

@@ -1,10 +1,28 @@
 import frappe
 from frappe.query_builder import DocType
+from frappe.query_builder.functions import Lower
+
+# Polls in channels with these names are daily food orders. They are left out of the recap.
+IGNORED_CHANNELS = ("pantry", "pune-pantry")
 
 
-def poll_votes(user: str, window) -> dict | None:
+def ignored_polls() -> set[str]:
+	"""The polls posted in the ignored channels. The channel name is matched in any case."""
+	message = DocType("Raven Message")
+	channel = DocType("Raven Channel")
+	query = (
+		frappe.qb.from_(message)
+		.join(channel)
+		.on(channel.name == message.channel_id)
+		.select(message.poll_id)
+		.where(Lower(channel.channel_name).isin(IGNORED_CHANNELS) & (message.message_type == "Poll"))
+	)
+	return set(query.run(pluck=True))
+
+
+def poll_votes(user: str, window, ignored: set[str]) -> dict | None:
 	"""The user's votes in the window, and how many decided polls went with or against them; None without a vote."""
-	choices = _user_choices(user, window)
+	choices = [choice for choice in _user_choices(user, window) if choice[0] not in ignored]
 	if not choices:
 		return None
 	winners = _winning_options([poll for poll, _ in choices])

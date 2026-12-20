@@ -1,54 +1,106 @@
 from datetime import datetime
-from itertools import islice
 from zoneinfo import ZoneInfo
 
 import frappe
-from frappe.utils import get_system_timezone, now_datetime
+from frappe import _
+from frappe.utils import get_system_timezone
 
-from raven.utils import is_workspace_member
 from raven.year_recap.site_stats import get_site_stats, has_enough_messages
-from raven.year_recap.user_stats import build_user_stats
-from raven.year_recap.window import OPENING_DAY, is_stale, recap_today, recap_year
+from raven.year_recap.telemetry import capture_recap_event
+from raven.year_recap.window import OPENING_DAY, recap_is_shown, recap_today, recap_year
 
-SHOWN_THREADS = 3
+# Where the recap is being used: the phone layout or the desktop one.
+DEVICES = ("web", "mobile")
+# The steps of the recap the web app reports for usage telemetry.
+CLIENT_EVENTS = ("opened", "finished", "shared", "downloaded")
+RECAP_FIELDS = ["data", "viewed", "dismissed_on_web", "dismissed_on_mobile"]
 
 
-# POST: a GET request rolls back the row this writes.
 @frappe.whitelist(methods=["POST"])
 def get_year_recap() -> dict:
-	"""The session user's year in review, or unavailable outside the recap window."""
+	"""The session user's stored year in review. It only reads: the nightly job builds the recap."""
 	frappe.only_for("Raven User")
 	year = recap_year(recap_today())
 	if year is None:
 		return {"available": False}
-	site = get_site_stats(year)
-	if site is None:
-		return {"available": True, "pending": True, "year": year}
-	user_stats = _user_stats(year) if site["qualifies"] else {}
+	filters = {"year": year, "user": frappe.session.user}
+	row = frappe.db.get_value("Raven Year Recap", filters, RECAP_FIELDS, as_dict=True)
+	return _recap(year, row) if row else _without_recap(year)
+
+
+def _recap(year: int, row) -> dict:
+	"""The recap as it was built. What the user could read was decided then."""
+	data = frappe.parse_json(row.data)
 	return {
 		"available": True,
 		"year": year,
-		"qualifies": site["qualifies"],
+		"qualifies": True,
+		**data,
+		"viewed": bool(row.viewed),
+		"dismissed": {device: bool(row[f"dismissed_on_{device}"]) for device in DEVICES},
+	}
+
+
+def _without_recap(year: int) -> dict:
+	"""A site under the threshold gets the quiet page. Otherwise the recap is not built yet."""
+	site = get_site_stats(year)
+	if not site or site["qualifies"]:
+		return {"available": False}
+	return {
+		"available": True,
+		"year": year,
+		"qualifies": False,
 		"total_messages": site["total_messages"],
-		"threads": _member_threads(site["threads"]),
-		**user_stats,
+		"threads": [],
 	}
 
 
 @frappe.whitelist(methods=["POST"])
-def mark_year_recap_viewed() -> None:
-	"""Records that the session user opened their recap, so the banner stops on every device."""
+def mark_year_recap_viewed(device: str = "web") -> None:
+	"""Records that the session user reached the end of their recap, so the banner stops on every device."""
 	frappe.only_for("Raven User")
-	year = recap_year(recap_today())
-	if not year:
-		return
-	name = frappe.db.get_value(
-		"Raven Year Recap", {"year": year, "user": frappe.session.user, "viewed": 0}
-	)
-	if name:
-		doc = frappe.get_doc("Raven Year Recap", name)
-		doc.viewed = 1
-		doc.save()
+	year = _year_for(device)
+	if year and _flag_my_recap(year, "viewed"):
+		capture_recap_event("viewed", year, device=device)
+
+
+@frappe.whitelist(methods=["POST"])
+def dismiss_year_recap(device: str) -> None:
+	"""Hides the session user's recap banner on the web or on mobile; the other keeps its own."""
+	frappe.only_for("Raven User")
+	year = _year_for(device)
+	if year and _flag_my_recap(year, f"dismissed_on_{device}"):
+		capture_recap_event("dismissed", year, device=device)
+
+
+@frappe.whitelist(methods=["POST"])
+def record_year_recap_event(event: str, device: str = "web") -> None:
+	"""One step of the recap from the web app, for usage telemetry."""
+	frappe.only_for("Raven User")
+	if event not in CLIENT_EVENTS:
+		frappe.throw(_("Unknown recap event: {0}").format(event))
+	year = _year_for(device)
+	if year:
+		capture_recap_event(event, year, device=device)
+
+
+def _year_for(device: str) -> int | None:
+	"""The year being recapped today, after checking the device is one we know."""
+	if device not in DEVICES:
+		frappe.throw(_("Unknown recap device: {0}").format(device))
+	return recap_year(recap_today())
+
+
+def _flag_my_recap(year: int, field: str) -> bool:
+	"""Sets a check on the session user's recap. False when it was already set or there is no recap."""
+	filters = {"year": year, "user": frappe.session.user, field: 0}
+	name = frappe.db.get_value("Raven Year Recap", filters)
+	if not name:
+		return False
+	doc = frappe.get_doc("Raven Year Recap", name)
+	doc.set(field, 1)
+	doc.save()
+	return True
 
 
 @frappe.whitelist(methods=["GET"])
@@ -61,7 +113,8 @@ def will_have_recap() -> dict:
 	)
 	return {
 		"year": year,
-		"qualifies": has_enough_messages(year),
+		# A site with the recap turned off gets no opening-day notification.
+		"qualifies": recap_is_shown() and has_enough_messages(year),
 		"viewed": bool(viewed),
 		"opens_at": _opens_at(year),
 	}
@@ -70,48 +123,3 @@ def will_have_recap() -> dict:
 def _opens_at(year: int) -> str:
 	"""Midnight of the opening day in the site's time zone, ISO 8601 with UTC offset."""
 	return datetime(year, 12, OPENING_DAY, tzinfo=ZoneInfo(get_system_timezone())).isoformat()
-
-
-def _member_threads(threads: list[dict]) -> list[dict]:
-	public = (thread for thread in threads if _is_public_thread(thread))
-	return list(islice(public, SHOWN_THREADS))
-
-
-def _is_public_thread(thread: dict) -> bool:
-	"""Re-checks privacy at read time, since site stats are cached."""
-	channel_id = frappe.db.get_value("Raven Message", thread["thread"], "channel_id")
-	channel = channel_id and frappe.get_cached_value(
-		"Raven Channel", channel_id, ["type", "is_direct_message", "workspace"], as_dict=True
-	)
-	if not channel or channel.is_direct_message or channel.type not in ("Public", "Open"):
-		return False
-	public = frappe.get_cached_value("Raven Workspace", channel.workspace, "type") == "Public"
-	return public and is_workspace_member(channel.workspace)
-
-
-def _user_stats(year: int) -> dict:
-	"""The user's stored recap, recomputed when missing or stale."""
-	filters = {"year": year, "user": frappe.session.user}
-	row = frappe.db.get_value(
-		"Raven Year Recap", filters, ["name", "data", "computed_on", "viewed"], as_dict=True
-	)
-	if row and not is_stale(row.computed_on, year, now_datetime()):
-		return {**frappe.parse_json(row.data), "viewed": bool(row.viewed)}
-	started = now_datetime()
-	stats = build_user_stats(frappe.session.user, year)
-	_store(row, filters, stats, started)
-	return {**stats, "viewed": bool(row and row.viewed)}
-
-
-def _store(row, filters: dict, stats: dict, started) -> None:
-	if row:
-		doc = frappe.get_doc("Raven Year Recap", row.name)
-	else:
-		doc = frappe.get_doc({"doctype": "Raven Year Recap", **filters})
-	doc.data = frappe.as_json(stats)
-	doc.computed_on = started
-	try:
-		doc.save()
-	except (frappe.UniqueValidationError, frappe.TimestampMismatchError):
-		# A concurrent request already stored equivalent stats.
-		pass

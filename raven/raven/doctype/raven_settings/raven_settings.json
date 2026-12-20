@@ -9,6 +9,7 @@
  "field_order": [
   "auto_add_system_users",
   "use_website_favicon",
+  "show_year_recap",
   "blocked_links",
   "quiet_hours_section",
   "enable_quiet_hours",
@@ -286,6 +287,14 @@
    "length": 800
   },
   {
+   "default": "1",
+   "description": "Shows the year recap to users, and builds it every night while the recap is open. Turn this off to hide it.",
+   "fieldname": "show_year_recap",
+   "fieldtype": "Check",
+   "label": "Show year recap",
+   "permlevel": 1
+  },
+  {
    "default": "0",
    "fieldname": "use_website_favicon",
    "fieldtype": "Check",
@@ -344,7 +353,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-06 12:00:00.000000",
+ "modified": "2026-12-20 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Raven",
  "name": "Raven Settings",

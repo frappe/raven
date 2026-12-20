@@ -68,7 +68,7 @@ function LinksNote({ count, provider }: { count: number; provider: string }) {
 }
 
 /** The provider's brand glyph or icon from the search filter's options, or a globe for sites without one. */
-function SiteIcon({ provider }: { provider: string }) {
+export function SiteIcon({ provider }: { provider: string }) {
     const option = allProviderOptions().find(({ id }) => id === provider)
     if (option?.brand) return <BrandIcon brand={option.brand} className="icon brand" />
     const Icon = option?.icon ?? Globe
