@@ -1,5 +1,6 @@
 import { useState, useContext } from "react"
-import { useController, useForm } from "react-hook-form"
+import { useController } from "react-hook-form"
+import { useForm } from "@lib/form"
 import { FrappeConfig, FrappeContext, useFrappePostCall } from "frappe-react-sdk"
 import { toast } from "sonner"
 import { PlusIcon } from "lucide-react"
@@ -39,7 +40,7 @@ import useChannelsByWorkspace from "./useChannelsByWorkspace"
 interface UserFormFields {
     email: string
     first_name: string
-    last_name: string
+    last_name?: string
     workspaces: string[]
     channels: string[]
 }
@@ -119,7 +120,7 @@ const UserForm = ({ onClose }: { onClose: VoidFunction }) => {
                 const exists = Boolean(res.message?.name)
                 setUserExists(exists)
                 if (exists) {
-                    // Unregister first/last name so their required rules don't block submit
+                    // Unregister the name fields so the first name's required rule doesn't block submit
                     form.unregister(["first_name", "last_name"])
                 }
             })
@@ -188,9 +189,7 @@ const UserForm = ({ onClose }: { onClose: VoidFunction }) => {
                             <DataField
                                 name="last_name"
                                 label={_("Last Name")}
-                                isRequired
                                 rules={{
-                                    required: _("Last Name is required"),
                                     maxLength: { value: 140, message: _("Last name must be less than 140 characters") },
                                 }}
                             />

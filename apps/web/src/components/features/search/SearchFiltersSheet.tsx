@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ChevronRightIcon, SearchIcon, XIcon } from 'lucide-react'
 import { Command as CommandPrimitive } from 'cmdk'
 import { Command, CommandEmpty, CommandList } from '@components/ui/command'
@@ -7,8 +7,8 @@ import { InputGroup, InputGroupAddon } from '@components/ui/input-group'
 import { DrawerClose, DrawerContent, DrawerDescription, DrawerNested, DrawerTitle, DrawerTrigger } from '@components/ui/drawer'
 import { ChannelFilterRows } from '@components/common/filters/ChannelFilter'
 import { UserFilterRows } from '@components/common/filters/UserFilter'
-import { FILE_TYPE_OPTIONS } from '@components/common/filters/FileTypeFilter'
-import { PROVIDER_CATEGORIES } from '@components/common/filters/ProviderFilter'
+import { fileTypeOptions } from '@components/common/filters/fileTypeOptions'
+import { providerCategories } from '@components/common/filters/providerOptions'
 import { scoreFilterRow } from '@components/common/filters/filterScore'
 import { BrandIcon } from '@components/features/message/renderers/BrandIcons'
 import { ChannelIcon } from '@components/common/ChannelIcon/ChannelIcon'
@@ -46,6 +46,12 @@ interface SearchFiltersSheetProps {
     onProviderChange: (value: string[]) => void
     showFileTypeFilter?: boolean
     showProviderFilter?: boolean
+    /** For a caller whose channel is fixed (the channel drawer). */
+    hideChannelFilter?: boolean
+    /** Leave bots out of the people list: their messages are stored under whoever triggered them. */
+    excludeBots?: boolean
+    /** Clears the caller's own filter state; without it, Clear all resets the search page's URL. */
+    onClearAll?: () => void
 }
 
 export function SearchFiltersSheet({
@@ -58,10 +64,17 @@ export function SearchFiltersSheet({
     onProviderChange,
     showFileTypeFilter,
     showProviderFilter,
+    hideChannelFilter,
+    excludeBots,
+    onClearAll,
 }: SearchFiltersSheetProps) {
     const users = useUsers()
     const { members, isLoading: isMembersLoading } = useChannelMembers(filters.channel_id || '')
-    const userOptions = filters.channel_id && members.length > 0 ? members : users
+    const people = filters.channel_id && members.length > 0 ? members : users
+    const userOptions = useMemo(
+        () => (excludeBots ? people.filter((user) => user.type !== 'Bot') : people),
+        [people, excludeBots],
+    )
 
     // Same rule as the desktop popover: with a channel picked, the person
     // filter must be one of its members, else it clears.
@@ -118,9 +131,11 @@ export function SearchFiltersSheet({
     const toggle = (list: string[], id: string, onChange: (next: string[]) => void) =>
         onChange(list.includes(id) ? list.filter((item) => item !== id) : [...list, id])
 
-    const clearAll = useClearSearchFilters()
+    const clearSearchPage = useClearSearchFilters()
+    const clearAll = onClearAll ?? clearSearchPage
+    // A hidden channel is the caller's fixed scope, not a filter to clear.
     const anyActive =
-        !!filters.channel_id || !!filters.owner || fileTypes.length > 0 || providers.length > 0
+        (!hideChannelFilter && !!filters.channel_id) || !!filters.owner || fileTypes.length > 0 || providers.length > 0
 
     return (
         <div className="flex min-h-0 flex-col overflow-y-auto overscroll-contain pb-8">
@@ -140,7 +155,7 @@ export function SearchFiltersSheet({
                     />
                 )}
             </DrillIn>
-            <DrillIn
+            {!hideChannelFilter && <DrillIn
                 label={_('Channel')}
                 valueLabel={channelValue}
                 title={_('Channel')}
@@ -158,11 +173,11 @@ export function SearchFiltersSheet({
                         onSelect={(name) => { onChannelChange(name); close() }}
                     />
                 )}
-            </DrillIn>
+            </DrillIn>}
 
             {showFileTypeFilter && (
-                <ChipSection title={_('Type')}>
-                    {FILE_TYPE_OPTIONS.map((option) => {
+                <ChipSection title={_('File type')}>
+                    {fileTypeOptions().map((option) => {
                         const Icon = option.icon
                         const selected = fileTypes.includes(option.id)
                         return (
@@ -172,7 +187,7 @@ export function SearchFiltersSheet({
                                 onClick={() => toggle(fileTypes, option.id, onFileTypeChange)}
                             >
                                 <Icon className={cn('size-4', selected ? 'text-ink-gray-8' : 'text-ink-gray-4')} />
-                                {_(option.label)}
+                                {option.label}
                             </Chip>
                         )
                     })}
@@ -180,8 +195,8 @@ export function SearchFiltersSheet({
             )}
 
             {showProviderFilter &&
-                PROVIDER_CATEGORIES.map((category) => (
-                    <ChipSection key={category.label} title={_(category.label)}>
+                providerCategories().map((category) => (
+                    <ChipSection key={category.label} title={category.label}>
                         {category.options.map((option) => {
                             const Icon = option.icon
                             const selected = providers.includes(option.id)
@@ -196,7 +211,7 @@ export function SearchFiltersSheet({
                                     ) : Icon ? (
                                         <Icon className={cn('size-4', selected ? 'text-ink-gray-8' : 'text-ink-gray-6')} />
                                     ) : null}
-                                    {_(option.label)}
+                                    {option.label}
                                 </Chip>
                             )
                         })}
@@ -282,7 +297,7 @@ const DrillIn = ({
             <DrawerTrigger asChild>
                 <button
                     type="button"
-                    className="flex w-full shrink-0 cursor-pointer items-center gap-2 p-3 px-4 rounded-md text-left active:bg-surface-gray-1"
+                    className="flex w-full shrink-0 cursor-pointer items-center gap-2 p-3 px-4 rounded-md text-start active:bg-surface-gray-1"
                 >
                     <span className="text-base text-ink-gray-7">{label}</span>
                     {/* A flex container, not a text span: the value can carry an
@@ -300,7 +315,7 @@ const DrillIn = ({
                 // be seen. Tapping the field still opens it.
                 onOpenAutoFocus={(event) => event.preventDefault()}
             >
-                <DrawerTitle className="px-4 py-2 text-left text-2xl-semibold text-ink-gray-9">
+                <DrawerTitle className="px-4 py-2 text-start text-2xl-semibold text-ink-gray-9">
                     {title}
                 </DrawerTitle>
 <DrawerDescription className="sr-only">{_("Search and pick an option to filter results")}</DrawerDescription>

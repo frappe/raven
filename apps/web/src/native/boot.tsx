@@ -2,6 +2,8 @@ import { StrictMode, type ReactNode } from "react"
 import { createRoot, type Root } from "react-dom/client"
 import type { FrappeConfig } from "frappe-react-sdk"
 import { ThemeProvider } from "@components/theme-provider"
+import { DirectionProvider } from "@components/ui/direction"
+import { layoutDirection } from "@lib/locale"
 import { setActiveSite } from "@lib/site"
 import { bootFromCache, loadBoot, translationsReady } from "./appBoot"
 import { NativeSocket } from "./nativeSocket"
@@ -11,6 +13,7 @@ import { getDefaultSite, loadSites, refreshSite } from "./sites"
 import { SitePicker } from "./SitePicker"
 import { hideNativeSplash } from "./splash"
 import { initNativePush } from "./push"
+import { scheduleRecapNotification } from "./recapNotification"
 
 // A site that does not answer holds boot for its timeouts. Past this the page says so and
 // offers the way out. Longer than a healthy open on a slow network, shorter than the first timeout.
@@ -22,7 +25,10 @@ const render = (node: ReactNode) => {
     root ??= createRoot(document.getElementById("root")!)
     root.render(
         <StrictMode>
-            <ThemeProvider>{node}</ThemeProvider>
+            {/* Radix does not read the page's dir. The site picker, before any boot, is left to right. */}
+            <DirectionProvider dir={layoutDirection(window.frappe?.boot ?? {})}>
+                <ThemeProvider>{node}</ThemeProvider>
+            </DirectionProvider>
         </StrictMode>,
     )
     hideNativeSplash()
@@ -76,6 +82,7 @@ const boot = async () => {
     await Promise.all([mediaSession, translationsReady()])
     render(<App native={{ url: session.site.url, siteName: session.site.sitename, getToken: session.getToken, onRequestError, socket: socket as unknown as FrappeConfig["socket"] }} />)
     initNativePush()
+    void scheduleRecapNotification()
     // An app opened from the cache still answers to a revoked session.
     if (cached) void fresh.then((status) => { if (status === "unauthorized") void reloginAt(session.site.url) })
     void refreshSite(session.site)

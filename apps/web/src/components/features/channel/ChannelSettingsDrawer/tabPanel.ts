@@ -1,10 +1,8 @@
 /**
  * Layout classes for the settings-drawer tab panels.
  *
- * Why this exists: the drawer's panel wrapper used to be one big scroller, so
- * a tab's filter row (search, provider picker, view toggle) scrolled away with
- * its list. Now the wrapper is a plain flex column and each tab pins its
- * filters and scrolls ONLY its list.
+ * The drawer's panel wrapper is a plain flex column, not a scroller: each tab
+ * pins its filter row (search, filters, view toggle) and scrolls ONLY its list.
  *
  * TAB_PANEL goes on each TabsContent: a min-h-0 flex column so the tab's
  * scroller can size to the leftover height. The py-0 override (same variant
@@ -24,3 +22,6 @@ export const TAB_PANEL = "flex min-h-0 flex-col group-data-[orientation=horizont
 // thumbnails and cards, where the full dim reads as too heavy.
 export const TAB_SCROLLER =
 	"flex-1 min-h-0 overflow-y-auto scroll-fade [--scroll-fade-floor:0.5] pb-[calc(var(--inset-bottom)+1.5rem)]"
+
+/** The drawer's list card: Threads, Files (list view), Links and Pins rows and their skeletons. */
+export const DRAWER_CARD = "rounded-md border border-outline-gray-1"

@@ -10,9 +10,12 @@ from frappe.model.document import Document
 from frappe.utils import get_datetime, get_system_timezone
 from pytz import timezone, utc
 
+from raven.api.contact import contact_fallback_html, sane_contact
+from raven.api.location import sane_location
 from raven.api.raven_channel import get_peer_user_id_from_dm_users
 from raven.links import detect_provider, normalize_url
 from raven.notification import (
+	get_muted_members_to_notify,
 	send_notification_for_message,
 	send_notification_to_topic,
 	send_notification_to_user,
@@ -64,7 +67,9 @@ class RavenMessage(Document):
 		mentions: DF.Table[RavenMention]
 		message_batch_id: DF.Data | None
 		message_reactions: DF.JSON | None
-		message_type: DF.Literal["Text", "Image", "File", "Poll", "System"]
+		message_type: DF.Literal[
+			"Text", "Image", "File", "Poll", "System", "Voice", "Location", "Contact"
+		]
 		notification: DF.Data | None
 		poll_id: DF.Link | None
 		replied_message_details: DF.JSON | None
@@ -105,7 +110,8 @@ class RavenMessage(Document):
 		"""
 		if not self.text:
 			return
-		if self.message_type == "System":
+		# A contact's text and content are derived from its json on insert (see validate).
+		if self.message_type in ("System", "Contact"):
 			return
 
 		soup = BeautifulSoup(self.text, "html.parser")
@@ -118,7 +124,9 @@ class RavenMessage(Document):
 		# save. extract_mentions clears the same way.
 		self.links_table = []
 
-		for link in soup.find_all("a"):
+		# A location's link is a fallback for old clients, not a link to preview or search.
+		anchors = [] if self.message_type == "Location" else soup.find_all("a")
+		for link in anchors:
 			href = link.get("href")
 			if href:
 				# Store the normalized URL and provider on each row now, at
@@ -167,8 +175,10 @@ class RavenMessage(Document):
 		text_content = soup.get_text(" ", strip=True)
 
 		# A GIF-only message has no text; give the DM list + notifications a preview.
+		# KLIPY GIFs carry data-type="gif"; Tenor GIFs are known by their host.
 		if not text_content and any(
-			"media.tenor.com" in (img.get("src") or "") for img in soup.find_all("img")
+			img.get("data-type") == "gif" or "media.tenor.com" in (img.get("src") or "")
+			for img in soup.find_all("img")
 		):
 			text_content = "Sent a GIF"
 
@@ -201,21 +211,31 @@ class RavenMessage(Document):
 		"""
 		Extract all user mentions from the HTML content
 		"""
-		# On an edit, a mention that survives keeps its is_read and gets no new
-		# realtime ping — rebuilding the rows from scratch re-notified users who
-		# had already viewed the mention. A mention removed and added back later
-		# is a fresh row again.
+		# On an edit, a surviving mention keeps its row (name + is_read) and gets
+		# no realtime ping. The notifications feed keys rows by that name.
+		# Frappe stamps child rows before this runs, and an update writes the row
+		# as it is. So a kept row carries its owner and creation over as well.
 		before = self.get_doc_before_save()
-		previous = {mention.user: mention.is_read for mention in before.mentions} if before else {}
+		previous = (
+			{
+				m.user: {"name": m.name, "is_read": m.is_read, "owner": m.owner, "creation": m.creation}
+				for m in before.mentions
+			}
+			if before
+			else {}
+		)
+		modified = {"modified": self.modified, "modified_by": self.modified_by}
 
 		self.mentions = []
 		unique_mentions = set()
 		for d in soup.find_all("span", attrs={"data-type": "userMention"}):
 			mention_id = d.get("data-id")
 			if mention_id and mention_id not in unique_mentions:
-				self.append("mentions", {"user": mention_id, "is_read": previous.get(mention_id, 0)})
+				kept = previous.get(mention_id, {})
+				self.append("mentions", {"user": mention_id, "is_read": 0, **modified, **kept})
 
-				if mention_id not in previous:
+				# The owner's own mentions never notify (the queries exclude them).
+				if mention_id not in previous and mention_id != self.owner:
 					frappe.publish_realtime(
 						"raven_mention",
 						{
@@ -272,6 +292,29 @@ class RavenMessage(Document):
 				_("Direct modification of message_reactions is not allowed. Use the Reactions API.")
 			)
 
+		# A location or contact is fixed once sent, and no message can be retyped into one.
+		before = self.get_doc_before_save()
+		if before and {before.message_type, self.message_type} & {"Location", "Contact"}:
+			if any(self.has_value_changed(field) for field in ("text", "json", "file", "message_type")):
+				frappe.throw(_("A location or contact can't be changed"))
+
+		# Store the sanitised payload: a direct insert skips the send API.
+		if self.is_new() and self.message_type == "Location":
+			clean = sane_location(json_dict(self.json))
+			if not clean:
+				frappe.throw(_("Invalid location"))
+			self.json = clean
+
+		if self.is_new() and self.message_type == "Contact":
+			clean = sane_contact(json_dict(self.json))
+			if not clean:
+				frappe.throw(_("Invalid contact"))
+			self.json = clean
+			# Derived here, from the stored payload, so the fallback always matches the card.
+			self.text = contact_fallback_html(clean)
+			# Teasers, search and reminders show a contact by its name, not its numbers.
+			self.content = clean["name"]
+
 	def validate_linked_message(self):
 		"""
 		If there is a linked message, the linked message should be in the same channel
@@ -313,7 +356,7 @@ class RavenMessage(Document):
 			details = frappe.db.get_value(
 				"Raven Message",
 				self.linked_message,
-				["content", "file", "message_type", "owner", "creation"],
+				["content", "file", "message_type", "owner", "is_bot_message", "bot", "creation"],
 				as_dict=True,
 			)
 			# Serialized HERE, not left as a dict for the DB layer to serialize:
@@ -322,15 +365,21 @@ class RavenMessage(Document):
 			# while fetches return the stored STRING. Clients that parsed the
 			# string form saw live reply quotes vanish (JSON.parse throws on an
 			# object). One shape everywhere.
-			self.replied_message_details = frappe.as_json(
-				{
-					"content": details.content,
-					"file": details.file,
-					"message_type": details.message_type,
-					"owner": details.owner,
-					"creation": datetime.datetime.strftime(details.creation, "%Y-%m-%d %H:%M:%S"),
-				}
-			)
+			snapshot = {
+				"content": details.content,
+				"file": details.file,
+				"message_type": details.message_type,
+				"owner": details.owner,
+				# A bot message is shown under the bot, not under its owner.
+				"is_bot_message": details.is_bot_message,
+				"bot": details.bot,
+				"creation": datetime.datetime.strftime(details.creation, "%Y-%m-%d %H:%M:%S"),
+			}
+			# A voice note's preview shows its length. Fetched only then: a text
+			# message's `json` is its whole editor document.
+			if details.message_type == "Voice":
+				snapshot["json"] = json_dict(frappe.db.get_value("Raven Message", self.linked_message, "json"))
+			self.replied_message_details = frappe.as_json(snapshot)
 
 	def after_insert(self):
 		# In a multi-message batch (one send → several messages) only the last,
@@ -367,15 +416,16 @@ class RavenMessage(Document):
 		is_ai_thread = channel_doc.is_ai_thread
 
 		if is_ai_thread:
-			from raven.ai.ai import handle_ai_thread_message
-
+			# A path, not the function: the web worker must not load the AI libraries.
 			frappe.enqueue(
-				method=handle_ai_thread_message,
+				method="raven.ai.ai.handle_ai_thread_message",
 				message=self,
 				timeout=600,
 				channel=channel_doc,
 				at_front=True,
 				job_name="handle_ai_thread_message",
+				# The job saves and reads this message, so it must not start before the message is committed.
+				enqueue_after_commit=True,
 			)
 
 			return
@@ -406,15 +456,14 @@ class RavenMessage(Document):
 		if not bot.is_ai_bot:
 			return
 
-		from raven.ai.ai import handle_bot_dm
-
 		frappe.enqueue(
-			method=handle_bot_dm,
+			method="raven.ai.ai.handle_bot_dm",
 			message=self,
 			bot=bot,
 			timeout=600,
 			job_name="handle_bot_dm",
 			at_front=True,
+			enqueue_after_commit=True,
 		)
 
 	def set_last_message_timestamp(self):
@@ -715,6 +764,15 @@ class RavenMessage(Document):
 			return "📷 Sent a photo"
 		elif self.message_type == "Poll":
 			return "📊 Sent a poll"
+		elif self.message_type == "Voice":
+			duration = json_dict(self.json).get("duration")
+			if isinstance(duration, (int, float)) and duration > 0:
+				return f"🎤 Sent a voice note ({int(duration // 60)}:{int(duration % 60):02d})"
+			return "🎤 Sent a voice note"
+		elif self.message_type == "Location":
+			return "📍 Shared a location"
+		elif self.message_type == "Contact":
+			return f"👤 Shared a contact: {self.content}"
 		elif self.text:
 			return self.content
 
@@ -733,14 +791,21 @@ class RavenMessage(Document):
 		"""
 		The message is sent on a DM channel. Get the other user in the channel and send a push notification
 		"""
-		peer_raven_user = frappe.db.get_value(
+		peer = frappe.db.get_value(
 			"Raven Channel Member",
 			{"channel_id": self.channel_id, "user_id": ("!=", self.owner)},
-			"user_id",
+			["user_id", "muted"],
+			as_dict=True,
 		)
 
-		if not peer_raven_user:
+		if not peer:
 			return
+
+		# Someone who muted this conversation only hears about a reply or a mention.
+		if peer.muted and peer.user_id not in get_muted_members_to_notify(self):
+			return
+
+		peer_raven_user = peer.user_id
 
 		peer_raven_user_doc = frappe.get_cached_doc("Raven User", peer_raven_user)
 
@@ -802,23 +867,30 @@ class RavenMessage(Document):
 		if self.message_type == "Text":
 			content = truncate_notification_content(content)
 
-		send_notification_to_topic(
-			channel_id=self.channel_id,
-			user_image_path=owner_image,
-			title=title,
-			message=truncated_message,
-			data={
-				"message_id": self.name,
-				"channel_id": self.channel_id,
-				"raven_message_type": self.message_type,
-				"channel_type": "Channel",
-				"content": content,
-				"from_user": self.owner,
-				"type": "New message",
-				"is_thread": "1" if is_thread else "0",
-				"creation": get_milliseconds_since_epoch(self.creation),
-			},
-		)
+		data = {
+			"message_id": self.name,
+			"channel_id": self.channel_id,
+			"raven_message_type": self.message_type,
+			"channel_type": "Channel",
+			"content": content,
+			"from_user": self.owner,
+			"type": "New message",
+			"is_thread": "1" if is_thread else "0",
+			"creation": get_milliseconds_since_epoch(self.creation),
+		}
+		push = {
+			"user_image_path": owner_image,
+			"title": title,
+			"message": truncated_message,
+			"data": data,
+		}
+
+		send_notification_to_topic(channel_id=self.channel_id, **push)
+
+		# A member who muted the channel is not on its topic.
+		# A reply or a mention still reaches them, one by one.
+		for member in get_muted_members_to_notify(self):
+			send_notification_to_user(user_id=frappe.get_cached_value("Raven User", member, "user"), **push)
 
 	def after_delete(self):
 		frappe.publish_realtime(
@@ -944,18 +1016,11 @@ class RavenMessage(Document):
 				doctype="Raven Channel",
 				# Adding this to automatically add the room for the event via Frappe
 				docname=self.channel_id,
+				after_commit=bool(self.flags.publish_after_commit),
 			)
 		else:
-			after_commit = False
-			if self.message_type == "File" or self.message_type == "Image":
-				# If the message is a file or an image, then we need to wait for the file to be uploaded
-				after_commit = True
-				if not self.file:
-					return
-
-			if self.message_type == "Poll" or (self.link_doctype and self.link_document):
-				# If the message is a poll, then we need to wait for the poll to be created
-				after_commit = True
+			if self.message_type in ("File", "Image", "Voice") and not self.file:
+				return
 
 			frappe.publish_realtime(
 				"message_created",
@@ -1006,7 +1071,9 @@ class RavenMessage(Document):
 				doctype="Raven Channel",
 				# Adding this to automatically add the room for the event via Frappe
 				docname=self.channel_id,
-				after_commit=after_commit,
+				# Clients take this event as proof the message is saved, so never
+				# send it for a transaction that can still roll back.
+				after_commit=True,
 			)
 
 			# If this is a new messagge (only applicable for files in on_update), then handle the AI message
@@ -1021,8 +1088,12 @@ class RavenMessage(Document):
 		# Reminders anchored on this message; send_reminder's missing-source guard covers the race.
 		frappe.db.delete("Raven Reminder", {"message": self.name})
 
-		# sent_message links back here and would otherwise block this delete
-		frappe.db.delete("Raven Scheduled Message", {"sent_message": self.name})
+		# A Sent row is a log of this message; drop it with the message
+		from raven.raven_messaging.doctype.raven_scheduled_message.raven_scheduled_message import (
+			delete_scheduled_messages,
+		)
+
+		delete_scheduled_messages({"sent_message": self.name})
 
 		# The deleted message may be sitting in clients' unread-notification badges:
 		# a mention of someone, or reactions on the owner's message. Those id sets
@@ -1128,6 +1199,13 @@ def on_doctype_update():
 	# Index the selector (channel or message type) first for faster queries (less rows to sort in the next step)
 	frappe.db.add_index("Raven Message", ["channel_id", "creation"])
 	frappe.db.add_index("Raven Message", ["message_type", "creation"])
+	frappe.db.add_index("Raven Message", ["owner", "creation"])
+
+
+def json_dict(value) -> dict:
+	"""A JSON field as a dict: the stored string from a fetch, the dict on a fresh doc."""
+	parsed = frappe.parse_json(value) if isinstance(value, str) else value
+	return parsed if isinstance(parsed, dict) else {}
 
 
 def get_milliseconds_since_epoch(timestamp: str) -> str:

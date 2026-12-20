@@ -1,5 +1,6 @@
 import { useEffect } from "react"
-import { useForm, useWatch } from "react-hook-form"
+import { useWatch } from "react-hook-form"
+import { useForm } from "@lib/form"
 import { useFrappePostCall, useFrappeUpdateDoc } from "frappe-react-sdk"
 import { ChannelNameInput, channelNameRules } from "@components/features/channel/CreateChannel/ChannelNameInput"
 import { ChannelTypeSelector } from "@components/features/channel/CreateChannel/ChannelTypeSelector"
@@ -91,7 +92,9 @@ const ChannelForm = ({ setup, isLast, finishing, onDone, onPreview, onBusyChange
         <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
                 <p className="text-p-base text-ink-gray-7">
-                    {_("Where your team talks in {0}. Add more anytime from the sidebar.", [workspaceName ?? _("your workspace")])}
+                    {workspaceName
+                        ? _("Where your team talks in {0}. Add more anytime from the sidebar.", [workspaceName])
+                        : _("Where your team talks in your workspace. Add more anytime from the sidebar.")}
                 </p>
                 {createError && <ErrorBanner error={createError} />}
                 {updateError && <ErrorBanner error={updateError} />}

@@ -3,13 +3,14 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { useSetAtom } from "jotai"
 import { NavLink, useMatch, useNavigate, useParams } from "react-router-dom"
 import { useHotkeys } from "react-hotkeys-hook"
-import { Check, ChevronDown, ChevronRight, Hash, PencilLine, PlusIcon, Star } from "lucide-react"
+import { BellOff, Check, ChevronDown, ChevronRight, Hash, PencilLine, PlusIcon, Star } from "lucide-react"
 import { Virtuoso, type VirtuosoHandle } from "react-virtuoso"
-import { useLocalStorage } from "usehooks-ts"
+import { useLocalStorage, useMediaQuery } from "usehooks-ts"
 import { useChannelUnread, useGroupUnreadCount, useWorkspaceUnread } from "@stores/unread/useChannelUnread"
 import { channelUnreadStore } from "@stores/unread/store"
 import { Badge } from "@components/ui/badge"
 import { SidebarTrialCard } from "./TrialCard"
+import { RecapBanner, RecapRow } from "@components/features/recap/RecapBanner"
 import { Button } from "@components/ui/button"
 import { Skeleton } from "@components/ui/skeleton"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@components/ui/empty"
@@ -26,6 +27,7 @@ import {
 } from "@components/ui/dropdown-menu"
 import { Avatar, AvatarFallback, AvatarImage } from "@components/ui/avatar"
 import { ChannelIcon } from "@components/common/ChannelIcon/ChannelIcon"
+import { ChannelRowActions } from "@components/common/ChannelRowActions"
 import { CustomizeSidebarButton } from "@components/features/channel/CustomizeSidebar/CustomizeSidebarButton"
 import { CreateChannelDialog } from "@components/features/channel/CreateChannel/CreateChannelButton"
 import { MobileSearchButton } from "@components/features/header/QuickSearch/SearchButton"
@@ -42,6 +44,7 @@ import { useChannelDraft } from "@components/features/ChatInput/draft"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@components/ui/tooltip"
 import type { ChannelListItem } from "@raven/types/common/ChannelListItem"
 import { useIsMobile } from "@hooks/use-mobile"
+import { useLongPress } from "@hooks/useLongPress"
 
 interface GroupsState {
     [key: string]: boolean
@@ -128,6 +131,7 @@ export function ChannelSidebar() {
     // Hosted here, not in the empty state: creating the first channel fills the list, which would
     // unmount the empty state and the dialog with it before its add-members step.
     const [createOpen, setCreateOpen] = useState(false)
+    const isMobile = useIsMobile()
 
     return (
         // Mobile: the sidebar is a full page, so it sits on the page surface;
@@ -145,6 +149,13 @@ export function ChannelSidebar() {
                     </span>
                 </div>
             </div>
+
+            {/* Phone: the recap row leads the home list; px-1 lines its edges up with the rows. */}
+            {isMobile && (
+                <div className="shrink-0 px-1">
+                    <RecapRow />
+                </div>
+            )}
 
             {loading ? (
                 <ChannelSidebarSkeleton />
@@ -186,7 +197,11 @@ export function ChannelSidebar() {
                     )}
                 </div>
             )}
-            <SidebarTrialCard />
+            {/* Desktop cards stack at the bottom, one gap apart. */}
+            <div className="flex shrink-0 flex-col gap-2 p-2 empty:hidden">
+                {!isMobile && <RecapBanner />}
+                <SidebarTrialCard />
+            </div>
         </nav>
     )
 }
@@ -322,10 +337,10 @@ const WorkspaceSwitcherItem = ({
             <span className="truncate text-lg md:text-sm leading-snug">{workspace.workspace_name}</span>
             {/* The current workspace shows the check; the others surface their unread */}
             {isCurrent ? (
-                <Check className="ml-auto h-4 w-4 text-ink-gray-8" />
+                <Check className="ms-auto h-4 w-4 text-ink-gray-8" />
             ) : (
                 unread > 0 && (
-                    <Badge size="sm" variant="ghost" theme="gray" className="ml-auto shrink-0">
+                    <Badge size="sm" variant="ghost" theme="gray" className="ms-auto shrink-0">
                         {unread > 9 ? "9+" : unread}
                     </Badge>
                 )
@@ -395,7 +410,7 @@ const ChannelGroup = ({
                     </button>
                 </CollapsibleTrigger>
                 <CollapsibleContent>
-                    <ul className="md:ml-3.5 ml-4.5 flex min-w-0 translate-x-px flex-col gap-1 border-l border-outline-gray-1 dark:border-outline-gray-2 pl-2 py-0.5">
+                    <ul className="md:ms-3.5 ms-4.5 flex min-w-0 translate-x-px rtl:-translate-x-px flex-col gap-1 border-s border-outline-gray-1 dark:border-outline-gray-2 ps-2 py-0.5">
                         {channels.map((channel) => (
                             <li key={channel.name}>
                                 <ChannelRow channel={channel} workspaceID={workspaceID} />
@@ -404,7 +419,7 @@ const ChannelGroup = ({
                     </ul>
                 </CollapsibleContent>
                 {pinnedActiveChannel && (
-                    <ul className="ml-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l border-outline-gray-1 px-2 py-0.5">
+                    <ul className="ms-3.5 flex min-w-0 translate-x-px rtl:-translate-x-px flex-col gap-1 border-s border-outline-gray-1 px-2 py-0.5">
                         <li>
                             <ChannelRow channel={pinnedActiveChannel} workspaceID={workspaceID} />
                         </li>
@@ -464,11 +479,32 @@ const ChannelRow = ({ channel, workspaceID }: { channel: ChannelListItem; worksp
     // Channel rows have no preview line — an unsent draft shows as a pencil.
     const draft = useChannelDraft(channel.name)
 
+    // Touch screens open the sheet by long-press, tablets in the wide layout included: they have no hover for the kebab.
+    const touch = useMediaQuery("(pointer: coarse)")
+    const [sheetOpen, setSheetOpen] = useState(false)
+    const [menuOpen, setMenuOpen] = useState(false)
+    const { handlers: longPress, consumeLongPress } = useLongPress(() => setSheetOpen(true))
+
     return (
         <NavLink
             {...prefetchHandlers}
+            {...(touch ? longPress : {})}
+            // Both hooks need the leave: a spread would keep only one.
+            onPointerLeave={() => {
+                prefetchHandlers.onPointerLeave()
+                if (touch) longPress.onPointerLeave()
+            }}
+            // The press that opened the sheet must not also open the channel.
+            onClick={(event) => { if (consumeLongPress()) event.preventDefault() }}
             to={`/${encodeURIComponent(workspaceID ?? "")}/${encodeURIComponent(channel.name)}`}
-            className={({ isActive }) => channelRowClassName({ isActive, unread: unread > 0 && !channel.muted })}
+            className={({ isActive }) =>
+                cn(
+                    channelRowClassName({ isActive, unread: unread > 0 && !channel.muted }),
+                    "group/row",
+                    // An open menu or sheet holds the hover look while the pointer is elsewhere.
+                    (menuOpen || sheetOpen) && !isActive && "bg-surface-gray-3",
+                )
+            }
         >
             <ChannelIcon type={channel.type || "Public"} className="h-4 w-4 shrink-0" />
             <span className={channelRowLabelClassName(unread > 0 && !channel.muted)}>{channel.channel_name}</span>
@@ -483,11 +519,33 @@ const ChannelRow = ({ channel, workspaceID }: { channel: ChannelListItem; worksp
                     </TooltipContent>
                 </Tooltip>
             )}
+            {/* Badge yields its slot to the kebab on hover/menu-open (display swap,
+                like the muted marker below) — the kebab appears in its place instead
+                of alongside it. */}
             {unread > 0 && !channel.muted && (
-                <Badge size="sm" variant="ghost" theme="gray" className="shrink-0 px-0 justify-center tabular-nums">
+                <Badge
+                    size="sm"
+                    variant="ghost"
+                    theme="gray"
+                    className={cn("shrink-0 px-0 justify-center tabular-nums", "md:group-hover/row:hidden", menuOpen && "hidden")}
+                >
                     {unread > 9 ? "9+" : unread}
                 </Badge>
             )}
+            {/* Shown on a muted channel. It sits in the badge slot and gives way to
+                the kebab on hover or while the menu is open. Stronger on the open
+                channel's row, whose background is lighter. */}
+            {channel.muted === 1 && (
+                <BellOff className={cn("size-6 shrink-0 p-1 text-ink-gray-3 group-aria-[current=page]/row:text-ink-gray-5 -my-1 -me-[5px]", "md:group-hover/row:hidden", menuOpen && "hidden")} />
+            )}
+            <ChannelRowActions
+                channelID={channel.name}
+                channelName={channel.channel_name}
+                workspaceID={workspaceID}
+                sheetOpen={sheetOpen}
+                onSheetOpenChange={setSheetOpen}
+                onMenuOpenChange={setMenuOpen}
+            />
         </NavLink>
     )
 }

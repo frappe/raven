@@ -4,6 +4,9 @@ import type { FrappeError } from "frappe-react-sdk"
 import type { Message } from "@raven/types/common/Message"
 import type { OutboxMessage } from "@db"
 import { getAttachmentKind } from "@utils/attachmentPreview"
+import { parseVoiceJson, type VoiceNoteMeta } from "@lib/voiceNote"
+import { parseLocationJson, senderMapsProvider, type LocationMeta } from "@lib/location"
+import { parseContactJson, type ContactPayload } from "@lib/contact"
 import _ from "@lib/translate"
 import { channelMessagesStore } from "./store"
 import { channelUnreadStore } from "@stores/unread/store"
@@ -17,12 +20,14 @@ export type PostClient = {
 }
 
 /** An already-uploaded attachment going out with a send: its stable URL + size,
- *  and (for videos) the display size measured in-browser at attach time. */
+ *  (for videos) the display size measured in-browser at attach time, and
+ *  (for voice notes) the duration + waveform measured when recorded. */
 export type OutgoingFile = {
     file_url: string
     file_size: number
     width?: number
     height?: number
+    voice?: VoiceNoteMeta
 }
 
 /**
@@ -54,33 +59,13 @@ const optimisticImageThumbnail = (width: number, height: number) => {
 
 const optimisticNow = () => dayjs().tz(SYSTEM_TIMEZONE).format("YYYY-MM-DD HH:mm:ss.SSS") + "000"
 
-/**
- * Builds the messages we show on screen the instant the user hits send — before the
- * server confirms them — attachments first, then the text. They all share `batchId`
- * (the client_id) and are marked "sending". `creation` (the timestamp) is passed in
- * when we rebuild a saved send after a refresh, so it looks exactly as it did before.
- */
-export const buildOptimisticMessages = (
-    channelID: string,
-    batchId: string,
-    owner: string,
-    content: string,
+/** One placeholder per outgoing file, in send order. */
+const filePlaceholders = (
     files: OutgoingFile[],
-    creation: string = optimisticNow(),
-    reply?: { linkedMessage: string; repliedMessageDetails?: string },
-    linkedDocument?: { doctype: string; docname: string },
-): OptimisticMessage[] => {
-    const base = (extra: Partial<Message>): OptimisticMessage =>
-        ({
-            owner,
-            creation,
-            channel_id: channelID,
-            message_batch_id: batchId,
-            _status: "sending",
-            ...extra,
-        }) as unknown as OptimisticMessage
-
-    const messages = files.map((file, i) => {
+    batchId: string,
+    base: (extra: Partial<Message>) => OptimisticMessage,
+): OptimisticMessage[] =>
+    files.map((file, i) => {
         const isImage = getAttachmentKind(file.file_url) === "image"
         return base({
             name: `${batchId}-${i}`,
@@ -97,11 +82,53 @@ export const buildOptimisticMessages = (
                     ? optimisticImageThumbnail(file.width, file.height)
                     : { thumbnail_width: file.width, thumbnail_height: file.height }
                 : {}),
+            ...(file.voice ? { message_type: "Voice" as const, json: file.voice } : {}),
         })
     })
+
+/**
+ * Builds the messages we show on screen the instant the user hits send — before the
+ * server confirms them — attachments first, then the text. They all share `batchId`
+ * (the client_id) and are marked "sending". `creation` (the timestamp) is passed in
+ * when we rebuild a saved send after a refresh, so it looks exactly as it did before.
+ */
+export const buildOptimisticMessages = (
+    channelID: string,
+    batchId: string,
+    owner: string,
+    content: string,
+    files: OutgoingFile[],
+    creation: string = optimisticNow(),
+    reply?: { linkedMessage: string; repliedMessageDetails?: string },
+    linkedDocument?: { doctype: string; docname: string },
+    location?: LocationMeta,
+    contact?: ContactPayload,
+): OptimisticMessage[] => {
+    const base = (extra: Partial<Message>): OptimisticMessage =>
+        ({
+            owner,
+            creation,
+            channel_id: channelID,
+            message_batch_id: batchId,
+            _status: "sending",
+            // A message being sent still has its previews. Without the field, links get no hover preview.
+            hide_link_preview: 0,
+            ...extra,
+        }) as unknown as OptimisticMessage
+
+    // A location or contact is one message: its image (when present) rides on it, and
+    // the composer never pairs it with text.
+    const card: Partial<Message> | undefined = location
+        ? { name: `${batchId}-location`, message_type: "Location", json: location }
+        : contact
+          ? { name: `${batchId}-contact`, message_type: "Contact", json: contact }
+          : undefined
+    const messages: OptimisticMessage[] = card
+        ? [base({ ...card, ...(files[0] ? { file: files[0].file_url, file_size: files[0].file_size } : {}) })]
+        : filePlaceholders(files, batchId, base)
     // Mirror the backend: a document-only send still needs one (empty Text) message
     // to carry the link — the card is the content.
-    if (content || (linkedDocument && files.length === 0)) {
+    if (!card && (content || (linkedDocument && files.length === 0))) {
         messages.push(base({ name: `${batchId}-text`, message_type: "Text", text: content }))
     }
 
@@ -146,17 +173,24 @@ export const enqueueSend = (
         sendSilently?: boolean
         /** A system document going out with the message (rendered as a card). */
         linkedDocument?: { doctype: string; docname: string }
+        /** A shared location; its snapshot, when present, travels as `files[0]`. */
+        location?: LocationMeta
+        /** A shared contact; its photo, when present, travels as `files[0]`. */
+        contact?: ContactPayload
+        /** Post once this settles; the message still shows and reaches the outbox at once. */
+        after?: Promise<unknown>
     },
 ) => {
-    const { channelID, batchId, owner, content, files, linkedMessage, repliedMessageDetails, sendSilently, linkedDocument } = params
+    const { channelID, batchId, owner, content, files, linkedMessage, repliedMessageDetails, sendSilently, linkedDocument, location, contact, after } = params
     const creation = optimisticNow()
     const reply = linkedMessage ? { linkedMessage, repliedMessageDetails } : undefined
 
-    const placeholders = buildOptimisticMessages(channelID, batchId, owner, content, files, creation, reply, linkedDocument)
-    channelMessagesStore.addOptimisticMessages(channelID, batchId, placeholders)
+    const placeholders = buildOptimisticMessages(channelID, batchId, owner, content, files, creation, reply, linkedDocument, location, contact)
+    channelMessagesStore.addOptimisticMessages(channelID, placeholders)
 
     // Sending means you're caught up — clear the unread badge instantly (the read tracker
     // still posts track_visit to the server when the message scrolls into view).
+    channelUnreadStore.releaseRead(channelID)
     channelUnreadStore.markRead(channelID, creation, true)
 
     putOutbox({
@@ -172,21 +206,23 @@ export const enqueueSend = (
         replied_message_details: repliedMessageDetails,
         ...(sendSilently ? { send_silently: true } : {}),
         ...(linkedDocument ? { link_doctype: linkedDocument.doctype, link_document: linkedDocument.docname } : {}),
+        ...(location ? { location } : {}),
+        ...(contact ? { contact } : {}),
     })
 
-    submitSend(client, channelID, batchId, content, files, linkedMessage, { sendSilently, linkedDocument })
+    // Settles when the server answers (never rejects): callers that must keep order pass it as the next send's `after`.
+    const submit = () => submitSend(client, channelID, batchId, content, files, linkedMessage, { sendSilently, linkedDocument, location, contact })
+    if (!after) return submit()
+    // Held until its turn: retries skip ids in inFlight, and the server's dedupe can't catch two posts at once.
+    inFlight.add(batchId)
+    return after.then(submit, submit)
 }
 
 /**
  * The ids of sends whose request to the server is currently running (waiting for a
- * response). Auto-retry checks this so it never sends the same message twice — for
- * example if "back online" and "socket reconnected" both happen at once.
- *
- * This is a different list from the store's `pendingSends`. `pendingSends` is about
- * the server broadcasting our own message back to us (it broadcasts to everyone in
- * the channel) — we ignore that copy so the message doesn't show twice. A message we
- * queued while offline is NOT being sent right now (so it's not in this list), but we
- * still want to ignore its broadcast later — so the two lists aren't the same.
+ * response), or that wait on `after` for their turn. Auto-retry checks this so it
+ * never sends the same message twice — for example if "back online" and "socket
+ * reconnected" both happen at once.
  */
 const inFlight = new Set<string>()
 
@@ -217,6 +253,10 @@ export const submitSend = (
         suppressErrorToast?: boolean
         sendSilently?: boolean
         linkedDocument?: { doctype: string; docname: string }
+        /** The shared point; `maps` picks the server's fallback link provider. */
+        location?: LocationMeta
+        /** The shared contact card. */
+        contact?: ContactPayload
     },
 ) => {
     inFlight.add(batchId)
@@ -233,6 +273,8 @@ export const submitSend = (
             // Linked document rides the last message too (the caption when there's text).
             link_doctype: opts?.linkedDocument?.doctype ?? null,
             link_document: opts?.linkedDocument?.docname ?? null,
+            location: opts?.location ? { ...opts.location, maps: senderMapsProvider() } : null,
+            contact: opts?.contact ?? null,
         })
         .then((res) => {
             channelMessagesStore.resolveOptimisticSend(channelID, batchId, res.message ?? [])
@@ -271,6 +313,7 @@ export const retrySend = async (client: PostClient, channelID: string, batchId: 
         .map((m) => ({
             file_url: (m as { file?: string }).file as string,
             file_size: (m as { file_size?: number }).file_size ?? 0,
+            ...(m.message_type === "Voice" ? { voice: parseVoiceJson(m.json) ?? undefined } : {}),
         }))
     // The reply lives on whichever placeholder carries linked_message (the last one).
     const linkedMessage = placeholders
@@ -283,6 +326,13 @@ export const retrySend = async (client: PostClient, channelID: string, batchId: 
     // isSettling — if a reconnect flush grabbed it in that window, let that send win.
     if (inFlight.has(batchId)) return
 
+    // Fall back to the saved record when the placeholder json is unusable.
+    const location = locationFromPlaceholders(placeholders) ?? record?.location
+    const contact = contactFromPlaceholders(placeholders) ?? record?.contact
+    // A card that can't be rebuilt stays failed rather than re-sending its image alone.
+    const isCard = placeholders.some((m) => m.message_type === "Location" || m.message_type === "Contact")
+    if (isCard && !location && !contact) return
+
     channelMessagesStore.retryOptimisticSend(channelID, batchId)
     setOutboxStatus(batchId, "sending")
     // Linked document and the silent flag both come from the outbox record —
@@ -290,7 +340,21 @@ export const retrySend = async (client: PostClient, channelID: string, batchId: 
     submitSend(client, channelID, batchId, content, files, linkedMessage, {
         sendSilently: record?.send_silently,
         linkedDocument: record ? linkedDocumentOf(record) : undefined,
+        location,
+        contact,
     })
+}
+
+/** A Location placeholder's point, rebuilt for a retry (undefined when unusable). */
+const locationFromPlaceholders = (placeholders: Message[]): LocationMeta | undefined => {
+    const location = placeholders.find((m) => m.message_type === "Location")
+    return location ? parseLocationJson(location.json) ?? undefined : undefined
+}
+
+/** A Contact placeholder's card, rebuilt for a retry (undefined when unusable). */
+const contactFromPlaceholders = (placeholders: Message[]): ContactPayload | undefined => {
+    const contact = placeholders.find((m) => m.message_type === "Contact")
+    return contact ? parseContactJson(contact.json) ?? undefined : undefined
 }
 
 /** Discard a failed send: remove it both from the screen and from the saved outbox. */
@@ -306,7 +370,11 @@ export const discardSend = (channelID: string, batchId: string) => {
  */
 export const injectOutboxRecord = (record: OutboxMessage) => {
     if (isSettling(record.client_id)) return
-    if (channelMessagesStore.getOptimisticMessages(record.channel_id, record.client_id).length > 0) return
+    // Skip a send already on screen, as placeholders or as its real message
+    // (its broadcast can land before the sending tab deletes the record).
+    for (const message of channelMessagesStore.getState(record.channel_id).byId.values()) {
+        if (message.message_batch_id === record.client_id) return
+    }
     const placeholders = buildOptimisticMessages(
         record.channel_id,
         record.client_id,
@@ -316,8 +384,10 @@ export const injectOutboxRecord = (record: OutboxMessage) => {
         record.creation,
         record.linked_message ? { linkedMessage: record.linked_message, repliedMessageDetails: record.replied_message_details } : undefined,
         linkedDocumentOf(record),
+        record.location,
+        record.contact,
     )
-    channelMessagesStore.addOptimisticMessages(record.channel_id, record.client_id, placeholders)
+    channelMessagesStore.addOptimisticMessages(record.channel_id, placeholders)
     // failed AND rejected both render as a failed bubble (Retry / Discard).
     if (record.status !== "sending") channelMessagesStore.failOptimisticSend(record.channel_id, record.client_id)
 }
@@ -347,8 +417,10 @@ export const retryOutboxRecord = (client: PostClient, record: OutboxMessage): Pr
             record.creation,
             record.linked_message ? { linkedMessage: record.linked_message, repliedMessageDetails: record.replied_message_details } : undefined,
             linkedDocumentOf(record),
+            record.location,
+            record.contact,
         )
-        channelMessagesStore.addOptimisticMessages(record.channel_id, record.client_id, placeholders)
+        channelMessagesStore.addOptimisticMessages(record.channel_id, placeholders)
     } else {
         channelMessagesStore.retryOptimisticSend(record.channel_id, record.client_id)
     }
@@ -359,5 +431,7 @@ export const retryOutboxRecord = (client: PostClient, record: OutboxMessage): Pr
         suppressErrorToast: true,
         sendSilently: record.send_silently,
         linkedDocument: linkedDocumentOf(record),
+        location: record.location,
+        contact: record.contact,
     })
 }

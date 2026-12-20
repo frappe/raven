@@ -10,6 +10,8 @@ class RavenBridgeViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(RavenSocketPlugin())
         bridge?.registerPluginInstance(RavenDownloadPlugin())
         bridge?.registerPluginInstance(RavenMediaPlugin())
+        bridge?.registerPluginInstance(RavenMotionPlugin())
+        bridge?.registerPluginInstance(RavenContactsPlugin())
     }
 
     // The media scheme must be registered before the WKWebView exists.

@@ -9,6 +9,7 @@
  "field_order": [
   "auto_add_system_users",
   "use_website_favicon",
+  "show_year_recap",
   "blocked_links",
   "quiet_hours_section",
   "enable_quiet_hours",
@@ -16,7 +17,7 @@
   "working_hours_end",
   "integrations_tab",
   "integrations_section",
-  "tenor_api_key",
+  "klipy_api_key",
   "ai_section",
   "enable_ai_integration",
   "enable_openai_services",
@@ -66,9 +67,10 @@
    "label": "Integrations"
   },
   {
-   "fieldname": "tenor_api_key",
+   "description": "From the KLIPY Partner Panel (partner.klipy.com). Turns on GIFs.",
+   "fieldname": "klipy_api_key",
    "fieldtype": "Data",
-   "label": "Tenor API Key",
+   "label": "KLIPY API Key",
    "length": 320,
    "permlevel": 1
   },
@@ -105,7 +107,7 @@
    "default": "1",
    "fieldname": "show_if_a_user_is_on_leave",
    "fieldtype": "Check",
-   "label": "Show if a user is on leave"
+   "label": "Show if a user is on leave or working from home"
   },
   {
    "fieldname": "ai_section",
@@ -285,6 +287,14 @@
    "length": 800
   },
   {
+   "default": "1",
+   "description": "Shows the year recap to users, and builds it every night while the recap is open. Turn this off to hide it.",
+   "fieldname": "show_year_recap",
+   "fieldtype": "Check",
+   "label": "Show year recap",
+   "permlevel": 1
+  },
+  {
    "default": "0",
    "fieldname": "use_website_favicon",
    "fieldtype": "Check",
@@ -343,7 +353,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-10-28 12:00:00.000000",
+ "modified": "2026-12-20 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Raven",
  "name": "Raven Settings",

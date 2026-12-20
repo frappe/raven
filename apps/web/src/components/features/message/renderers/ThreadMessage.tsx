@@ -11,15 +11,16 @@ import { subscribeConnectionEpoch } from "@stores/connectionFreshness"
 import { useInView } from "@hooks/useHasBeenInView"
 import { NavLink, useLocation } from "react-router-dom"
 import { cn } from "@lib/utils"
+import { threadLinkFor } from "@utils/routes"
 import _ from "@lib/translate"
 
 /** Curved line joining a thread parent to its reply pill: full height from the
  *  avatar column for others, a short bottom elbow beside an own message's pill. */
 export const ThreadConnector = ({ side }: { side: "left" | "right" }) =>
     side === "left" ? (
-        <div className="absolute left-7 top-[48px] z-0 h-[calc(100%-66px)] w-6 rounded-bl-2xl border-b-2 border-l-2 border-outline-gray-2" />
+        <div className="absolute start-7 top-[48px] z-0 h-[calc(100%-66px)] w-6 rounded-es-2xl border-b-2 border-s-2 border-outline-gray-2" />
     ) : (
-        <div className="absolute right-7 bottom-[18px] z-0 h-4 w-6 rounded-br-2xl border-b-2 border-r-2 border-outline-gray-2" />
+        <div className="absolute end-7 bottom-[18px] z-0 h-4 w-6 rounded-ee-2xl border-b-2 border-e-2 border-outline-gray-2" />
     )
 
 /** Where the thread pill sits. "start": indented past the avatar gutter, for
@@ -27,7 +28,7 @@ export const ThreadConnector = ({ side }: { side: "left" | "right" }) =>
  *  right-aligned, with its content mirrored to match. */
 export type ThreadPillAlign = "start" | "end"
 
-const pillAlignClass = (align: ThreadPillAlign) => (align === "end" ? "mt-2 mr-11 flex-row-reverse" : "mt-2 ml-11")
+const pillAlignClass = (align: ThreadPillAlign) => (align === "end" ? "mt-2 me-11 flex-row-reverse" : "mt-2 ms-11")
 
 interface ThreadButtonProps {
     participants: UserData[]
@@ -66,33 +67,11 @@ export const ThreadButton = ({ participants, messageCount, threadID, channelID, 
     // No threadID → render non-interactive (shouldn't happen for a real pill).
     if (!threadID) return <div className={className}>{content}</div>
 
-    // Destination: the thread route under its REAL parent channel, resolved from the
-    // channel store — so the pill works from anywhere, including the notification/
-    // search/saved panes where the URL carries no channel. On the channel/DM pages this
-    // resolves to the same base the URL would give. Fallback (channel not in the store,
-    // e.g. a message inside a thread stream): derive from the current path by stripping
-    // any open `/thread/...`, as before. Closing the channel drawer is a click
-    // side-effect (navigating to a thread shouldn't leave the members/files drawer open).
-    const base = parentChannel
-        ? parentChannel.is_direct_message === 1
-            ? `/dm-channel/${encodeURIComponent(parentChannel.name)}`
-            : `/${encodeURIComponent(parentChannel.workspace ?? "")}/${encodeURIComponent(parentChannel.name)}`
-        : location.pathname.split("/thread")[0]
-    const inThread = location.pathname.includes("/thread/")
-    // Already viewing the channel → just open the thread beside it, don't move the
-    // channel. Coming from ELSEWHERE (notifications/search/saved pane) → the channel is
-    // opening fresh, so also select the thread's ROOT message in it (thread id = root
-    // message id) — the conversation's place in the channel is visible on arrival.
-    const onChannelRoute = location.pathname.startsWith(base)
-    const to = onChannelRoute
-        ? `${base}/thread/${threadID}`
-        : `${base}/thread/${threadID}?message_id=${encodeURIComponent(threadID)}`
+    // Resolved from the channel store, so the pill works from panes too (see threadLinkFor).
+    const { to, replace } = threadLinkFor(threadID, parentChannel, location.pathname)
 
     return (
-        // Push on the FIRST thread open, so one back closes the thread and returns to the
-        // channel (an unconditional `replace` made back skip straight past the channel).
-        // Replace when a thread is already open, so back never cycles through threads.
-        <NavLink to={to} replace={inThread} onClick={openThread} className={({ isActive }) => cn(className, isActive && "text-ink-gray-9")}>
+        <NavLink to={to} replace={replace} onClick={openThread} className={({ isActive }) => cn(className, isActive && "text-ink-gray-9")}>
             {content}
         </NavLink>
     )

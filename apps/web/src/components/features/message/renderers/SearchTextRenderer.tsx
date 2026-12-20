@@ -1,5 +1,8 @@
+import { cn } from "@lib/utils"
+
 interface SearchTextRendererProps {
 	content: string
+	className?: string
 }
 
 /** Splits an FTS snippet on its `<mark>` spans: even parts are text, odd parts are matches. */
@@ -34,9 +37,9 @@ export const stripSearchHighlights = (content: string): string =>
  * escapes everything else.
  *
  */
-export const SearchTextRenderer = ({ content }: SearchTextRendererProps) => {
+export const SearchTextRenderer = ({ content, className }: SearchTextRendererProps) => {
 	return (
-		<div className="text-p-base text-ink-gray-8 whitespace-pre-wrap wrap-break-words">
+		<div className={cn("text-p-base text-ink-gray-8 whitespace-pre-wrap wrap-break-words", className)}>
 			<SearchHighlightedText content={content} />
 		</div>
 	)

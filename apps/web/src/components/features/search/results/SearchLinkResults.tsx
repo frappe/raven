@@ -1,12 +1,12 @@
-import { memo } from 'react'
+import { memo, useEffect } from 'react'
+import { RowButton } from '@components/common/RowButton'
+import { ResultMetaLine } from "@components/common/MessageResultBlock/ResultMetaLine"
 import { Virtuoso } from 'react-virtuoso'
-import { useFrappeEventListener } from 'frappe-react-sdk'
-import { MessageSquareMore } from 'lucide-react'
+import { subscribeToLinkPreviewsUpdated } from '@stores/linkPreviews/linkPreviewEvents'
 import _ from '@lib/translate'
 import { getMessageAuthorId } from '@utils/messageUtils'
 import { formatRelativeDate } from '@lib/date'
 import { UserAvatar } from '@components/features/message/UserAvatar'
-import { ChannelIcon } from '@components/common/ChannelIcon/ChannelIcon'
 import { Skeleton } from '@components/ui/skeleton'
 import ErrorBanner from '@components/ui/error-banner'
 import { LinkSearchResult, useLinkSearch } from '@hooks/useLinkSearch'
@@ -19,7 +19,7 @@ import { RESULT_ROW_ACTIVE_CLASS } from '@components/common/MessageResultBlock/M
 import { searchResultToSelection } from '@components/common/MessageResultBlock/searchResultToSelection'
 import { cn } from '@lib/utils'
 import { SearchFilters } from '../types'
-import { SearchNoResults } from './SearchNoResults'
+import { NoResults } from '@components/common/ResultsEmpty'
 import { LinkResultContent } from '@components/common/LinkResultBlock/LinkResultContent'
 
 interface SearchLinkResultsProps {
@@ -35,14 +35,17 @@ const SearchLinkResults = ({ searchValue, filters, onSelect, selectedID }: Searc
     const { results, isLoading, error, mutate } = useLinkSearch(searchValue, filters, 100)
     const { usersById, channelById, dmById, workspaceById } = useMessageRowLookups()
 
-    useFrappeEventListener('link_previews_updated', () => mutate())
+    // Through the in-app bus, not a socket listener of its own (see linkPreviewEvents).
+    useEffect(() => subscribeToLinkPreviewsUpdated(() => mutate()), [mutate])
 
     if (error) return <div className="p-3"><ErrorBanner error={error} /></div>
     if (isLoading) return <LinkPreviewSkeletonList />
-    if (results.length === 0) return <SearchNoResults title={_('No links found')} />
+    if (results.length === 0) return <NoResults title={_('No links found')} overlay />
 
     return (
         <Virtuoso
+            // Rows are the Tab stops and scroll into view; the scroller needs none.
+            tabIndex={-1}
             data={results}
             style={{ height: '100%' }}
             initialItemCount={Math.min(results.length, 10)}
@@ -99,47 +102,24 @@ const LinkResultRowInner = ({ link, user, channel, dmChannel, peer, workspace, o
     const relativeDate = formatRelativeDate(link.creation)
 
     return (
-        // Mobile rows run edge to edge (the tab panel has no gutter): the
-        // card keeps only INTERNAL padding, and the corners square off
-        // since a flush surface has no edges to round. Desktop keeps the
-        // inset rounded rows.
-        <div className="py-0.5 md:px-2">
+        // Inset rounded rows at every width, like the message and file results.
+        <div className="px-2 py-0.5">
             <div
-                role="button"
-                tabIndex={0}
-                onClick={onClick}
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick() } }}
                 className={cn(
-                    "group flex gap-3 px-4 md:px-2 py-3 md:py-2 rounded-none md:rounded transition-colors text-left select-none cursor-pointer hover:bg-surface-gray-3 active:bg-surface-gray-3 focus-visible:bg-surface-gray-3 focus-visible:outline-none",
+                    "group relative flex gap-3 px-2 py-3 md:py-2 rounded transition-colors select-none hover:bg-surface-gray-3 active:bg-surface-gray-3 has-[>button:focus-visible]:bg-surface-gray-3",
                     className
                 )}
             >
+                <RowButton label={_('Jump to message with link: {0}', [link.title || link.url])} onClick={onClick} />
                 {user && <UserAvatar user={user} size="md" showStatusIndicator={false} />}
                 <div className="flex-1 min-w-0">
-                    <div className="flex items-baseline gap-1.5 flex-wrap text-content">
-                        {user && <span className="font-medium text-ink-gray-8 truncate">{user.full_name}</span>}
-                        <span className="shrink-0 text-xs text-ink-gray-4">{relativeDate}</span>
-                        {workspace && (
-                            <>
-                                <span className="text-ink-gray-4 shrink-0">·</span>
-                                <span className="text-ink-gray-4 truncate min-w-0">{workspace.workspace_name}</span>
-                            </>
-                        )}
-                        {channel && (
-                            <>
-                                <span className="text-ink-gray-4 shrink-0">·</span>
-                                <ChannelIcon type={channel.type} className="h-3 w-3 shrink-0 self-center text-ink-gray-4" />
-                                <span className="text-ink-gray-4 truncate min-w-0 -ml-0.5">{channel.channel_name}</span>
-                            </>
-                        )}
-                        {dmChannel && (
-                            <>
-                                <span className="text-ink-gray-4 shrink-0">·</span>
-                                <MessageSquareMore className="h-3 w-3 shrink-0 self-center text-ink-gray-4" />
-                                <span className="text-ink-gray-4 truncate min-w-0 -ml-0.5">{peerName}</span>
-                            </>
-                        )}
-                    </div>
+                    <ResultMetaLine
+                        name={user?.full_name}
+                        date={relativeDate}
+                        workspace={workspace?.workspace_name}
+                        channel={channel}
+                        peerName={dmChannel ? peerName : undefined}
+                    />
 
                     {/* The link block itself is shared with the channel
                         settings drawer — see LinkResultContent. */}

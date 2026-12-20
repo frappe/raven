@@ -1,8 +1,10 @@
 import { useCallback, useContext, useEffect, useSyncExternalStore } from "react"
 import { FrappeConfig, FrappeContext, useFrappeEventListener } from "frappe-react-sdk"
 import type { Message } from "@raven/types/common/Message"
+import { firstLink } from "@lib/firstLink"
 import type { StreamBlock } from "@stores/messages/types"
 import { linkPreviewStore, type LinkPreviewData, type LinkPreviewEntry } from "./store"
+import { broadcastLinkPreviewsUpdated } from "./linkPreviewEvents"
 
 /**
  * The stored preview for one link, as the message wrote it (raw url).
@@ -28,13 +30,8 @@ export const useLinkPreview = (url?: string): LinkPreviewEntry | undefined => {
 }
 
 /** A message's previewable link — the first one, same rule as the renderer. */
-const firstLink = (message: Message): string | undefined => {
-    if (message.hide_link_preview) return undefined
-    return message.links
-        ?.split("\n")
-        .map((line) => line.trim())
-        .find(Boolean)
-}
+const previewLink = (message: Message): string | undefined =>
+    message.hide_link_preview ? undefined : firstLink(message.links)
 
 /**
  * Prefetch previews for the WHOLE loaded window the moment its blocks
@@ -53,7 +50,7 @@ export const useWindowLinkPreviewPrefetch = (blocks: StreamBlock[]) => {
             if (block.message_type === "date" || block.message_type === "unread") continue
             const messages = block.message_type === "batch" ? block.messages : [block]
             for (const message of messages) {
-                const href = firstLink(message)
+                const href = previewLink(message)
                 if (href) linkPreviewStore.register(href)
             }
         }
@@ -68,10 +65,12 @@ type LinkPreviewsUpdatedEvent = {
 /**
  * App-level wiring for `link_previews_updated` (mount once, next to
  * useMessagesRealtime). The event carries whole previews, so the store
- * patches without a refetch.
+ * patches without a refetch. This is the only socket listener for the event;
+ * the link lists hear about it through linkPreviewEvents.
  */
 export const useLinkPreviewsRealtime = () => {
     useFrappeEventListener("link_previews_updated", (event: LinkPreviewsUpdatedEvent) => {
         if (event?.previews?.length) linkPreviewStore.applyRealtime(event.previews)
+        if (event?.channel_id) broadcastLinkPreviewsUpdated(event.channel_id)
     })
 }

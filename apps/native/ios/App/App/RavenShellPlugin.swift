@@ -13,6 +13,7 @@ public class RavenShellPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "getShareIntent", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "clearShareIntent", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "showNotification", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "cancelNotification", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "applyTheme", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "authorize", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "watchNotifications", returnType: CAPPluginReturnPromise),
@@ -73,9 +74,10 @@ public class RavenShellPlugin: CAPPlugin, CAPBridgedPlugin {
         // One thread per conversation, so iOS stacks its notifications together.
         if let tag = call.getString("tag") { content.threadIdentifier = tag }
         let identifier = call.getString("tag") ?? UUID().uuidString
+        let trigger = deliveryTrigger(at: call.getDouble("at"))
         let post = {
-            // A tagged post replaces the previous one for the same conversation.
-            let request = UNNotificationRequest(identifier: identifier, content: content, trigger: nil)
+            // A tagged post replaces the previous one for the same conversation, a pending one included.
+            let request = UNNotificationRequest(identifier: identifier, content: content, trigger: trigger)
             UNUserNotificationCenter.current().add(request) { _ in call.resolve() }
         }
         // Sender avatar as the attachment; a missing or slow image just leaves it out.
@@ -88,6 +90,19 @@ public class RavenShellPlugin: CAPPlugin, CAPBridgedPlugin {
             }
             post()
         }.resume()
+    }
+
+    @objc func cancelNotification(_ call: CAPPluginCall) {
+        guard let tag = call.getString("tag") else { return call.reject("tag is required") }
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [tag])
+        call.resolve()
+    }
+
+    /// A one-off trigger for `at` (epoch milliseconds); nil posts at once. Without notification permission iOS drops it.
+    private func deliveryTrigger(at milliseconds: Double?) -> UNNotificationTrigger? {
+        guard let milliseconds = milliseconds else { return nil }
+        let seconds = max(1, milliseconds / 1000 - Date().timeIntervalSince1970)
+        return UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false)
     }
 
     // MARK: - Android-only surface

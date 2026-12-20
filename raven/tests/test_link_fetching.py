@@ -8,6 +8,7 @@ import raven.safe_fetch as safe_fetch_module
 from raven.link_fetcher import (
 	MAX_FETCH_ATTEMPTS,
 	PREVIEW_BOT_USER_AGENT,
+	_apply,
 	fetch_hacker_news,
 	fetch_x,
 	fill_preview,
@@ -301,6 +302,23 @@ class TestOpenGraphParse(IntegrationTestCase):
 		"""
 		data = parse_open_graph(html, "https://example.com/")
 		self.assertEqual(data["metadata"], {})
+
+
+class TestApply(IntegrationTestCase):
+	def test_double_encoded_meta_text_is_decoded(self):
+		# Some sites (GitHub) encode meta tags twice; one decode by the HTML parser leaves "&#39;".
+		preview = SimpleNamespace()
+		_apply(
+			preview,
+			{
+				"title": "Fix &quot;Project&quot; link",
+				"description": "Base-64 isn&#39;t stored &amp; kept",
+				"site_name": "Ben &amp; Jerry&#39;s",
+			},
+		)
+		self.assertEqual(preview.title, 'Fix "Project" link')
+		self.assertEqual(preview.description, "Base-64 isn't stored & kept")
+		self.assertEqual(preview.site_name, "Ben & Jerry's")
 
 
 class TestMarkdownParse(IntegrationTestCase):

@@ -187,12 +187,16 @@ scheduler_events = {
 		"raven.raven_cloud_notifications.sync_users_tokens_to_raven_cloud",
 	],
 	"cron": {
+		# 2 AM on each day of the recap window; each entry needs its own method path.
+		"0 2 21-31 12 *": ["raven.year_recap.build.build_in_december"],
+		"0 2 1-5 1 *": ["raven.year_recap.build.build_in_january"],
 		# run every 5 minutes. Reminder and scheduled message times are aligned to this
 		# grid in their validate methods, so both fire on time.
 		"*/5 * * * *": [
 			"raven.scheduler.close_expired_polls.close_expired_polls",
 			"raven.scheduler.send_reminders.send_due_reminders",
 			"raven.scheduler.send_scheduled_messages.send_due_messages",
+			"raven.scheduler.clear_expired_statuses.clear_expired_statuses",
 		],
 	},
 }
@@ -206,7 +210,9 @@ default_log_clearing_doctypes = {
 # Testing
 # -------
 
-# before_tests = "raven.install.before_tests"
+before_tests = "raven.tests.before_tests"
+# Raven tests still find users by email. Frappe 17 gives new users random IDs.
+email_as_user_id_in_tests = True
 
 # Overriding Methods
 # ------------------------------
@@ -278,6 +284,7 @@ permission_query_conditions = {
 	"Raven Message": "raven.permissions.raven_message_query",
 	"Raven Poll": "raven.permissions.raven_poll_query",
 	"Raven Poll Vote": "raven.permissions.raven_poll_vote_query",
+	"Raven Year Recap": "raven.permissions.raven_year_recap_query",
 	"Raven Workspace": "raven.permissions.raven_workspace_query",
 	"Raven Workspace Member": "raven.permissions.raven_workspace_member_query",
 	"Raven Channel Member": "raven.permissions.raven_channel_member_query",
@@ -288,6 +295,7 @@ has_permission = {
 	"Raven Channel Member": "raven.permissions.channel_member_has_permission",
 	"Raven Message": "raven.permissions.message_has_permission",
 	"Raven Poll Vote": "raven.permissions.raven_poll_vote_has_permission",
+	"Raven Year Recap": "raven.permissions.raven_year_recap_has_permission",
 	"Raven Poll": "raven.permissions.raven_poll_has_permission",
 	"Raven User": "raven.permissions.raven_user_has_permission",
 	"Raven Workspace Member": "raven.permissions.workspace_member_has_permission",
@@ -306,11 +314,6 @@ export_python_type_annotations = True
 require_type_annotated_api_methods = True
 
 raven_document_link_override = "raven.api.document_link.get_new_app_document_links"
-
-# Translation
-# ------------
-# List of apps whose translatable strings should be excluded from this app's translations.
-ignore_translatable_strings_from = ["frappe"]
 
 sqlite_search = ["raven.api.search.RavenSearch"]
 

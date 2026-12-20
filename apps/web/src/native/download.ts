@@ -24,6 +24,9 @@ export const downloadName = (path: string, fileName?: string) => {
     return `${DIR}/${folder}/${(fileName && safeFileName(fileName)) || file}`
 }
 
+/** Cache path for a file the app makes itself, in the folder logout clears. */
+export const cachePath = (fileName: string) => `${DIR}/${safeFileName(fileName)}`
+
 const inflight = new Map<string, Promise<string>>()
 
 /** Downloads a site file into the cache directory; resolves to its file URI, rejects "cancelled" on cancel. */
@@ -55,6 +58,15 @@ const fetchToCache = async (path: string, id: string, onProgress?: (fraction: nu
     } finally {
         progress?.remove().catch(() => { })
     }
+}
+
+/** A site file's bytes, read back from the cache: fetched from the site, a public file fails CORS in the app. */
+export const fetchBlobNative = async (path: string): Promise<Blob | null> => {
+    const uri = await downloadToCache(path, crypto.randomUUID())
+    const { Capacitor } = await import("@capacitor/core")
+    const response = await fetch(Capacitor.convertFileSrc(uri))
+    // Status 0 is a success: Capacitor's iOS file route can answer without an HTTP status.
+    return response.ok || response.status === 0 ? response.blob() : null
 }
 
 export const cancelDownload = async (id: string) => {

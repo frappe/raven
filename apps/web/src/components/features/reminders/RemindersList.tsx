@@ -51,6 +51,7 @@ import { getMessageAuthorId } from "@utils/messageUtils"
 import { formatDateTimeLabel, fromServerDatetime, getReminderPresets, toServerDatetime } from "@lib/timeUtils"
 import { ReminderDialog } from "./ReminderDialog"
 import { UNREAD_REMINDER_COUNT_KEY, useRemindersList, type ReminderRow } from "./useReminders"
+import { hapticTick } from "@utils/haptics"
 
 interface RemindersListProps {
     /** Page-level search (shared across tabs) — matches the note, the message body and its plain content. */
@@ -93,6 +94,7 @@ function reminderRowToMessage(r: ReminderRow): Message {
         is_forwarded: 0,
         is_thread: 0,
         is_pinned: 0,
+        hide_link_preview: r.message_hide_link_preview ?? undefined,
     }
     // A poll renders as a static question + options block (see pollPreviewHtml).
     if (messageType === "Poll") {
@@ -102,6 +104,15 @@ function reminderRowToMessage(r: ReminderRow): Message {
     // Media becomes a text placeholder — a real image block would dominate the list.
     if (messageType === "Image") {
         return { ...base, message_type: "Text", text: r.message_text || `<p>📷 ${_("Sent a photo")}</p>` }
+    }
+    if (messageType === "Voice") {
+        return { ...base, message_type: "Text", text: `<p>🎤 ${_("Voice note")}</p>` }
+    }
+    if (messageType === "Location") {
+        return { ...base, message_type: "Text", text: `<p>📍 ${_("Location")}</p>` }
+    }
+    if (messageType === "Contact") {
+        return { ...base, message_type: "Text", text: `<p>👤 ${escapeHtml(r.message_content?.trim() || _("Contact"))}</p>` }
     }
     if (messageType === "File") {
         const fileName = escapeHtml((r.message_file ?? "").split("/").pop() ?? "")
@@ -113,6 +124,9 @@ function reminderRowToMessage(r: ReminderRow): Message {
 /** One plain-text line describing the reminder's message, for the delete confirmation. */
 const messagePreview = (r: ReminderRow): string => {
     if (r.message_type === "Image") return `📷 ${_("Sent a photo")}`
+    if (r.message_type === "Voice") return `🎤 ${_("Voice note")}`
+    if (r.message_type === "Location") return `📍 ${_("Location")}`
+    if (r.message_type === "Contact") return `👤 ${r.message_content?.trim() || _("Contact")}`
     if (r.message_type === "File") return `📄 ${r.message_content || (r.message_file ?? "").split("/").pop() || _("Sent a file")}`
     // A poll's content is its question on the first line, then the options.
     if (r.message_type === "Poll") return `📊 ${r.message_content?.split("\n")[0]?.trim() || _("Poll")}`
@@ -203,6 +217,7 @@ const RemindersList = ({ searchQuery, channel, mode, onSelect, selectedID, selec
         const timer = window.setTimeout(() => {
             pressRef.current = null
             suppressClicksUntilRef.current = performance.now() + 200
+            hapticTick()
             setSheetTarget(reminder)
         }, 450)
         pressRef.current = { timer, x: event.clientX, y: event.clientY }
@@ -436,7 +451,7 @@ const RemindersList = ({ searchQuery, channel, mode, onSelect, selectedID, selec
                                         // Shown only while the card is hovered, while its menu is open, or while
                                         // the button has keyboard focus. Opacity rather than display, so the
                                         // button stays in the tab order and nothing shifts when it appears.
-                                        className="absolute right-4 top-2 hidden md:flex items-center gap-0.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 has-[[data-state=open]]:opacity-100"
+                                        className="absolute end-4 top-2 hidden md:flex items-center gap-0.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 has-[[data-state=open]]:opacity-100"
                                         onClick={(e) => e.stopPropagation()}
                                     >
                                         <DropdownMenu onOpenChange={(next) => setMenuFor(next ? reminder.name : null)}>

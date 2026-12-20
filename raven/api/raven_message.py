@@ -1,3 +1,5 @@
+import math
+
 import frappe
 from frappe import _
 from frappe.query_builder import Case, JoinType, Order
@@ -5,6 +7,7 @@ from frappe.query_builder.functions import Coalesce, Count
 from frappe.utils import cint
 
 from raven.api.chat_stream import message_columns
+from raven.api.location import location_link_html, maps_url, sane_location, sane_number
 from raven.api.raven_channel import create_direct_message_channel, get_peer_user_id_from_dm_users
 from raven.api.search import channel_access_condition
 from raven.utils import desk_has_raven_icon, get_channel_member
@@ -19,6 +22,11 @@ def send_message(
 	json_content: dict | str | None = None,
 	send_silently: bool = False,
 ):
+	"""Send a text message to a channel, DM or thread.
+
+	`text` is HTML. Set `is_reply` and `linked_message` to quote a message.
+	`send_silently` sends no notifications.
+	"""
 	if is_reply:
 		doc = frappe.get_doc(
 			{
@@ -51,6 +59,13 @@ def send_message(
 
 IMAGE_EXTENSIONS = {"jpg", "jpeg", "png", "gif", "webp", "svg", "bmp", "ico", "heic", "heif"}
 
+# Mirror of AUDIO_EXTENSIONS in apps/web/src/utils/attachmentPreview.ts — keep in sync.
+AUDIO_EXTENSIONS = {"mp3", "wav", "ogg", "oga", "m4a", "aac", "flac", "opus", "weba"}
+
+# The client caps recordings at 600 s; headroom covers the time it takes to stop.
+_MAX_AUDIO_SECONDS = 660
+_MAX_WAVEFORM_BARS = 64
+
 # Inline-image display caps (mirror the web client's reserved box). The stored
 # aspect ratio is what prevents reflow; the absolute thumbnail size only needs
 # to be reasonable. The client mirrors these values for its optimistic
@@ -68,9 +83,45 @@ def _sane_dimension(value) -> int | None:
 	return number if 0 < number <= 10000 else None
 
 
+def _file_extension(file_url: str) -> str:
+	return file_url.rsplit(".", 1)[-1].split("?")[0].lower() if "." in file_url else ""
+
+
+def _is_audio(file_url: str) -> bool:
+	return _file_extension(file_url) in AUDIO_EXTENSIONS
+
+
+def _sane_duration(value) -> float | None:
+	"""A plausible voice note length in seconds from an untrusted client, or None."""
+	number = sane_number(value)
+	return number if number is not None and 0 < number <= _MAX_AUDIO_SECONDS else None
+
+
+def _sane_waveform(value) -> list[int] | None:
+	"""Bar heights clamped to 0-100 and capped in count; non-numeric bars are dropped."""
+	if not isinstance(value, list):
+		return None
+	bars = []
+	for bar in value[:_MAX_WAVEFORM_BARS]:
+		if isinstance(bar, bool) or not isinstance(bar, (int, float)) or not math.isfinite(bar):
+			continue
+		bars.append(min(100, max(0, round(bar))))
+	return bars
+
+
+_JSON_PAYLOAD_TYPES = ("Voice", "Location", "Contact")
+
+
+def _attachment_url(file: dict | str) -> str:
+	return file["file_url"] if isinstance(file, dict) else file
+
+
+def _attachment_size(file: dict | str) -> int:
+	return (file.get("file_size") if isinstance(file, dict) else None) or 0
+
+
 def _file_message_type(file_url: str) -> str:
-	ext = file_url.rsplit(".", 1)[-1].split("?")[0].lower() if "." in file_url else ""
-	return "Image" if ext in IMAGE_EXTENSIONS else "File"
+	return "Image" if _file_extension(file_url) in IMAGE_EXTENSIONS else "File"
 
 
 def _set_image_dimensions(doc):
@@ -177,8 +228,8 @@ def _create_batch_idempotent(
 	return _create_batch(channel_id, client_id, specs, send_silently)
 
 
-def validate_files_uploaded_by_user(file_urls: list[str]):
-	"""Throw unless the current user uploaded every one of these files.
+def validate_files_uploaded_by_user(file_urls: list[str], user: str | None = None):
+	"""Throw unless `user` (default: the current user) uploaded every one of these files.
 
 	Without this, a user could send someone else's private file. On insert,
 	older Frappe versions attach any unattached File with that URL to the
@@ -188,11 +239,22 @@ def validate_files_uploaded_by_user(file_urls: list[str]):
 		return
 	uploaded = frappe.get_all(
 		"File",
-		filters={"file_url": ["in", file_urls], "owner": frappe.session.user},
+		filters={"file_url": ["in", file_urls], "owner": user or frappe.session.user},
 		pluck="file_url",
 	)
 	if set(file_urls) - set(uploaded):
 		frappe.throw(_("You can only send files that you uploaded."), frappe.PermissionError)
+
+
+def message_has_body(content: str | None) -> bool:
+	"""Whether HTML content has anything to show: text, a custom emoji or a GIF.
+
+	A custom emoji or a GIF is an <img> with no text, so strip_html_tags leaves it
+	empty. Standard emojis are unicode text and already count as text.
+	"""
+	content = content or ""
+	has_text = bool(frappe.utils.strip_html_tags(content).strip())
+	return has_text or 'data-type="customEmoji"' in content or 'data-type="gif"' in content
 
 
 @frappe.whitelist(methods=["POST"])
@@ -206,6 +268,8 @@ def send_message_with_attachments(
 	send_silently: bool = False,
 	link_doctype: str | None = None,
 	link_document: str | int | None = None,
+	location: dict | str | None = None,
+	contact: dict | str | None = None,
 ):
 	"""
 	v3 composer send. Creates one message per (already-uploaded) file first —
@@ -218,13 +282,28 @@ def send_message_with_attachments(
 	it without a File lookup. (A bare URL string per file is also tolerated.)
 	Videos may also carry `width`/`height`, measured by the client's browser at
 	attach time — stored so the message reserves its display box up front.
+	A voice note's file carries `voice: {"duration", "waveform"}`, measured by the
+	client when it recorded the clip; it becomes a `Voice` message with that payload
+	in `json`. Unusable metadata sends the audio as a plain file.
+
+	`location` is one point (`{"latitude", "longitude"}`) and must be the whole send:
+	no content, no linked document, and at most one file — the pre-rendered map
+	snapshot, which must be an image and lands in `file` / `file_size`. `maps`
+	(`"apple"` or `"google"`) only picks the link stored in `text` for clients that
+	can't draw the card; it is not kept in `json`.
+
+	`contact` is one contact card (`{"name", "phones", "emails"}`) and must be the
+	whole send: no content, no linked document, and at most one file — the contact
+	photo, which must be an image and lands in `file` / `file_size`. The sanitized
+	payload is stored in `json`; `text` carries plain lines for clients that can't
+	draw the card.
 
 	`send_silently` suppresses notifications for the whole batch (the flag is set on
 	every message before insert).
 
-	Returns the created messages in order. The client reconciles its optimistic
-	insert against this response — the ack, not the realtime echo, is authoritative
-	for the sender.
+	Returns the created messages in order. The client replaces its optimistic
+	placeholders with whichever arrives first: this response or the realtime
+	broadcast (sent after commit).
 
 	`client_id` is a client-generated id used as the batch id AND the idempotency
 	key: a retried send (same client_id) returns the already-created messages
@@ -232,22 +311,72 @@ def send_message_with_attachments(
 	"""
 	if isinstance(files, str):
 		files = frappe.parse_json(files)
-	files = files or []
+	if isinstance(location, str):
+		location = frappe.parse_json(location)
+	if isinstance(contact, str):
+		contact = frappe.parse_json(contact)
 
+	return create_message_batch(
+		channel_id,
+		content,
+		files,
+		client_id=client_id,
+		linked_message=linked_message if is_reply else None,
+		send_silently=send_silently,
+		link_doctype=link_doctype,
+		link_document=link_document,
+		location=location,
+		contact=contact,
+	)
+
+
+def create_message_batch(
+	channel_id: str,
+	content: str | None,
+	files: list[dict] | None,
+	client_id: str | None = None,
+	linked_message: str | None = None,
+	send_silently: bool = False,
+	link_doctype: str | None = None,
+	link_document: str | int | None = None,
+	location: dict | None = None,
+	contact: dict | None = None,
+):
+	"""The send itself, shared by the composer endpoint and scheduled delivery.
+	A set `linked_message` makes the batch a reply. A `location` or a `contact` is sent on its own."""
+	files = files or []
 	content = content or ""
-	has_text = bool(frappe.utils.strip_html_tags(content).strip())
-	# A custom emoji is an inline <img> with no text, so strip_html_tags leaves it
-	# empty — but a message that is only a custom emoji is NOT empty. (Standard emojis
-	# are unicode text and already count as has_text.)
-	has_custom_emoji = 'data-type="customEmoji"' in content
-	has_body = has_text or has_custom_emoji
+	has_body = message_has_body(content)
 
 	has_linked_document = bool(link_doctype and link_document)
 
-	if not has_body and not files and not has_linked_document:
+	if location is not None and contact is not None:
+		frappe.throw(_("A contact can't be sent with other content"))
+	if location is not None:
+		snapshot = files[0] if files else None
+		if (
+			has_body
+			or len(files) > 1
+			or has_linked_document
+			or (snapshot and _file_message_type(_attachment_url(snapshot)) != "Image")
+		):
+			frappe.throw(_("A location can't be sent with other content"))
+		clean_location = sane_location(location)
+		if not clean_location:
+			frappe.throw(_("Invalid location"))
+	elif contact is not None:
+		photo = files[0] if files else None
+		if (
+			has_body
+			or len(files) > 1
+			or has_linked_document
+			or (photo and _file_message_type(_attachment_url(photo)) != "Image")
+		):
+			frappe.throw(_("A contact can't be sent with other content"))
+	elif not has_body and not files and not has_linked_document:
 		frappe.throw(_("Cannot send an empty message"))
 
-	validate_files_uploaded_by_user([f["file_url"] if isinstance(f, dict) else f for f in files])
+	validate_files_uploaded_by_user([_attachment_url(f) for f in files])
 
 	# Every message from a send carries the client_id as its batch id: it groups
 	# multi-message sends in the UI AND lets the client match the realtime echo of
@@ -259,9 +388,28 @@ def send_message_with_attachments(
 	# then the text. Each file carries its url + size (size is read straight from
 	# the client's upload response, so no per-file File lookup is needed here).
 	specs = []
-	for f in files:
-		file_url = f["file_url"] if isinstance(f, dict) else f
-		file_size = f.get("file_size") if isinstance(f, dict) else None
+	if location is not None:
+		location_spec = {
+			"message_type": "Location",
+			"json": clean_location,
+			"text": location_link_html(maps_url(clean_location, location.get("maps"))),
+		}
+		if files:
+			location_spec["file"] = _attachment_url(files[0])
+			location_spec["file_size"] = _attachment_size(files[0])
+		specs.append(location_spec)
+	elif contact is not None:
+		# The doctype cleans the contact and derives its text on insert.
+		contact_spec = {"message_type": "Contact", "json": contact}
+		if files:
+			contact_spec["file"] = _attachment_url(files[0])
+			contact_spec["file_size"] = _attachment_size(files[0])
+		specs.append(contact_spec)
+	# A location's snapshot or a contact's photo rides on the message itself.
+	attachment_files = files if location is None and contact is None else []
+	for f in attachment_files:
+		file_url = _attachment_url(f)
+		file_size = _attachment_size(f)
 		spec = {
 			"message_type": _file_message_type(file_url),
 			"file": file_url,
@@ -279,6 +427,13 @@ def send_message_with_attachments(
 			if width and height:
 				spec["thumbnail_width"] = width
 				spec["thumbnail_height"] = height
+		# A voice note. Unusable metadata sends it as a plain file, never fails the send.
+		voice = f.get("voice") if isinstance(f, dict) else None
+		if spec["message_type"] == "File" and isinstance(voice, dict) and _is_audio(file_url):
+			duration = _sane_duration(voice.get("duration"))
+			if duration:
+				spec["message_type"] = "Voice"
+				spec["json"] = {"duration": duration, "waveform": _sane_waveform(voice.get("waveform")) or []}
 		specs.append(spec)
 	# A document-only send has no text and no files — it still needs one message
 	# to carry the link, so an empty Text message hosts it (the card IS the content).
@@ -288,7 +443,7 @@ def send_message_with_attachments(
 	# The reply attaches to the LAST message of the batch — the caption when there
 	# is text, otherwise the final attachment. (A files-only reply must still carry
 	# the reply)
-	if is_reply and linked_message and specs:
+	if linked_message and specs:
 		specs[-1]["is_reply"] = True
 		specs[-1]["linked_message"] = linked_message
 
@@ -418,6 +573,7 @@ def save_message(message_id: str, add: str | bool = False):
 
 @frappe.whitelist()
 def get_pinned_messages(channel_id: str):
+	"""Pinned messages of a channel."""
 
 	# check if the user has permission to view the channel
 	frappe.has_permission("Raven Channel", doc=channel_id, ptype="read", throw=True)
@@ -434,6 +590,7 @@ def get_pinned_messages(channel_id: str):
 			"creation",
 			"bot",
 			"text",
+			"json",
 			"file",
 			"message_type",
 			"message_reactions",
@@ -497,6 +654,7 @@ def get_saved_messages(
 			raven_message.owner,
 			raven_message.creation,
 			raven_message.text,
+			raven_message.json,
 			raven_message.content,
 			raven_message.channel_id,
 			raven_message.file,
@@ -509,6 +667,7 @@ def get_saved_messages(
 			raven_message.thumbnail_height,
 			raven_message.is_bot_message,
 			raven_message.bot,
+			raven_message.hide_link_preview,
 			parent_channel.as_("parent_channel_id"),
 		)
 		# _liked_by is a JSON array of quoted user ids — quoting the pattern stops
@@ -934,12 +1093,15 @@ def _forward_payloads(message_id: str) -> list[dict]:
 		# front. `json` goes with it: it still holds the unquoted body, and the copy
 		# should have one body that carries the quote.
 		if payload.get("is_reply"):
-			quote = build_reply_blockquote(
-				payload.get("replied_message_details"), linked_message=member.get("linked_message")
-			)
-			if quote:
-				payload["text"] = quote + (payload.get("text") or "")
-			payload.pop("json", None)
+			# Voice, Location and Contact keep their own body: prepending the quote to a link
+			# would mangle it, and `json` is the content.
+			if payload.get("message_type") not in _JSON_PAYLOAD_TYPES:
+				quote = build_reply_blockquote(
+					payload.get("replied_message_details"), linked_message=member.get("linked_message")
+				)
+				if quote:
+					payload["text"] = quote + (payload.get("text") or "")
+				payload.pop("json", None)
 			# The copy carries the quote in its body, so it is not a reply: leaving the
 			# snapshot on it would be dead data describing another channel's message.
 			payload.pop("is_reply", None)
@@ -1014,6 +1176,16 @@ def add_forwarded_message_to_channel(channel_id: str, forwarded_message: dict):
 	return "message forwarded"
 
 
+def get_quoted_author_name(details) -> str:
+	"""The name to show for a quoted message. A bot message is shown under the bot, not its owner."""
+	bot = details.get("is_bot_message") and details.get("bot")
+	if bot:
+		return frappe.get_cached_value("Raven User", bot, "full_name") or bot
+
+	owner = details.get("owner")
+	return (owner and frappe.get_cached_value("User", owner, "full_name")) or owner or ""
+
+
 def build_reply_blockquote(replied_message_details=None, linked_message: str | None = None) -> str:
 	"""
 	Build a Tiptap-compatible blockquote (HTML) from the message a reply points at,
@@ -1036,7 +1208,7 @@ def build_reply_blockquote(replied_message_details=None, linked_message: str | N
 		details = frappe.db.get_value(
 			"Raven Message",
 			linked_message,
-			["text", "content", "message_type", "owner"],
+			["text", "content", "message_type", "owner", "is_bot_message", "bot"],
 			as_dict=True,
 		)
 
@@ -1048,8 +1220,7 @@ def build_reply_blockquote(replied_message_details=None, linked_message: str | N
 	if not details:
 		return ""
 
-	owner = details.get("owner")
-	author = (owner and frappe.get_cached_value("User", owner, "full_name")) or owner or ""
+	author = get_quoted_author_name(details)
 
 	# Text replies keep their rich HTML body; for any other type (Image, File, Poll, ...)
 	# `content` holds the derived teaser (e.g. the file/image name).
