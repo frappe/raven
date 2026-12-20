@@ -3,6 +3,7 @@ import { DocumentLinkInline } from "@components/features/message/renderers/Docum
 import { UserAvatar } from "@components/features/message/UserAvatar"
 import { ThreadChannelDetails } from "@components/features/threads/ThreadsList"
 import { GroupedAvatars } from "@components/ui/grouped-avatars"
+import { Skeleton } from "@components/ui/skeleton"
 import { UserData } from "@db"
 import { cn } from "@lib/utils"
 import _ from "@lib/translate"
@@ -64,11 +65,13 @@ export const BaseThreadMessage = ({
                 </div>
             </div>
 
-            {/* Participants and reply count */}
-            <div className="flex items-center gap-2 mt-3 ms-12 relative z-10">
-                {!channelDetails.isDirectMessage ? (
+            {/* Participants and reply count. The row is always one avatar tall, so it never changes height. */}
+            <div className="flex items-center gap-2 mt-3 ms-12 min-h-6 relative z-10">
+                {channelDetails.isDirectMessage ? null : channelDetails.participantsLoading ? (
+                    <ParticipantsSkeleton replied={count > 0} />
+                ) : (
                     <GroupedAvatars users={channelDetails.participants} max={3} size="xs" />
-                ) : <div className="h-6" />}
+                )}
                 {count > 0 ? (
                     <span className={cn("text-xs text-ink-gray-8", isUnread ? "font-bold" : "font-semibold")}>
                         {count === 1 ? _("1 Reply") : _("{0} Replies", [String(count)])}
@@ -79,3 +82,14 @@ export const BaseThreadMessage = ({
     )
 }
 
+/**
+ * Stands in for the avatars until the thread's members load, so the row keeps its height
+ * and the reply count stays where it is. A thread with replies usually has two people in it.
+ */
+const ParticipantsSkeleton = ({ replied }: { replied: boolean }) => (
+    <div className="flex -space-x-2">
+        {[...Array(replied ? 2 : 1).keys()].map((index) => (
+            <Skeleton key={index} className="h-6 w-6 rounded-full border-2 border-surface-base" />
+        ))}
+    </div>
+)
