@@ -1,6 +1,6 @@
 import dayjs from "dayjs"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { FRAPPE_DATETIME_FORMAT, SYSTEM_TIMEZONE, applyTimeFormat, clockFormat, formatRelativeDate } from "./date"
+import { FRAPPE_DATETIME_FORMAT, SYSTEM_TIMEZONE, clockFormat, formatRelativeDate } from "./date"
 
 /** Boot as the app sees it for a user with this Raven User time format. */
 const stubTimeFormat = (timeFormat: "12-hour" | "24-hour") =>
@@ -46,19 +46,5 @@ describe("formatRelativeDate", () => {
     it("shows the date without a time for older timestamps", () => {
         stubTimeFormat("24-hour")
         expect(formatRelativeDate(stored(dayjs().subtract(20, "day")))).toBe("May 26")
-    })
-})
-
-describe("applyTimeFormat", () => {
-    it("updates the cached boot the installed app relaunches from, then reloads", () => {
-        const data: Record<string, string> = { "raven-boot-cache": JSON.stringify({ raven_time_format: "12-hour", user: { name: "a" } }) }
-        vi.stubGlobal("localStorage", { getItem: (key: string) => data[key] ?? null, setItem: (key: string, value: string) => { data[key] = value } })
-        const reload = vi.fn()
-        vi.stubGlobal("window", { location: { reload } })
-
-        applyTimeFormat("24-hour")
-
-        expect(JSON.parse(data["raven-boot-cache"])).toEqual({ raven_time_format: "24-hour", user: { name: "a" } })
-        expect(reload).toHaveBeenCalledOnce()
     })
 })

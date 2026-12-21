@@ -10,13 +10,12 @@ import { Switch } from "@components/ui/switch"
 import { Button } from "@components/ui/button"
 import { useTheme } from "@components/theme-provider"
 import { customEmojiCategoriesAtom } from "@lib/emojiMart"
-import { DoubleTapReactionAtom, QuickEmojisAtom, type QuickEmoji, type TimeFormat, imageGroupingLayoutAtom } from "@utils/preferences"
+import { applyTimeFormat, DoubleTapReactionAtom, QuickEmojisAtom, type QuickEmoji, type TimeFormat, imageGroupingLayoutAtom } from "@utils/preferences"
 import { useQuickEmojiSuggestions } from "@utils/reactionUsage"
 import { EmojiFace } from "@components/common/EmojiFace"
 import { errorResponseToast } from "@components/ui/error-banner"
 import { PrefRow, PrefSection } from "./PrefRows"
 import _ from "@lib/translate"
-import { applyTimeFormat } from "@lib/date"
 
 /** A picked emoji from emoji-mart (`native` for standard, `src`/`id` for custom). */
 type PickedEmoji = { id: string; native?: string; src?: string }

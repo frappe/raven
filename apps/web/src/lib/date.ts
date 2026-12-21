@@ -5,8 +5,6 @@ import utc from 'dayjs/plugin/utc'
 import timezone from 'dayjs/plugin/timezone'
 import advancedFormat from 'dayjs/plugin/advancedFormat'
 import relativeTime from 'dayjs/plugin/relativeTime'
-import { patchBootCache } from '@utils/setup'
-import type { TimeFormat } from '@utils/preferences'
 dayjs.extend(utc)
 dayjs.extend(timezone)
 dayjs.extend(advancedFormat)
@@ -58,15 +56,6 @@ export const convertDateToTimeString = (date: Date): string => {
 
 /** Whether the user reads times on a 24-hour clock: their Raven User time format, from boot. */
 export const uses24HourClock = () => window.frappe?.boot?.raven_time_format === "24-hour"
-
-/**
- * Shows times in a newly saved format. Reloads, since boot holds the format; the
- * installed app relaunches from its cached boot, so that copy is updated first.
- */
-export const applyTimeFormat = (timeFormat: TimeFormat) => {
-    patchBootCache({ raven_time_format: timeFormat })
-    window.location.reload()
-}
 
 /**
  * The dayjs pattern for a clock time in the user's time format: "h:mm A" or "HH:mm".
