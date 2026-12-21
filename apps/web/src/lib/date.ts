@@ -5,6 +5,8 @@ import utc from 'dayjs/plugin/utc'
 import timezone from 'dayjs/plugin/timezone'
 import advancedFormat from 'dayjs/plugin/advancedFormat'
 import relativeTime from 'dayjs/plugin/relativeTime'
+import { patchBootCache } from '@utils/setup'
+import type { TimeFormat } from '@utils/preferences'
 dayjs.extend(utc)
 dayjs.extend(timezone)
 dayjs.extend(advancedFormat)
@@ -54,9 +56,27 @@ export const convertDateToTimeString = (date: Date): string => {
     return dayjs(date).format(FRAPPE_DATETIME_FORMAT)
 }
 
+/** Whether the user reads times on a 24-hour clock: their Raven User time format, from boot. */
+export const uses24HourClock = () => window.frappe?.boot?.raven_time_format === "24-hour"
+
+/**
+ * Shows times in a newly saved format. Reloads, since boot holds the format; the
+ * installed app relaunches from its cached boot, so that copy is updated first.
+ */
+export const applyTimeFormat = (timeFormat: TimeFormat) => {
+    patchBootCache({ raven_time_format: timeFormat })
+    window.location.reload()
+}
+
+/**
+ * The dayjs pattern for a clock time in the user's time format: "h:mm A" or "HH:mm".
+ * Format every displayed time with it. `twelveHour` restyles the 12-hour form, e.g. "h:mma".
+ */
+export const clockFormat = (twelveHour = "h:mm A") => (uses24HourClock() ? "HH:mm" : twelveHour)
+
 /**
  * Compact timestamp for sidebar/list rows, chat-app convention:
- * today → "9:34 AM", yesterday → "Yesterday", within the week → "Tuesday",
+ * today → "9:34 AM" or "09:34", yesterday → "Yesterday", within the week → "Tuesday",
  * this year → "Jun 2", older → "Jun 2, 2025". ("3 days ago"-style relative
  * phrasing is too wordy for that slot.)
  */
@@ -64,7 +84,7 @@ export const formatRelativeDate = (timestamp?: string) => {
   if (!timestamp) return ""
   const d = getDateObject(timestamp)
   const startOfToday = dayjs().startOf("day")
-  if (d.isAfter(startOfToday)) return d.format("h:mm A")
+  if (d.isAfter(startOfToday)) return d.format(clockFormat())
   if (d.isAfter(startOfToday.subtract(1, "day"))) return _("Yesterday")
   if (d.isAfter(startOfToday.subtract(6, "day"))) return d.format("dddd")
   if (d.isSame(dayjs(), "year")) return d.format("MMM D")

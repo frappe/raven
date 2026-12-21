@@ -1,8 +1,8 @@
 import dayjs from "dayjs"
 // Importing SYSTEM_TIMEZONE also guarantees lib/date ran its dayjs.extend
 // calls — the tz plugin is registered before we use dayjs().tz() here.
-import { SYSTEM_TIMEZONE } from "@lib/date"
-import { getQuietHoursConfig, type TimeFormat } from "./preferences"
+import { SYSTEM_TIMEZONE, clockFormat } from "@lib/date"
+import { getQuietHoursConfig } from "./preferences"
 
 /**
  * "HH:MM:SS" (also "H:MM:SS" — a Python timedelta str drops the leading
@@ -23,23 +23,23 @@ const toOrgClock = (time: dayjs.Dayjs): dayjs.Dayjs => {
     }
 }
 
-/** A stored Time ("9:00:00" / "09:00:00") in the user's chosen time format —
+/** A stored Time ("9:00:00" / "09:00:00") in the user's time format —
  *  "9:00 AM" or "09:00". Empty string when unparseable. */
-export const formatStoredTime = (stored: string | undefined, timeFormat: TimeFormat): string => {
+export const formatStoredTime = (stored?: string): string => {
     if (!stored) return ""
     const [hours, minutes] = stored.split(":").map(Number)
     if (Number.isNaN(hours) || Number.isNaN(minutes)) return ""
-    return dayjs().hour(hours).minute(minutes).format(timeFormat === "12-hour" ? "h:mm A" : "HH:mm")
+    return dayjs().hour(hours).minute(minutes).format(clockFormat())
 }
 
 /** The org's working hours as a display range ("9:00 AM – 6:00 PM"), or null
  *  when not configured. Settings copy uses it so the hours are concrete, not
  *  abstract ("outside working hours" means little without the numbers). */
-export const formatWorkingHoursRange = (timeFormat: TimeFormat): string | null => {
+export const formatWorkingHoursRange = (): string | null => {
     const config = getQuietHoursConfig()
     if (!config) return null
-    const start = formatStoredTime(config.working_hours_start, timeFormat)
-    const end = formatStoredTime(config.working_hours_end, timeFormat)
+    const start = formatStoredTime(config.working_hours_start)
+    const end = formatStoredTime(config.working_hours_end)
     if (!start || !end) return null
     return `${start} – ${end}`
 }

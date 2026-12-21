@@ -3,6 +3,7 @@ import { atomWithLazy, atomWithStorage } from "jotai/utils"
 import { siteStorage } from "@lib/site"
 
 export type ChatStyle = "Simple" | "Left-Right"
+/** Raven User `time_format`. Displayed times read it through clockFormat() in @lib/date. */
 export type TimeFormat = "12-hour" | "24-hour"
 
 /**
@@ -18,11 +19,6 @@ export type TimeFormat = "12-hour" | "24-hour"
  * seed the defaults. Lazy init reads boot on first use instead.
  */
 export const chatStyleAtom = atomWithLazy<ChatStyle>(() => (window.frappe?.boot?.chat_style as ChatStyle | undefined) ?? "Simple")
-
-/**
- * Time format: "12-hour" displays times like "12:00 PM"; "24-hour" displays times like "12:00" in all messages.
- */
-export const timeFormatAtom = atomWithLazy<TimeFormat>(() => (window.frappe?.boot?.raven_time_format as TimeFormat | undefined) ?? "12-hour")
 
 /**
  * Whether the user hides read receipts (two-way: theirs are invisible AND

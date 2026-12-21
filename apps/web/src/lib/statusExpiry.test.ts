@@ -1,5 +1,5 @@
 import dayjs from "dayjs"
-import { beforeAll, describe, expect, it, vi } from "vitest"
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
 import type { UserData } from "@db"
 import {
     durationEndsAt,
@@ -95,28 +95,35 @@ describe("getDurationEnd", () => {
 })
 
 describe("formatStatusUntil", () => {
-    it("shows the time for an end later today, in the user's time format", () => {
-        const end = dayjs("2026-11-25 15:30:00")
-        expect(formatStatusUntil(end, "12-hour", NOW)).toBe("Until 3:30 PM")
-        expect(formatStatusUntil(end, "24-hour", NOW)).toBe("Until 15:30")
+    it("shows the time for an end later today", () => {
+        expect(formatStatusUntil(dayjs("2026-11-25 15:30:00"), NOW)).toBe("Until 3:30 PM")
+    })
+
+    describe("for a 24-hour user", () => {
+        beforeEach(() => vi.stubGlobal("window", { frappe: { boot: { raven_time_format: "24-hour" } } }))
+        afterEach(() => vi.stubGlobal("window", {}))
+
+        it("shows the time for an end later today on a 24-hour clock", () => {
+            expect(formatStatusUntil(dayjs("2026-11-25 15:30:00"), NOW)).toBe("Until 15:30")
+        })
     })
 
     it("shows the weekday for an end within the next 6 days", () => {
-        expect(formatStatusUntil(dayjs("2026-11-28 09:00:00"), "12-hour", NOW)).toBe("Until Sat")
-        expect(formatStatusUntil(dayjs("2026-12-01 23:59:59"), "12-hour", NOW)).toBe("Until Tue")
+        expect(formatStatusUntil(dayjs("2026-11-28 09:00:00"), NOW)).toBe("Until Sat")
+        expect(formatStatusUntil(dayjs("2026-12-01 23:59:59"), NOW)).toBe("Until Tue")
     })
 
     it("shows the date for an end a week or more away", () => {
-        expect(formatStatusUntil(dayjs("2026-12-02 09:00:00"), "12-hour", NOW)).toBe("Until 2 Dec")
-        expect(formatStatusUntil(dayjs("2026-12-05 09:00:00"), "12-hour", NOW)).toBe("Until 5 Dec")
+        expect(formatStatusUntil(dayjs("2026-12-02 09:00:00"), NOW)).toBe("Until 2 Dec")
+        expect(formatStatusUntil(dayjs("2026-12-05 09:00:00"), NOW)).toBe("Until 5 Dec")
     })
 })
 
 describe("formatStatusEnd", () => {
     it("is the bare end, for use inside a sentence", () => {
-        expect(formatStatusEnd(dayjs("2026-11-25 15:30:00"), "12-hour", NOW)).toBe("3:30 PM")
-        expect(formatStatusEnd(dayjs("2026-11-28 09:00:00"), "12-hour", NOW)).toBe("Sat")
-        expect(formatStatusEnd(dayjs("2026-12-05 09:00:00"), "12-hour", NOW)).toBe("5 Dec")
+        expect(formatStatusEnd(dayjs("2026-11-25 15:30:00"), NOW)).toBe("3:30 PM")
+        expect(formatStatusEnd(dayjs("2026-11-28 09:00:00"), NOW)).toBe("Sat")
+        expect(formatStatusEnd(dayjs("2026-12-05 09:00:00"), NOW)).toBe("5 Dec")
     })
 })
 

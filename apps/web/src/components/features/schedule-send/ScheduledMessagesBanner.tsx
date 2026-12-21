@@ -1,9 +1,8 @@
-import { useAtomValue, useSetAtom } from "jotai"
+import { useSetAtom } from "jotai"
 import { useNavigate } from "react-router-dom"
 import { CalendarClockIcon, CircleAlertIcon } from "lucide-react"
 import { Button } from "@components/ui/button"
 import { useIsMobile } from "@hooks/use-mobile"
-import { timeFormatAtom } from "@utils/preferences"
 import { formatDateTimeLabel, fromServerDatetime } from "@lib/timeUtils"
 import { cn } from "@lib/utils"
 import _ from "@lib/translate"
@@ -17,7 +16,6 @@ import { scheduledMessagesDialogOpenAtom, useChannelScheduledMessages } from "./
  */
 export const ScheduledMessagesBanner = ({ channelID }: { channelID: string }) => {
     const rows = useChannelScheduledMessages(channelID)
-    const timeFormat = useAtomValue(timeFormatAtom)
     const setDialogOpen = useSetAtom(scheduledMessagesDialogOpenAtom)
     const navigate = useNavigate()
     const isMobile = useIsMobile()
@@ -30,9 +28,9 @@ export const ScheduledMessagesBanner = ({ channelID }: { channelID: string }) =>
     const text = failed > 0
         ? (failed === 1 ? _("A scheduled message failed to send.") : _("{0} scheduled messages failed to send.", [String(failed)]))
         : rows.length === 1 && next
-            ? _("Message scheduled for {0}.", [formatDateTimeLabel(fromServerDatetime(next.scheduled_time), timeFormat)])
+            ? _("Message scheduled for {0}.", [formatDateTimeLabel(fromServerDatetime(next.scheduled_time))])
             : next
-                ? _("{0} messages scheduled, next on {1}.", [String(rows.length), formatDateTimeLabel(fromServerDatetime(next.scheduled_time), timeFormat)])
+                ? _("{0} messages scheduled, next on {1}.", [String(rows.length), formatDateTimeLabel(fromServerDatetime(next.scheduled_time))])
                 : _("{0} messages scheduled.", [String(rows.length)])
 
     const view = () => {

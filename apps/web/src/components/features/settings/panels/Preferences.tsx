@@ -4,7 +4,7 @@ import { Separator } from "@components/ui/separator"
 import { SettingsPanelDescription, SettingsPanelHeader, SettingsPanelTitle, SettingsPanelContent, SettingsFormLabel, SettingsFormDescription, SettingsFormRow, SettingsSectionHeader } from "@components/ui/settings-dialog"
 import { Switch } from "@components/ui/switch"
 import { useAtom, useAtomValue } from "jotai"
-import { EnterKeyBehaviourAtom, QuickEmojisAtom, QuietHoursNudge, hideReadReceiptsAtom, openChannelAutomaticallyAtom, openDirectMessageAutomaticallyAtom, quietHoursConfigAtom, quietHoursNudgeAtom, timeFormatAtom } from "@utils/preferences"
+import { EnterKeyBehaviourAtom, QuickEmojisAtom, QuietHoursNudge, hideReadReceiptsAtom, openChannelAutomaticallyAtom, openDirectMessageAutomaticallyAtom, quietHoursConfigAtom, quietHoursNudgeAtom } from "@utils/preferences"
 import { useQuickEmojiSuggestions } from "@utils/reactionUsage"
 import { EmojiFace } from "@components/common/EmojiFace"
 import { formatWorkingHoursRange } from "@utils/quietHours"
@@ -40,8 +40,6 @@ const Preferences = () => {
     const [openDirectMessageAutomatically, setOpenDirectMessageAutomatically] = useAtom(openDirectMessageAutomaticallyAtom)
     // A phone never opens a channel on its own: the list is the page. The rows would do nothing there.
     const isMobile = useIsMobile()
-    // Working hours in the copy below render in the user's chosen time format.
-    const timeFormat = useAtomValue(timeFormatAtom)
 
     const updateValue = (fieldname: string, value: string | number) => {
         if (!myProfile?.name) return;
@@ -240,7 +238,7 @@ const Preferences = () => {
                                 <div className="flex flex-col">
                                     <SettingsFormLabel htmlFor="quiet_hours_nudge">{_("Messaging after hours")}</SettingsFormLabel>
                                     <SettingsFormDescription>
-                                        {_("Choose what Raven should do when you message someone outside working hours ({0}). Silent messages don't ping anyone - they'll see it when they're back.", [formatWorkingHoursRange(timeFormat) ?? ""])}
+                                        {_("Choose what Raven should do when you message someone outside working hours ({0}). Silent messages don't ping anyone - they'll see it when they're back.", [formatWorkingHoursRange() ?? ""])}
                                     </SettingsFormDescription>
                                 </div>
                                 <div className="min-w-52 flex justify-end">

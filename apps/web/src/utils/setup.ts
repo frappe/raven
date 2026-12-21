@@ -25,15 +25,18 @@ export const markSetupDoneLocally = () => {
     }
 }
 
-/** The installed app's offline launch reads boot from this cache; keep its onboarded flag in step with the save. */
-export const markOnboardedInBootCache = () => {
+/** The installed app launches from this cached boot: patch it when a save changes a value boot carries. */
+export const patchBootCache = (patch: Record<string, unknown>) => {
     try {
         // The app stores the cache per site, under the same scoped key.
         const key = siteKey("raven-boot-cache")
         const cached = localStorage.getItem(key)
         if (!cached) return
-        localStorage.setItem(key, JSON.stringify({ ...JSON.parse(cached), raven_onboarded: 1 }))
+        localStorage.setItem(key, JSON.stringify({ ...JSON.parse(cached), ...patch }))
     } catch {
         // Corrupt or blocked storage: the next online launch caches a fresh boot.
     }
 }
+
+/** Keeps the cached boot's onboarded flag in step with the save, so an offline launch doesn't ask again. */
+export const markOnboardedInBootCache = () => patchBootCache({ raven_onboarded: 1 })

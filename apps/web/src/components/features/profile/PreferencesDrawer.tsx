@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { useAtom, useAtomValue, useSetAtom } from "jotai"
+import { useAtom, useAtomValue } from "jotai"
 import Picker from "@emoji-mart/react"
 import { useFrappePostCall } from "frappe-react-sdk"
 import { ArrowDownAzIcon, ClockIcon, ImagesIcon, LayoutPanelLeftIcon } from "lucide-react"
@@ -10,12 +10,13 @@ import { Switch } from "@components/ui/switch"
 import { Button } from "@components/ui/button"
 import { useTheme } from "@components/theme-provider"
 import { customEmojiCategoriesAtom } from "@lib/emojiMart"
-import { DoubleTapReactionAtom, QuickEmojisAtom, type QuickEmoji, type TimeFormat, timeFormatAtom, imageGroupingLayoutAtom } from "@utils/preferences"
+import { DoubleTapReactionAtom, QuickEmojisAtom, type QuickEmoji, type TimeFormat, imageGroupingLayoutAtom } from "@utils/preferences"
 import { useQuickEmojiSuggestions } from "@utils/reactionUsage"
 import { EmojiFace } from "@components/common/EmojiFace"
 import { errorResponseToast } from "@components/ui/error-banner"
 import { PrefRow, PrefSection } from "./PrefRows"
 import _ from "@lib/translate"
+import { applyTimeFormat } from "@lib/date"
 
 /** A picked emoji from emoji-mart (`native` for standard, `src`/`id` for custom). */
 type PickedEmoji = { id: string; native?: string; src?: string }
@@ -35,7 +36,6 @@ type PickedEmoji = { id: string; native?: string; src?: string }
 export const PreferencesDrawer = ({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) => {
     const { myProfile, mutate } = useCurrentRavenUser()
     const { call } = useFrappePostCall("frappe.client.set_value")
-    const setTimeFormat = useSetAtom(timeFormatAtom)
     const [quickEmojis, setQuickEmojis] = useAtom(QuickEmojisAtom)
     const [doubleTapReaction, setDoubleTapReaction] = useAtom(DoubleTapReactionAtom)
     const { themeValue } = useTheme()
@@ -58,8 +58,8 @@ export const PreferencesDrawer = ({ open, onOpenChange }: { open: boolean; onOpe
         if (!myProfile?.name) return
         call({ doctype: "Raven User", name: myProfile.name, fieldname, value })
             .then(() => {
-                if (fieldname === "time_format") setTimeFormat(value as TimeFormat)
-                mutate()
+                if (fieldname === "time_format") applyTimeFormat(value as TimeFormat)
+                else mutate()
             })
             .catch((e) => errorResponseToast(_("Could not update preference"), e, { position: "top-center" }))
     }

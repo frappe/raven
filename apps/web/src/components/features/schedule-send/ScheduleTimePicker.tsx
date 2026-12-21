@@ -7,8 +7,6 @@ import { Checkbox } from "@components/ui/checkbox"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@components/ui/select"
 import { useIsMobile } from "@hooks/use-mobile"
 import { useScheduleQuietHint } from "@hooks/useQuietHours"
-import { useAtomValue } from "jotai"
-import { timeFormatAtom } from "@utils/preferences"
 import _ from "@lib/translate"
 import { getAvailableTimeOptions, toServerDatetime, formatDateTimeLabel, type SchedulePick } from "@lib/timeUtils"
 import { cn } from "@lib/utils"
@@ -38,14 +36,13 @@ type ScheduleTimePickerProps = {
 export const ScheduleTimePicker = ({ onConfirm, onCancel, onPickChange, busy, label, confirmLabel, fieldsClassName = "md:w-1/2", messageOptions = false }: ScheduleTimePickerProps) => {
     const isMobile = useIsMobile()
     const [sendSilently, setSendSilently] = useState(false)
-    const timeFormat = useAtomValue(timeFormatAtom)
     const [date, setDate] = useState<Date>(() => new Date())
     // Next open slot today; "09:00" only when today has none left.
-    const [time, setTime] = useState(() => getAvailableTimeOptions(new Date(), timeFormat)[0]?.value ?? "09:00")
+    const [time, setTime] = useState(() => getAvailableTimeOptions(new Date())[0]?.value ?? "09:00")
 
     // A date change can strand the selected time in the past — snap forward to
     // the first still-available slot (derived, so the Select stays controlled).
-    const availableOptions = getAvailableTimeOptions(date, timeFormat)
+    const availableOptions = getAvailableTimeOptions(date)
     const effectiveTime = availableOptions.some((option) => option.value === time) ? time : availableOptions[0]?.value
     const effectiveOption = availableOptions.find((option) => option.value === effectiveTime)
 
@@ -110,7 +107,7 @@ export const ScheduleTimePicker = ({ onConfirm, onCancel, onPickChange, busy, la
                     size={isMobile ? "lg" : "md"}
                     loading={busy}
                     disabled={!pick}
-                    onClick={() => pick && onConfirm({ serverTime: toServerDatetime(pick), label: formatDateTimeLabel(pick, timeFormat), sendSilently })}
+                    onClick={() => pick && onConfirm({ serverTime: toServerDatetime(pick), label: formatDateTimeLabel(pick), sendSilently })}
                 >
                     {confirmLabel ?? _("Schedule")}
                 </Button>
