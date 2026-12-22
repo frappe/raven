@@ -9,6 +9,7 @@ import { useLocalStorage, useMediaQuery } from "usehooks-ts"
 import { useChannelUnread, useGroupUnreadCount, useWorkspaceUnread } from "@stores/unread/useChannelUnread"
 import { channelUnreadStore } from "@stores/unread/store"
 import { Badge } from "@components/ui/badge"
+import { SidebarInviteCard } from "./InviteCard"
 import { SidebarTrialCard } from "./TrialCard"
 import { RecapBanner, RecapRow } from "@components/features/recap/RecapBanner"
 import { Button } from "@components/ui/button"
@@ -200,6 +201,7 @@ export function ChannelSidebar() {
             {/* Desktop cards stack at the bottom, one gap apart. */}
             <div className="flex shrink-0 flex-col gap-2 p-2 empty:hidden">
                 {!isMobile && <RecapBanner />}
+                <SidebarInviteCard />
                 <SidebarTrialCard />
             </div>
         </nav>

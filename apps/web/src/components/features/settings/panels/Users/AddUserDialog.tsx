@@ -1,4 +1,4 @@
-import { useState, useContext } from "react"
+import { useState, useContext, type ReactNode } from "react"
 import { useController } from "react-hook-form"
 import { useForm } from "@lib/form"
 import { FrappeConfig, FrappeContext, useFrappePostCall } from "frappe-react-sdk"
@@ -51,13 +51,29 @@ const AddUserDialog = () => {
     useCreateHotkey(() => setOpen(true))
 
     return (
-        <Dialog open={open} onOpenChange={setOpen}>
+        <InviteUserDialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
                 <Button size="sm">
                     <PlusIcon />
                     {_("Add User")}
                 </Button>
             </DialogTrigger>
+        </InviteUserDialog>
+    )
+}
+
+type InviteUserDialogProps = {
+    open: boolean
+    onOpenChange: (open: boolean) => void
+    /** The dialog's trigger, for a caller that has one. */
+    children?: ReactNode
+}
+
+/** The dialog itself, opened by its caller. */
+export const InviteUserDialog = ({ open, onOpenChange, children }: InviteUserDialogProps) => {
+    return (
+        <Dialog open={open} onOpenChange={onOpenChange}>
+            {children}
             {/* Anchored to the top instead of centred: expanding a workspace's channels
                 then grows the dialog downward only, so the toggle just clicked stays put. */}
             <DialogContent className="sm:max-w-[480px] top-[10vh] translate-y-0 max-h-[80vh]">
@@ -65,7 +81,7 @@ const AddUserDialog = () => {
                     <DialogTitle>{_("Add User")}</DialogTitle>
                     <DialogDescription>{_("Invite a new user to Raven.")}</DialogDescription>
                 </DialogHeader>
-                {open && <UserForm onClose={() => setOpen(false)} />}
+                {open && <UserForm onClose={() => onOpenChange(false)} />}
             </DialogContent>
         </Dialog>
     )
