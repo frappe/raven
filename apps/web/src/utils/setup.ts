@@ -7,6 +7,9 @@ export const setupDoneStorageKey = () => siteKey("raven_setup_completed")
 export const isFrappeSetupComplete = (): boolean =>
     !!(window.frappe?.boot?.sysdefaults?.setup_complete ?? window.frappe?.boot?.setup_complete)
 
+/** Setup asks about usage data where it finishes the Framework's wizard, which would have asked. */
+export const setupAsksForUsageData = (): boolean => !!window.frappe?.boot?.raven_setup_asks_for_usage_data
+
 /** Boot flags it only for admins on a site that isn't set up. */
 export const isSetupPending = (): boolean => {
     if (!window.frappe?.boot?.raven_setup_pending) return false

@@ -176,12 +176,14 @@ def add_site_users(users: list[str] | str, workspace: str, channel: str | None =
 
 @frappe.whitelist(methods=["POST"])
 def complete_setup(
-	completed_steps: list[str] | str | None = None, skipped_steps: list[str] | str | None = None
+	completed_steps: list[str] | str | None = None,
+	skipped_steps: list[str] | str | None = None,
+	enable_telemetry: bool | None = None,
 ):
 	"""Ends the setup flow. A second admin finishing later is a no-op."""
 	frappe.only_for(SETUP_ADMIN_ROLES)
 
-	finish_frappe_setup()
+	finish_frappe_setup(enable_telemetry)
 	frappe.db.set_single_value("Raven Settings", "setup_completed", 1)
 	# Boot is cached per user and carries the flag; every admin's copy is now stale.
 	frappe.cache.delete_key("bootinfo")
@@ -198,21 +200,31 @@ def complete_setup(
 		)
 
 
-def finish_frappe_setup():
+def stands_in_for_frappe_wizard() -> bool:
 	"""
 	A Frappe Cloud signup opens Raven before the Framework's setup wizard. Frappe Cloud already
-	stored the region and made the first user, so the wizard is finished here with those values.
+	stored the region and made the first user, so Raven's setup finishes the wizard with those values.
 	Apps with wizard stages of their own, like ERPNext, still need the real wizard.
 	"""
+	return (
+		not frappe.is_setup_complete()
+		and is_frappe_cloud_site()
+		and not frappe.get_hooks("setup_wizard_stages")
+	)
+
+
+def asks_for_usage_data() -> bool:
+	"""The Framework's wizard asks whether to share usage data. Setup asks in its place, unless the site already shares it."""
+	return stands_in_for_frappe_wizard() and not frappe.get_system_settings("enable_telemetry")
+
+
+def finish_frappe_setup(enable_telemetry: bool | None = None):
+	"""Finishes the Framework's wizard where Raven's setup stands in for it."""
 	from frappe.desk.page.setup_wizard.setup_wizard import setup_complete
 
-	if (
-		frappe.is_setup_complete()
-		or not is_frappe_cloud_site()
-		or frappe.get_hooks("setup_wizard_stages")
-	):
+	if not stands_in_for_frappe_wizard():
 		return
-	result = setup_complete(frappe_setup_args())
+	result = setup_complete(frappe_setup_args(enable_telemetry))
 	if result.get("status") != "ok":
 		# Raven's setup still ends; the Framework wizard stays available in Desk.
 		frappe.log_error(
@@ -220,8 +232,11 @@ def finish_frappe_setup():
 		)
 
 
-def frappe_setup_args() -> dict:
-	"""What the wizard's first slide would have sent, from the values Frappe Cloud stored."""
+def frappe_setup_args(enable_telemetry: bool | None = None) -> dict:
+	"""
+	What the wizard's first slide would have sent, from the values Frappe Cloud stored. The usage
+	data choice is the admin's when setup asked for it, and the site's setting otherwise.
+	"""
 	settings = frappe.get_single("System Settings")
 	language = frappe.db.get_value("Language", settings.language, "language_name") or "English"
 	return {
@@ -230,7 +245,7 @@ def frappe_setup_args() -> dict:
 		"country": settings.country,
 		"timezone": settings.time_zone,
 		"currency": settings.currency,
-		"enable_telemetry": settings.enable_telemetry,
+		"enable_telemetry": settings.enable_telemetry if enable_telemetry is None else enable_telemetry,
 	}
 
 

@@ -7,7 +7,7 @@ import type { RavenUser } from "@raven/types/Raven/RavenUser"
 import { Button } from "@components/ui/button"
 import ErrorBanner from "@components/ui/error-banner"
 import { Form } from "@components/ui/form"
-import { DataField, PasswordField } from "@components/ui/form-elements"
+import { CheckboxFormField, DataField, PasswordField } from "@components/ui/form-elements"
 import { useIsMobile } from "@hooks/use-mobile"
 import _ from "@lib/translate"
 import { markOnboardedInBootCache } from "@utils/setup"
@@ -17,11 +17,13 @@ import { StepFooter } from "./StepFooter"
 import { useReportBusy } from "./useReportBusy"
 import type { SetupStepBodyProps } from "../types"
 
-type ProfileForm = { full_name: string; user_image: string; password: string }
+type ProfileForm = { full_name: string; user_image: string; password: string; share_usage_data: 0 | 1 }
 
 type ProfileStepProps = SetupStepBodyProps & {
     /** A Frappe Cloud signup lands here before any wizard asked for a password; the mobile app needs one. */
     askPassword?: boolean
+    /** Raven's setup finishes the Framework's wizard for that signup, so it asks what the wizard would have. */
+    askUsageData?: boolean
 }
 
 /** Name and photo, so the team knows who this is. Continue also marks the user onboarded. */
@@ -45,9 +47,11 @@ export const ProfileStep = (props: ProfileStepProps) => {
     return <ProfileFormBody key={myProfile.name} {...props} profile={myProfile} onSaved={() => mutate()} />
 }
 
-const ProfileFormBody = ({ isLast, finishing, onDone, onPreview, onBusyChange, profile, onSaved, askPassword = false }: ProfileStepProps & { profile: RavenUser; onSaved: () => void }) => {
+const ProfileFormBody = ({ setup, isLast, finishing, onDone, onPreview, onBusyChange, profile, onSaved, askPassword = false, askUsageData = false }: ProfileStepProps & { profile: RavenUser; onSaved: () => void }) => {
     // The name comes from the User record, which Frappe Cloud fills in at signup.
-    const form = useForm<ProfileForm>({ defaultValues: { full_name: profile.full_name ?? "", user_image: profile.user_image ?? "", password: "" } })
+    const form = useForm<ProfileForm>({
+        defaultValues: { full_name: profile.full_name ?? "", user_image: profile.user_image ?? "", password: "", share_usage_data: setup.shareUsageData ? 1 : 0 },
+    })
     const typedName = useWatch({ control: form.control, name: "full_name" })
     const typedImage = useWatch({ control: form.control, name: "user_image" })
     const typedPassword = useWatch({ control: form.control, name: "password" })
@@ -71,7 +75,7 @@ const ProfileFormBody = ({ isLast, finishing, onDone, onPreview, onBusyChange, p
                 if (window.frappe?.boot) window.frappe.boot.raven_onboarded = 1
                 markOnboardedInBootCache()
                 onSaved()
-                onDone()
+                onDone(askUsageData ? { shareUsageData: values.share_usage_data === 1 } : undefined)
             })
             .catch(() => { })
     }
@@ -108,6 +112,7 @@ const ProfileFormBody = ({ isLast, finishing, onDone, onPreview, onBusyChange, p
                         inputProps={{ autoComplete: "new-password" }}
                     />
                 )}
+                {askUsageData && <CheckboxFormField name="share_usage_data" label={_("Share usage data to help us improve")} />}
                 <StepFooter>
                     <Button type="submit" variant="solid" size="md" loading={loading || finishing} disabled={!typedName?.trim() || (askPassword && !typedPassword) || uploadingPhoto}>
                         {isLast ? _("Finish") : _("Continue")}

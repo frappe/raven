@@ -21,6 +21,8 @@ export type SetupState = {
     channel?: { id: string; name: string }
     invited: Invitee[]
     addedSiteUsers: SiteUser[]
+    /** The admin's answer, where setup asked about sharing usage data */
+    shareUsageData?: boolean
 }
 
 export type SetupStepBodyProps = {
