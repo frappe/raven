@@ -15,7 +15,7 @@ import { hasRole } from "@lib/permissions"
 import _ from "@lib/translate"
 import { cn } from "@lib/utils"
 import { isFrappeCloudSite } from "@lib/frappe"
-import { isFrappeSetupComplete, markSetupDoneLocally } from "@utils/setup"
+import { isFrappeSetupComplete, markSetupDoneLocally, setupAsksForUsageData } from "@utils/setup"
 import { getSetupSteps, getSetupStepTitle, type SetupStepName, type StepStatus, type StepStatuses } from "./steps"
 import { ChannelStep } from "./steps/ChannelStep"
 import { HRStep } from "./steps/HRStep"
@@ -121,7 +121,9 @@ const SetupPage = ({ mode, onFinished }: { mode: "admin" | "profile"; onFinished
         // Members only set up their profile; completing the site is the admin flow's.
         const completesSite = mode === "admin"
         // The local flag ends the flow even if this save fails.
-        const save = completesSite ? completeSetup({ completed_steps: withStatus("completed"), skipped_steps: withStatus("skipped") }) : Promise.resolve()
+        const save = completesSite
+            ? completeSetup({ completed_steps: withStatus("completed"), skipped_steps: withStatus("skipped"), enable_telemetry: finalSetup.shareUsageData })
+            : Promise.resolve()
         save
             .catch(() => { })
             .finally(() => {
@@ -278,7 +280,11 @@ const SetupPage = ({ mode, onFinished }: { mode: "admin" | "profile"; onFinished
                                 {getSetupStepTitle(shown)}
                             </h1>
                             {shown === "profile" ? (
-                                <ProfileStep {...shownProps} askPassword={mode === "admin" && isFrappeCloudSite() && !isFrappeSetupComplete()} />
+                                <ProfileStep
+                                    {...shownProps}
+                                    askPassword={mode === "admin" && isFrappeCloudSite() && !isFrappeSetupComplete()}
+                                    askUsageData={mode === "admin" && setupAsksForUsageData()}
+                                />
                             ) : shown === "workspace" ? (
                                 <WorkspaceStep {...shownProps} />
                             ) : shown === "channel" ? (
