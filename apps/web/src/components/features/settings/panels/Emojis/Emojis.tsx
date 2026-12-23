@@ -6,6 +6,7 @@ import { TablePagination } from '@components/ui/table-pagination'
 import { useFetchCustomEmojis } from '@hooks/fetchers/useFetchCustomEmojis'
 import usePaginatedList, { type ListQuery } from '@hooks/usePaginatedList'
 import useCreateHotkey from '@hooks/useCreateHotkey'
+import { useUser } from '@hooks/useUser'
 import { useSWRConfig } from 'frappe-react-sdk'
 import { useDebounceValue } from 'usehooks-ts'
 import { Input } from '@components/ui/input'
@@ -25,6 +26,11 @@ import { SearchIcon, SmilePlus } from 'lucide-react'
 import _, { withElements } from '@lib/translate'
 import AddCustomEmojiDialog from './AddEmojiDialog'
 import DeleteEmojiDialog from './DeleteEmojiDialog'
+
+const OwnerName = ({ owner }: { owner: string }) => {
+    const user = useUser(owner)
+    return <span className='truncate'>{user?.full_name ?? owner}</span>
+}
 
 const CustomEmojiEmptyState = ({ setOpen }: { setOpen: (open: boolean) => void }) => {
     return (
@@ -138,7 +144,7 @@ export const Emojis = () => {
             header: _('Uploaded By'),
             enableSorting: false,
             meta: { gridWidth: 'minmax(140px,1fr)' } satisfies ListViewColumnMeta,
-            cell: ({ row }) => <span className='truncate'>{row.original.owner}</span>,
+            cell: ({ row }) => <OwnerName owner={row.original.owner} />,
         },
         {
             id: 'creation',

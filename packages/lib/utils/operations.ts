@@ -1,14 +1,4 @@
 /**
- * Function to remove the current user from the DM Channel Name - used when the peer user is not found
- * @param channelName 
- * @param currentUser 
- * @returns 
- */
-export const replaceCurrentUserFromDMChannelName = (channelName: string, currentUser: string) => {
-    return channelName.replace(currentUser, '').replace(' _ ', '')
-}
-
-/**
  * Function to return extension of a file
  * @param filename name of the file with extension
  * @returns extension
