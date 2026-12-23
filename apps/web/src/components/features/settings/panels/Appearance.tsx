@@ -2,7 +2,7 @@ import { Separator } from "@components/ui/separator"
 import { SettingsPanelDescription, SettingsPanelHeader, SettingsPanelTitle, SettingsPanelContent, SettingsFormLabel, SettingsFormDescription, SettingsFormRow } from "@components/ui/settings-dialog"
 import { useTheme } from "@components/theme-provider"
 import { useAtom, useSetAtom } from "jotai"
-import { chatStyleAtom, imageGroupingLayoutAtom, timeFormatAtom, type ChatStyle, type TimeFormat } from "@utils/preferences"
+import { applyTimeFormat, chatStyleAtom, imageGroupingLayoutAtom, type ChatStyle, type TimeFormat } from "@utils/preferences"
 import _ from "@lib/translate"
 import { useFrappePostCall } from "frappe-react-sdk"
 import { toast } from "sonner"
@@ -385,13 +385,11 @@ const LinkPreviewBehaviour = () => {
     </SettingsFormRow>
 }
 
-/** Moved from Preferences — how times render is an appearance concern. Writes
- *  the Raven User field and mirrors into the boot-seeded atom so timestamps
- *  across the app reformat live, no reload. */
+/** How times render is an appearance concern. Writes the Raven User field, then
+ *  applies it with a reload: the time format comes from boot. */
 const TimeFormatSetting = () => {
 
-    const { myProfile, mutate } = useCurrentRavenUser()
-    const setTimeFormatAtomValue = useSetAtom(timeFormatAtom)
+    const { myProfile } = useCurrentRavenUser()
 
     const { call } = useFrappePostCall('frappe.client.set_value')
 
@@ -402,11 +400,7 @@ const TimeFormatSetting = () => {
             name: myProfile.name,
             fieldname: 'time_format',
             value: format
-        }).then(() => {
-            setTimeFormatAtomValue(format)
-            mutate()
-            toast.success(_("Time format updated"))
-        }).catch((e) => {
+        }).then(() => applyTimeFormat(format)).catch((e) => {
             errorResponseToast(_("Could not update time format"), e)
         })
     }

@@ -1,17 +1,12 @@
 import dayjs, { Dayjs } from "dayjs"
-import { SYSTEM_TIMEZONE, FRAPPE_DATETIME_FORMAT } from "@lib/date"
-import type { TimeFormat } from "@utils/preferences"
+import { SYSTEM_TIMEZONE, FRAPPE_DATETIME_FORMAT, clockFormat } from "@lib/date"
 import _ from "@lib/translate"
 
 // Future-time picking, shared by reminders and schedule-send. Every helper here is
-// pure dayjs + i18n, and every clock label takes the user's time format.
-
-/** The dayjs pattern for a clock time in the user's preferred format. */
-const clockFormat = (timeFormat: TimeFormat) => (timeFormat === "12-hour" ? "h:mm A" : "HH:mm")
+// pure dayjs + i18n, and every clock label is in the user's time format.
 
 /** Label for an HH:mm value in the user's time format: "9:15 PM" or "21:15". */
-export const formatTimeLabel = (hhmm: string, timeFormat: TimeFormat) =>
-    dayjs(`2000-01-01T${hhmm}`).format(clockFormat(timeFormat))
+export const formatTimeLabel = (hhmm: string) => dayjs(`2000-01-01T${hhmm}`).format(clockFormat())
 
 /** The 96 quarter-hour slot values, "00:00" to "23:45". */
 export const TIME_VALUES = Array.from({ length: 96 }, (_v, i) => {
@@ -27,7 +22,6 @@ export const TIME_VALUES = Array.from({ length: 96 }, (_v, i) => {
  */
 export const getAvailableTimeOptions = (
     date: Date | Dayjs,
-    timeFormat: TimeFormat,
     now: Dayjs = dayjs(),
     include?: string,
 ) => {
@@ -40,7 +34,7 @@ export const getAvailableTimeOptions = (
             return day.hour(hours).minute(minutes).isAfter(now)
         })
         : values
-    return future.map((value) => ({ value, label: formatTimeLabel(value, timeFormat) }))
+    return future.map((value) => ({ value, label: formatTimeLabel(value) }))
 }
 
 /** Local pick → the naive server-timezone datetime string the backend stores. */
@@ -50,10 +44,10 @@ export const toServerDatetime = (local: Dayjs) => local.tz(SYSTEM_TIMEZONE).form
 export { getDateObject as fromServerDatetime } from "@lib/date"
 
 /** Human label for toasts and list rows, e.g. "Mon, Aug 11 at 9:00 AM" or "Mon, Aug 11 at 21:00". */
-export const formatDateTimeLabel = (time: Dayjs, timeFormat: TimeFormat) => {
+export const formatDateTimeLabel = (time: Dayjs) => {
     // The year only earns its place when it isn't this year.
     const day = time.year() === dayjs().year() ? "ddd, MMM D" : "ddd, MMM D, YYYY"
-    return time.format(`${day} [at] ${clockFormat(timeFormat)}`)
+    return time.format(`${day} [at] ${clockFormat()}`)
 }
 
 /** The delivery sweeps run every 5 minutes; times off that grid fire late.
@@ -70,9 +64,9 @@ export type ReminderPreset = { id: string; label: string; time: Dayjs }
 
 /** One-tap presets, sweep-grid aligned. Monday slot only on Fri/Sat —
  *  Sunday's Tomorrow IS Monday, and midweek it's noise. */
-export const getReminderPresets = (timeFormat: TimeFormat, now: Dayjs = dayjs()): ReminderPreset[] => {
+export const getReminderPresets = (now: Dayjs = dayjs()): ReminderPreset[] => {
     const at9 = (day: Dayjs) => day.hour(9).minute(0).second(0).millisecond(0)
-    const nine = formatTimeLabel("09:00", timeFormat)
+    const nine = formatTimeLabel("09:00")
     const presets: ReminderPreset[] = [
         { id: "20m", label: _("In 20 minutes"), time: ceilToStep(now.add(20, "minute"), 5) },
         { id: "1h", label: _("In 1 hour"), time: ceilToStep(now.add(1, "hour"), 5) },

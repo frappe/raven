@@ -23,8 +23,8 @@ import { Switch } from '@components/ui/switch'
 import { SettingsFormDescription, SettingsFormLabel, SettingsFormRow } from '@components/ui/settings-dialog'
 import type { RavenSettings } from '@raven/types/Raven/RavenSettings'
 import _ from '@lib/translate'
-import { useAtomValue, useSetAtom } from 'jotai'
-import { quietHoursConfigAtom, timeFormatAtom } from '@utils/preferences'
+import { useSetAtom } from 'jotai'
+import { quietHoursConfigAtom } from '@utils/preferences'
 import { formatStoredTime } from '@utils/quietHours'
 import { Label } from '@components/ui/label'
 
@@ -66,13 +66,12 @@ const snapToHalfHour = (value: string): string => {
 
 const QuietHoursAdminRow = ({ withSeparator }: { withSeparator: boolean }) => {
     const { ravenSettings } = useRavenSettings()
-    const timeFormat = useAtomValue(timeFormatAtom)
 
     const enabled = !!ravenSettings?.enable_quiet_hours
     // Formats the LIVE saved values (not boot — a just-saved change shows
     // immediately), in the viewing admin's own time format.
     const summary = enabled
-        ? `${formatStoredTime(ravenSettings?.working_hours_start, timeFormat)} to ${formatStoredTime(ravenSettings?.working_hours_end, timeFormat)}`
+        ? `${formatStoredTime(ravenSettings?.working_hours_start)} to ${formatStoredTime(ravenSettings?.working_hours_end)}`
         : _('Configure')
 
     return (

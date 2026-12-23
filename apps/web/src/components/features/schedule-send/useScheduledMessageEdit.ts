@@ -8,7 +8,6 @@ import { useRavenEditor } from "@components/features/editor/useRavenEditor"
 import { useEditorState } from "@tiptap/react"
 import { errorResponseToast } from "@components/ui/error-banner"
 import { useIsMobile } from "@hooks/use-mobile"
-import { timeFormatAtom } from "@utils/preferences"
 import { getFileName } from "@raven/lib/utils/operations"
 import {
     EPHEMERAL_UPLOADS_PREFIX, preparingFilesAtom, uploadedFilesAtom, uploadingFilesAtom, useAttachFile, type UploadedFile,
@@ -44,7 +43,6 @@ const toStagedFiles = (row: ScheduledMessageRow): UploadedFile[] => row.files.ma
  */
 export const useScheduledMessageEdit = (row: ScheduledMessageRow, { onDone, onCancel }: UseScheduledMessageEditOptions) => {
     const isMobile = useIsMobile()
-    const timeFormat = useAtomValue(timeFormatAtom)
     const { updateDoc, loading } = useFrappeUpdateDoc()
     const { db } = useContext(FrappeContext) as FrappeConfig
 
@@ -101,7 +99,7 @@ export const useScheduledMessageEdit = (row: ScheduledMessageRow, { onDone, onCa
     const [time, setTime] = useState(() => {
         const stored = fromServerDatetime(row.scheduled_time)
         if (stored.isAfter(dayjs())) return stored.format("HH:mm")
-        return getAvailableTimeOptions(new Date(), timeFormat)[0]?.value ?? "09:00"
+        return getAvailableTimeOptions(new Date())[0]?.value ?? "09:00"
     })
 
     // A date change back to today can strand the selected time in the past —
@@ -110,7 +108,7 @@ export const useScheduledMessageEdit = (row: ScheduledMessageRow, { onDone, onCa
         setDate(next)
         const [hours, minutes] = time.split(":").map(Number)
         if (!dayjs(next).hour(hours).minute(minutes).isAfter(dayjs())) {
-            const first = getAvailableTimeOptions(next, timeFormat)[0]
+            const first = getAvailableTimeOptions(next)[0]
             if (first) setTime(first.value)
         }
     }
@@ -118,7 +116,7 @@ export const useScheduledMessageEdit = (row: ScheduledMessageRow, { onDone, onCa
     // Today hides already-passed slots; other days offer the full list. The row's
     // time may sit off the 15-min grid, so it is included as its own option and the
     // Select keeps showing the seeded value.
-    const allTimeOptions = getAvailableTimeOptions(date, timeFormat, dayjs(), time)
+    const allTimeOptions = getAvailableTimeOptions(date, dayjs(), time)
 
     // submit/cancel are read through refs by the editor's (build-once) keydown
     // closure, so reassigning them each render keeps Enter/Escape calling the
@@ -209,7 +207,6 @@ export const useScheduledMessageEdit = (row: ScheduledMessageRow, { onDone, onCa
         time,
         setTime,
         allTimeOptions,
-        timeFormat,
         picked,
         pastPick,
         canSave,

@@ -1,13 +1,11 @@
 import { useRef, useState } from "react"
 import dayjs, { type Dayjs } from "dayjs"
 import { useFrappeGetCall } from "frappe-react-sdk"
-import { useAtomValue } from "jotai"
 import {
     DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
     DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger,
 } from "@components/ui/dropdown-menu"
 import { BellOffIcon, CalendarClockIcon, MoonIcon, SunIcon, SunriseIcon, SunsetIcon, type LucideIcon } from "lucide-react"
-import { timeFormatAtom } from "@utils/preferences"
 import { useScheduleQuietHint } from "@hooks/useQuietHours"
 import _ from "@lib/translate"
 import { getScheduleMenuSections, toServerDatetime, formatDateTimeLabel, formatTimeLabel } from "@lib/timeUtils"
@@ -36,11 +34,11 @@ export const useScheduleMenuSections = () => {
 
 /** Turn a picked slot into the payload the composer posts. Null if the slot has passed.
  *  Presets leave silent to delivery: quiet hours decide. */
-export const pickFromSlot = (slot: ScheduleMenuSlot, timeFormat: "12-hour" | "24-hour"): SchedulePick | null => {
+export const pickFromSlot = (slot: ScheduleMenuSlot): SchedulePick | null => {
     // The menu may have sat open across the slot's boundary. Re-check at click time
     // so we never post a time the server will reject as past.
     if (!slot.time.isAfter(dayjs())) return null
-    return { serverTime: toServerDatetime(slot.time), label: formatDateTimeLabel(slot.time, timeFormat), sendSilently: false }
+    return { serverTime: toServerDatetime(slot.time), label: formatDateTimeLabel(slot.time), sendSilently: false }
 }
 
 /** Marks a preset that lands outside working hours: a moon, or a bell-off when the
@@ -118,7 +116,6 @@ export const ScheduleSendMenu = ({ onSchedulePick, onScheduleSend, scheduleDisab
  * DropdownMenuSubContent so slot times are fresh on open without per-keystroke cost.
  */
 const ScheduleMenuSections = ({ onSchedulePick }: { onSchedulePick: (pick: SchedulePick) => void }) => {
-    const timeFormat = useAtomValue(timeFormatAtom)
     const sections = useScheduleMenuSections()
     return (
         <>
@@ -133,7 +130,7 @@ const ScheduleMenuSections = ({ onSchedulePick }: { onSchedulePick: (pick: Sched
                                 key={slot.id}
                                 className="justify-between gap-4"
                                 onSelect={() => {
-                                    const pick = pickFromSlot(slot, timeFormat)
+                                    const pick = pickFromSlot(slot)
                                     if (pick) onSchedulePick(pick)
                                 }}
                             >
@@ -143,7 +140,7 @@ const ScheduleMenuSections = ({ onSchedulePick }: { onSchedulePick: (pick: Sched
                                 </span>
                                 <span className="flex items-center gap-1.5 tabular-nums text-ink-gray-5">
                                     <QuietSlotMark time={slot.time} />
-                                    {formatTimeLabel(slot.time.format("HH:mm"), timeFormat)}
+                                    {formatTimeLabel(slot.time.format("HH:mm"))}
                                 </span>
                             </DropdownMenuItem>
                         )

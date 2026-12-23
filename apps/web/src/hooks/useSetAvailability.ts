@@ -1,5 +1,4 @@
 import { useFrappePostCall, type FrappeError } from "frappe-react-sdk"
-import { useAtomValue } from "jotai"
 import { toast } from "sonner"
 import useCurrentRavenUser from "@raven/lib/hooks/useCurrentRavenUser"
 import { errorResponseToast } from "@components/ui/error-banner"
@@ -7,7 +6,6 @@ import { useEffectiveStatus } from "@hooks/useEffectiveStatus"
 import { formatStatusEnd } from "@lib/statusExpiry"
 import { fromServerDatetime } from "@lib/timeUtils"
 import _ from "@lib/translate"
-import { timeFormatAtom } from "@utils/preferences"
 
 /** The values `Raven User.availability_status` can hold (besides the "" default). */
 export const availabilityOptions = () => [
@@ -31,7 +29,6 @@ export const availabilityLabel = (status: AvailabilityStatus) =>
 export const useSetAvailability = () => {
     const { myProfile, mutate } = useCurrentRavenUser()
     const status = useEffectiveStatus(myProfile)
-    const timeFormat = useAtomValue(timeFormatAtom)
     const { call, loading } = useFrappePostCall("frappe.client.set_value")
 
     /** `endsAt` is a server datetime; without one the status stays until changed. */
@@ -47,7 +44,7 @@ export const useSetAvailability = () => {
             await mutate()
             toast.success(
                 endsAt
-                    ? _("Status set to {0} until {1}", [availabilityLabel(availability), formatStatusEnd(fromServerDatetime(endsAt), timeFormat)])
+                    ? _("Status set to {0} until {1}", [availabilityLabel(availability), formatStatusEnd(fromServerDatetime(endsAt))])
                     : _("Status set to {0}", [availabilityLabel(availability)]),
             )
         } catch (e) {

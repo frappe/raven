@@ -3,12 +3,10 @@ import { Popover, PopoverContent, PopoverTrigger } from "@components/ui/popover"
 import { ScrollArea } from "@components/ui/scroll-area";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@components/ui/tooltip";
 import { UserAvatar } from "@components/features/message/UserAvatar";
-import { getDateObject } from "@lib/date";
-import { timeFormatAtom } from "@utils/preferences";
+import { clockFormat, getDateObject } from "@lib/date";
 import { useUsersById } from "@hooks/useMessageRowLookups";
 import { useIsMobile } from "@hooks/use-mobile";
 import _, { withElements } from "@lib/translate";
-import { useAtomValue } from "jotai";
 import React, { useMemo } from "react";
 
 interface SystemMessageProps {
@@ -78,7 +76,6 @@ const OthersRoster = ({ ids }: { ids: string[] }) => {
 }
 
 const SystemMessage: React.FC<SystemMessageProps> = ({ message, time, data }) => {
-    const timeFormat = useAtomValue(timeFormatAtom)
     const usersById = useUsersById()
     const isMobile = useIsMobile()
 
@@ -167,8 +164,8 @@ const SystemMessage: React.FC<SystemMessageProps> = ({ message, time, data }) =>
         try {
             const dateObj = getDateObject(time)
             return {
-                shortTime: dateObj.format(timeFormat === "12-hour" ? "hh:mm a" : "HH:mm"),
-                longTime: dateObj.format(timeFormat === "12-hour" ? "Do MMMM YYYY, hh:mm a" : "Do MMMM YYYY, HH:mm"),
+                shortTime: dateObj.format(clockFormat("hh:mm a")),
+                longTime: dateObj.format(`Do MMMM YYYY, ${clockFormat("hh:mm a")}`),
             }
         }
         catch (error) {

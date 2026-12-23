@@ -1,5 +1,4 @@
 import { Controller, useFormContext, useWatch } from "react-hook-form"
-import { useAtomValue } from "jotai"
 import dayjs from "dayjs"
 import cronstrue from "cronstrue"
 import { Button } from "@components/ui/button"
@@ -8,8 +7,8 @@ import { DataField, LinkFormField, SelectFormField } from "@components/ui/form-e
 import RichTextFormField from "@components/features/editor/RichTextFormField"
 import { SelectItem } from "@components/ui/select"
 import ChannelFormField from "@components/common/ChannelFormField"
-import { SYSTEM_TIMEZONE } from "@lib/date"
-import { timeFormatAtom } from "@utils/preferences"
+import { SYSTEM_TIMEZONE, uses24HourClock } from "@lib/date"
+import { formatTimeLabel } from "@lib/timeUtils"
 import ServerScriptsCallout from "./ServerScriptsCallout"
 import { ALL_DAYS, WEEKDAYS, isValidCron, type ScheduledMessageForm as FormValues } from "./cronSchedule"
 import _ from "@lib/translate"
@@ -194,15 +193,14 @@ const WeekdayChips = () => {
 const ScheduleSummary = () => {
     const { control } = useFormContext<FormValues>()
     const [frequency, time, days, date, cron] = useWatch({ control, name: ["event_frequency", "time", "days", "date", "cron"] })
-    const timeFormat = useAtomValue(timeFormatAtom)
 
     const formattedTime = time && /^\d{2}:\d{2}$/.test(time)
-        ? dayjs(`2000-01-01T${time}`).format(timeFormat === "12-hour" ? "h:mm A" : "HH:mm")
+        ? formatTimeLabel(time)
         : null
 
     let summary: string | null = null
     if (frequency === "Cron") {
-        summary = cron && isValidCron(cron) ? describeCron(cron, timeFormat === "24-hour") : null
+        summary = cron && isValidCron(cron) ? describeCron(cron) : null
     } else if (formattedTime) {
         if (frequency === "Every Day") {
             summary = _("Sent every day at {0}.", [formattedTime])
@@ -225,9 +223,9 @@ const ScheduleSummary = () => {
 }
 
 /** crontab.guru-style wording for a custom expression, or null when it cannot be read. */
-const describeCron = (cron: string, use24Hour: boolean): string | null => {
+const describeCron = (cron: string): string | null => {
     try {
-        return cronstrue.toString(cron.trim(), { use24HourTimeFormat: use24Hour, throwExceptionOnParseError: true }) + "."
+        return cronstrue.toString(cron.trim(), { use24HourTimeFormat: uses24HourClock(), throwExceptionOnParseError: true }) + "."
     } catch {
         return null
     }

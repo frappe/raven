@@ -3,11 +3,9 @@ import dayjs from "dayjs"
 import { Badge } from "@components/ui/badge"
 import { cn } from "@lib/utils"
 import type { RavenPoll } from "@raven/types/RavenMessaging/RavenPoll"
-import { getDateObject } from "@lib/date"
+import { clockFormat, getDateObject } from "@lib/date"
 import { HatGlassesIcon, LockIcon } from "lucide-react"
 import _ from "@lib/translate"
-import { timeFormatAtom } from "@utils/preferences"
-import { useAtomValue } from "jotai"
 
 export interface PollQuestionHeaderProps {
     poll: RavenPoll
@@ -18,20 +16,18 @@ export const PollQuestionHeader: React.FC<PollQuestionHeaderProps> = ({ poll, cl
     const isAnonymous = poll.is_anonymous === 1
     const isDisabled = poll.is_disabled === 1
 
-    const timeFormat = useAtomValue(timeFormatAtom)
-
     const endText = (() => {
         if (!poll.end_date || isDisabled) return null
         try {
             // getDateObject converts the server timestamp to the viewer's local
             // time, so the today/tomorrow comparisons are in their timezone.
             const end = getDateObject(poll.end_date)
-            const time = end.format(timeFormat === "12-hour" ? "h:mma" : "HH:mm")
+            const time = end.format(clockFormat("h:mma"))
             // "today/tomorrow at 5pm" instead of a full date the reader has to
             // mentally diff against now — near deadlines are when it matters.
             if (end.isSame(dayjs(), "day")) return _("This poll will end today at {0}.", [time])
             if (end.isSame(dayjs().add(1, "day"), "day")) return _("This poll will end tomorrow at {0}.", [time])
-            const date = end.format(timeFormat === "12-hour" ? "Do MMM YYYY - h:mma" : "Do MMM YYYY - HH:mm")
+            const date = end.format(`Do MMM YYYY - ${clockFormat("h:mma")}`)
             return _("This poll will end on {0}.", [date])
         } catch {
             return _("This poll will end on a future date.")

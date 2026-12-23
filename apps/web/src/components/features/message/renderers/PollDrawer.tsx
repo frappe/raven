@@ -15,7 +15,7 @@ import {
 import { X, MoreVertical, CheckCircle, LockIcon, ListChecksIcon, HatGlassesIcon } from "lucide-react"
 import { cn } from "@lib/utils"
 import { UserAvatar } from "../UserAvatar"
-import { getDateObject } from "@lib/date"
+import { clockFormat, getDateObject } from "@lib/date"
 import type { UserData } from "@db"
 import { getOptionPercentage, getPollStatus, isUserVote } from "./poll-components"
 import {
@@ -29,8 +29,6 @@ import {
 } from "@components/ui/alert-dialog"
 import _ from "@lib/translate"
 import { Separator } from "@components/ui/separator"
-import { useAtomValue } from "jotai"
-import { timeFormatAtom } from "@utils/preferences"
 import { errorResponseToast } from "@components/ui/error-banner"
 
 export interface PollDrawerProps {
@@ -62,7 +60,6 @@ export const PollDrawer: React.FC<PollDrawerProps> = ({ messageID, onClose }) =>
     const { call: retractVote, loading: retracting } = useFrappePostCall("raven.api.raven_poll.retract_vote")
     const [confirmClose, setConfirmClose] = useState(false)
     const { call: closePoll, loading: closing } = useFrappePostCall("raven.api.raven_poll.close_poll")
-    const timeFormat = useAtomValue(timeFormatAtom)
 
     // Rare — the cache is warm whenever the drawer is opened from a poll card
     if (!data) {
@@ -123,7 +120,7 @@ export const PollDrawer: React.FC<PollDrawerProps> = ({ messageID, onClose }) =>
         }
         try {
             const endDateObj = getDateObject(poll.end_date)
-            const formattedDate = endDateObj.format(timeFormat === "12-hour" ? "MMM D, h:mma" : "MMM D, HH:mm")
+            const formattedDate = endDateObj.format(`MMM D, ${clockFormat("h:mma")}`)
             return { text: _("Open until {0}", [formattedDate]), theme: "gray" }
         } catch {
             return { text: _("Open"), theme: "gray" }
@@ -206,7 +203,7 @@ export const PollDrawer: React.FC<PollDrawerProps> = ({ messageID, onClose }) =>
                                 />
                             )}
                             <span>{user?.full_name || poll.owner}</span>
-                            <span className="text-ink-gray-5 text-xs">{getDateObject(poll.creation).format(timeFormat === "12-hour" ? "MMM D, h:mma" : "MMM D, HH:mm")}</span>
+                            <span className="text-ink-gray-5 text-xs">{getDateObject(poll.creation).format(`MMM D, ${clockFormat("h:mma")}`)}</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <Badge>

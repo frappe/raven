@@ -1,9 +1,7 @@
 import { useState, type ReactNode } from "react"
-import { useAtomValue } from "jotai"
 import { CalendarClockIcon, ChevronDownIcon } from "lucide-react"
 import { Button } from "@components/ui/button"
 import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from "@components/ui/drawer"
-import { timeFormatAtom } from "@utils/preferences"
 import { DRAWER_EXIT_MS } from "@utils/drawer"
 import { formatTimeLabel, type SchedulePick } from "@lib/timeUtils"
 import { cn } from "@lib/utils"
@@ -73,7 +71,6 @@ const SheetBody = ({
     sendOptions, onSchedulePick, onScheduleSend, scheduleDisabled, close,
 }: Omit<ScheduleSendSheetProps, "open" | "onOpenChange"> & { close: () => void }) => {
     const [expanded, setExpanded] = useState(false)
-    const timeFormat = useAtomValue(timeFormatAtom)
     const sections = useScheduleMenuSections()
 
     return (
@@ -114,11 +111,11 @@ const SheetBody = ({
                                         trailing={
                                             <span className="flex items-center gap-1.5">
                                                 <QuietSlotMark time={slot.time} />
-                                                {formatTimeLabel(slot.time.format("HH:mm"), timeFormat)}
+                                                {formatTimeLabel(slot.time.format("HH:mm"))}
                                             </span>
                                         }
                                         onClick={() => {
-                                            const pick = pickFromSlot(slot, timeFormat)
+                                            const pick = pickFromSlot(slot)
                                             close()
                                             if (pick) onSchedulePick(pick)
                                         }}

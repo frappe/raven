@@ -2,7 +2,6 @@ import dayjs, { type Dayjs } from "dayjs"
 import type { UserData } from "@db"
 import { formatTimeLabel, toServerDatetime } from "@lib/timeUtils"
 import _ from "@lib/translate"
-import type { TimeFormat } from "@utils/preferences"
 
 // End times for availability and the written status. Stored as naive server-timezone
 // strings, which compare chronologically as text.
@@ -54,16 +53,16 @@ export const durationEndsAt = (id: Exclude<StatusDurationId, "custom">, now: Day
     id === "never" ? null : toServerDatetime(getDurationEnd(id, now))
 
 /** "3:30 PM" later today, "Fri" within 6 days, "3 Dec" beyond. */
-export const formatStatusEnd = (end: Dayjs, timeFormat: TimeFormat, now: Dayjs = dayjs()): string => {
+export const formatStatusEnd = (end: Dayjs, now: Dayjs = dayjs()): string => {
     const days = end.startOf("day").diff(now.startOf("day"), "day")
-    if (days === 0) return formatTimeLabel(end.format("HH:mm"), timeFormat)
+    if (days === 0) return formatTimeLabel(end.format("HH:mm"))
     if (days <= 6) return end.format("ddd")
     return end.format("D MMM")
 }
 
 /** "Until 3:30 PM", "Until Fri", "Until 3 Dec". */
-export const formatStatusUntil = (end: Dayjs, timeFormat: TimeFormat, now: Dayjs = dayjs()): string =>
-    _("Until {0}", [formatStatusEnd(end, timeFormat, now)])
+export const formatStatusUntil = (end: Dayjs, now: Dayjs = dayjs()): string =>
+    _("Until {0}", [formatStatusEnd(end, now)])
 
 /** At or past its end time, matching the server sweep. No end time never expires. */
 export const isExpired = (expiresAt: string | null | undefined, nowServer: string) =>

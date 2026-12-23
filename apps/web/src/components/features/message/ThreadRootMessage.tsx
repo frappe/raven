@@ -11,11 +11,9 @@ import { useUser } from "@hooks/useUser"
 import { useMessageBatch } from "@hooks/useMessageBatch"
 import { channelMessagesStore } from "@stores/messages/store"
 import type { Message } from "@raven/types/common/Message"
-import { getDateObject } from "@lib/date"
+import { clockFormat, getDateObject } from "@lib/date"
 import { attachmentCountLabel } from "@utils/messageUtils"
 import _ from "@lib/translate"
-import { useAtomValue } from "jotai"
-import { timeFormatAtom } from "@utils/preferences"
 
 /**
  * The thread's root (parent) message and its send batch, resolved with at
@@ -69,7 +67,6 @@ const rootPreviewText = (message: Message): string => {
  */
 export const ThreadRootMessage = ({ threadID, parentID }: { threadID: string; parentID?: string }) => {
 
-    const timeFormat = useAtomValue(timeFormatAtom)
     const { root: message, members } = useThreadRoot(threadID, parentID)
     const [expanded, setExpanded] = useState(false)
     const author = useUser(message && message.is_bot_message ? (message.bot ?? message.owner) : message?.owner)
@@ -106,7 +103,7 @@ export const ThreadRootMessage = ({ threadID, parentID }: { threadID: string; pa
                     <div className="flex items-center gap-2">
                         <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink-gray-9">{authorName}</span>
                         <span className="shrink-0 text-xs text-ink-gray-5">
-                            {getDateObject(message.creation).format(timeFormat === "12-hour" ? "MMM D, h:mma" : "MMM D, HH:mm")}
+                            {getDateObject(message.creation).format(`MMM D, ${clockFormat("h:mma")}`)}
                         </span>
                         <Button
                             variant="ghost"

@@ -1,13 +1,11 @@
 import { useMemo } from "react"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@components/ui/tooltip"
 import { useUser } from "@hooks/useUser"
-import { getDateObject } from "@lib/date"
+import { clockFormat, getDateObject } from "@lib/date"
 import { cn } from "@lib/utils"
 import _ from "@lib/translate"
 import { UserAvatar } from "../UserAvatar"
 import { UserProfileHoverCard } from "./UserProfileHoverCard"
-import { timeFormatAtom } from "@utils/preferences"
-import { useAtomValue } from "jotai"
 
 /**
  * Shared anatomy for everything rendered as a row in the chat stream
@@ -19,27 +17,20 @@ import { useAtomValue } from "jotai"
  *  times for a message timestamp. */
 export const useMessageTimes = (creation: string) => {
 
-    const timeFormat = useAtomValue(timeFormatAtom)
-
     return useMemo(() => {
         try {
             const dateObject = getDateObject(creation)
-            let format = "h:mm a"
-            let compactFormat = "h:mm"
-            if (timeFormat === "24-hour") {
-                format = "HH:mm"
-                compactFormat = "HH:mm"
-            }
+            const format = clockFormat("h:mm a")
 
             return {
                 shortTime: dateObject.format(format),
-                compactTime: dateObject.format(compactFormat),
+                compactTime: dateObject.format(clockFormat("h:mm")),
                 longTime: dateObject.format(`Do MMMM YYYY, ${format}`),
             }
         } catch {
             return { shortTime: creation, compactTime: creation, longTime: creation }
         }
-    }, [creation, timeFormat])
+    }, [creation])
 }
 
 /** How a row sits in the stream. "simple" is the classic layout. In

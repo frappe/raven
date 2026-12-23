@@ -1,5 +1,4 @@
 import { useMemo } from "react"
-import { useAtomValue } from "jotai"
 import cronstrue from "cronstrue"
 import { useFrappeDocTypeEventListener, useFrappeGetDocList } from "frappe-react-sdk"
 import type { ColumnDef } from "@tanstack/react-table"
@@ -13,7 +12,7 @@ import { SettingsPanelContent, SettingsPanelDescription, SettingsPanelHeader, Se
 import { Spinner } from "@components/ui/spinner"
 import { TablePagination } from "@components/ui/table-pagination"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@components/ui/tooltip"
-import { timeFormatAtom } from "@utils/preferences"
+import { uses24HourClock } from "@lib/date"
 import usePaginatedList from "@hooks/usePaginatedList"
 import useCreateHotkey from "@hooks/useCreateHotkey"
 import type { RavenSchedulerEvent } from "@raven/types/RavenIntegrations/RavenSchedulerEvent"
@@ -25,11 +24,10 @@ export const SCHEDULED_MESSAGES_LIST_KEY = "raven-scheduled-messages"
 
 /** The schedule in words, with the raw cron in a tooltip for anyone who wants it. */
 const ScheduleCell = ({ expression }: { expression?: string }) => {
-    const timeFormat = useAtomValue(timeFormatAtom)
     if (!expression) return <span className="text-ink-gray-5">—</span>
     let words: string
     try {
-        words = cronstrue.toString(expression, { use24HourTimeFormat: timeFormat === "24-hour", throwExceptionOnParseError: true })
+        words = cronstrue.toString(expression, { use24HourTimeFormat: uses24HourClock(), throwExceptionOnParseError: true })
     } catch {
         // An expression cronstrue cannot read is still shown, just as-is.
         return <span className="truncate font-mono text-p-sm text-ink-gray-7">{expression}</span>
