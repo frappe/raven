@@ -1,61 +1,95 @@
-import { useContext, useEffect, useRef } from "react"
-import { FrappeConfig, FrappeContext, useFrappeEventListener } from "frappe-react-sdk"
-import { markWindowSuspect } from "@stores/connectionFreshness"
-import { FrappeCallClient, reconcileStaleWindow } from "./loaders"
+import { useContext, useEffect } from "react"
+import { FrappeConfig, FrappeContext } from "frappe-react-sdk"
+import { FrappeCallClient, refetchMissedMessages } from "./loaders"
+import { subscribeToMessageEvents } from "./messageEvents"
 import { selectIsMissingMessage } from "./selectors"
 import { channelMessagesStore } from "./store"
 import { ROOM_DOCTYPE } from "./useMessageRoomSubscriptions"
 
 /** Time given to the channel room's own message_created event to arrive first. */
-const CHECK_DELAY = 2000
+export const CHECK_DELAY = 2000
 
-type ActivityEvent = {
-    channel_id?: string
-    last_message_timestamp?: string
-    event_type?: string
+/** Shortest time between two recoveries of the same channel. */
+export const COOLDOWN = 10000
+
+/**
+ * Checks, a little after a new-message ping, that the message reached the
+ * channel's window. Calls `recover` for a channel when it did not.
+ */
+export class MissedMessageRecovery {
+    private timers = new Map<string, ReturnType<typeof setTimeout>>()
+    /** Newest ping that arrived while a check was pending. It gets its own check next. */
+    private waiting = new Map<string, string>()
+    private recoveredAt = new Map<string, number>()
+
+    constructor(private recover: (channelID: string) => void) {}
+
+    /** One check per channel at a time: a busy channel must not postpone it forever. */
+    check(channelID: string, timestamp: string) {
+        if (!channelMessagesStore.isHydrated(channelID)) return
+        if (this.timers.has(channelID)) this.waiting.set(channelID, timestamp)
+        else this.schedule(channelID, timestamp)
+    }
+
+    private schedule(channelID: string, timestamp: string) {
+        const timer = setTimeout(() => this.run(channelID, timestamp), this.delayFor(channelID))
+        this.timers.set(channelID, timer)
+    }
+
+    /** A ping during the cooldown is checked when the cooldown ends. */
+    private delayFor(channelID: string) {
+        const recoveredAt = this.recoveredAt.get(channelID)
+        if (recoveredAt === undefined) return CHECK_DELAY
+        return Math.max(CHECK_DELAY, recoveredAt + COOLDOWN - Date.now())
+    }
+
+    private run(channelID: string, timestamp: string) {
+        this.timers.delete(channelID)
+        const waiting = this.waiting.get(channelID)
+        this.waiting.delete(channelID)
+        // getState on a channel evicted meanwhile would recreate it.
+        if (!channelMessagesStore.isHydrated(channelID)) return
+        if (selectIsMissingMessage(channelMessagesStore.getState(channelID), timestamp)) {
+            // The refetch also brings the message of a waiting ping.
+            this.recoveredAt.set(channelID, Date.now())
+            this.recover(channelID)
+        } else if (waiting) {
+            this.schedule(channelID, waiting)
+        }
+    }
+
+    stop() {
+        for (const timer of this.timers.values()) clearTimeout(timer)
+        this.timers.clear()
+        this.waiting.clear()
+    }
 }
 
 /**
  * A channel room join fails silently when the server's permission check errors,
  * and the channel then gets no live messages. New-message pings travel on other
- * rooms (global for channels, user for DMs and threads), so a ping for a message the store never received means
- * the join is dead: rejoin the room and refetch the window.
+ * rooms (everyone for channels, the user for DMs and threads), so a ping for a
+ * message the store never received means the join is dead: rejoin the room and
+ * refetch the window.
+ *
+ * The pings come from the message events bus. A second socket listener for the
+ * unread events here could remove the unread stores' own (see messageEvents).
  */
 export const useMissedMessageRecovery = () => {
     const { call, socket } = useContext(FrappeContext) as FrappeConfig
-    const timers = useRef(new Map<string, ReturnType<typeof setTimeout>>())
-
-    const check = (event: ActivityEvent) => {
-        const channelID = event?.channel_id
-        const timestamp = event?.last_message_timestamp
-        if (!channelID || !timestamp) return
-        if (event.event_type !== "new_message") return
-        // One check per channel at a time: a busy channel must not postpone it forever.
-        if (timers.current.has(channelID) || !channelMessagesStore.isHydrated(channelID)) return
-
-        timers.current.set(
-            channelID,
-            setTimeout(() => {
-                timers.current.delete(channelID)
-                // getState on a channel evicted meanwhile would recreate it.
-                if (!channelMessagesStore.isHydrated(channelID)) return
-                if (!selectIsMissingMessage(channelMessagesStore.getState(channelID), timestamp)) return
-                // The server ignores a join for a room we are already in.
-                socket?.emit("doc_subscribe", ROOM_DOCTYPE, channelID)
-                markWindowSuspect(channelID)
-                reconcileStaleWindow(call as FrappeCallClient, channelID)
-            }, CHECK_DELAY),
-        )
-    }
-
-    useFrappeEventListener("raven:unread_channel_count_updated", check)
-    useFrappeEventListener("raven:unread_thread_count_updated", check)
 
     useEffect(() => {
-        const pending = timers.current
+        const recovery = new MissedMessageRecovery((channelID) => {
+            // Safe to send again: at worst the server repeats its permission check.
+            socket?.emit("doc_subscribe", ROOM_DOCTYPE, channelID)
+            refetchMissedMessages(call as FrappeCallClient, channelID)
+        })
+        const unsubscribe = subscribeToMessageEvents((event) => {
+            if (event.kind === "pinged") recovery.check(event.channelID, event.timestamp)
+        })
         return () => {
-            for (const timer of pending.values()) clearTimeout(timer)
-            pending.clear()
+            unsubscribe()
+            recovery.stop()
         }
-    }, [])
+    }, [call, socket])
 }

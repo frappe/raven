@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest"
 import type { Message } from "@raven/types/common/Message"
-import { bumpConnectionEpoch, isWindowStale } from "@stores/connectionFreshness"
-import { reconcileStaleWindow, type FrappeCallClient } from "./loaders"
+import { bumpConnectionEpoch, getConnectionEpoch, isWindowStale, markWindowFresh } from "@stores/connectionFreshness"
+import { reconcileStaleWindow, refetchMissedMessages, type FrappeCallClient } from "./loaders"
 import { channelMessagesStore } from "./store"
 import { channelUnreadStore } from "@stores/unread/store"
 import { MAX_WINDOW_SIZE } from "./types"
@@ -136,5 +136,27 @@ describe("reconcileStaleWindow", () => {
         // An empty span means m0 was deleted during the gap; m1 anchors the retry.
         expect(calls.map((call) => call.params?.from_message).slice(0, 2)).toEqual(["m0", "m1"])
         expect(channelMessagesStore.getState(channelID).byId.has("m0")).toBe(false)
+    })
+})
+
+describe("refetchMissedMessages", () => {
+    it("refetches a window that was never marked stale", async () => {
+        const channelID = seedWindow(3)
+        markWindowFresh(channelID, getConnectionEpoch())
+        const { client, calls, state } = fakeClient()
+        state.reply = [msg("m0", 600), msg("m1", 601), msg("m2", 602), msg("missed", 700)]
+        await refetchMissedMessages(client, channelID)
+        expect(calls.map((call) => call.method)).toEqual(["raven.api.chat_stream.get_newer_messages"])
+        expect(channelMessagesStore.getState(channelID).order).toContain("missed")
+    })
+
+    it("loads the first page of a window with no messages", async () => {
+        const channelID = `ch-${++channelCounter}`
+        channelMessagesStore.setInitialPage(channelID, { messages: [] })
+        const { client, calls, state } = fakeClient()
+        state.reply = [msg("first", 700)]
+        await refetchMissedMessages(client, channelID)
+        expect(calls.map((call) => call.method)).toEqual(["raven.api.chat_stream.get_messages"])
+        expect(channelMessagesStore.getState(channelID).order).toEqual(["first"])
     })
 })
