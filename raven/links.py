@@ -59,6 +59,10 @@ PROVIDER_DOMAINS = [
 	("Frappe", ("frappe.io",)),
 ]
 
+# Mirror of matchMapLink in apps/web/src/lib/mapLinks.ts — keep in sync.
+GOOGLE_HOST = re.compile(r"^(www\.)?google\.(com|[a-z]{2}|com?\.[a-z]{2})$")
+GOOGLE_MAPS_HOST = re.compile(r"^maps\.google\.(com|[a-z]{2}|com?\.[a-z]{2})$")
+
 # Length of the unique url column on Raven Link Preview. Longer URLs never
 # get a preview doc. Truncating them would corrupt the join key.
 MAX_PREVIEW_URL_LENGTH = 500
@@ -157,9 +161,10 @@ def is_tracking_param(key: str) -> bool:
 def detect_provider(normalized_url: str | None) -> str:
 	"""
 	Classify a normalized URL into one of the Provider select options.
-	Pure domain matching, no network. The stored provider is only used for
-	search filtering. Rendering keeps the client's own matcher chain.
-	Returns "" for URLs that did not normalize (mailto, tel).
+	Domain matching with one path-aware rule (map links), no network. The
+	stored provider is only used for search filtering. Rendering keeps the
+	client's own matcher chain. Returns "" for URLs that did not normalize
+	(mailto, tel).
 	"""
 	if not normalized_url:
 		return ""
@@ -187,6 +192,18 @@ def detect_provider(normalized_url: str | None) -> str:
 			return "Raven Link"
 		if any(_path_is_under(path, prefix) for prefix in SITE_APP_PATH_PREFIXES):
 			return "Site Document Link"
+
+	# Map links are the one path-aware rule: google.com/search is not a map,
+	# google.com/maps is. Mirrors matchMapLink in the web client.
+	path = parts.path
+	if GOOGLE_MAPS_HOST.match(host) or host == "maps.app.goo.gl":
+		return "Google Maps"
+	if host == "goo.gl" and path.startswith("/maps"):
+		return "Google Maps"
+	if GOOGLE_HOST.match(host) and path.startswith("/maps"):
+		return "Google Maps"
+	if host in ("maps.apple.com", "maps.apple"):
+		return "Apple Maps"
 
 	for provider, domains in PROVIDER_DOMAINS:
 		for domain in domains:
@@ -311,7 +328,7 @@ def process_message_links(message_id: str):
 	newly fetched previews. In tests only the shells are created — no
 	network.
 	"""
-	from raven.link_fetcher import SKIP_PREVIEW_PROVIDERS, fill_preview
+	from raven.link_fetcher import fill_preview
 
 	rows = frappe.get_all(
 		"Raven Message Links",
@@ -323,29 +340,12 @@ def process_message_links(message_id: str):
 	fetched = []
 	for row in rows:
 		url = row.normalized_url
-		if not url or url in seen or len(url) > MAX_PREVIEW_URL_LENGTH:
-			continue
-		if row.provider in SKIP_PREVIEW_PROVIDERS:
-			continue
-		if is_preview_blocked(url):
+		if not url or url in seen:
 			continue
 		seen.add(url)
 
-		preview_name = frappe.db.get_value("Raven Link Preview", {"url": url})
-		if preview_name:
-			preview = frappe.get_doc("Raven Link Preview", preview_name)
-		else:
-			preview = frappe.new_doc("Raven Link Preview")
-			preview.url = url
-			preview.provider = row.provider or "Other"
-			preview.status = "Pending"
-			try:
-				preview.insert(ignore_permissions=True)
-			except (frappe.DuplicateEntryError, frappe.UniqueValidationError):
-				# Another job inserted the same URL first. Use theirs.
-				preview = frappe.get_doc("Raven Link Preview", {"url": url})
-
-		if frappe.flags.in_test or not _needs_fetch(preview):
+		preview = _preview_to_fetch(url, row.provider)
+		if not preview:
 			continue
 
 		if fill_preview(preview):
@@ -356,6 +356,55 @@ def process_message_links(message_id: str):
 
 	if fetched:
 		_publish_fetched_previews(message_id, fetched)
+
+
+def fetch_missing_preview(url: str, provider: str | None) -> None:
+	"""
+	Fetches the link's preview now if it still needs one. For a link shared
+	before previews existed. `url` must be a normalized URL the server took
+	from a message.
+	"""
+	from raven.link_fetcher import fill_preview
+
+	preview = _preview_to_fetch(url, provider)
+	if preview:
+		fill_preview(preview)
+
+
+def _preview_to_fetch(url: str, provider: str | None):
+	"""
+	The link's preview doc when it still has to be fetched. The doc is
+	created if the link has none. None when there is nothing to fetch. In
+	tests only the shell is created — no network.
+	"""
+	from raven.link_fetcher import SKIP_PREVIEW_PROVIDERS
+
+	if len(url) > MAX_PREVIEW_URL_LENGTH or provider in SKIP_PREVIEW_PROVIDERS:
+		return None
+	if is_preview_blocked(url):
+		return None
+
+	preview = _get_or_create_preview(url, provider)
+	if frappe.flags.in_test or not _needs_fetch(preview):
+		return None
+	return preview
+
+
+def _get_or_create_preview(url: str, provider: str | None):
+	preview_name = frappe.db.get_value("Raven Link Preview", {"url": url})
+	if preview_name:
+		return frappe.get_doc("Raven Link Preview", preview_name)
+
+	preview = frappe.new_doc("Raven Link Preview")
+	preview.url = url
+	preview.provider = provider or "Other"
+	preview.status = "Pending"
+	try:
+		preview.insert(ignore_permissions=True)
+	except (frappe.DuplicateEntryError, frappe.UniqueValidationError):
+		# Another job inserted the same URL first. Use theirs.
+		preview = frappe.get_doc("Raven Link Preview", {"url": url})
+	return preview
 
 
 def _needs_fetch(preview) -> bool:

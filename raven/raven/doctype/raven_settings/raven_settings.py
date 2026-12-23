@@ -49,6 +49,7 @@ class RavenSettings(Document):
 		push_notification_service: DF.Literal["Frappe Cloud", "Raven"]
 		setup_completed: DF.Check
 		show_if_a_user_is_on_leave: DF.Check
+		show_year_recap: DF.Check
 		use_website_favicon: DF.Check
 		vapid_public_key: DF.Data | None
 		working_hours_end: DF.Time | None
@@ -56,8 +57,8 @@ class RavenSettings(Document):
 	# end: auto-generated types
 
 	def on_update(self):
-		# Boot is cached per user and carries the key; every copy is now stale.
-		if self.has_value_changed("klipy_api_key"):
+		# Boot is cached per user and carries these values; every copy is now stale.
+		if self.has_value_changed("klipy_api_key") or self.has_value_changed("show_year_recap"):
 			frappe.cache.delete_key("bootinfo")
 
 	def validate(self):

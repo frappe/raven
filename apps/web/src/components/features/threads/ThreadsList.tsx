@@ -40,6 +40,8 @@ export type ThreadChannelDetails = {
     channelIcon?: React.ReactNode
     isDirectMessage?: boolean
     participants: UserData[]
+    /** True until the thread's members have loaded. The row shows placeholder avatars meanwhile. */
+    participantsLoading?: boolean
 }
 
 type RowLookups = {
@@ -111,7 +113,7 @@ const ThreadRow = memo(function ThreadRow({
     }, [call, thread.name, isChannelThread, hasBeenInView])
 
     // Members from the store (seeded by loadThreadDetails, kept live by channel_members_updated).
-    const { members } = useChannelMembers(thread.name, { autoFetch: false })
+    const { members, isLoading: membersLoading } = useChannelMembers(thread.name, { autoFetch: false })
     // Count from threadMetaStore (live via thread_reply); falls back to the row's fetch-time
     // value until this row's details land.
     const replyCount = useThreadReplyCount(thread.name) ?? thread.reply_count
@@ -132,10 +134,11 @@ const ThreadRow = memo(function ThreadRow({
                 ),
                 isDirectMessage: false,
                 participants: members,
+                participantsLoading: isChannelThread && membersLoading,
             }
         }
         return { channelName: undefined, channelIcon: undefined, isDirectMessage: false, participants: [] }
-    }, [channel, dmChannel, members, thread.is_dm_thread, peer])
+    }, [channel, dmChannel, members, membersLoading, isChannelThread, thread.is_dm_thread, peer])
 
     return (
         <LeavingRow leaving={leaving}>

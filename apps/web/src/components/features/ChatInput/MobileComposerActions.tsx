@@ -1,5 +1,5 @@
-import { useRef, useState } from "react"
-import { Plus, Camera, Images, FileBox, type LucideIcon, FilesIcon, ChartBar, Video, ImagePlay } from "lucide-react"
+import { useCallback, useRef, useState } from "react"
+import { Plus, Camera, Images, FileBox, type LucideIcon, FilesIcon, ChartBar, Video, Mic, ImagePlay, MapPin, UserRound } from "lucide-react"
 import { Button } from "@components/ui/button"
 import { Drawer, DrawerContent, DrawerDescription, DrawerNested, DrawerTitle, DrawerTrigger } from "@components/ui/drawer"
 import { useSetAtom } from "jotai"
@@ -9,6 +9,7 @@ import AttachFrappeDocumentDialog from "./AttachFrappeDocumentDialog"
 import { GifSheet } from "./gifs/GifSheet"
 import { preconnectKlipy, type KlipyGif } from "@lib/klipy"
 import { isAndroid } from "@utils/platform"
+import { unlockAudioContext } from "@lib/audioContext"
 import _ from "@lib/translate"
 
 /** Numbers each native pick, so its rows are cleared together. */
@@ -42,6 +43,9 @@ export const MobileComposerActions = ({
     channelID,
     inEditor = false,
     onPickGif,
+    onRecord,
+    onShareLocation,
+    onShareContact,
 }: {
     channelID: string
     /** Inside a scheduled message's editor box: file tiles only (it can't add a poll or a
@@ -49,6 +53,12 @@ export const MobileComposerActions = ({
     inEditor?: boolean
     /** Sends a picked GIF; the GIF tile shows only when it's passed. */
     onPickGif?: (gif: KlipyGif, query: string) => void
+    /** Starts a voice note; absent when this device can't record. */
+    onRecord?: () => void
+    /** Opens the location picker after the sheet closes; absent when this device can't share one. */
+    onShareLocation?: () => void
+    /** Opens the contact picker after the sheet closes; absent when this device can't share one. */
+    onShareContact?: () => void
 }) => {
     const [sheetOpen, setSheetOpen] = useState(false)
     // In the edit sheet this sheet stacks on top of it, pushing it back like the other nested sheets.
@@ -62,8 +72,19 @@ export const MobileComposerActions = ({
     const videoCaptureRef = useRef<HTMLInputElement>(null)
     const galleryInputRef = useRef<HTMLInputElement>(null)
     const fileInputRef = useRef<HTMLInputElement>(null)
+    // A tile's follow-up starts once the sheet is gone: overlays fight for focus, and the recorder's start-up stalls the exit.
+    const afterClose = useRef<(() => void) | null>(null)
+    const sheetBody = useCallback(
+        () => () => {
+            const open = afterClose.current
+            afterClose.current = null
+            open?.()
+        },
+        [],
+    )
 
     const iosApp = !!import.meta.env.VITE_NATIVE && window.Capacitor?.getPlatform() === "ios"
+    const androidApp = !!import.meta.env.VITE_NATIVE && window.Capacitor?.getPlatform() === "android"
     // The ternary keeps the native chunk out of browser builds entirely.
     const pickNative = import.meta.env.VITE_NATIVE
         ? (kind: "files" | "photos") => {
@@ -98,6 +119,32 @@ export const MobileComposerActions = ({
         ...(isAndroid ? [{ icon: Video, label: _("Video"), onSelect: () => videoCaptureRef.current?.click() }] : []),
         { icon: Images, label: _("Photos"), onSelect: () => (iosApp ? pickNative("photos") : galleryInputRef.current?.click()) },
         { icon: FilesIcon, label: _("Files"), onSelect: () => (iosApp ? pickNative("files") : fileInputRef.current?.click()) },
+        ...(onRecord
+            ? [{
+                icon: Mic,
+                label: _("Voice note"),
+                onSelect: () => {
+                    // In the tap: iOS only lets audio start from a user gesture.
+                    unlockAudioContext()
+                    afterClose.current = onRecord
+                },
+            }]
+            : []),
+        ...(onShareLocation
+            ? [{ icon: MapPin, label: _("Location"), onSelect: () => { afterClose.current = onShareLocation } }]
+            : []),
+        ...(onShareContact
+            ? [{
+                icon: UserRound,
+                label: _("Contact"),
+                onSelect: () => {
+                    // The native picker sits above the WebView: open it while the sheet closes, like Photos.
+                    // The Android app opens its Phone/Email chooser (a web drawer) instead, so that waits.
+                    if (androidApp) afterClose.current = onShareContact
+                    else onShareContact()
+                },
+            }]
+            : []),
         ...(inEditor ? [] : [
             { icon: ChartBar, label: _("Poll"), onSelect: () => setPollOpen(true) },
             { icon: FileBox, label: _("Document"), onSelect: () => setDocOpen(true) },
@@ -135,7 +182,7 @@ export const MobileComposerActions = ({
                     <DrawerTitle className="sr-only">{_("Composer actions")}</DrawerTitle>
                     <DrawerDescription className="sr-only">{inEditor ? _("Attach files") : _("Attach files, polls and more")}</DrawerDescription>
                     {/* Circle icon tiles, WhatsApp-style — every option is an icon */}
-                    <div className="grid grid-cols-4 gap-x-2 gap-y-6 px-4 pt-6 pb-10">
+                    <div ref={sheetBody} className="grid grid-cols-4 gap-x-2 gap-y-6 px-4 pt-6 pb-10">
                         {tiles.map((tile) => (
                             <button
                                 key={tile.label}

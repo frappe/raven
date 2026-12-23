@@ -7,7 +7,8 @@ from frappe.utils import cint
 from frappe.utils.password import get_encryption_key
 from frappe.utils.safe_exec import is_safe_exec_enabled
 
-from raven.api.setup import is_setup_admin
+from raven.api.contact import phone_region
+from raven.api.setup import asks_for_usage_data, is_setup_admin
 from raven.frappe_cloud_push import (
 	is_on_frappe_cloud_push,
 	is_push_setup_pending,
@@ -19,11 +20,20 @@ def boot_session(bootinfo):
 
 	raven_settings = frappe.get_single("Raven Settings")
 
+	# Shared contacts show local numbers with this country's code, as the server stores them.
+	bootinfo.raven_phone_region = phone_region()
+
 	# Scheduled messages run as Server Scripts. The settings panel warns when those are off.
 	bootinfo.server_script_enabled = is_safe_exec_enabled()
 
+	# Off hides the year recap's banner and links. The recap page itself still opens, for testing.
+	bootinfo.raven_show_year_recap = 1 if raven_settings.get("show_year_recap") else 0
+
 	# Opens the first-admin setup flow in the web app.
 	bootinfo.raven_setup_pending = 1 if not raven_settings.setup_completed and is_setup_admin() else 0
+	bootinfo.raven_setup_asks_for_usage_data = (
+		1 if bootinfo.raven_setup_pending and asks_for_usage_data() else 0
+	)
 
 	if raven_settings.frappe_meet_hosted_urls:
 		bootinfo.frappe_meet_hosted_urls = raven_settings.frappe_meet_hosted_urls

@@ -113,6 +113,13 @@ const teaserBody = (details: LastMessageDetails, maxLength: number): string => {
             const question = details.content?.split("\n")[0]?.trim()
             return `📊 ${withoutCodeMarkers(question || _("Poll"))}`
         }
+        case "Voice":
+            return `🎤 ${_("Voice note")}`
+        case "Location":
+            return `📍 ${_("Location")}`
+        case "Contact":
+            // The server stores a contact's name as its content.
+            return `👤 ${(typeof details.content === "string" && withoutCodeMarkers(toPlainText(details.content, maxLength))) || _("Contact")}`
         default:
             return typeof details.content === "string" && details.content.trim()
                 ? toPlainText(details.content, maxLength)

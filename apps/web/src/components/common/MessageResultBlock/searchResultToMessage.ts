@@ -1,5 +1,6 @@
 import { Message, BaseMessage } from "@raven/types/common/Message"
 import { SearchResult } from "@hooks/useSqliteSearch"
+import _ from "@lib/translate"
 import type { SearchSnippetMessage } from "@components/features/message/renderers/searchSnippet"
 
 /**
@@ -44,6 +45,16 @@ function toMessage(r: SearchResult): Message {
             text: r.content,
             file: r.internal_link ?? '',
         }
+    }
+    // The search index has neither the audio nor its payload; a label beats a blank row.
+    if (messageType === 'Voice') {
+        return { ...base, message_type: 'Text', text: `🎤 ${_("Voice note")}` }
+    }
+    if (messageType === 'Location') {
+        return { ...base, message_type: 'Text', text: `📍 ${_("Location")}` }
+    }
+    if (messageType === 'Contact') {
+        return { ...base, message_type: 'Text', text: `👤 ${r.content?.trim() || _("Contact")}` }
     }
     if (messageType === 'Poll') {
         return {

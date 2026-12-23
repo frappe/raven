@@ -58,8 +58,9 @@ export const ProfileRow = forwardRef<HTMLButtonElement, ProfileRowProps>(functio
         >
             <Icon className={cn("size-5 shrink-0", destructive ? "text-ink-red-8" : "text-ink-gray-6")} />
             <div className="flex min-w-0 flex-1 flex-col">
-                <span className="truncate text-base md:text-sm font-medium">{label}</span>
-                {description && <span className="truncate text-sm md:text-xs text-ink-gray-6">{description}</span>}
+                {/* Two lines need more room between them than a single line's tight height gives. */}
+                <span className={cn("truncate text-base md:text-sm font-medium", description && "leading-normal")}>{label}</span>
+                {description && <span className="truncate text-sm md:text-xs leading-normal text-ink-gray-6">{description}</span>}
             </div>
             {trailing ?? (chevron && <ChevronRight className="size-4 shrink-0 text-ink-gray-4" />)}
         </Comp>

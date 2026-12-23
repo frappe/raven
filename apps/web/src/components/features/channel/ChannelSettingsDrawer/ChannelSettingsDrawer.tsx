@@ -19,8 +19,8 @@ import { TAB_PANEL } from './tabPanel';
 import { useState } from 'react';
 import { onLeaveTab, type DrawerFilters } from './drawerFilters';
 
-/** 36px tabs on phones, and tighter padding so five fit a 320px screen; the tabs' own padding wins without "!". */
-const TAB_TRIGGER = "w-full min-h-9 md:min-h-0 max-sm:px-1.5!"
+/** Tighter padding on phones so five tabs fit a 320px screen; the tabs' own padding wins without "!". */
+const TAB_TRIGGER = "w-full max-sm:px-1.5!"
 
 interface ChannelSettingsDrawerProps {
     peerUser?: UserData

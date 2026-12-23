@@ -58,6 +58,13 @@ export const providerCategories = (): Array<{ label: string; options: ProviderOp
         ],
     },
     {
+        label: _('Maps'),
+        options: [
+            { id: 'Google Maps', label: 'Google Maps', brand: BRAND.googleMaps },
+            { id: 'Apple Maps', label: 'Apple Maps', brand: BRAND.appleMaps },
+        ],
+    },
+    {
         label: _('Workspace'),
         options: [
             { id: 'Raven Link', label: 'Raven', brand: BRAND.raven },
