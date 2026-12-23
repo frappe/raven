@@ -22,17 +22,23 @@ export const WorkspaceSelect = ({
     workspaces,
     className,
     disabled,
+    inputSize = "sm",
+    ariaLabel,
 }: {
     value: string
     onValueChange: (value: string) => void
     workspaces: WorkspaceFields[],
     className?: string
     disabled?: boolean
+    inputSize?: "sm" | "md"
+    /** Names the control for screen readers where no visible label is tied to it. */
+    ariaLabel?: string
 }) => {
     return (
         <Select value={value} onValueChange={onValueChange} disabled={disabled}>
             <SelectTrigger
-                inputSize="sm"
+                inputSize={inputSize}
+                aria-label={ariaLabel}
                 // No padding override: this sits in a filter row beside plain selects, and
                 // tightening it to 2px/4px made the logo look jammed against the border while
                 // its text-only neighbours kept the trigger's standard 8px.

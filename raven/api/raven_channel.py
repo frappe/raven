@@ -4,13 +4,14 @@ from frappe.query_builder import Order
 
 from raven.api.raven_users import get_current_raven_user
 from raven.utils import (
+	create_channel_moved_system_message,
 	delete_channel_members_cache,
 	delete_workspace_members_cache,
 	get_channel_members,
 	get_raven_user,
 	get_workspace_member,
+	get_workspace_members,
 	is_channel_member,
-	is_workspace_member,
 	track_channel_visit,
 )
 
@@ -348,6 +349,14 @@ def transfer_channel_to_workspace(
 	unchanged (opaque) — only the `workspace` field moves, so no rename cascade.
 	"""
 	channel = frappe.get_doc("Raven Channel", channel_id)
+	source_workspace = channel.workspace
+
+	# --- Authorization: admin of BOTH workspaces ---
+	# First, so the errors below tell only an admin what the target holds.
+	for ws in (source_workspace, target_workspace):
+		member = get_workspace_member(ws, frappe.session.user)
+		if not (member and member.get("is_admin")):
+			frappe.throw(_("You must be an admin of both workspaces"), frappe.PermissionError)
 
 	# --- Validation ---
 	if channel.type not in ("Public", "Private"):
@@ -357,11 +366,8 @@ def transfer_channel_to_workspace(
 	if channel.is_direct_message or channel.is_self_message or channel.is_thread:
 		frappe.throw(_("This channel type cannot be transferred"))
 
-	source_workspace = channel.workspace
 	if target_workspace == source_workspace:
 		frappe.throw(_("The channel is already in this workspace"))
-	if not frappe.db.exists("Raven Workspace", target_workspace):
-		frappe.throw(_("Target workspace does not exist"))
 
 	# Name collision: B must not already have a non-DM channel with this name.
 	if frappe.db.exists(
@@ -374,27 +380,26 @@ def transfer_channel_to_workspace(
 	):
 		frappe.throw(_("A channel with this name already exists in the target workspace"))
 
-	# --- Authorization: admin of BOTH workspaces ---
-	for ws in (source_workspace, target_workspace):
-		member = get_workspace_member(ws, frappe.session.user)
-		if not (member and member.get("is_admin")):
-			frappe.throw(_("You must be an admin of both workspaces"), frappe.PermissionError)
-
 	# --- Reconcile members against the target workspace ---
 	# Explicit channel members (Public/Private). For each member not in B, either
 	# add them to B (opt-in) or drop them from the channel.
+	# Read once: a lookup per member would load the whole list from the cache each time.
+	target_members = get_workspace_members(target_workspace)
 	for user_id in list(get_channel_members(channel_id).keys()):
-		if is_workspace_member(target_workspace, user_id):
+		if user_id in target_members:
 			continue
 		if add_missing_members_to_workspace:
-			frappe.get_doc(
+			workspace_member = frappe.get_doc(
 				{
 					"doctype": "Raven Workspace Member",
 					"workspace": target_workspace,
 					"user": user_id,
 					"is_admin": 0,
 				}
-			).insert(ignore_permissions=True)
+			)
+			# The cache is dropped once, after the loop.
+			workspace_member.flags.ignore_cache_invalidation = True
+			workspace_member.insert(ignore_permissions=True)
 		else:
 			# Raw delete — bypass RavenChannelMember.after_delete, which would post
 			# spurious "X left."/"removed X" system messages, reassign channel admin,
@@ -432,5 +437,7 @@ def transfer_channel_to_workspace(
 		frappe.qb.update(thread).set(thread.workspace, target_workspace).where(
 			thread.name.isin(child_threads)
 		).run()
+
+	create_channel_moved_system_message(channel_id, source_workspace, target_workspace)
 
 	return "Ok"

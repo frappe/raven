@@ -102,3 +102,21 @@ class TestRavenWorkspace(IntegrationTestCase):
 
 		frappe.delete_doc("Raven Workspace", "Cache South")
 		self.assertNotIn("Cache South", get_workspace_names())
+
+	def test_channel_name_can_be_reused_after_workspace_rename(self):
+		self.addCleanup(frappe.db.rollback)
+		channel = {"doctype": "Raven Channel", "channel_name": "reuse-c", "type": "Private"}
+
+		old = frappe.get_doc(
+			{"doctype": "Raven Workspace", "workspace_name": "Reuse Old", "type": "Public"}
+		).insert()
+		first = frappe.get_doc({**channel, "workspace": old.name}).insert()
+		frappe.rename_doc("Raven Workspace", old.name, "Reuse New")
+
+		again = frappe.get_doc(
+			{"doctype": "Raven Workspace", "workspace_name": "Reuse Old", "type": "Public"}
+		).insert()
+		second = frappe.get_doc({**channel, "workspace": again.name}).insert()
+
+		self.assertNotEqual(second.name, first.name)
+		self.assertEqual(second.workspace, again.name)

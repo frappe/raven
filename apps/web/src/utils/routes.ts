@@ -29,3 +29,7 @@ export const threadLinkFor = (threadID: string, parent: ThreadParent | undefined
     // Replace when a thread is already open, so back never cycles through threads.
     return { to, replace: current !== pathname }
 }
+
+/** The same path under another workspace: swaps the first segment and keeps the rest, such as an open thread. */
+export const pathInWorkspace = (pathname: string, workspaceID: string) =>
+    pathname.replace(/^\/[^/]*/, `/${encodeURIComponent(workspaceID)}`)

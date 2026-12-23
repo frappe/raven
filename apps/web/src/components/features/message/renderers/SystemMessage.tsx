@@ -32,6 +32,7 @@ type SystemMessageData =
     | { event: "admin_status_changed"; user: string; is_admin: boolean }
     | { event: "channel_created"; user: string; channel_name?: string }
     | { event: "thread_created"; user: string }
+    | { event: "channel_moved"; moved_by: string; from_workspace: string; to_workspace: string }
 
 const parseData = (data: SystemMessageProps["data"]): SystemMessageData | null => {
     if (!data) return null
@@ -157,6 +158,12 @@ const SystemMessage: React.FC<SystemMessageProps> = ({ message, time, data }) =>
                     : _("{0} created this channel.", [resolveName(structured.user)])
             case "thread_created":
                 return _("{0} created this thread.", [resolveName(structured.user)])
+            case "channel_moved":
+                return _("{0} moved this channel from {1} to {2}.", [
+                    resolveName(structured.moved_by),
+                    structured.from_workspace,
+                    structured.to_workspace,
+                ])
             default:
                 // Unknown event (newer server than client?) — the plain text still works.
                 return message

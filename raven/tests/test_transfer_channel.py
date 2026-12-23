@@ -61,6 +61,22 @@ class TestTransferChannel(IntegrationTestCase):
 		with self.assertRaises(frappe.PermissionError):
 			transfer_channel_to_workspace(self.channel.name, self.ws_b.name)
 
+	def test_non_admin_learns_nothing_about_the_target(self):
+		# A name clash and a missing workspace both read as a permission error.
+		frappe.get_doc(
+			{
+				"doctype": "Raven Channel",
+				"channel_name": "tc-channel",
+				"type": "Private",
+				"workspace": self.ws_b.name,
+			}
+		).insert()
+		frappe.set_user("test1@example.com")
+		with self.assertRaises(frappe.PermissionError):
+			transfer_channel_to_workspace(self.channel.name, self.ws_b.name)
+		with self.assertRaises(frappe.PermissionError):
+			transfer_channel_to_workspace(self.channel.name, "TC No Such Workspace")
+
 	def test_rejects_open_channel(self):
 		frappe.set_user("test@example.com")
 		open_channel = frappe.get_doc(
@@ -197,13 +213,48 @@ class TestTransferChannel(IntegrationTestCase):
 			}
 		).insert(ignore_permissions=True)
 
-		before = frappe.db.count(
-			"Raven Message", {"channel_id": self.channel.name, "message_type": "System"}
-		)
+		# The move's own "moved this channel" message is expected; nothing else is.
+		others = {
+			"channel_id": self.channel.name,
+			"message_type": "System",
+			"json": ["not like", "%channel_moved%"],
+		}
+		before = frappe.db.count("Raven Message", others)
 		transfer_channel_to_workspace(
 			self.channel.name, self.ws_b.name, add_missing_members_to_workspace=False
 		)
-		after = frappe.db.count(
-			"Raven Message", {"channel_id": self.channel.name, "message_type": "System"}
+		self.assertEqual(before, frappe.db.count("Raven Message", others))
+
+	def test_move_posts_one_system_message(self):
+		frappe.set_user("test@example.com")
+		transfer_channel_to_workspace(self.channel.name, self.ws_b.name)
+		messages = frappe.get_all(
+			"Raven Message",
+			filters={
+				"channel_id": self.channel.name,
+				"message_type": "System",
+				"json": ["like", "%channel_moved%"],
+			},
+			fields=["text", "json"],
 		)
-		self.assertEqual(before, after)
+		self.assertEqual(len(messages), 1)
+		payload = frappe.parse_json(messages[0].json)
+		self.assertEqual(payload.moved_by, "test@example.com")
+		self.assertEqual(payload.from_workspace, self.ws_a.name)
+		self.assertEqual(payload.to_workspace, self.ws_b.name)
+		# Clients that do not know the event render `text` alone.
+		self.assertIn(f"moved this channel from {self.ws_a.name} to {self.ws_b.name}.", messages[0].text)
+
+	def test_name_can_be_reused_in_source_after_move(self):
+		frappe.set_user("test@example.com")
+		transfer_channel_to_workspace(self.channel.name, self.ws_b.name)
+		again = frappe.get_doc(
+			{
+				"doctype": "Raven Channel",
+				"channel_name": "tc-channel",
+				"type": "Private",
+				"workspace": self.ws_a.name,
+			}
+		).insert()
+		self.assertNotEqual(again.name, self.channel.name)
+		self.assertEqual(again.workspace, self.ws_a.name)

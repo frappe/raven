@@ -4,6 +4,7 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
+from frappe.model.naming import append_number_if_name_exists
 
 from raven.api.workspaces import get_workspace_names
 from raven.utils import (
@@ -368,11 +369,13 @@ class RavenChannel(Document):
 	def autoname(self):
 		if self.is_direct_message == 0 and self.is_thread == 0:
 			# Add workspace name to the channel name
-			self.name = (
+			name = (
 				self.workspace.lower().replace(" ", "-")
 				+ "-"
 				+ self.channel_name.strip().lower().replace(" ", "-")
 			)
+			# A moved channel, or one from a renamed workspace, can hold this name.
+			self.name = append_number_if_name_exists("Raven Channel", name)
 		elif self.is_thread:
 			self.name = self.channel_name
 
