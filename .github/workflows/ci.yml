@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - develop
     paths:
       - raven/**
       - .github/workflows/ci.yml
@@ -24,77 +25,170 @@ jobs:
           MARIADB_ROOT_PASSWORD: root
         ports:
           - 3306:3306
-        options: --health-cmd="mariadb-admin ping" --health-interval=5s --health-timeout=2s --health-retries=3
+        options: --tmpfs /var/lib/mysql:rw,size=2g --health-cmd="mariadb-admin ping" --health-interval=5s --health-timeout=2s --health-retries=3
 
     steps:
       - name: Clone
         uses: actions/checkout@v6
 
-      - name: Setup Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.14"
+      - parallel:
+          - name: Setup Python
+            uses: actions/setup-python@v6
+            with:
+              python-version: "3.14"
 
-      - name: Setup Node
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24
-          check-latest: true
+          - name: Compute cache keys
+            id: cache-keys
+            run: |
+              frappe_sha=$(git ls-remote https://github.com/frappe/frappe.git refs/heads/develop | awk '{print substr($1, 1, 12)}')
+              schema_hash=$(git ls-files -s -- 'raven/**/doctype/**/*.json' 'raven/patches.txt' 'raven/hooks.py' 'raven/install.py' 'raven/frappe_cloud_push.py' 'raven/api/raven_mobile.py' | sha256sum | awk '{print substr($1, 1, 16)}')
+              deps_hash=$(sha256sum pyproject.toml | awk '{print substr($1, 1, 16)}')
+              echo "bench_key=raven-bench-v3-${{ runner.os }}-py3.14-${frappe_sha}-${deps_hash}" >> "$GITHUB_OUTPUT"
+              echo "site_key=raven-site-v1-${{ runner.os }}-${frappe_sha}-${schema_hash}" >> "$GITHUB_OUTPUT"
 
-      - name: Cache pip
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/pip
-          key: ${{ runner.os }}-pip-${{ hashFiles('**/*requirements.txt', '**/pyproject.toml', '**/setup.py', '**/setup.cfg') }}
-          restore-keys: |
-            ${{ runner.os }}-pip-
-            ${{ runner.os }}-
+          - name: Install system dependencies
+            run: bash "$GITHUB_WORKSPACE/.github/helper/install_dependencies.sh"
 
-      - name: Get yarn cache directory path
-        id: yarn-cache-dir-path
-        run: 'echo "dir=$(yarn cache dir)" >> $GITHUB_OUTPUT'
+      - parallel:
+          - name: Restore Pilot bench cache
+            id: bench-cache
+            uses: actions/cache/restore@v4
+            with:
+              path: |
+                /home/runner/pilot
+                ~/.local/share/uv/python
+                ~/.local/bin/uv
+              key: ${{ steps.cache-keys.outputs.bench_key }}
 
-      - uses: actions/cache@v4
-        id: yarn-cache
-        with:
-          path: ${{ steps.yarn-cache-dir-path.outputs.dir }}
-          key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-yarn-
+          - name: Restore uv/pip cache
+            uses: actions/cache@v4
+            with:
+              path: |
+                ~/.cache/pip
+                ~/.cache/uv
+              key: ${{ runner.os }}-uv-pip-${{ hashFiles('**/*requirements.txt', '**/pyproject.toml') }}
+              restore-keys: |
+                ${{ runner.os }}-uv-pip-
 
-      - name: Install
+          - name: Restore site snapshot cache
+            id: site-cache
+            uses: actions/cache/restore@v4
+            with:
+              path: /home/runner/.cache/raven-mariadb-site
+              key: ${{ steps.cache-keys.outputs.site_key }}
+
+          - name: Restore test timings
+            id: test-timings
+            uses: actions/cache/restore@v4
+            with:
+              path: ${{ runner.temp }}/test-timings.json
+              key: raven-test-timings-${{ github.run_id }}
+              restore-keys: raven-test-timings-
+
+      - name: Prepare Pilot bench
+        env:
+          BENCH_HIT: ${{ steps.bench-cache.outputs.cache-hit }}
         run: |
-          bash "$GITHUB_WORKSPACE/.github/helper/install_dependencies.sh"
-          curl -fsSL https://raw.githubusercontent.com/frappe/pilot/develop/install.sh | sh -s -- --ci
           export PATH="$HOME/pilot/bin:$HOME/.local/bin:$PATH"
           printf '%s\n' "$HOME/pilot/bin" "$HOME/.local/bin" >> "$GITHUB_PATH"
-          pilot new frappe-bench --frappe-branch develop
-          pilot -b frappe-bench set-bench-config python 3.14
-          pilot -b frappe-bench set-bench-config watch_apps_js false
-          pilot -b frappe-bench set-bench-config admin_allow_site_to_pilot_communication false
-          pilot -b frappe-bench set-bench-config mariadb_existing true
-          pilot -b frappe-bench set-bench-config mariadb_host 127.0.0.1
-          pilot -b frappe-bench set-bench-config mariadb_port 3306
-          pilot -b frappe-bench set-bench-config mariadb_admin_user root
-          pilot -b frappe-bench set-bench-config mariadb_password root
-          pilot -b frappe-bench init
-          cd "$HOME/pilot/benches/frappe-bench"
+          bench_dir="$HOME/pilot/benches/frappe-bench"
+
+          if [ "$BENCH_HIT" = "true" ] && [ -d "$bench_dir/env" ] && [ -d "$bench_dir/apps/raven" ]; then
+            cd "$bench_dir"
+            git -C apps/raven fetch --no-tags --depth 1 "$GITHUB_WORKSPACE" HEAD
+            git -C apps/raven checkout -f FETCH_HEAD
+            git -C apps/raven clean -fdx
+            command -v uv >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh
+          else
+            curl -fsSL https://raw.githubusercontent.com/frappe/pilot/develop/install.sh | sh -s -- --ci
+            pilot new frappe-bench --frappe-branch develop
+            pilot -b frappe-bench set-bench-config python 3.14
+            pilot -b frappe-bench set-bench-config watch_apps_js false
+            pilot -b frappe-bench set-bench-config admin_allow_site_to_pilot_communication false
+            pilot -b frappe-bench set-bench-config mariadb_existing true
+            pilot -b frappe-bench set-bench-config mariadb_host 127.0.0.1
+            pilot -b frappe-bench set-bench-config mariadb_port 3306
+            pilot -b frappe-bench set-bench-config mariadb_admin_user root
+            pilot -b frappe-bench set-bench-config mariadb_password root
+            pilot -b frappe-bench init --skip-frontend
+            cd "$bench_dir"
+            uv pip install --python env/bin/python -e "apps/frappe[test]"
+            pilot get-app "$GITHUB_WORKSPACE" --branch "$GITHUB_SHA" --skip-assets
+          fi
+
           printf '[client]\nskip-ssl\n' > "$HOME/.my.cnf"
-          mariadb -h 127.0.0.1 -u root -proot -e "SET GLOBAL character_set_server = 'utf8mb4', GLOBAL collation_server = 'utf8mb4_unicode_ci'"
-          pilot get-app "$GITHUB_WORKSPACE" --branch "$GITHUB_SHA" --skip-assets
+          mariadb -h 127.0.0.1 -u root -proot -e "SET GLOBAL character_set_server = 'utf8mb4'; SET GLOBAL collation_server = 'utf8mb4_unicode_ci'; SET GLOBAL innodb_snapshot_isolation = OFF; SET GLOBAL innodb_flush_log_at_trx_commit = 0; SET GLOBAL sync_binlog = 0; SET GLOBAL innodb_buffer_pool_size = 536870912; SET GLOBAL table_open_cache = 4000; SET GLOBAL innodb_adaptive_hash_index = OFF; SET GLOBAL innodb_stats_on_metadata = OFF"
+
+      - name: Save Pilot bench cache
+        if: steps.bench-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            /home/runner/pilot
+            ~/.local/share/uv/python
+            ~/.local/bin/uv
+          key: ${{ steps.cache-keys.outputs.bench_key }}
+
+      - name: Create site
+        working-directory: /home/runner/pilot/benches/frappe-bench
+        env:
+          SITE_HIT: ${{ steps.site-cache.outputs.cache-hit }}
+        run: |
+          mkdir -p sites/assets
+          [ -f sites/assets/assets.json ] || echo '{}' > sites/assets/assets.json
+
+          jq '. + {root_login: "root", root_password: "root"}' \
+            sites/common_site_config.json > "$RUNNER_TEMP/common_site_config.json"
+          mv "$RUNNER_TEMP/common_site_config.json" sites/common_site_config.json
+
           pilot start > "$RUNNER_TEMP/pilot.log" 2>&1 &
           curl --fail --silent --show-error --retry 30 --retry-connrefused --retry-delay 1 \
             http://127.0.0.1:7000/api/v1/health
-          pilot new-site test_site --admin-password admin --apps raven --skip-assets
-          pilot build --apps frappe
-          pilot build --apps raven --force
+
+          if [ "$SITE_HIT" = "true" ] && [ -f /home/runner/.cache/raven-mariadb-site/dump.sql ] && [ -d /home/runner/.cache/raven-mariadb-site/test_site ]; then
+            rm -rf sites/test_site
+            cp -a /home/runner/.cache/raven-mariadb-site/test_site sites/test_site
+            db_name=$(jq -r '.db_name' sites/test_site/site_config.json)
+            db_pass=$(jq -r '.db_password' sites/test_site/site_config.json)
+            mariadb -h 127.0.0.1 -u root -proot -e "CREATE DATABASE IF NOT EXISTS \`${db_name}\`; CREATE USER IF NOT EXISTS '${db_name}'@'%' IDENTIFIED BY '${db_pass}'; GRANT ALL PRIVILEGES ON \`${db_name}\`.* TO '${db_name}'@'%'; FLUSH PRIVILEGES;"
+            mariadb -h 127.0.0.1 -u root -proot "$db_name" < /home/runner/.cache/raven-mariadb-site/dump.sql
+            pilot frappe --site test_site migrate
+          else
+            pilot new-site test_site --admin-password admin --apps raven --skip-assets
+            jq '. + {allow_tests: true}' sites/test_site/site_config.json > "$RUNNER_TEMP/site_config.json"
+            mv "$RUNNER_TEMP/site_config.json" sites/test_site/site_config.json
+            db_name=$(jq -r '.db_name' sites/test_site/site_config.json)
+            rm -rf /home/runner/.cache/raven-mariadb-site
+            mkdir -p /home/runner/.cache/raven-mariadb-site
+            cp -a sites/test_site /home/runner/.cache/raven-mariadb-site/test_site
+            mariadb-dump -h 127.0.0.1 -u root -proot --single-transaction "$db_name" > /home/runner/.cache/raven-mariadb-site/dump.sql
+          fi
+
+      - name: Save site snapshot cache
+        if: steps.site-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: /home/runner/.cache/raven-mariadb-site
+          key: ${{ steps.cache-keys.outputs.site_key }}
 
       - name: Run Tests
+        working-directory: /home/runner/pilot/benches/frappe-bench
         run: |
-          pilot -b frappe-bench frappe --site test_site set-config -p allow_tests True
-          pilot -b frappe-bench frappe --site test_site run-tests --app raven
+          pilot frappe --site test_site run-tests \
+            --app raven \
+            --workers 3 \
+            --retries 1 \
+            --timings-path "$RUNNER_TEMP/test-timings.json" \
+            --write-timings "$RUNNER_TEMP/test-timings.json"
         env:
           TYPE: server
+
+      - name: Save test timings
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/test-timings.json
+          key: raven-test-timings-${{ github.run_id }}
 
       - name: Show Pilot output
         if: ${{ failure() }}
