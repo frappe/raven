@@ -6,6 +6,7 @@ import { threadMetaStore } from "@stores/threads/store"
 import { threadListStore } from "@stores/threads/listStore"
 import { unreadThreadsStore } from "@stores/threads/unreadStore"
 import { useUserCookieData } from "@hooks/useUserCookieData"
+import { broadcastPing } from "@stores/messages/messageEvents"
 
 /** Matches useUnreadRealtime's delete-reconcile debounce: batch deletes collapse
  *  into one refetch of the authoritative unread-thread list. */
@@ -76,6 +77,8 @@ export const useThreadsRealtime = () => {
     const reconcileUnreadThreads = useDebounceCallback(() => mutate("unread_threads"), RECONCILE_DELAY)
     useFrappeEventListener("raven:unread_thread_count_updated", (event: UnreadThreadEvent) => {
         if (!event?.channel_id) return
+        // Lets useMissedMessageRecovery check that the reply reached the thread.
+        broadcastPing(event)
         if (event.event_type === "message_deleted") {
             // Only worth a refetch when this thread currently shows unread here.
             if (unreadThreadsStore.getSnapshot().has(event.channel_id)) {

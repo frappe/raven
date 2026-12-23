@@ -2,7 +2,7 @@ import { channelMessagesStore } from "./store"
 import { channelUnreadStore } from "@stores/unread/store"
 import { linkPreviewStore } from "@stores/linkPreviews/store"
 import { channelStore } from "@stores/channels/store"
-import { getConnectionEpoch, isWindowStale, markWindowFresh } from "@stores/connectionFreshness"
+import { getConnectionEpoch, isWindowStale, markWindowFresh, markWindowSuspect } from "@stores/connectionFreshness"
 import { isOnline } from "@stores/connectionState"
 import { isOptimistic, MAX_WINDOW_SIZE, MessagesPage } from "./types"
 
@@ -308,6 +308,22 @@ export const reconcileStaleWindow = async (client: FrappeCallClient, channelID: 
         inFlight.delete(key)
     }
     if (oldestWasDeleted) return reconcileStaleWindow(client, channelID)
+}
+
+/**
+ * Refetches a window that is known to have missed a live message, although the
+ * connection never broke (see useMissedMessageRecovery).
+ */
+export const refetchMissedMessages = (client: FrappeCallClient, channelID: string): Promise<void> => {
+    const state = channelMessagesStore.getState(channelID)
+    const hasServerMessage = state.order.some((id) => {
+        const message = state.byId.get(id)
+        return message && !isOptimistic(message)
+    })
+    // A window with no messages has nothing to refetch from, so load its first page.
+    if (!hasServerMessage) return loadInitialMessages(client, channelID)
+    markWindowSuspect(channelID)
+    return reconcileStaleWindow(client, channelID)
 }
 
 /** Discards the detached window and refetches the live edge. */

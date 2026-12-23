@@ -3,6 +3,7 @@ import { useDebounceCallback } from "usehooks-ts"
 import { useUserCookieData } from "@hooks/useUserCookieData"
 import { channelUnreadStore } from "./store"
 import { channelStore } from "@stores/channels/store"
+import { broadcastPing } from "@stores/messages/messageEvents"
 
 /** Coalesce window for the delete reconcile — long enough that a batch delete (N separate
  *  events), or several deletes across channels, collapse into one refetch. */
@@ -84,6 +85,8 @@ export const useUnreadRealtime = () => {
 
     useFrappeEventListener("raven:unread_channel_count_updated", (event: UnreadChannelEvent) => {
         if (!event?.channel_id) return
+        // Lets useMissedMessageRecovery check that the message reached the channel.
+        broadcastPing(event)
 
         // 1. Unread counts
         if (event.sent_by === currentUser) {
