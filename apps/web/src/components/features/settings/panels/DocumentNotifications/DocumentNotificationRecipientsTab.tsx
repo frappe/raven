@@ -59,7 +59,7 @@ export const DocumentNotificationRecipientsTab = () => {
 
             <p className="text-p-sm text-ink-gray-5">
                 {_("You can use Jinja to resolve a recipient — e.g.")}{" "}
-                <code className="text-ink-gray-7">{`{{ frappe.db.get_value('Employee', doc.employee_id, 'user') }}`}</code>
+                <code className="text-ink-gray-7">{"{{ doc.leave_approver or doc.owner }}"}</code>
             </p>
         </div>
     )
@@ -149,7 +149,7 @@ const RecipientValueField = ({
         <Input
             value={value}
             onChange={(e) => onChange(e.target.value)}
-            placeholder='{{ frappe.db.get_value("Employee", doc.employee_id, "user_id") }}'
+            placeholder="{{ doc.leave_approver or doc.owner }}"
         />
     )
 }
