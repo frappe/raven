@@ -15,7 +15,7 @@ import { Label } from "@components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@components/ui/radio-group"
 import { useChannelMembers } from "@hooks/useChannelMembers"
 import { useUsersById } from "@hooks/useMessageRowLookups"
-import type { WorkspaceFields } from "@hooks/useWorkspaces"
+import { useWorkspaces, type WorkspaceFields } from "@hooks/useWorkspaces"
 import _, { withElements } from "@lib/translate"
 import { useFetchWorkspaceMembers } from "@raven/lib/hooks/useFetchWorkspaceMembers"
 import type { ChannelListItem } from "@raven/types/common/ChannelListItem"
@@ -50,6 +50,7 @@ const MoveChannelBody = ({ channel, target, onClose }: Props & { target: Workspa
     const [choice, setChoice] = useState<MissingChoice>("add")
     const { moveChannel, loading, error } = useMoveChannel()
     const { missing, failed, retry } = useMissingMembers(channel.name, target.name)
+    const source = useWorkspaces().workspaces.find((workspace) => workspace.name === channel.workspace)
 
     const onConfirm = () => {
         // A failed move keeps the dialog open; the banner shows why.
@@ -75,7 +76,7 @@ const MoveChannelBody = ({ channel, target, onClose }: Props & { target: Workspa
                         </p>
                         <ul className="list-inside list-disc space-y-1">
                             <li>{_("Its messages, files, threads and pins will move with it")}</li>
-                            {channel.workspace && <li>{_("It will be removed from {0} workspace", [channel.workspace])}</li>}
+                            {source && <li>{_("It will be removed from {0} workspace", [source.workspace_name])}</li>}
                         </ul>
                         {failed && (
                             <p role="alert" className="flex flex-wrap items-center gap-2 text-ink-red-8">

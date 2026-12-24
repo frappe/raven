@@ -158,12 +158,11 @@ const SystemMessage: React.FC<SystemMessageProps> = ({ message, time, data }) =>
                     : _("{0} created this channel.", [resolveName(structured.user)])
             case "thread_created":
                 return _("{0} created this thread.", [resolveName(structured.user)])
-            case "channel_moved":
-                return _("{0} moved this channel from {1} to {2}.", [
-                    resolveName(structured.moved_by),
-                    structured.from_workspace,
-                    structured.to_workspace,
-                ])
+            case "channel_moved": {
+                // On one line: the string extractor skips a call that spans lines.
+                const [movedBy, from, to] = [resolveName(structured.moved_by), structured.from_workspace, structured.to_workspace]
+                return _("{0} moved this channel from {1} to {2}.", [movedBy, from, to])
+            }
             default:
                 // Unknown event (newer server than client?) — the plain text still works.
                 return message
