@@ -420,6 +420,37 @@ def create_members_added_system_message(channel_id: str, member_ids: list[str]):
 	).insert(ignore_permissions=True)
 
 
+def create_channel_moved_system_message(channel_id: str, from_workspace: str, to_workspace: str):
+	"""
+	Tells the channel it moved to another workspace. The payload goes in `json` for
+	clients that translate it; `text` is the same sentence in English for the rest.
+	"""
+	moved_by = frappe.session.user
+	moved_by_name = frappe.get_cached_value("Raven User", moved_by, "full_name")
+	# Names, as an ID can differ from the name people see.
+	from_name, to_name = (
+		frappe.get_cached_value("Raven Workspace", workspace, "workspace_name")
+		for workspace in (from_workspace, to_workspace)
+	)
+
+	frappe.get_doc(
+		{
+			"doctype": "Raven Message",
+			"channel_id": channel_id,
+			"message_type": "System",
+			"text": f"{moved_by_name} moved this channel from {from_name} to {to_name}.",
+			"json": frappe.as_json(
+				{
+					"event": "channel_moved",
+					"moved_by": moved_by,
+					"from_workspace": from_name,
+					"to_workspace": to_name,
+				}
+			),
+		}
+	).insert(ignore_permissions=True)
+
+
 def count_thread_replies(thread_id: str) -> int:
 	"""
 	Count the replies in a thread, where a BATCH send (multiple attachments + an
