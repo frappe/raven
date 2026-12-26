@@ -6,6 +6,7 @@ import { GroupedAvatars } from "@components/ui/grouped-avatars"
 import { Skeleton } from "@components/ui/skeleton"
 import { UserData } from "@db"
 import { cn } from "@lib/utils"
+import { getMessageAuthorId } from "@utils/messageUtils"
 import _ from "@lib/translate"
 import { Message } from "@raven/types/common/Message"
 import { ThreadMessage } from "src/types/ThreadMessage"
@@ -39,7 +40,8 @@ export const BaseThreadMessage = ({
                 </div>
                 <div className="flex-1 min-w-0">
                     <div className="font-medium text-content text-ink-gray-8 mb-1">
-                        {user?.full_name || user?.name || _("User")}
+                        {/* A user missing from the store shows as their ID, like in the stream. */}
+                        {user?.full_name || user?.name || getMessageAuthorId(thread, thread.owner) || _("User")}
                     </div>
                     {/* Mentions are INERT on mobile (max-md pointer-events-none): the
                         whole row is one tap target, and a live mention double-fired —
