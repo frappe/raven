@@ -46,6 +46,9 @@ def _get_mention_notifications(limit, start, unread_only):
 			mention.parent.as_("message_id"),
 			message.channel_id,
 			message.owner,
+			# A bot message is owned by the user the bot posts as. The client shows the bot.
+			message.is_bot_message,
+			message.bot,
 			message.creation,
 			message.text,
 			message.content,

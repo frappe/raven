@@ -26,6 +26,7 @@ import { MentionItem, ReactionItem } from "./NotificationItem"
 import { PullToRefresh } from "@components/ui/pull-to-refresh"
 import ErrorBanner from "@components/ui/error-banner"
 import { cn } from "@lib/utils"
+import { getMessageAuthorId } from "@utils/messageUtils"
 
 type NotificationTab = "all" | "mentions" | "reactions"
 
@@ -124,7 +125,7 @@ export default function Notifications() {
             if (!unreadOnly || !item.is_read) {
                 // The same selection a row click builds — the DM peer is the
                 // sender for mentions and the first reactor for reactions.
-                const peerID = item.notification_type === "reaction" ? (item.reactors?.[0] ?? item.owner) : item.owner
+                const peerID = item.notification_type === "reaction" ? (item.reactors?.[0] ?? item.owner) : getMessageAuthorId(item, item.owner)
                 onSelect({
                     channelID: item.channel_id,
                     messageID: item.message_id,
@@ -258,7 +259,7 @@ export default function Notifications() {
                                         item.notification_type === "mention" ? (
                                             <MentionItem
                                                 notification={item}
-                                                sender={usersById.get(item.owner)}
+                                                sender={usersById.get(getMessageAuthorId(item, item.owner))}
                                                 isActive={selectedMessageID === item.message_id}
                                                 leaving={leavingIds.has(item.name)}
                                                 swipeDismisses={showUnread}

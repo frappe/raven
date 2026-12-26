@@ -17,6 +17,7 @@ import { useDirection } from "@components/ui/direction"
 import RichTextRenderer from "@components/features/message/renderers/RichTextRenderer"
 import { LinkPreviewsOff } from "@components/features/message/renderers/linkPreviewsOff"
 import type { UserData } from "@db"
+import { getMessageAuthorId } from "@utils/messageUtils"
 import type { SelectedNotification } from "./NotificationChat"
 
 const ChannelContext = ({
@@ -433,7 +434,7 @@ export const MentionItem = memo(({
                     <AvatarBadge icon={AtSign} label={_("Mention")} />
                 </div>
             }
-            name={sender?.full_name ?? notification.owner}
+            name={sender?.full_name ?? getMessageAuthorId(notification, notification.owner)}
             relativeDate={formatRelativeDate(notification.creation)}
             channelContext={<ChannelContext notification={notification} />}
         >
