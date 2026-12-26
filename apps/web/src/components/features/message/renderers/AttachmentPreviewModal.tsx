@@ -2,7 +2,7 @@ import { forwardRef, useCallback, useEffect, useLayoutEffect, useRef, useState }
 import { Virtuoso, type VirtuosoHandle } from "react-virtuoso"
 import { useAtomValue, useSetAtom } from "jotai"
 import { useHotkeys } from "react-hotkeys-hook"
-import { useHistoryBackClose } from "@hooks/useHistoryBackClose"
+import { afterOverlayClose, useHistoryBackClose } from "@hooks/useHistoryBackClose"
 import { toast } from "sonner"
 import { useFileSrc } from "@hooks/useFileSrc"
 import { ChevronLeft, ChevronRight, FileText, Film, Music, MusicIcon } from "lucide-react"
@@ -74,6 +74,15 @@ const AttachmentPreviewContent = ({
     const canEmbedPdf = current.kind === "pdf" && !isMobile
 
     const close = () => setState(null)
+
+    // Only a source that can jump to the message sets this (the channel files tab).
+    const onViewMessage = display.onViewMessage
+    const viewMessage = () => {
+        close()
+        // On mobile the jump also closes the drawer under the viewer. Wait
+        // for the viewer's history entry to go first.
+        afterOverlayClose(() => onViewMessage?.(current))
+    }
 
     // Escape is handled by the dialog; arrows page through the set
     const hasMany = attachments.length > 1
@@ -259,6 +268,7 @@ const AttachmentPreviewContent = ({
                     fileName={current.fileName}
                     fileSize={current.size ? formatBytes(current.size) : undefined}
                     badge={isPreview ? <Badge variant="subtle" theme="blue">{_("Preview")}</Badge> : undefined}
+                    onViewMessage={isPreview || !onViewMessage ? undefined : viewMessage}
                     onDownload={isPreview ? undefined : download}
                     onShare={isPreview ? undefined : share}
                     onClose={close}

@@ -86,6 +86,11 @@ export type AttachmentPreviewState = {
     onNearEnd?: () => void
     /** More items exist beyond the set → paging clamps at the ends instead of wrapping. */
     hasMore?: boolean
+    /**
+     * Set by a source that can show an item's message in the chat. The viewer
+     * then offers a "View message" button. It closes itself before calling this.
+     */
+    onViewMessage?: (attachment: Attachment) => void
 } | null
 
 export const attachmentPreviewAtom = atom<AttachmentPreviewState>(null)

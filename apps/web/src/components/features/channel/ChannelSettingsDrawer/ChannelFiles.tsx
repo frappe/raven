@@ -14,6 +14,7 @@ import { useSetAtom } from 'jotai'
 import FileTypeIcon from '@components/common/FileIcons/FileTypeIcon'
 import { useChannelFilesInfinite, type ChannelFile } from '@hooks/useChannelFiles'
 import { useUsersById } from '@hooks/useMessageRowLookups'
+import { useJumpToMessage } from '@hooks/useJumpToMessage'
 import { getMessageAuthorId } from '@utils/messageUtils'
 import type { UserData } from '@db'
 import { formatRelativeDate } from '@lib/date'
@@ -106,6 +107,10 @@ const ChannelFiles = ({ channelID, filters, onFiltersChange }: DrawerTabProps) =
     useEffect(() => { loadMoreRef.current = loadMore }, [loadMore])
     const handleNearEnd = useCallback(() => loadMoreRef.current(), [])
 
+    // The viewer's "View message" button: jump the stream to the file's message.
+    const jumpToMessage = useJumpToMessage(channelID)
+    const viewMessage = useCallback((attachment: Attachment) => jumpToMessage(attachment.id), [jumpToMessage])
+
     // Live refresh: a file arriving in (or leaving) this channel refetches the
     // loaded pages. Debounced — a multi-file send lands as a burst of events
     // (one refetch, not five), and the FTS index write can trail the socket
@@ -160,8 +165,9 @@ const ChannelFiles = ({ channelID, filters, onFiltersChange }: DrawerTabProps) =
             sourceKey,
             onIndexChange: scrollToAttachment,
             onNearEnd: handleNearEnd,
+            onViewMessage: viewMessage,
         })
-    }, [setPreview, sourceKey, scrollToAttachment, handleNearEnd])
+    }, [setPreview, sourceKey, scrollToAttachment, handleNearEnd, viewMessage])
 
     // The file set changed while our lightbox session is open — a page was
     // appended, or a live refresh added/removed rows. Swap the set in place,
@@ -188,7 +194,7 @@ const ChannelFiles = ({ channelID, filters, onFiltersChange }: DrawerTabProps) =
         return () => {
             setPreview((prev) => {
                 if (!prev || prev.sourceKey !== sourceKey) return prev
-                return { ...prev, sourceKey: undefined, onIndexChange: undefined, onNearEnd: undefined, hasMore: false }
+                return { ...prev, sourceKey: undefined, onIndexChange: undefined, onNearEnd: undefined, onViewMessage: undefined, hasMore: false }
             })
         }
     }, [sourceKey, setPreview])

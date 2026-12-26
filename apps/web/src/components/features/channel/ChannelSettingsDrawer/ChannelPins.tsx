@@ -1,19 +1,16 @@
 import { useContext, useEffect } from 'react'
-import { useSetAtom } from 'jotai'
 import { Pin, PinOff } from 'lucide-react'
 import { FrappeConfig, FrappeContext } from 'frappe-react-sdk'
 import { UserAvatar } from '@components/features/message/UserAvatar'
 import { usePinnedMessages } from '@hooks/usePinnedMessages'
 import { useUsersById } from '@hooks/useMessageRowLookups'
 import { useChannel } from '@hooks/useChannel'
-import { useIsMobile } from '@hooks/use-mobile'
+import { useJumpToMessage } from '@hooks/useJumpToMessage'
 import { formatRelativeDate } from '@lib/date'
 import { Skeleton } from '@components/ui/skeleton'
 import { errorResponseToast } from '@components/ui/error-banner'
 import { getMessageAuthorId, getMessageTeaser } from '@utils/messageUtils'
 import { TeaserText } from '@components/common/TeaserText'
-import { channelDrawerAtom } from '@utils/channelAtoms'
-import { messageTargetAtom, makeMessageTarget } from '@utils/channelAtoms'
 import { parsePinnedIds } from '@stores/messages/selectors'
 import { channelStore } from '@stores/channels/store'
 import { subscribeToChannelListUpdated } from '@stores/channels/channelEvents'
@@ -30,7 +27,6 @@ const ChannelPins = ({ channelID }: { channelID: string }) => {
     // The users store, not the channel's members: a bot can post without being a member.
     const usersById = useUsersById()
     const { channel } = useChannel(channelID)
-    const isMobile = useIsMobile()
 
     // Refetch when THIS channel changes on the server. We react to the
     // rebroadcast `channel_list_updated` realtime event, which fires
@@ -49,17 +45,8 @@ const ChannelPins = ({ channelID }: { channelID: string }) => {
     // pin action).
     const canUnpin = Boolean(channel?.member_id)
 
-    const setMessageTarget = useSetAtom(messageTargetAtom(channelID))
-    const setDrawerType = useSetAtom(channelDrawerAtom(channelID))
-
-    // Clicking a pin jumps the stream to it — the same target atom every other
-    // entry point (reply click, deep link, notification) uses.
-    const jumpToMessage = (messageID: string) => {
-        setMessageTarget(makeMessageTarget(messageID))
-        // Mobile: the drawer is a bottom sheet COVERING the stream — dismiss it so
-        // the jump is actually visible. The desktop side rail can stay open.
-        if (isMobile) setDrawerType('')
-    }
+    // Clicking a pin jumps the stream to it.
+    const jumpToMessage = useJumpToMessage(channelID)
 
     const { call } = useContext(FrappeContext) as FrappeConfig
     const handleUnpin = (messageID: string) => {
