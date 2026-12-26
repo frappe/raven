@@ -4,6 +4,7 @@ import dayjs from "dayjs"
 import { getFileName } from "@raven/lib/utils/operations"
 import { getFileExtension } from "@lib/file"
 import type { Message } from "@raven/types/common/Message"
+import { getMessageAuthorId } from "@utils/messageUtils"
 
 /**
  * How a message file presents: `image` <img>, `video` <video>, `audio`
@@ -109,7 +110,7 @@ const toAttachment = (message: Message): Attachment | null => {
         fileName: getFileName(url),
         fileUrl: new URL(url, siteOrigin()).href,
         size: media.file_size,
-        owner: media.owner,
+        owner: getMessageAuthorId(media, media.owner),
         creation: media.creation,
     }
 

@@ -9,7 +9,7 @@ import { useHasBeenInView } from "@hooks/useHasBeenInView"
 import { useChannelById } from "@stores/channels/useChannelList"
 import { usersStore } from "@stores/usersStore"
 import { useWorkspaces } from "@hooks/useWorkspaces"
-import { attachmentCountLabel, getMessageTeaser } from "@utils/messageUtils"
+import { attachmentCountLabel, getMessageAuthorId, getMessageTeaser } from "@utils/messageUtils"
 import { TeaserText } from "@components/common/TeaserText"
 import { useMessageBatch } from "@hooks/useMessageBatch"
 import type { ChannelListItem, DMChannelListItem } from "@raven/types/common/ChannelListItem"
@@ -157,13 +157,15 @@ const MessageLinkCard = ({ messageID, to, label }: { messageID: string; to: stri
         revalidateOnFocus: false,
     })
     const channel = useChannelById(message?.channel_id ?? "")
-    const sender = useUserLite(message?.owner)
+    // A bot message is owned by the user the bot posts as. Show the bot.
+    const senderID = message ? getMessageAuthorId(message, message.owner) : undefined
+    const sender = useUserLite(senderID)
     const context = useChannelContext(channel)
     const isMobile = useIsMobile()
 
     if (!message) return <span ref={ref} aria-hidden="true" />
 
-    const senderName = sender?.full_name ?? message.owner
+    const senderName = sender?.full_name ?? senderID
 
     // For a batched message (files + caption sent together), the linked
     // member alone under-sells what's there: tease the CAPTION (the batch's

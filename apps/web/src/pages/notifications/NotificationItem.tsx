@@ -1,6 +1,6 @@
 import { fileSrc } from "@hooks/useFileSrc"
 import { Fragment, memo, useRef } from "react"
-import { AtSign, CheckCheck, SmilePlus, type LucideIcon } from "lucide-react"
+import { AtSign, CheckCheck, SmilePlus, UserRound, type LucideIcon } from "lucide-react"
 import { cn } from "@lib/utils"
 import { UnreadDot } from "@components/common/UnreadDot"
 import { hapticTick } from "@utils/haptics"
@@ -430,7 +430,14 @@ export const MentionItem = memo(({
             swipeDismisses={swipeDismisses}
             avatar={
                 <div className="relative mt-0.5 flex shrink-0">
-                    {sender && <UserAvatar user={sender} size="md" showStatusIndicator={false} showBotIndicator={false} />}
+                    {sender ? (
+                        <UserAvatar user={sender} size="md" showStatusIndicator={false} showBotIndicator={false} />
+                    ) : (
+                        // The sender is not in the users store. Keep the avatar's space.
+                        <div className="flex size-8 items-center justify-center rounded-full bg-surface-gray-2 text-ink-gray-5">
+                            <UserRound className="size-4" aria-hidden="true" />
+                        </div>
+                    )}
                     <AvatarBadge icon={AtSign} label={_("Mention")} />
                 </div>
             }

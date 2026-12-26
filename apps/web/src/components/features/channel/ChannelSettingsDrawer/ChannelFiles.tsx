@@ -13,7 +13,9 @@ import { subscribeToMessageEvents } from '@stores/messages/messageEvents'
 import { useSetAtom } from 'jotai'
 import FileTypeIcon from '@components/common/FileIcons/FileTypeIcon'
 import { useChannelFilesInfinite, type ChannelFile } from '@hooks/useChannelFiles'
-import { useChannelMembers, type ChannelMemberData } from '@hooks/useChannelMembers'
+import { useUsersById } from '@hooks/useMessageRowLookups'
+import { getMessageAuthorId } from '@utils/messageUtils'
+import type { UserData } from '@db'
 import { formatRelativeDate } from '@lib/date'
 import { formatFileSize } from '@utils/fileUtils'
 import { Skeleton } from '@components/ui/skeleton'
@@ -40,7 +42,7 @@ const toAttachment = (file: ChannelFile): Attachment => ({
     width: file.thumbnail_width,
     height: file.thumbnail_height,
     size: file.file_size,
-    owner: file.author,
+    owner: getMessageAuthorId(file, file.author),
     creation: file.creation,
 })
 
@@ -60,10 +62,8 @@ const ChannelFiles = ({ channelID, filters, onFiltersChange }: DrawerTabProps) =
         owner,
         fileTypes,
     )
-    const { members } = useChannelMembers(channelID)
-
-    // One lookup Map instead of members.find() per file per render
-    const membersByName = useMemo(() => new Map(members.map((member) => [member.name, member])), [members])
+    // The users store, not the channel's members: a bot can post without being a member.
+    const usersById = useUsersById()
 
     // Rows without a file URL can't be previewed or rendered — drop them ONCE so
     // list indexes line up with the attachment set the lightbox pages through.
@@ -233,7 +233,7 @@ const ChannelFiles = ({ channelID, filters, onFiltersChange }: DrawerTabProps) =
                                     return (
                                         <FileGridTile
                                             file={file}
-                                            member={membersByName.get(file.author)}
+                                            member={usersById.get(getMessageAuthorId(file, file.author))}
                                             index={index}
                                             onOpen={openPreview}
                                         />
@@ -253,7 +253,7 @@ const ChannelFiles = ({ channelID, filters, onFiltersChange }: DrawerTabProps) =
                                     <div className="pb-2">
                                         <FileListRow
                                             file={file}
-                                            member={membersByName.get(file.author)}
+                                            member={usersById.get(getMessageAuthorId(file, file.author))}
                                             index={index}
                                             onOpen={openPreview}
                                         />
@@ -273,7 +273,7 @@ const ChannelFiles = ({ channelID, filters, onFiltersChange }: DrawerTabProps) =
  *  a stable parent callback taking the row's index, so memo actually holds. */
 const FileListRow = memo(({ file, member, index, onOpen }: {
     file: ChannelFile
-    member?: ChannelMemberData
+    member?: UserData
     index: number
     onOpen: (index: number) => void
 }) => {
@@ -332,7 +332,7 @@ FileListRow.displayName = 'FileListRow'
  *  same reason as FileListRow. */
 const FileGridTile = memo(({ file, member, index, onOpen }: {
     file: ChannelFile
-    member?: ChannelMemberData
+    member?: UserData
     index: number
     onOpen: (index: number) => void
 }) => {
@@ -366,8 +366,8 @@ const FileGridTile = memo(({ file, member, index, onOpen }: {
                     </div>
                 )}
                 {/* Who shared it — badge in the thumbnail corner, Drive-style.
-                    The ring separates it from photo pixels underneath. Missing
-                    member (author left the channel) just means no badge.
+                    The ring separates it from photo pixels underneath. An author
+                    missing from the users store just means no badge.
                     Hovering the badge names the sharer and the share date; a
                     click still bubbles to the tile and opens the preview. */}
                 {member && (
