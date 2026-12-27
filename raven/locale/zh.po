@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Raven VERSION\n"
 "Report-Msgid-Bugs-To: support@frappe.io\n"
-"POT-Creation-Date: 2026-12-16 02:53+0553\n"
+"POT-Creation-Date: 2026-12-23 13:02+0000\n"
 "PO-Revision-Date: 2026-10-31 19:17+0553\n"
 "Last-Translator: support@frappe.io\n"
 "Language: zh\n"
@@ -171,7 +171,7 @@ msgstr "处理账务的机器人"
 msgid "A channel is created per department and employees are synced as members."
 msgstr "每个部门都会创建一个频道，员工会同步为频道成员。"
 
-#: raven/api/raven_channel.py:375
+#: raven/channel_transfer.py:69
 msgid "A channel with this name already exists in the target workspace"
 msgstr "目标工作区中已存在同名频道"
 
@@ -532,6 +532,11 @@ msgstr "请先为 {0} 的资料添加 Raven User 角色。"
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookHeaders.tsx:19
 msgid "Add the headers you want to send with the request."
 msgstr "添加要随请求发送的请求头。"
+
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:152
+#, python-brace-format
+msgid "Add them to {0} workspace"
+msgstr "将他们添加到 {0} 工作区"
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:92
 msgid "Add to Favorites"
@@ -1221,6 +1226,7 @@ msgstr "仅限邀请加入？"
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/LeaveChannelButton.tsx:87
 #: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:301
 #: apps/web/src/components/features/channel/CustomizeSidebar/GroupNameDialog.tsx:80
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:94
 #: apps/web/src/components/features/message/ThreadDrawer.tsx:224
 #: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:212
 #: apps/web/src/components/features/message/actions/dialogs/DeleteMessageDialog.tsx:120
@@ -1231,6 +1237,7 @@ msgstr "仅限邀请加入？"
 #: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:86
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:151
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:163
+#: apps/web/src/components/features/recap/MessagePersonDialog.tsx:62
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:152
 #: apps/web/src/components/features/reminders/RemindersList.tsx:615
 #: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:122
@@ -1257,7 +1264,7 @@ msgstr "仅限邀请加入？"
 #: apps/web/src/components/features/setup/steps/SiteUsersDialog.tsx:82
 #: apps/web/src/components/features/workspaces/LeaveWorkspaceDialog.tsx:59
 #: apps/web/src/native/SitePicker.tsx:244
-#: apps/web/src/pages/profile/Profile.tsx:219
+#: apps/web/src/pages/profile/Profile.tsx:221
 #: raven/raven_integrations/doctype/raven_document_notification/raven_document_notification.json:53
 msgid "Cancel"
 msgstr ""
@@ -1546,6 +1553,11 @@ msgstr "频道 {0} 已删除"
 #, python-brace-format
 msgid "Channel {0} does not exist in Raven."
 msgstr "Raven 中不存在频道 {0}。"
+
+#: apps/web/src/components/features/channel/MoveChannel/useMoveChannel.ts:28
+#, python-brace-format
+msgid "Channel {0} moved to {1} workspace"
+msgstr "频道 {0} 已移至 {1} 工作区"
 
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ArchiveChannelButton.tsx:70
 #, python-brace-format
@@ -2123,6 +2135,11 @@ msgstr "无法执行工作流操作"
 #: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:137
 msgid "Could not attach file"
 msgstr "无法附加文件"
+
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:83
+#, python-brace-format
+msgid "Could not check which channel members are in {0} workspace."
+msgstr "无法检查哪些频道成员在 {0} 工作区中。"
 
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:111
 msgid "Could not close the poll"
@@ -5128,6 +5145,11 @@ msgstr "是话题"
 msgid "It will be removed from your channel list"
 msgstr "它将从你的频道列表中移除"
 
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:79
+#, python-brace-format
+msgid "It will be removed from {0} workspace"
+msgstr "它将从 {0} 工作区移除"
+
 #: apps/web/src/components/features/ChatInput/QuietHoursBanner.tsx:132
 msgid "It's outside working hours - hold the send to message without pinging anyone."
 msgstr "现在是非工作时间：长按发送即可发送消息而不提醒任何人。"
@@ -5145,6 +5167,10 @@ msgstr "现在是非工作时间：你的消息将静默发送。"
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:151
 msgid "Italic"
 msgstr "斜体"
+
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:78
+msgid "Its messages, files, threads and pins will move with it"
+msgstr "它的消息、文件、话题和置顶将随之移动"
 
 #. Label of the json (JSON) field in DocType 'Raven Message'
 #: apps/web/src/components/features/settings/panels/Functions/VariableBuilder.tsx:56
@@ -6089,6 +6115,15 @@ msgstr "上午"
 msgid "Most bots require the same kind of instructions to perform their tasks, like \"format dates as DD-MM-YYYY\" or \"the current user is"
 msgstr "大多数机器人执行任务时都需要类似的指令，例如“日期格式为 DD-MM-YYYY”或“当前用户是"
 
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:103
+msgid "Move"
+msgstr "移动"
+
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:63
+#, python-brace-format
+msgid "Move channel to {0} workspace?"
+msgstr "将频道移至 {0} 工作区？"
+
 #: apps/web/src/components/common/ChannelRowActions.tsx:211
 #: apps/web/src/components/common/ChannelRowActions.tsx:231
 #: apps/web/src/components/common/ChannelRowActions.tsx:345
@@ -6102,6 +6137,10 @@ msgstr "移到下一个频道、私信、话题或通知。"
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:80
 msgid "Move to the previous one."
 msgstr "移到上一个。"
+
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:100
+msgid "Moving..."
+msgstr "正在移动……"
 
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:217
 msgid "Multiple choice"
@@ -6741,7 +6780,7 @@ msgstr "已加入"
 msgid "Online"
 msgstr "在线"
 
-#: raven/api/raven_channel.py:354
+#: raven/channel_transfer.py:62
 msgid "Only Public or Private channels can be transferred"
 msgstr "只能转移公开或私有频道"
 
@@ -7383,6 +7422,11 @@ msgstr "请注意，将 {0} 设为公开频道后："
 #, python-brace-format
 msgid "Please understand that when you make {0} an open channel:"
 msgstr "请注意，将 {0} 设为开放频道后："
+
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:68
+#, python-brace-format
+msgid "Please understand that when you move {0} to {1} workspace:"
+msgstr "请注意，将 {0} 移至 {1} 工作区时："
 
 #. Option for the 'Message Type' (Select) field in DocType 'Raven Message'
 #. Label of the section_break_poll (Section Break) field in DocType 'Raven Poll
@@ -8384,6 +8428,10 @@ msgstr "移除站点"
 #: apps/web/src/native/SitePicker.tsx:240
 msgid "Remove site?"
 msgstr "要移除站点吗？"
+
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:158
+msgid "Remove them from this channel"
+msgstr "将他们从此频道移除"
 
 #: apps/web/src/native/SitePicker.tsx:241
 #, python-brace-format
@@ -9956,10 +10004,6 @@ msgstr ""
 msgid "Tap a slot to change its emoji - these are your one-tap reactions."
 msgstr "点按一个位置即可更换表情，这些是你的一键表情回应。"
 
-#: raven/api/raven_channel.py:364
-msgid "Target workspace does not exist"
-msgstr "目标工作区不存在"
-
 #. Label of the temperature (Float) field in DocType 'Raven Bot'
 #: apps/web/src/components/features/settings/panels/Agents/AgentAITab.tsx:112
 #: raven/raven_bot/doctype/raven_bot/raven_bot.json:216
@@ -10011,7 +10055,7 @@ msgstr "用户 ID"
 msgid "The Server Script to run. It must be of type \"API\"."
 msgstr "要运行的 Server Script，类型必须是“API”。"
 
-#: raven/api/raven_channel.py:362
+#: raven/channel_transfer.py:67
 msgid "The channel is already in this workspace"
 msgstr "该频道已在此工作区中"
 
@@ -10282,7 +10326,7 @@ msgstr "此频道不在该工作区中。"
 msgid "This channel may have been deleted or you don’t have access."
 msgstr "此频道可能已被删除，或你没有访问权限。"
 
-#: raven/api/raven_channel.py:358
+#: raven/channel_transfer.py:65
 msgid "This channel type cannot be transferred"
 msgstr "此类型的频道无法转移"
 
@@ -10720,9 +10764,10 @@ msgid "Try a different search term."
 msgstr "换个关键词试试。"
 
 #: apps/web/src/components/features/ChatInput/gifs/GifPicker.tsx:63
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:84
 #: apps/web/src/components/features/message/ChatStream.tsx:403
 #: apps/web/src/pages/dm-channel/DirectMessage.tsx:41
-#: apps/web/src/pages/workspace/Channel.tsx:52
+#: apps/web/src/pages/workspace/Channel.tsx:54
 msgid "Try again"
 msgstr "重试"
 
@@ -11555,6 +11600,10 @@ msgstr "退出此频道后，你将无法再发送消息。如需继续参与，
 msgid "Where do you want to send this?"
 msgstr "你想把它发送到哪里？"
 
+#: apps/web/src/components/features/channel/MoveChannel/ChannelWorkspaceSelect.tsx:30
+msgid "Where this channel lives"
+msgstr "此频道所在的位置"
+
 #: apps/web/src/components/features/setup/steps/ChannelStep.tsx:97
 msgid "Where your team talks in your workspace. Add more anytime from the sidebar."
 msgstr "团队在工作区中交流的地方。可随时从侧边栏添加更多频道。"
@@ -11641,6 +11690,8 @@ msgstr "工作开始时间"
 #. Label of the workspace (Link) field in DocType 'Raven Workspace Member'
 #. Label of the workspace (Link) field in DocType 'Raven Channel'
 #: apps/web/src/components/common/filters/providerOptions.ts:68
+#: apps/web/src/components/features/channel/MoveChannel/ChannelWorkspaceSelect.tsx:29
+#: apps/web/src/components/features/channel/MoveChannel/ChannelWorkspaceSelect.tsx:37
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:49
 #: apps/web/src/components/features/settings/panels/FrappeHR.tsx:99
 #: raven/raven/doctype/raven_user_pinned_workspaces/raven_user_pinned_workspaces.json:17
@@ -11966,7 +12017,8 @@ msgstr "你没有权限归档/取消归档此频道"
 msgid "You don't have permission to assign admins to this channel. Please ask another admin to do this."
 msgstr "你没有权限为此频道指定管理员。请让其他管理员操作。"
 
-#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:289
+#: raven/channel_transfer.py:49
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:290
 msgid "You don't have permission to modify this channel"
 msgstr "你没有权限修改此频道"
 
@@ -12029,10 +12081,6 @@ msgstr "你退出了 {0}。"
 #: apps/web/src/components/features/settings/panels/Channels/Channels.tsx:170
 msgid "You may want to try adjusting your filters."
 msgstr "试试调整筛选条件。"
-
-#: raven/api/raven_channel.py:381
-msgid "You must be an admin of both workspaces"
-msgstr "你必须同时是两个工作区的管理员"
 
 #: apps/web/src/components/features/settings/panels/DocumentProcessors/DocumentProcessors.tsx:116
 msgid "You need Raven Admin permissions to manage document processors."
@@ -12399,13 +12447,13 @@ msgstr "{0} 条回复"
 msgid "{0} added to channel"
 msgstr "{0} 已添加到频道"
 
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:100
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:130
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:101
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:131
 #, python-brace-format
 msgid "{0} added {1} and {2}."
 msgstr "{0} 添加了 {1} 和 {2}。"
 
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:95
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:96
 #, python-brace-format
 msgid "{0} added {1}."
 msgstr "{0} 添加了 {1}。"
@@ -12436,6 +12484,11 @@ msgstr ""
 msgid "{0} and {1} are already on this site"
 msgstr "{0} 和 {1} 已在此站点上"
 
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:170
+#, python-brace-format
+msgid "{0} and {1} are not members of {2} workspace."
+msgstr "{0} 和 {1} 不是 {2} 工作区的成员。"
+
 #: apps/web/src/components/features/ChatInput/TypingIndicator.tsx:90
 #, python-brace-format
 msgid "{0} and {1} are typing"
@@ -12451,6 +12504,11 @@ msgstr "{0} 及另外 {1} 项"
 #, python-brace-format
 msgid "{0} and {1} others"
 msgstr "{0} 和其他 {1} 人"
+
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:172
+#, python-brace-format
+msgid "{0} and {1} others are not members of {2} workspace."
+msgstr "{0} 和其他 {1} 人不是 {2} 工作区的成员。"
 
 #: apps/web/src/components/features/ChatInput/MentionWarningBanner.tsx:65
 #, python-brace-format
@@ -12502,17 +12560,17 @@ msgstr "{0} 条评论"
 msgid "{0} contacts had no phone number or email and were left out"
 msgstr "{0} 位联系人没有电话号码或邮箱，已被略过"
 
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:157
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:158
 #, python-brace-format
 msgid "{0} created this channel."
 msgstr "{0} 创建了此频道。"
 
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:159
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:160
 #, python-brace-format
 msgid "{0} created this thread."
 msgstr "{0} 创建了此话题。"
 
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:156
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:157
 #, python-brace-format
 msgid "{0} created {1}."
 msgstr "{0} 创建了 {1}。"
@@ -12542,17 +12600,22 @@ msgstr "{0} 已被启用"
 msgid "{0} has no phone number or email to share"
 msgstr "{0} 没有可共享的电话号码或邮箱"
 
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:153
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:154
 #, python-brace-format
 msgid "{0} is no longer an admin."
 msgstr "{0} 不再是管理员。"
+
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:168
+#, python-brace-format
+msgid "{0} is not a member of {1} workspace."
+msgstr "{0} 不是 {1} 工作区的成员。"
 
 #: raven/raven/doctype/raven_user/raven_user.py:117
 #, python-brace-format
 msgid "{0} is not a valid date and time."
 msgstr "{0}不是有效的日期和时间。"
 
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:152
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:153
 #, python-brace-format
 msgid "{0} is now an admin."
 msgstr "{0} 现在是管理员。"
@@ -12602,17 +12665,17 @@ msgstr "{0} 不在此频道中，不会收到通知。"
 msgid "{0} isn't responding"
 msgstr "{0} 没有响应"
 
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:133
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:134
 #, python-brace-format
 msgid "{0} joined."
 msgstr "{0} 加入了。"
 
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:137
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:138
 #, python-brace-format
 msgid "{0} left and {1} is the new admin of this channel."
 msgstr "{0} 已退出，{1} 成为此频道的新管理员。"
 
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:139
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:140
 #, python-brace-format
 msgid "{0} left."
 msgstr "{0} 退出了。"
@@ -12643,6 +12706,11 @@ msgstr "已安排 {0} 条消息，下一条将于 {1} 发送。"
 msgid "{0} messages scheduled."
 msgstr "已安排 {0} 条消息。"
 
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:164
+#, python-brace-format
+msgid "{0} moved this channel from {1} to {2}."
+msgstr "{0} 将此频道从 {1} 移至 {2}。"
+
 #: apps/web/src/components/features/message/renderers/AttachmentPreviewModal.tsx:271
 #, python-brace-format
 msgid "{0} of {1}"
@@ -12653,7 +12721,7 @@ msgstr ""
 msgid "{0} of {1} selected"
 msgstr "已选择 {0}/{1}"
 
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:110
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:111
 #, python-brace-format
 msgid "{0} others"
 msgstr "其他 {0} 人"
@@ -12683,7 +12751,7 @@ msgstr "{0} 用 {1} 回应了"
 msgid "{0} removed from selection"
 msgstr "已取消选择 {0}"
 
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:149
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:150
 #, python-brace-format
 msgid "{0} removed {1}."
 msgstr "{0} 移除了 {1}。"
@@ -12727,7 +12795,7 @@ msgstr "{0}直到"
 msgid "{0} votes"
 msgstr "{0} 票"
 
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:147
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:148
 #, python-brace-format
 msgid "{0} was removed by {1} and {2} is the new admin of this channel."
 msgstr "{0} 已被 {1} 移除，{2} 成为此频道的新管理员。"

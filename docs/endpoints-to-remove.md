@@ -26,7 +26,6 @@ Left over from the v2 frontend.
 | `raven.ai.google_ai.get_document_ai_processors` | `raven/ai/google_ai.py` | |
 | `raven.api.ai_features.get_saved_prompts` | `raven/api/ai_features.py` | |
 | `raven.api.events.create_event` | `raven/api/events.py` | |
-| `raven.api.raven_channel.transfer_channel_to_workspace` | `raven/api/raven_channel.py` | Has tests in `raven/tests/test_transfer_channel.py` |
 | `raven.api.raven_channel_member.mark_channel_as_unread` | `raven/api/raven_channel_member.py` | The web app listens for the event it sends (`stores/unread/useUnreadRealtime.ts`). Keep it if "mark as unread" is planned. |
 | `raven.api.raven_channel_member.remove_channel_member` | `raven/api/raven_channel_member.py` | |
 | `raven.api.raven_message.fetch_recent_files` | `raven/api/raven_message.py` | |

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Raven VERSION\n"
 "Report-Msgid-Bugs-To: support@frappe.io\n"
-"POT-Creation-Date: 2026-12-16 02:53+0553\n"
+"POT-Creation-Date: 2026-12-23 13:02+0000\n"
 "PO-Revision-Date: 2026-10-31 19:17+0553\n"
 "Last-Translator: support@frappe.io\n"
 "Language: ar\n"
@@ -171,7 +171,7 @@ msgstr "بوت لإدارة الحسابات"
 msgid "A channel is created per department and employees are synced as members."
 msgstr "تُنشأ قناة لكل قسم ويُضاف الموظفون إليها كأعضاء تلقائيًا."
 
-#: raven/api/raven_channel.py:375
+#: raven/channel_transfer.py:69
 msgid "A channel with this name already exists in the target workspace"
 msgstr "توجد قناة بهذا الاسم في مساحة العمل الهدف"
 
@@ -532,6 +532,11 @@ msgstr "أضف دور Raven User إلى ملف {0} أولًا."
 #: apps/web/src/components/features/settings/panels/Webhooks/WebhookHeaders.tsx:19
 msgid "Add the headers you want to send with the request."
 msgstr "أضف الترويسات التي تريد إرسالها مع الطلب."
+
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:152
+#, python-brace-format
+msgid "Add them to {0} workspace"
+msgstr "إضافتهم إلى مساحة العمل {0}"
 
 #: apps/web/src/components/features/channel/ChannelHeader/ChannelHeader.tsx:92
 msgid "Add to Favorites"
@@ -1221,6 +1226,7 @@ msgstr "الانضمام بالدعوة فقط؟"
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/LeaveChannelButton.tsx:87
 #: apps/web/src/components/features/channel/CreateChannel/CreateChannelForm.tsx:301
 #: apps/web/src/components/features/channel/CustomizeSidebar/GroupNameDialog.tsx:80
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:94
 #: apps/web/src/components/features/message/ThreadDrawer.tsx:224
 #: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:212
 #: apps/web/src/components/features/message/actions/dialogs/DeleteMessageDialog.tsx:120
@@ -1231,6 +1237,7 @@ msgstr "الانضمام بالدعوة فقط؟"
 #: apps/web/src/components/features/profile/ChangePasswordDialog.tsx:86
 #: apps/web/src/components/features/profile/EditProfileDrawer.tsx:151
 #: apps/web/src/components/features/profile/LanguageSetting.tsx:163
+#: apps/web/src/components/features/recap/MessagePersonDialog.tsx:62
 #: apps/web/src/components/features/reminders/ReminderDialog.tsx:152
 #: apps/web/src/components/features/reminders/RemindersList.tsx:615
 #: apps/web/src/components/features/schedule-send/EditScheduledMessageSheet.tsx:122
@@ -1257,7 +1264,7 @@ msgstr "الانضمام بالدعوة فقط؟"
 #: apps/web/src/components/features/setup/steps/SiteUsersDialog.tsx:82
 #: apps/web/src/components/features/workspaces/LeaveWorkspaceDialog.tsx:59
 #: apps/web/src/native/SitePicker.tsx:244
-#: apps/web/src/pages/profile/Profile.tsx:219
+#: apps/web/src/pages/profile/Profile.tsx:221
 #: raven/raven_integrations/doctype/raven_document_notification/raven_document_notification.json:53
 msgid "Cancel"
 msgstr ""
@@ -1546,6 +1553,11 @@ msgstr "تم حذف القناة {0}"
 #, python-brace-format
 msgid "Channel {0} does not exist in Raven."
 msgstr "القناة {0} غير موجودة في Raven."
+
+#: apps/web/src/components/features/channel/MoveChannel/useMoveChannel.ts:28
+#, python-brace-format
+msgid "Channel {0} moved to {1} workspace"
+msgstr "تم نقل القناة {0} إلى مساحة العمل {1}"
 
 #: apps/web/src/components/features/channel/ChannelSettingsDrawer/ArchiveChannelButton.tsx:70
 #, python-brace-format
@@ -2123,6 +2135,11 @@ msgstr "تعذّر تطبيق إجراء سير العمل"
 #: apps/web/src/components/features/message/actions/dialogs/AttachToDocumentDialog.tsx:137
 msgid "Could not attach file"
 msgstr "تعذّر إرفاق الملف"
+
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:83
+#, python-brace-format
+msgid "Could not check which channel members are in {0} workspace."
+msgstr "تعذّر التحقق من أعضاء القناة الموجودين في مساحة العمل {0}."
 
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:111
 msgid "Could not close the poll"
@@ -5128,6 +5145,11 @@ msgstr "سلسلة رسائل"
 msgid "It will be removed from your channel list"
 msgstr "ستتم إزالتها من قائمة قنواتك"
 
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:79
+#, python-brace-format
+msgid "It will be removed from {0} workspace"
+msgstr "ستُزال من مساحة العمل {0}"
+
 #: apps/web/src/components/features/ChatInput/QuietHoursBanner.tsx:132
 msgid "It's outside working hours - hold the send to message without pinging anyone."
 msgstr "أنت خارج ساعات العمل - أجّل الإرسال لتراسل دون تنبيه أحد."
@@ -5145,6 +5167,10 @@ msgstr "أنت خارج ساعات العمل - ستُرسل رسائلك دون
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:151
 msgid "Italic"
 msgstr "مائل"
+
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:78
+msgid "Its messages, files, threads and pins will move with it"
+msgstr "ستنتقل معها رسائلها وملفاتها وسلاسل رسائلها ورسائلها المثبّتة"
 
 #. Label of the json (JSON) field in DocType 'Raven Message'
 #: apps/web/src/components/features/settings/panels/Functions/VariableBuilder.tsx:56
@@ -6089,6 +6115,15 @@ msgstr "الصباح"
 msgid "Most bots require the same kind of instructions to perform their tasks, like \"format dates as DD-MM-YYYY\" or \"the current user is"
 msgstr "تحتاج معظم البوتات إلى النوع نفسه من التعليمات لأداء مهامها، مثل \"نسّق التواريخ بصيغة DD-MM-YYYY\" أو \"المستخدم الحالي هو"
 
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:103
+msgid "Move"
+msgstr "نقل"
+
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:63
+#, python-brace-format
+msgid "Move channel to {0} workspace?"
+msgstr "نقل القناة إلى مساحة العمل {0}؟"
+
 #: apps/web/src/components/common/ChannelRowActions.tsx:211
 #: apps/web/src/components/common/ChannelRowActions.tsx:231
 #: apps/web/src/components/common/ChannelRowActions.tsx:345
@@ -6102,6 +6137,10 @@ msgstr "الانتقال إلى القناة أو الرسالة المباشر�
 #: apps/web/src/components/features/settings/panels/KeyboardShortcuts.tsx:80
 msgid "Move to the previous one."
 msgstr "الانتقال إلى السابق."
+
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:100
+msgid "Moving..."
+msgstr "جارٍ النقل..."
 
 #: apps/web/src/components/features/message/renderers/PollDrawer.tsx:217
 msgid "Multiple choice"
@@ -6741,7 +6780,7 @@ msgstr "تم الإعداد"
 msgid "Online"
 msgstr "متصل"
 
-#: raven/api/raven_channel.py:354
+#: raven/channel_transfer.py:62
 msgid "Only Public or Private channels can be transferred"
 msgstr "لا يمكن نقل إلا القنوات العامة أو الخاصة"
 
@@ -7383,6 +7422,11 @@ msgstr "يرجى العلم أنه عند تحويل {0} إلى قناة عام�
 #, python-brace-format
 msgid "Please understand that when you make {0} an open channel:"
 msgstr "يرجى العلم أنه عند تحويل {0} إلى قناة مفتوحة:"
+
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:68
+#, python-brace-format
+msgid "Please understand that when you move {0} to {1} workspace:"
+msgstr "يُرجى الانتباه إلى أنه عند نقل {0} إلى مساحة العمل {1}:"
 
 #. Option for the 'Message Type' (Select) field in DocType 'Raven Message'
 #. Label of the section_break_poll (Section Break) field in DocType 'Raven Poll
@@ -8384,6 +8428,10 @@ msgstr "إزالة الموقع"
 #: apps/web/src/native/SitePicker.tsx:240
 msgid "Remove site?"
 msgstr "إزالة الموقع؟"
+
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:158
+msgid "Remove them from this channel"
+msgstr "إزالتهم من هذه القناة"
 
 #: apps/web/src/native/SitePicker.tsx:241
 #, python-brace-format
@@ -9956,10 +10004,6 @@ msgstr ""
 msgid "Tap a slot to change its emoji - these are your one-tap reactions."
 msgstr "اضغط على خانة لتغيير رمزها التعبيري - هذه تفاعلاتك بضغطة واحدة."
 
-#: raven/api/raven_channel.py:364
-msgid "Target workspace does not exist"
-msgstr "مساحة العمل الهدف غير موجودة"
-
 #. Label of the temperature (Float) field in DocType 'Raven Bot'
 #: apps/web/src/components/features/settings/panels/Agents/AgentAITab.tsx:112
 #: raven/raven_bot/doctype/raven_bot/raven_bot.json:216
@@ -10011,7 +10055,7 @@ msgstr "معرّف المستخدم"
 msgid "The Server Script to run. It must be of type \"API\"."
 msgstr "Server Script الذي سيتم تشغيله. يجب أن يكون من نوع \"API\"."
 
-#: raven/api/raven_channel.py:362
+#: raven/channel_transfer.py:67
 msgid "The channel is already in this workspace"
 msgstr "القناة موجودة في مساحة العمل هذه بالفعل"
 
@@ -10282,7 +10326,7 @@ msgstr "هذه القناة ليست في مساحة العمل."
 msgid "This channel may have been deleted or you don’t have access."
 msgstr "ربما حُذفت هذه القناة أو ليس لديك صلاحية الوصول إليها."
 
-#: raven/api/raven_channel.py:358
+#: raven/channel_transfer.py:65
 msgid "This channel type cannot be transferred"
 msgstr "لا يمكن نقل هذا النوع من القنوات"
 
@@ -10720,9 +10764,10 @@ msgid "Try a different search term."
 msgstr "جرّب عبارة بحث أخرى."
 
 #: apps/web/src/components/features/ChatInput/gifs/GifPicker.tsx:63
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:84
 #: apps/web/src/components/features/message/ChatStream.tsx:403
 #: apps/web/src/pages/dm-channel/DirectMessage.tsx:41
-#: apps/web/src/pages/workspace/Channel.tsx:52
+#: apps/web/src/pages/workspace/Channel.tsx:54
 msgid "Try again"
 msgstr "حاول مرة أخرى"
 
@@ -11555,6 +11600,10 @@ msgstr "عند مغادرة هذه القناة، لن تتمكن من إرسا�
 msgid "Where do you want to send this?"
 msgstr "أين تريد إرسال هذا؟"
 
+#: apps/web/src/components/features/channel/MoveChannel/ChannelWorkspaceSelect.tsx:30
+msgid "Where this channel lives"
+msgstr "المكان الذي توجد فيه هذه القناة"
+
 #: apps/web/src/components/features/setup/steps/ChannelStep.tsx:97
 msgid "Where your team talks in your workspace. Add more anytime from the sidebar."
 msgstr "حيث يتحدث فريقك في مساحة عملك. أضف المزيد في أي وقت من الشريط الجانبي."
@@ -11641,6 +11690,8 @@ msgstr "بداية ساعات العمل"
 #. Label of the workspace (Link) field in DocType 'Raven Workspace Member'
 #. Label of the workspace (Link) field in DocType 'Raven Channel'
 #: apps/web/src/components/common/filters/providerOptions.ts:68
+#: apps/web/src/components/features/channel/MoveChannel/ChannelWorkspaceSelect.tsx:29
+#: apps/web/src/components/features/channel/MoveChannel/ChannelWorkspaceSelect.tsx:37
 #: apps/web/src/components/features/settings/SettingsDialog.tsx:49
 #: apps/web/src/components/features/settings/panels/FrappeHR.tsx:99
 #: raven/raven/doctype/raven_user_pinned_workspaces/raven_user_pinned_workspaces.json:17
@@ -11966,7 +12017,8 @@ msgstr "ليس لديك صلاحية أرشفة هذه القناة أو إلغ�
 msgid "You don't have permission to assign admins to this channel. Please ask another admin to do this."
 msgstr "ليس لديك صلاحية تعيين مسؤولين لهذه القناة. يرجى أن تطلب ذلك من مسؤول آخر."
 
-#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:289
+#: raven/channel_transfer.py:49
+#: raven/raven_channel_management/doctype/raven_channel/raven_channel.py:290
 msgid "You don't have permission to modify this channel"
 msgstr "ليس لديك صلاحية تعديل هذه القناة"
 
@@ -12029,10 +12081,6 @@ msgstr "غادرت {0}."
 #: apps/web/src/components/features/settings/panels/Channels/Channels.tsx:170
 msgid "You may want to try adjusting your filters."
 msgstr "قد ترغب في تعديل الفلاتر."
-
-#: raven/api/raven_channel.py:381
-msgid "You must be an admin of both workspaces"
-msgstr "يجب أن تكون مسؤولًا في مساحتي العمل كلتيهما"
 
 #: apps/web/src/components/features/settings/panels/DocumentProcessors/DocumentProcessors.tsx:116
 msgid "You need Raven Admin permissions to manage document processors."
@@ -12399,13 +12447,13 @@ msgstr "{0} ردود"
 msgid "{0} added to channel"
 msgstr "تمت إضافة {0} إلى القناة"
 
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:100
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:130
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:101
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:131
 #, python-brace-format
 msgid "{0} added {1} and {2}."
 msgstr "أضاف {0} {1} و{2}."
 
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:95
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:96
 #, python-brace-format
 msgid "{0} added {1}."
 msgstr "أضاف {0} {1}."
@@ -12436,6 +12484,11 @@ msgstr ""
 msgid "{0} and {1} are already on this site"
 msgstr "{0} و{1} موجودان على هذا الموقع بالفعل"
 
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:170
+#, python-brace-format
+msgid "{0} and {1} are not members of {2} workspace."
+msgstr "{0} و{1} ليسوا أعضاء في مساحة العمل {2}."
+
 #: apps/web/src/components/features/ChatInput/TypingIndicator.tsx:90
 #, python-brace-format
 msgid "{0} and {1} are typing"
@@ -12451,6 +12504,11 @@ msgstr "{0} و{1} أخرى"
 #, python-brace-format
 msgid "{0} and {1} others"
 msgstr "{0} و{1} آخرون"
+
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:172
+#, python-brace-format
+msgid "{0} and {1} others are not members of {2} workspace."
+msgstr "{0} و{1} آخرون ليسوا أعضاء في مساحة العمل {2}."
 
 #: apps/web/src/components/features/ChatInput/MentionWarningBanner.tsx:65
 #, python-brace-format
@@ -12502,17 +12560,17 @@ msgstr "{0} تعليقات"
 msgid "{0} contacts had no phone number or email and were left out"
 msgstr "{0} جهات اتصال لم يكن لها رقم هاتف أو بريد إلكتروني وتم استبعادها"
 
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:157
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:158
 #, python-brace-format
 msgid "{0} created this channel."
 msgstr "أنشأ {0} هذه القناة."
 
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:159
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:160
 #, python-brace-format
 msgid "{0} created this thread."
 msgstr "أنشأ {0} سلسلة الرسائل هذه."
 
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:156
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:157
 #, python-brace-format
 msgid "{0} created {1}."
 msgstr "أنشأ {0} {1}."
@@ -12542,17 +12600,22 @@ msgstr "تم تفعيل {0}"
 msgid "{0} has no phone number or email to share"
 msgstr "{0} ليس له رقم هاتف أو بريد إلكتروني للمشاركة"
 
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:153
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:154
 #, python-brace-format
 msgid "{0} is no longer an admin."
 msgstr "لم يعد {0} مسؤولًا."
+
+#: apps/web/src/components/features/channel/MoveChannel/MoveChannelDialog.tsx:168
+#, python-brace-format
+msgid "{0} is not a member of {1} workspace."
+msgstr "{0} ليس عضوًا في مساحة العمل {1}."
 
 #: raven/raven/doctype/raven_user/raven_user.py:117
 #, python-brace-format
 msgid "{0} is not a valid date and time."
 msgstr "{0} ليس تاريخًا ووقتًا صالحين."
 
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:152
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:153
 #, python-brace-format
 msgid "{0} is now an admin."
 msgstr "أصبح {0} مسؤولًا."
@@ -12602,17 +12665,17 @@ msgstr "{0} ليس في هذه القناة ولن يصله إشعار."
 msgid "{0} isn't responding"
 msgstr "{0} لا يستجيب"
 
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:133
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:134
 #, python-brace-format
 msgid "{0} joined."
 msgstr "انضم {0}."
 
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:137
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:138
 #, python-brace-format
 msgid "{0} left and {1} is the new admin of this channel."
 msgstr "غادر {0} وأصبح {1} المسؤول الجديد لهذه القناة."
 
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:139
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:140
 #, python-brace-format
 msgid "{0} left."
 msgstr "غادر {0}."
@@ -12643,6 +12706,11 @@ msgstr "تمت جدولة {0} رسائل، التالية في {1}."
 msgid "{0} messages scheduled."
 msgstr "تمت جدولة {0} رسائل."
 
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:164
+#, python-brace-format
+msgid "{0} moved this channel from {1} to {2}."
+msgstr "نقل {0} هذه القناة من {1} إلى {2}."
+
 #: apps/web/src/components/features/message/renderers/AttachmentPreviewModal.tsx:271
 #, python-brace-format
 msgid "{0} of {1}"
@@ -12653,7 +12721,7 @@ msgstr ""
 msgid "{0} of {1} selected"
 msgstr "تم تحديد {0} من {1}"
 
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:110
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:111
 #, python-brace-format
 msgid "{0} others"
 msgstr "{0} آخرون"
@@ -12683,7 +12751,7 @@ msgstr "تفاعل {0} بـ {1}"
 msgid "{0} removed from selection"
 msgstr "تمت إزالة {0} من التحديد"
 
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:149
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:150
 #, python-brace-format
 msgid "{0} removed {1}."
 msgstr "أزال {0} {1}."
@@ -12727,7 +12795,7 @@ msgstr "{0} حتى"
 msgid "{0} votes"
 msgstr "{0} أصوات"
 
-#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:147
+#: apps/web/src/components/features/message/renderers/SystemMessage.tsx:148
 #, python-brace-format
 msgid "{0} was removed by {1} and {2} is the new admin of this channel."
 msgstr "أزال {1} {0} وأصبح {2} المسؤول الجديد لهذه القناة."

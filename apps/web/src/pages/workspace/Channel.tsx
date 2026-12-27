@@ -1,5 +1,5 @@
 import { useEffect } from "react"
-import { useParams } from "react-router-dom"
+import { Navigate, useParams } from "react-router-dom"
 import { useSetAtom } from "jotai"
 import ChannelHeader from "@components/features/channel/ChannelHeader/ChannelHeader"
 import { ChatContentView } from "@components/features/message/ChatContentView"
@@ -7,6 +7,7 @@ import { ChannelPageSkeleton } from "@components/features/dm-channel/DirectMessa
 import { useCurrentChannelID } from "@hooks/useCurrentChannelID"
 import { useChannel } from "@hooks/useChannel"
 import { useEnsureChannel } from "@hooks/useEnsureChannel"
+import { useOwnWorkspacePath } from "@hooks/useOwnWorkspacePath"
 import { Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyContent } from "@components/ui/empty"
 import { Button } from "@components/ui/button"
 import { lastChannelAtom, lastWorkspaceAtom } from "@utils/lastVisitedAtoms"
@@ -22,6 +23,7 @@ export default function Channel() {
     // the lookup can't change a channel's type, so a found one never needs it.
     const found = Boolean(channel || dmChannel)
     const { checking, failed, retry } = useEnsureChannel(channelID, found)
+    const ownWorkspacePath = useOwnWorkspacePath(channel?.workspace)
 
     // Feed the home redirect's "reopen where I left off" memory — written as
     // a workspace+channel pair so a stale channel can't leak across workspaces.
@@ -67,9 +69,13 @@ export default function Channel() {
     }
 
     return (
-        <ChatContentView
-            channelID={channelID}
-            header={<ChannelHeader channelID={channelID} />}
-        />
+        <>
+            {/* Beside the chat, not in its place: an open sheet steps history back when it unmounts. */}
+            {ownWorkspacePath && <Navigate replace to={ownWorkspacePath} />}
+            <ChatContentView
+                channelID={channelID}
+                header={<ChannelHeader channelID={channelID} />}
+            />
+        </>
     )
 }

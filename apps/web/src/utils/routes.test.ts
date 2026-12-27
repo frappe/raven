@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { channelPathOf, isThreadOpen, threadLinkFor } from "./routes"
+import { channelPathOf, isThreadOpen, pathInWorkspace, threadLinkFor } from "./routes"
 
 describe("channelPathOf", () => {
     it("drops an open thread from the path", () => {
@@ -56,5 +56,17 @@ describe("threadLinkFor", () => {
 
     it("falls back to the current channel path without a channel record", () => {
         expect(threadLinkFor("t1", undefined, "/Frappe/general/thread/t0").to).toBe("/Frappe/general/thread/t1")
+    })
+})
+
+describe("pathInWorkspace", () => {
+    it("swaps the workspace segment", () => {
+        expect(pathInWorkspace("/Product/product-design", "Engineering")).toBe("/Engineering/product-design")
+    })
+    it("keeps an open thread", () => {
+        expect(pathInWorkspace("/Product/product-design/thread/abc123", "Engineering")).toBe("/Engineering/product-design/thread/abc123")
+    })
+    it("encodes workspace ids with spaces", () => {
+        expect(pathInWorkspace("/Product/product-design", "ZZ New")).toBe("/ZZ%20New/product-design")
     })
 })

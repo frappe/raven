@@ -13,6 +13,8 @@ import { useIsMobile } from '@hooks/use-mobile'
 import { canManageChannel } from '@lib/permissions'
 import _ from '@lib/translate'
 import { ChannelTypeSelect } from './ChannelTypeSelect'
+import { ChannelWorkspaceSelect } from '../MoveChannel/ChannelWorkspaceSelect'
+import { useMoveTargets } from '../MoveChannel/useMoveChannel'
 import { ArchiveChannelButton } from './ArchiveChannelButton'
 import { DeleteChannelButton } from './DeleteChannelButton'
 import { LeaveChannelButton } from './LeaveChannelButton'
@@ -29,11 +31,14 @@ import { TAB_SCROLLER } from './tabPanel'
  */
 const ChannelSettingsTab = ({ channelID }: { channelID: string }) => {
     const { channel } = useChannel(channelID)
+    const moveTargets = useMoveTargets(channel)
 
     if (!channel) return null
 
     const allowSettingChange = canManageChannel(channel)
     const canLeave = channel.type !== 'Open'
+    // Moving needs workspace admin, not channel admin, so it does not follow allowSettingChange.
+    const canMove = moveTargets.length > 0
 
     return (
         // No filters to pin, so the whole panel is the scroller (fade + safe-area
@@ -45,9 +50,10 @@ const ChannelSettingsTab = ({ channelID }: { channelID: string }) => {
                 <InAppNotificationsRow />
             </PrefSection>
 
-            {(allowSettingChange || canLeave) && (
+            {(allowSettingChange || canLeave || canMove) && (
                 <PrefSection title={_('Channel')}>
                     {allowSettingChange && <ChannelTypeSelect channel={channel} />}
+                    {canMove && <ChannelWorkspaceSelect channel={channel} targets={moveTargets} />}
                     {allowSettingChange && <ArchiveChannelButton channel={channel} />}
                     {canLeave && <LeaveChannelButton channel={channel} />}
                 </PrefSection>
