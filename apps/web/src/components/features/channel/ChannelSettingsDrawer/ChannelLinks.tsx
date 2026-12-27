@@ -1,4 +1,3 @@
-import { useSetAtom } from 'jotai'
 import { useEffect, useMemo, useState } from 'react'
 import { Virtuoso } from 'react-virtuoso'
 import { RowButton } from '@components/common/RowButton'
@@ -7,8 +6,7 @@ import { NoResults, NothingYet } from '@components/common/ResultsEmpty'
 import { LinkIcon } from 'lucide-react'
 import { SearchField } from '@components/common/SearchField'
 import { LinkResultContent } from '@components/common/LinkResultBlock/LinkResultContent'
-import { channelDrawerAtom, makeMessageTarget, messageTargetAtom } from '@utils/channelAtoms'
-import { useIsMobile } from '@hooks/use-mobile'
+import { useJumpToMessage } from '@hooks/useJumpToMessage'
 import { useDebounceValue } from 'usehooks-ts'
 import { subscribeToLinkPreviewsUpdated } from '@stores/linkPreviews/linkPreviewEvents'
 import _ from '@lib/translate'
@@ -31,22 +29,10 @@ const ChannelLinks = ({ channelID, filters, onFiltersChange }: DrawerTabProps) =
     const [searchQuery, setSearchQuery] = useDebounceValue('', 200)
     const owner = ownerParam(filters.owner)
     const providers = filters.link_provider ?? []
-    const isMobile = useIsMobile()
-
-    const setMessageTarget = useSetAtom(messageTargetAtom(channelID))
-    const setDrawerType = useSetAtom(channelDrawerAtom(channelID))
-
-    // Clicking a link card jumps the stream to its message — the same
-    // target atom every other entry point uses (pins, replies, deep
-    // links). Every result is in THIS channel: the search is filtered by
-    // channel_id, which matches direct channel messages only.
-    const jumpToMessage = (messageID: string) => {
-        setMessageTarget(makeMessageTarget(messageID))
-        // Mobile: the drawer is a bottom sheet COVERING the stream —
-        // dismiss it so the jump is actually visible. The desktop side
-        // rail can stay open.
-        if (isMobile) setDrawerType('')
-    }
+    // Clicking a link card jumps the stream to its message. Every result is
+    // in THIS channel: the search is filtered by channel_id, which matches
+    // direct channel messages only.
+    const jumpToMessage = useJumpToMessage(channelID)
 
     const { results, isLoading, error, mutate } = useLinkSearch(searchQuery, {
         channel_id: channelID,

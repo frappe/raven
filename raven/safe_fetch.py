@@ -111,6 +111,38 @@ def safe_fetch(
 	raise LinkFetchError("Too many redirects")
 
 
+# IPv6 ranges that carry an IPv4 address in their last 32 bits: NAT64
+# (RFC 6052) and the old "IPv4-compatible" form. Python calls both global.
+_NAT64 = ipaddress.ip_network("64:ff9b::/96")
+_IPV4_COMPATIBLE = ipaddress.ip_network("::/96")
+
+
+def _embedded_ipv4(address) -> ipaddress.IPv4Address | None:
+	"""The IPv4 address carried inside an IPv6 address, if there is one."""
+	if address.version != 6:
+		return None
+	if address.ipv4_mapped is not None:
+		return address.ipv4_mapped
+	if address in _NAT64 or address in _IPV4_COMPATIBLE:
+		return ipaddress.IPv4Address(int(address) & 0xFFFFFFFF)
+	return None
+
+
+def _is_public(address) -> bool:
+	# An IPv4 address smuggled inside IPv6 must be judged as IPv4.
+	embedded = _embedded_ipv4(address)
+	if embedded is not None:
+		address = embedded
+	# is_global is False for private, loopback, link-local, CGNAT and
+	# metadata ranges. It is True for multicast, and for reserved and
+	# site-local IPv6 ranges, so those are refused here.
+	if address.is_multicast or address.is_reserved:
+		return False
+	if getattr(address, "is_site_local", False):
+		return False
+	return address.is_global
+
+
 def resolve_public_ip(host: str, port: int) -> str:
 	"""
 	Resolve a hostname and return the IP to connect to. Every address the
@@ -129,13 +161,7 @@ def resolve_public_ip(host: str, port: int) -> str:
 			address = ipaddress.ip_address(ip_string)
 		except ValueError as error:
 			raise LinkFetchError(f"Bad address for {host}") from error
-		# An IPv4 address smuggled inside IPv6 must be judged as IPv4.
-		mapped = getattr(address, "ipv4_mapped", None)
-		if mapped is not None:
-			address = mapped
-		# is_global is False for private, loopback, link-local, CGNAT,
-		# metadata and reserved ranges.
-		if not address.is_global:
+		if not _is_public(address):
 			raise BlockedURLError(f"{host} resolves to a non-public address")
 		addresses.append(ip_string)
 

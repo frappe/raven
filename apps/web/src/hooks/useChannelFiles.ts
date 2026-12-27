@@ -16,6 +16,9 @@ export type ChannelFile = {
     thumbnail_width?: number
     thumbnail_height?: number
     author: string
+    /** The author is the bot when the message is a bot's. */
+    is_bot_message?: 0 | 1
+    bot?: string | null
     creation: string
 }
 

@@ -1,6 +1,7 @@
-import { ArrowDownToLineIcon, Share, Share2, X } from "lucide-react"
+import { ArrowDownToLineIcon, ArrowUpRight, MoreVertical, Share, Share2, X } from "lucide-react"
 import { Badge } from "@components/ui/badge"
 import { Button } from "@components/ui/button"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@components/ui/dropdown-menu"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@components/ui/tooltip"
 import { UserAvatar } from "../UserAvatar"
 import { useMessageTimes } from "./MessageRow"
@@ -21,6 +22,7 @@ export const MediaPreviewHeader = ({
     fileSize,
     badge,
     children,
+    onViewMessage,
     onDownload,
     onShare,
     onClose,
@@ -33,6 +35,11 @@ export const MediaPreviewHeader = ({
     /** Optional pill beside the file name (e.g. a "Preview" tag in composer mode). */
     badge?: React.ReactNode
     children?: React.ReactNode
+    /**
+     * Shows the file's message in the chat. When set, a three-dot menu holds
+     * this action and Share. Omit it and Share stays a button of its own.
+     */
+    onViewMessage?: () => void
     /** Omit to hide the action — e.g. preview mode has no download/share. */
     onDownload?: () => void
     onShare?: () => void
@@ -42,6 +49,8 @@ export const MediaPreviewHeader = ({
     // "9:34 AM" / "Yesterday" / "Jun 2" — a bare clock time is meaningless on
     // older messages; the full date+time lives in the tooltip (as in MessageRow)
     const displayTime = creation ? formatRelativeDate(creation) : ""
+    // In the app the download button shares already; a second would do the same.
+    const shareAction = import.meta.env.VITE_NATIVE ? undefined : onShare
 
     return (
         // Mobile: sender + actions share the first row, the file name wraps to its
@@ -101,15 +110,16 @@ export const MediaPreviewHeader = ({
                         {import.meta.env.VITE_NATIVE ? <Share /> : <ArrowDownToLineIcon />}
                     </Button>
                 )}
-                {/* In the app the button above shares already; a second would do the same. */}
-                {onShare && !import.meta.env.VITE_NATIVE && (
+                {onViewMessage ? (
+                    <MoreActionsMenu onViewMessage={onViewMessage} onShare={shareAction} />
+                ) : shareAction && (
                     <Button
                         variant="ghost"
                         size="md"
                         isIconButton
                         title={_("Share")}
                         aria-label={_("Share")}
-                        onClick={onShare}
+                        onClick={shareAction}
                     >
                         <Share2 />
                     </Button>
@@ -128,3 +138,28 @@ export const MediaPreviewHeader = ({
         </div>
     )
 }
+
+/** Three-dot menu for the header: view the file's message in the chat, and share. */
+const MoreActionsMenu = ({ onViewMessage, onShare }: { onViewMessage: () => void; onShare?: () => void }) => (
+    // Not modal: "View message" closes the viewer while this menu is still
+    // closing. A modal menu would then leave the page unclickable.
+    <DropdownMenu modal={false}>
+        <DropdownMenuTrigger asChild>
+            <Button variant="ghost" size="md" isIconButton title={_("More actions")} aria-label={_("More actions")}>
+                <MoreVertical />
+            </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+            <DropdownMenuItem onSelect={onViewMessage}>
+                <ArrowUpRight />
+                {_("View message")}
+            </DropdownMenuItem>
+            {onShare && (
+                <DropdownMenuItem onSelect={onShare}>
+                    <Share2 />
+                    {_("Share")}
+                </DropdownMenuItem>
+            )}
+        </DropdownMenuContent>
+    </DropdownMenu>
+)

@@ -15,6 +15,9 @@ export interface NotificationObject {
     message_id: string
     channel_id: string
     owner: string
+    /** Set on mention rows. The author is the bot when the message is a bot's. */
+    is_bot_message?: 0 | 1
+    bot?: string | null
     reactors?: string[]
     reactions?: { reaction: string; is_custom: 0 | 1 }[]
     creation: string

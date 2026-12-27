@@ -28,6 +28,28 @@ const goBack = () => {
 }
 
 /**
+ * Runs a callback after the overlay that is closing now has removed its
+ * history entry. Use it when closing one overlay leads to closing another
+ * (the file viewer's "View message" also closes the drawer under it). Two
+ * overlays that close together leave one entry behind, and the next back
+ * press then does nothing.
+ *
+ * It waits for the popstate of the closing overlay's back(). It does not read
+ * pendingBack: React may run the overlay's cleanup later than this call.
+ */
+export const afterOverlayClose = (callback: () => void) => {
+    let done = false
+    const run = () => {
+        if (done) return
+        done = true
+        window.removeEventListener("popstate", run)
+        callback()
+    }
+    window.addEventListener("popstate", run)
+    window.setTimeout(run, BACK_TIMEOUT_MS)
+}
+
+/**
  * Pushes one history entry for an overlay, so a back press calls onBack
  * instead of leaving the page. Returns a cleanup that removes the entry
  * again when the overlay closes some other way.

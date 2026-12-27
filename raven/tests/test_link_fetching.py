@@ -73,6 +73,11 @@ class TestSafeFetch(IntegrationTestCase):
 			"http://0.0.0.0/x",
 			"http://100.64.0.1/x",
 			"http://[::ffff:10.0.0.5]/x",
+			# IPv4 targets inside NAT64 and IPv4-compatible IPv6 addresses.
+			"http://[64:ff9b::a00:5]/x",
+			"http://[64:ff9b::a9fe:a9fe]/x",
+			"http://[::a9fe:a9fe]/x",
+			"http://[fec0::1]/x",
 		):
 			with self.assertRaises(BlockedURLError, msg=url):
 				safe_fetch(url, allowed_content_types=("text/html",))

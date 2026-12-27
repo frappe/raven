@@ -501,6 +501,9 @@ def get_channel_files(
 			message.thumbnail_width,
 			message.thumbnail_height,
 			message.owner.as_("author"),
+			# A bot message is owned by the user the bot posts as. The client shows the bot.
+			message.is_bot_message,
+			message.bot,
 			message.creation,
 		)
 		.where(message.channel_id == channel_id)

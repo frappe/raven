@@ -481,6 +481,22 @@ def delete_messages(message_ids: list[str]):
 		doc.delete(delete_permanently=True)
 
 
+def _readable_message(message_id: str, fields: list[str]):
+	"""
+	Fields of a message, for a caller who can read its channel.
+
+	Message access is channel access. A missing message and a message the
+	caller cannot read get the same error. So the answer never shows whether
+	a message id exists.
+	"""
+	message = frappe.db.get_value("Raven Message", message_id, ["channel_id", *fields], as_dict=True)
+	if not message or not frappe.has_permission(
+		"Raven Channel", doc=message.channel_id, ptype="read"
+	):
+		frappe.throw(_("You don't have permission to view this message"), frappe.PermissionError)
+	return message
+
+
 @frappe.whitelist(methods=["GET"])
 def get_message_batch(message_id: str):
 	"""
@@ -496,16 +512,9 @@ def get_message_batch(message_id: str):
 	that root is one member of a batch, showing just the one doc loses the
 	rest of what was sent — the client uses this to show the whole batch.
 	"""
-	anchor = frappe.db.get_value(
-		"Raven Message", message_id, ["channel_id", "message_batch_id"], as_dict=True
-	)
-	if not anchor:
-		frappe.throw(_("Message not found"), frappe.DoesNotExistError)
-
-	# Message access = channel access, and batch members always share one
-	# channel — so one channel check covers everything returned below.
-	if not frappe.has_permission(doctype="Raven Channel", doc=anchor.channel_id, ptype="read"):
-		frappe.throw(_("You don't have permission to view this message"), frappe.PermissionError)
+	# Batch members always share one channel, so this one check covers
+	# everything returned below.
+	anchor = _readable_message(message_id, ["message_batch_id"])
 
 	message = frappe.qb.DocType("Raven Message")
 	query = frappe.qb.from_(message).select(*message_columns(message))
@@ -785,16 +794,7 @@ def get_message_readers(message_id: str):
 	channels a user who can see the channel but has no Raven Channel Member
 	record (never visited) does not appear.
 	"""
-	message = frappe.db.get_value(
-		"Raven Message",
-		message_id,
-		["channel_id", "creation", "owner", "message_type", "poll_id"],
-		as_dict=True,
-	)
-	if not message:
-		frappe.throw(_("Message not found"))
-
-	frappe.has_permission("Raven Channel", doc=message.channel_id, throw=True)
+	message = _readable_message(message_id, ["creation", "owner", "message_type", "poll_id"])
 
 	# An anonymous poll gets no read receipts: the reader list crossed with
 	# the vote counts narrows down who voted, defeating the anonymity.
@@ -1062,14 +1062,7 @@ def _forward_payloads(message_id: str) -> list[dict]:
 	to the source channel is checked here. One channel check covers all members:
 	a batch always lives in one channel.
 	"""
-	anchor = frappe.db.get_value(
-		"Raven Message", message_id, ["channel_id", "message_batch_id"], as_dict=True
-	)
-	if not anchor:
-		frappe.throw(_("Message not found"), frappe.DoesNotExistError)
-
-	if not frappe.has_permission(doctype="Raven Channel", doc=anchor.channel_id, ptype="read"):
-		frappe.throw(_("You don't have permission to view this message"), frappe.PermissionError)
+	anchor = _readable_message(message_id, ["message_batch_id"])
 
 	if anchor.message_batch_id:
 		filters = {"channel_id": anchor.channel_id, "message_batch_id": anchor.message_batch_id}

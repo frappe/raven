@@ -1,19 +1,16 @@
-import { useContext, useEffect, useMemo } from 'react'
-import { useSetAtom } from 'jotai'
+import { useContext, useEffect } from 'react'
 import { Pin, PinOff } from 'lucide-react'
 import { FrappeConfig, FrappeContext } from 'frappe-react-sdk'
 import { UserAvatar } from '@components/features/message/UserAvatar'
 import { usePinnedMessages } from '@hooks/usePinnedMessages'
-import { useChannelMembers } from '@hooks/useChannelMembers'
+import { useUsersById } from '@hooks/useMessageRowLookups'
 import { useChannel } from '@hooks/useChannel'
-import { useIsMobile } from '@hooks/use-mobile'
+import { useJumpToMessage } from '@hooks/useJumpToMessage'
 import { formatRelativeDate } from '@lib/date'
 import { Skeleton } from '@components/ui/skeleton'
 import { errorResponseToast } from '@components/ui/error-banner'
-import { getMessageTeaser } from '@utils/messageUtils'
+import { getMessageAuthorId, getMessageTeaser } from '@utils/messageUtils'
 import { TeaserText } from '@components/common/TeaserText'
-import { channelDrawerAtom } from '@utils/channelAtoms'
-import { messageTargetAtom, makeMessageTarget } from '@utils/channelAtoms'
 import { parsePinnedIds } from '@stores/messages/selectors'
 import { channelStore } from '@stores/channels/store'
 import { subscribeToChannelListUpdated } from '@stores/channels/channelEvents'
@@ -27,9 +24,9 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@components/ui/tooltip'
 
 const ChannelPins = ({ channelID }: { channelID: string }) => {
     const { pins, isLoading, mutate } = usePinnedMessages(channelID)
-    const { members } = useChannelMembers(channelID)
+    // The users store, not the channel's members: a bot can post without being a member.
+    const usersById = useUsersById()
     const { channel } = useChannel(channelID)
-    const isMobile = useIsMobile()
 
     // Refetch when THIS channel changes on the server. We react to the
     // rebroadcast `channel_list_updated` realtime event, which fires
@@ -44,23 +41,12 @@ const ChannelPins = ({ channelID }: { channelID: string }) => {
         })
     }, [channelID, mutate])
 
-    const membersByName = useMemo(() => new Map(members.map((member) => [member.name, member])), [members])
-
     // Unpinning is a channel mutation — members only (same rule as the stream's
     // pin action).
     const canUnpin = Boolean(channel?.member_id)
 
-    const setMessageTarget = useSetAtom(messageTargetAtom(channelID))
-    const setDrawerType = useSetAtom(channelDrawerAtom(channelID))
-
-    // Clicking a pin jumps the stream to it — the same target atom every other
-    // entry point (reply click, deep link, notification) uses.
-    const jumpToMessage = (messageID: string) => {
-        setMessageTarget(makeMessageTarget(messageID))
-        // Mobile: the drawer is a bottom sheet COVERING the stream — dismiss it so
-        // the jump is actually visible. The desktop side rail can stay open.
-        if (isMobile) setDrawerType('')
-    }
+    // Clicking a pin jumps the stream to it.
+    const jumpToMessage = useJumpToMessage(channelID)
 
     const { call } = useContext(FrappeContext) as FrappeConfig
     const handleUnpin = (messageID: string) => {
@@ -89,7 +75,7 @@ const ChannelPins = ({ channelID }: { channelID: string }) => {
                 pins.length === 0 ? <NothingYet icon={Pin} title={_("No pinned messages in this channel yet")} /> :
                     <div className="space-y-2">
                         {pins.map((message) => {
-                            const member = membersByName.get(message.owner)
+                            const member = usersById.get(getMessageAuthorId(message, message.owner))
                             return (
                                 <div key={message.name} className={cn(DRAWER_CARD, "group relative w-full p-3 transition-colors hover:bg-surface-gray-1")}>
                                     <RowButton label={_("Jump to pinned message")} onClick={() => jumpToMessage(message.name)} />

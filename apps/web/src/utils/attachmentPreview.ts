@@ -4,6 +4,7 @@ import dayjs from "dayjs"
 import { getFileName } from "@raven/lib/utils/operations"
 import { getFileExtension } from "@lib/file"
 import type { Message } from "@raven/types/common/Message"
+import { getMessageAuthorId } from "@utils/messageUtils"
 
 /**
  * How a message file presents: `image` <img>, `video` <video>, `audio`
@@ -85,6 +86,11 @@ export type AttachmentPreviewState = {
     onNearEnd?: () => void
     /** More items exist beyond the set → paging clamps at the ends instead of wrapping. */
     hasMore?: boolean
+    /**
+     * Set by a source that can show an item's message in the chat. The viewer
+     * then offers a "View message" button. It closes itself before calling this.
+     */
+    onViewMessage?: (attachment: Attachment) => void
 } | null
 
 export const attachmentPreviewAtom = atom<AttachmentPreviewState>(null)
@@ -109,7 +115,7 @@ const toAttachment = (message: Message): Attachment | null => {
         fileName: getFileName(url),
         fileUrl: new URL(url, siteOrigin()).href,
         size: media.file_size,
-        owner: media.owner,
+        owner: getMessageAuthorId(media, media.owner),
         creation: media.creation,
     }
 

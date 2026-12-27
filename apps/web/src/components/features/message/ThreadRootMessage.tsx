@@ -12,7 +12,7 @@ import { useMessageBatch } from "@hooks/useMessageBatch"
 import { channelMessagesStore } from "@stores/messages/store"
 import type { Message } from "@raven/types/common/Message"
 import { getDateObject } from "@lib/date"
-import { attachmentCountLabel } from "@utils/messageUtils"
+import { attachmentCountLabel, getMessageAuthorId } from "@utils/messageUtils"
 import _ from "@lib/translate"
 import { useAtomValue } from "jotai"
 import { timeFormatAtom } from "@utils/preferences"
@@ -72,7 +72,8 @@ export const ThreadRootMessage = ({ threadID, parentID }: { threadID: string; pa
     const timeFormat = useAtomValue(timeFormatAtom)
     const { root: message, members } = useThreadRoot(threadID, parentID)
     const [expanded, setExpanded] = useState(false)
-    const author = useUser(message && message.is_bot_message ? (message.bot ?? message.owner) : message?.owner)
+    const authorID = message ? getMessageAuthorId(message, message.owner) : undefined
+    const author = useUser(authorID)
 
     const isBatch = members.length > 1
     // The batch's one caption: whichever member has text (same rule as
@@ -87,7 +88,8 @@ export const ThreadRootMessage = ({ threadID, parentID }: { threadID: string; pa
 
     if (!message) return null
 
-    const authorName = author?.full_name || author?.name || _("User")
+    // A user missing from the store shows as their ID, like in the stream.
+    const authorName = author?.full_name || author?.name || authorID || _("User")
 
     return (
         <div className="shrink-0 border-b border-outline-gray-1 px-4 py-2">
