@@ -221,6 +221,8 @@ def create_direct_message_channel(user_id: str):
 				"doctype": "Raven Channel",
 				"channel_name": dm_user_1 + " _ " + dm_user_2,
 				"is_direct_message": 1,
+				"dm_user_1": dm_user_1,
+				"dm_user_2": dm_user_2,
 				"is_self_message": frappe.session.user == user_id,
 			}
 		)

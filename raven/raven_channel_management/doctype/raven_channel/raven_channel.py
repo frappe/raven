@@ -164,9 +164,7 @@ class RavenChannel(Document):
 
 			if self.is_direct_message == 1:
 				# Add both users as members
-				raven_users = self.channel_name.split(" _ ")
-				unique_raven_users = list(set(raven_users))
-				self.add_members(unique_raven_users)
+				self.add_members(list({self.dm_user_1, self.dm_user_2}))
 			else:
 				# A thread made for a bot (incoming webhook) names its creator; Guest must not join.
 				creator = self.flags.get("creator") or frappe.session.user
@@ -303,20 +301,13 @@ class RavenChannel(Document):
 
 		if self.is_direct_message == 1:
 			self.type = "Private"
-			users = self.channel_name.split(" _ ")
-			# A DM is between two users, or one user for notes to self.
-			# Every name here is added as a member, so more names would let
-			# someone join another user's DM.
-			if len(users) > 2:
-				frappe.throw(_("A direct message can only be between two users."))
-			if len(users) == 2:
-				# Canonical order - user1 > user_2(alphabetically)
-				if users[0] > users[1]:
-					self.dm_user_1, self.dm_user_2 = users[0], users[1]
-				else:
-					self.dm_user_1, self.dm_user_2 = users[1], users[0]
-			else:
-				self.dm_user_1 = self.dm_user_2 = users[0]
+			# Members come from these two, so a DM can never hold anyone else.
+			# The same user twice is notes to self.
+			if not (self.dm_user_1 and self.dm_user_2):
+				frappe.throw(_("A direct message needs both of its users."))
+			# Canonical order - user1 > user_2(alphabetically)
+			if self.dm_user_1 < self.dm_user_2:
+				self.dm_user_1, self.dm_user_2 = self.dm_user_2, self.dm_user_1
 
 		if self.is_direct_message == 0:
 			self.channel_name = self.channel_name.strip().lower().replace(" ", "-")

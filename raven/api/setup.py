@@ -68,6 +68,7 @@ def _raven_users_without_workspace() -> list[dict]:
 		.select(
 			raven_user.user,
 			raven_user.full_name,
+			user.email,
 			Coalesce(raven_user.user_image, user.user_image).as_("user_image"),
 		)
 		.where(raven_user.type == "User")
@@ -90,7 +91,7 @@ def _system_users_not_in_raven() -> list[dict]:
 			"enabled": 1,
 			"name": ["not in", [*in_raven, "Administrator", "Guest", frappe.session.user]],
 		},
-		fields=["name as user", "full_name", "user_image", "role_profile_name"],
+		fields=["name as user", "full_name", "email", "user_image", "role_profile_name"],
 	)
 
 

@@ -5,7 +5,8 @@ import type { VoiceNoteMeta } from "@lib/voiceNote"
 import type { LocationMeta } from "@lib/location"
 import type { ContactPayload } from "@lib/contact"
 
-export type UserData = Pick<RavenUser, 'name' | 'full_name' | 'user_image' | 'first_name' | 'enabled' | 'type' | 'availability_status' | 'availability_expires_at' | 'custom_status' | 'custom_status_expires_at' | 'contact_number'>
+/** `email` is the linked User's, which `get_list` adds; bots have none. */
+export type UserData = Pick<RavenUser, 'name' | 'full_name' | 'user_image' | 'first_name' | 'enabled' | 'type' | 'availability_status' | 'availability_expires_at' | 'custom_status' | 'custom_status_expires_at' | 'contact_number'> & { email?: string }
 
 /** An already-uploaded attachment going out with a send (its stable URL + size).
  *  A voice note's metadata rides along so a retried send stays a Voice message. */
