@@ -16,8 +16,8 @@ let pendingDeactivate: ReturnType<typeof setTimeout> | null = null
 
 /**
  * Reports the CURRENT user's online state to the server via
- * refresh_user_active_state, which broadcasts raven:user_active_state_updated to
- * everyone (consumed by usePresenceSync, so other clients see us come and go).
+ * refresh_user_active_state, which sends raven:user_active_state_updated to every
+ * Raven user (consumed by usePresenceSync, so other clients see us come and go).
  * Mounted once at the app shell.
  *
  * Dependency-free idle detection: any interaction stamps lastActivity (cheap), a
