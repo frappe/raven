@@ -6,10 +6,10 @@ from frappe.tests import IntegrationTestCase
 from raven.api.location import maps_url, sane_location
 from raven.api.raven_message import (
 	_forward_payloads,
-	get_all_files_shared_in_channel,
 	get_pinned_messages,
 	send_message_with_attachments,
 )
+from raven.api.search import get_channel_files
 
 EXTRA_TEST_RECORD_DEPENDENCIES = ["User", "Raven User"]
 
@@ -343,8 +343,8 @@ class TestLocationSend(IntegrationTestCase):
 			(doc.message_type, doc.file, doc.file_size), ("Location", snapshot.file_url, 1234)
 		)
 		self.assertFalse(doc.thumbnail_width)
-		files = get_all_files_shared_in_channel(self.channel.name)
-		self.assertNotIn(msg.name, [f.get("name") or f.get("message_id") for f in files])
+		files = get_channel_files(self.channel.name)
+		self.assertNotIn(msg.name, [file.id for file in files])
 
 	def test_snapshot_must_be_uploaded_by_sender(self):
 		frappe.set_user("test@example.com")
