@@ -17,6 +17,10 @@ function raven_handlers(socket) {
 
     socket.on("raven_channel_typing", function (channel) {
 
+        // Only a user who has the channel open can show as typing in it.
+        // Framework checks read access before it lets a socket into that room.
+        if (!socket.rooms.has(open_doc_room("Raven Channel", channel))) return;
+
         // Join the typing room and notify users in the channel room that the user is typing
         socket.join(channel_typing_room(channel));
 
