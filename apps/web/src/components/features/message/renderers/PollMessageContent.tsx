@@ -154,7 +154,7 @@ const LoadedPoll = ({ message }: { message: Message }) => {
                                 isCurrentUserVote={isUserVote(option.name, current_user_votes)}
                             />
                         ))}
-                        <span className="px-1 text-sm text-ink-gray-6">{_("{0} votes", [String(poll.total_votes ?? 0)])}</span>
+                        <span className="px-1 text-sm text-ink-gray-6">{poll.total_votes === 1 ? _("1 vote") : _("{0} votes", [String(poll.total_votes ?? 0)])}</span>
                     </div>
                 </TooltipProvider>
             ) : (
