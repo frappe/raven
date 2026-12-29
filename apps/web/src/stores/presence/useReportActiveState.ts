@@ -46,7 +46,7 @@ export const useReportActiveState = () => {
             if (next === reportedActive) return
             reportedActive = next
             callRef.current
-                .get("raven.api.user_availability.refresh_user_active_state", { deactivate: !next })
+                .post("raven.api.user_availability.refresh_user_active_state", { deactivate: !next })
                 .catch(() => {
                     // Best effort — revert the flag so the next transition retries
                     reportedActive = !next

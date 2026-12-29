@@ -15,6 +15,7 @@ def set_user_inactive():
 
 @frappe.whitelist()
 def get_active_users():
+	frappe.only_for("Raven User")
 	# Get all the cache keys that match the pattern 'raven_user_session_*'
 	user_session_keys = frappe.cache().get_keys("raven_user_session_*")
 	# Decode the keys and split them to get the key name
@@ -27,6 +28,7 @@ def get_active_users():
 
 @frappe.whitelist()
 def refresh_user_active_state(deactivate: str | bool = False) -> str:
+	frappe.only_for("Raven User")
 	if isinstance(deactivate, str):
 		deactivate = True if deactivate.lower() == "true" else False
 	if deactivate:
