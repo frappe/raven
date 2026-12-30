@@ -309,14 +309,7 @@ class RavenChannel(Document):
 			# someone join another user's DM.
 			if len(users) > 2:
 				frappe.throw(_("A direct message can only be between two users."))
-			if len(users) == 2:
-				# Canonical order - user1 > user_2(alphabetically)
-				if users[0] > users[1]:
-					self.dm_user_1, self.dm_user_2 = users[0], users[1]
-				else:
-					self.dm_user_1, self.dm_user_2 = users[1], users[0]
-			else:
-				self.dm_user_1 = self.dm_user_2 = users[0]
+			self.dm_user_1, self.dm_user_2 = ordered_dm_pair(users[0], users[-1])
 
 		if self.is_direct_message == 0:
 			self.channel_name = self.channel_name.strip().lower().replace(" ", "-")
@@ -375,6 +368,11 @@ class RavenChannel(Document):
 			)
 		elif self.is_thread:
 			self.name = self.channel_name
+
+
+def ordered_dm_pair(user: str, other_user: str) -> tuple[str, str]:
+	"""The order every DM stores its two users in, as dm_user_1 and dm_user_2."""
+	return max(user, other_user), min(user, other_user)
 
 
 def on_doctype_update():

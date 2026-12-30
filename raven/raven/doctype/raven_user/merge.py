@@ -3,6 +3,7 @@ from frappe.model.rename_doc import rename_doc
 
 from raven.api.reactions import calculate_message_reaction
 from raven.api.search import reindex_message_in_search
+from raven.raven_channel_management.doctype.raven_channel.raven_channel import ordered_dm_pair
 
 
 def merge_raven_users(doc, method=None, old=None, new=None, merge=False):
@@ -50,13 +51,12 @@ class RavenUserMerge:
 		for direct_message in direct_messages:
 			self.merge_direct_message(direct_message)
 
-	def merge_direct_message(self, direct_message: dict):
-		first_user, second_user = sorted(
-			(
+	def merge_direct_message(self, direct_message: frappe._dict):
+		first_user, second_user = ordered_dm_pair(
+			*(
 				self.target if user == self.source else user
 				for user in (direct_message.dm_user_1, direct_message.dm_user_2)
-			),
-			reverse=True,
+			)
 		)
 		existing_channel = frappe.db.get_value(
 			"Raven Channel",
@@ -127,8 +127,8 @@ class RavenUserMerge:
 		user_field: str,
 		key_fields: list[str],
 		extra_fields: list[str] | None = None,
-	) -> list[dict]:
-		def key(row: dict) -> tuple:
+	) -> list[frappe._dict]:
+		def key(row: frappe._dict) -> tuple:
 			return tuple(row[field] for field in key_fields)
 
 		target_keys = {
@@ -195,7 +195,7 @@ def messages_in_channel_and_its_threads(channel_id: str) -> list[str]:
 	return [message.name for message in messages] + replies
 
 
-def delete_rows(doctype: str, rows: list[dict]):
+def delete_rows(doctype: str, rows: list[frappe._dict]):
 	if rows:
 		frappe.db.delete(doctype, {"name": ("in", [row.name for row in rows])})
 
