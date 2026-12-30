@@ -327,7 +327,9 @@ def refresh_after_user_id_change(old: str, new: str, drop_duplicates: bool = Fal
 		frappe.get_all("Raven Channel Member", filters={"user_id": new}, pluck="channel_id"),
 		frappe.get_all("Raven Workspace Member", filters={"user": new}, pluck="workspace"),
 	)
-	frappe.get_doc("Raven User", new).invalidate_user_list_cache()
+	raven_user = frappe.get_doc("Raven User", new)
+	raven_user.invalidate_user_list_cache()
+	frappe.db.after_commit.add(raven_user.invalidate_user_list_cache)
 
 	frappe.enqueue(
 		rewrite_user_id_in_messages,
