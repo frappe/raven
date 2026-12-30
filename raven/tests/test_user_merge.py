@@ -62,6 +62,13 @@ class TestUserMerge(IntegrationTestCase):
 		react(message, "👍")
 		frappe.set_user("Administrator")
 
+	def mention_and_save_as_both_users(self, message: str):
+		for user in (self.old_user, self.new_user):
+			self.add_child_row("Raven Message", message, "mentions", "Raven Mention", user=user)
+		frappe.db.set_value(
+			"Raven Message", message, "_liked_by", json.dumps([self.old_user, self.new_user])
+		)
+
 	def store_users_in_reverse_order(self, channel: str):
 		first_user, second_user = frappe.db.get_value(
 			"Raven Channel", channel, ["dm_user_1", "dm_user_2"]
@@ -155,6 +162,7 @@ class TestUserMerge(IntegrationTestCase):
 		self.react_as(self.old_user, channel_message)
 		self.react_as(self.new_user, channel_message)
 		self.react_as(self.old_user, old_dm_message)
+		self.mention_and_save_as_both_users(channel_message)
 		self.store_users_in_reverse_order(new_dm_with_third)
 		self.make_channel_admin(old_dm_with_third, self.old_user)
 		self.make_channel_admin(old_dm_with_third, self.third_user)
@@ -239,6 +247,13 @@ class TestUserMerge(IntegrationTestCase):
 		)
 		self.assertEqual(reactions["👍"]["users"], [self.new_user])
 		self.assertEqual(reactions["👍"]["count"], 1)
+		self.assertEqual(
+			frappe.get_all("Raven Mention", {"parent": channel_message}, pluck="user"), [self.new_user]
+		)
+		self.assertEqual(
+			json.loads(frappe.db.get_value("Raven Message", channel_message, "_liked_by")),
+			[self.new_user],
+		)
 
 	def test_merging_a_user_without_raven_leaves_messages_alone(self):
 		frappe.delete_doc("Raven User", self.old_user, ignore_permissions=True)

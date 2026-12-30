@@ -340,6 +340,7 @@ def rewrite_user_id_in_messages(old: str, new: str):
 	lists inside JSON, so none of them follow a rename. Reactions are rewritten only on the
 	messages the user reacted to, found through the reaction rows.
 	"""
+	drop_duplicate_mentions(old, new)
 	mention = frappe.qb.DocType("Raven Mention")
 	frappe.qb.update(mention).set(mention.user, new).where(mention.user == old).run()
 
@@ -356,8 +357,42 @@ def rewrite_user_id_in_messages(old: str, new: str):
 			.where(message.name.isin(reacted))
 		).run()
 	liked_by = message._liked_by
+	drop_duplicate_saves(old, new)
 	(
 		frappe.qb.update(message)
 		.set(liked_by, Replace(liked_by, quoted_old, quoted_new))
 		.where(liked_by.like(f"%{quoted_old}%"))
 	).run()
+
+
+def drop_duplicate_mentions(old: str, new: str):
+	mentions = frappe.get_all(
+		"Raven Mention", {"user": ("in", [old, new])}, ["name", "parent", "user"]
+	)
+	messages_mentioning_new = {mention.parent for mention in mentions if mention.user == new}
+	duplicates = [
+		mention.name
+		for mention in mentions
+		if mention.user == old and mention.parent in messages_mentioning_new
+	]
+	if duplicates:
+		frappe.db.delete("Raven Mention", {"name": ("in", duplicates)})
+
+
+def drop_duplicate_saves(old: str, new: str):
+	message = frappe.qb.DocType("Raven Message")
+	saved_by_both = (
+		frappe.qb.from_(message)
+		.select(message.name, message._liked_by)
+		.where(message._liked_by.like(f"%{json.dumps(old)}%"))
+		.where(message._liked_by.like(f"%{json.dumps(new)}%"))
+	).run(as_dict=True)
+	for saved_message in saved_by_both:
+		savers = [new if user == old else user for user in json.loads(saved_message._liked_by)]
+		frappe.db.set_value(
+			"Raven Message",
+			saved_message.name,
+			"_liked_by",
+			json.dumps(list(dict.fromkeys(savers))),
+			update_modified=False,
+		)
