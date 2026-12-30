@@ -171,3 +171,10 @@ class TestUserMerge(IntegrationTestCase):
 		)
 		self.assertEqual(reactions["👍"]["users"], [self.new_user])
 		self.assertEqual(reactions["👍"]["count"], 1)
+
+	def test_merging_a_user_without_raven_leaves_messages_alone(self):
+		frappe.delete_doc("Raven User", self.old_user, ignore_permissions=True)
+		with patch("frappe.enqueue") as enqueue:
+			frappe.rename_doc("User", self.old_user, self.new_user, merge=True, force=True)
+		enqueued = [call.args[0] for call in enqueue.call_args_list if call.args]
+		self.assertNotIn(rewrite_user_id_in_messages, enqueued)

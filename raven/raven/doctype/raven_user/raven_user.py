@@ -307,14 +307,15 @@ def rename_raven_user(doc, method=None, old=None, new=None, merge=False):
 	job: that touches the whole messages table, which must not hold up the rename.
 	Frappe itself rewrites owner and modified_by everywhere, the same way.
 	"""
-	if not old or not new:
+	if not old or not new or not frappe.db.exists("Raven User", old):
 		return
-	if frappe.db.exists("Raven User", old) and not frappe.db.exists("Raven User", new):
+	if not frappe.db.exists("Raven User", new):
 		# The User rename already passed its own permission check.
 		rename_doc("Raven User", old, new, force=True, ignore_permissions=True, show_alert=False)
-	if not frappe.db.exists("Raven User", new):
-		return
+	refresh_after_user_id_change(old, new)
 
+
+def refresh_after_user_id_change(old: str, new: str):
 	# Cached member lists still name the old ID. One call for all of them: a user can be on
 	# thousands of threads, and no membership changed, so nothing needs broadcasting.
 	delete_member_caches(

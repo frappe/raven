@@ -3,6 +3,7 @@ from frappe.model.rename_doc import rename_doc
 
 from raven.api.reactions import calculate_message_reaction
 from raven.api.search import reindex_message_in_search
+from raven.raven.doctype.raven_user.raven_user import refresh_after_user_id_change
 from raven.raven_channel_management.doctype.raven_channel.raven_channel import ordered_dm_pair
 
 
@@ -40,6 +41,7 @@ class RavenUserMerge:
 			ignore_permissions=True,
 			show_alert=False,
 		)
+		refresh_after_user_id_change(self.source, self.target)
 
 	def merge_direct_messages(self):
 		direct_messages = frappe.get_all(
