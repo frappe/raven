@@ -340,12 +340,23 @@ def refresh_after_user_id_change(old: str, new: str, drop_duplicates: bool = Fal
 	)
 
 
+def is_rename_committed(old: str, new: str) -> bool:
+	"""
+	A rename that was rolled back can still run its queued job, and then the old User is still
+	there. MariaDB ignores case, so after a rename that only changed case the old ID finds the
+	renamed User.
+	"""
+	return frappe.db.exists("User", old) in (None, new)
+
+
 def rewrite_user_id_in_messages(old: str, new: str, drop_duplicates: bool = False):
 	"""
 	Mentions keep the user ID as plain text, and a message's reactions and likes keep user
 	lists inside JSON, so none of them follow a rename. Reactions are rewritten only on the
 	messages the user reacted to, found through the reaction rows.
 	"""
+	if not is_rename_committed(old, new):
+		return
 	if drop_duplicates:
 		drop_duplicate_mentions(old, new)
 		drop_duplicate_saves(old, new)

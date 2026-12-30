@@ -301,3 +301,23 @@ class TestUserMerge(IntegrationTestCase):
 		self.assertEqual(
 			json.loads(frappe.db.get_value("Raven Message", message, "_liked_by")), [renamed_user] * 2
 		)
+
+	def test_messages_follow_a_rename_that_only_changed_case(self):
+		message = self.post(self.old_user, self.direct_message(self.old_user, self.third_user), "hello")
+		self.mention_and_save_as([self.old_user.title()], message)
+		rewrite_user_id_in_messages(self.old_user.title(), self.old_user)
+		self.assertEqual(
+			frappe.get_all("Raven Mention", {"parent": message}, pluck="user"), [self.old_user]
+		)
+
+	def test_messages_are_left_alone_when_the_rename_was_rolled_back(self):
+		message = self.post(self.old_user, self.direct_message(self.old_user, self.third_user), "hello")
+		both_users = [self.old_user, self.new_user]
+		self.mention_and_save_as(both_users, message)
+		rewrite_user_id_in_messages(self.old_user, self.new_user, drop_duplicates=True)
+		self.assertCountEqual(
+			frappe.get_all("Raven Mention", {"parent": message}, pluck="user"), both_users
+		)
+		self.assertEqual(
+			json.loads(frappe.db.get_value("Raven Message", message, "_liked_by")), both_users
+		)
