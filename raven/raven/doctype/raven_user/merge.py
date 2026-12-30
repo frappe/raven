@@ -1,4 +1,5 @@
 from collections import defaultdict
+from typing import Literal
 
 import frappe
 from frappe.model.rename_doc import rename_doc
@@ -35,7 +36,7 @@ class RavenUserMerge:
 		self.keep_target_poll_votes()
 		self.merge_reactions()
 		fold_rows("Raven Year Recap", "user", self.source, self.target, ["year"])
-		repoint_notification_recipients(self.source, self.target)
+		repoint_notification_recipients("User", self.source, self.target)
 		self.hand_over_scheduled_messages()
 		rename_doc(
 			"Raven User",
@@ -131,7 +132,7 @@ def move_channel_into(source_channel: str, target_channel: str):
 	keep_latest_activity(source_channel, target_channel)
 	fold_memberships("Raven Channel Member", "channel_id", source_channel, target_channel, "user_id")
 	fold_rows("Raven Pinned Channels", "channel_id", source_channel, target_channel, ["parent"])
-	repoint_notification_recipients(source_channel, target_channel)
+	repoint_notification_recipients("Channel", source_channel, target_channel)
 	if frappe.db.exists("Raven Grouped Channels", {"channel_id": target_channel}):
 		frappe.db.delete("Raven Grouped Channels", {"channel_id": source_channel})
 	rename_doc(
@@ -152,8 +153,18 @@ def move_channel_into(source_channel: str, target_channel: str):
 		)
 
 
-def repoint_notification_recipients(source: str, target: str):
-	fold_rows("Raven Document Notification Recipients", "value", source, target, ["parent"])
+def repoint_notification_recipients(
+	channel_type: Literal["User", "Channel"], source: str, target: str
+):
+	fold_rows(
+		"Raven Document Notification Recipients",
+		"value",
+		source,
+		target,
+		["parent"],
+		variable_type="Static",
+		channel_type=channel_type,
+	)
 
 
 def keep_latest_activity(source_channel: str, target_channel: str):
@@ -195,24 +206,40 @@ def fold_memberships(doctype: str, merged_field: str, source: str, target: str, 
 
 
 def fold_rows(
-	doctype: str, merged_field: str, source: str, target: str, key_fields: list[str]
+	doctype: str,
+	merged_field: str,
+	source: str,
+	target: str,
+	key_fields: list[str],
+	**row_filters: str,
 ) -> list[frappe._dict]:
 	"""Moves the source's rows to the target and returns the ones dropped as duplicates."""
-	duplicates = rows_shared_with_target(doctype, merged_field, source, target, key_fields)
+	duplicates = rows_shared_with_target(
+		doctype, merged_field, source, target, key_fields, **row_filters
+	)
 	delete_rows(doctype, duplicates)
-	frappe.db.set_value(doctype, {merged_field: source}, merged_field, target, update_modified=False)
+	frappe.db.set_value(
+		doctype, {merged_field: source, **row_filters}, merged_field, target, update_modified=False
+	)
 	return duplicates
 
 
 def rows_shared_with_target(
-	doctype: str, merged_field: str, source: str, target: str, key_fields: list[str]
+	doctype: str,
+	merged_field: str,
+	source: str,
+	target: str,
+	key_fields: list[str],
+	**row_filters: str,
 ) -> list[frappe._dict]:
 	def key(row: frappe._dict) -> tuple[str, ...]:
 		"""MariaDB ignores case in unique keys, so the comparison here does too."""
 		return tuple(str(row[field]).casefold() for field in key_fields)
 
-	target_rows = frappe.get_all(doctype, {merged_field: target}, key_fields)
-	source_rows = frappe.get_all(doctype, {merged_field: source}, ["name", *key_fields])
+	target_rows = frappe.get_all(doctype, {merged_field: target, **row_filters}, key_fields)
+	source_rows = frappe.get_all(
+		doctype, {merged_field: source, **row_filters}, ["name", *key_fields]
+	)
 	target_keys = {key(row) for row in target_rows}
 	return [row for row in source_rows if key(row) in target_keys]
 
