@@ -395,6 +395,7 @@ def drop_duplicate_saves(old: str, new: str):
 		.select(message.name, message._liked_by)
 		.where(message._liked_by.like(f"%{json.dumps(old)}%"))
 		.where(message._liked_by.like(f"%{json.dumps(new)}%"))
+		.for_update()
 	).run(as_dict=True)
 	for saved_message in saved_by_both:
 		savers = [
