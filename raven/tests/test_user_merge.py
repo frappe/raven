@@ -114,7 +114,7 @@ class TestUserMerge(IntegrationTestCase):
 		self.react_as(self.old_user, channel_message)
 		self.react_as(self.new_user, channel_message)
 
-		frappe.rename_doc("User", self.old_user, self.new_user, merge=True)
+		frappe.rename_doc("User", self.old_user, self.new_user, merge=True, force=True)
 		rewrite_owner_fields(self.old_user, self.new_user)
 		rewrite_user_id_in_messages(self.old_user, self.new_user)
 
