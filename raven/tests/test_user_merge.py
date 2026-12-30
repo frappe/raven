@@ -1,5 +1,5 @@
 import json
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 import frappe
 from frappe.core.doctype.user.user import rewrite_owner_fields
@@ -7,6 +7,7 @@ from frappe.tests import IntegrationTestCase
 
 from raven.api.raven_channel import create_direct_message_channel
 from raven.api.reactions import react
+from raven.raven.doctype.raven_user.merge import merge_raven_users
 from raven.raven.doctype.raven_user.raven_user import rewrite_user_id_in_messages
 
 
@@ -62,19 +63,36 @@ class TestUserMerge(IntegrationTestCase):
 		react(message, "👍")
 		frappe.set_user("Administrator")
 
-	def mention_and_save_as_both_users(self, message: str):
-		for user in (self.old_user, self.new_user):
+	def react_with_custom_emoji_as(self, user: str, message: str, emoji_name: str):
+		frappe.set_user(user)
+		react(message, "/files/party.png", is_custom=True, emoji_name=emoji_name)
+		frappe.set_user("Administrator")
+
+	def mention_and_save_as(self, users: list[str], message: str):
+		for user in users:
 			self.add_child_row("Raven Message", message, "mentions", "Raven Mention", user=user)
-		frappe.db.set_value(
-			"Raven Message", message, "_liked_by", json.dumps([self.old_user, self.new_user])
+		frappe.db.set_value("Raven Message", message, "_liked_by", json.dumps(users))
+
+	def rename_user(self, new: str, merge: bool):
+		with patch("frappe.enqueue") as enqueue:
+			frappe.rename_doc("User", self.old_user, new, merge=merge, force=True)
+		self.run_enqueued_rewrite(enqueue)
+
+	def run_enqueued_rewrite(self, enqueue: MagicMock):
+		[job] = [call for call in enqueue.call_args_list if call.args == (rewrite_user_id_in_messages,)]
+		queue_options = ("queue", "timeout", "enqueue_after_commit")
+		rewrite_user_id_in_messages(
+			**{name: value for name, value in job.kwargs.items() if name not in queue_options}
 		)
 
-	def store_users_in_reverse_order(self, channel: str):
+	def store_users_in_reverse_order_and_title_case(self, channel: str):
 		first_user, second_user = frappe.db.get_value(
 			"Raven Channel", channel, ["dm_user_1", "dm_user_2"]
 		)
 		frappe.db.set_value(
-			"Raven Channel", channel, {"dm_user_1": second_user, "dm_user_2": first_user}
+			"Raven Channel",
+			channel,
+			{"dm_user_1": second_user.title(), "dm_user_2": first_user.title()},
 		)
 
 	def make_channel_admin(self, channel: str, user: str):
@@ -89,14 +107,14 @@ class TestUserMerge(IntegrationTestCase):
 		third_user.append("pinned_channels", {"channel_id": channel})
 		third_user.save(ignore_permissions=True)
 
-	def add_static_recipient(self, channel: str) -> str:
+	def add_channel_recipient(self, channel: str, variable_type: str) -> str:
 		return self.add_child_row(
 			"Raven Document Notification",
 			"Merge Notification",
 			"recipients",
 			"Raven Document Notification Recipients",
 			channel_type="Channel",
-			variable_type="Static",
+			variable_type=variable_type,
 			value=channel,
 		)
 
@@ -162,18 +180,21 @@ class TestUserMerge(IntegrationTestCase):
 		self.react_as(self.old_user, channel_message)
 		self.react_as(self.new_user, channel_message)
 		self.react_as(self.old_user, old_dm_message)
-		self.mention_and_save_as_both_users(channel_message)
-		self.store_users_in_reverse_order(new_dm_with_third)
+		self.react_with_custom_emoji_as(self.old_user, channel_message, "Party")
+		self.react_with_custom_emoji_as(self.new_user, channel_message, "party")
+		self.mention_and_save_as([self.old_user.title(), self.new_user], channel_message)
+		self.store_users_in_reverse_order_and_title_case(old_dm_with_third)
+		self.store_users_in_reverse_order_and_title_case(new_dm_with_third)
 		self.make_channel_admin(old_dm_with_third, self.old_user)
 		self.make_channel_admin(old_dm_with_third, self.third_user)
 		self.group_and_pin_for_third_user(old_dm_with_third)
-		notification_recipient = self.add_static_recipient(old_dm_with_third)
+		static_recipient = self.add_channel_recipient(old_dm_with_third, "Static")
+		self.add_channel_recipient(new_dm_with_third, "DocField")
 
 		typed_target = f" {self.new_user.title()} "
-		frappe.rename_doc("User", self.old_user, typed_target, merge=True, force=True)
+		self.rename_user(typed_target, merge=True)
 		self.assertFalse(frappe.db.exists("Raven Message Reaction", {"owner": self.old_user}))
 		rewrite_owner_fields(self.old_user, self.new_user)
-		rewrite_user_id_in_messages(self.old_user, self.new_user)
 
 		self.assertFalse(frappe.db.exists("Raven User", self.old_user))
 		self.assertEqual(frappe.db.get_value("Raven User", self.new_user, "user"), self.new_user)
@@ -220,7 +241,7 @@ class TestUserMerge(IntegrationTestCase):
 				[new_dm_with_third],
 			)
 		self.assertEqual(
-			frappe.db.get_value("Raven Document Notification Recipients", notification_recipient, "value"),
+			frappe.db.get_value("Raven Document Notification Recipients", static_recipient, "value"),
 			new_dm_with_third,
 		)
 
@@ -247,6 +268,8 @@ class TestUserMerge(IntegrationTestCase):
 		)
 		self.assertEqual(reactions["👍"]["users"], [self.new_user])
 		self.assertEqual(reactions["👍"]["count"], 1)
+		self.assertEqual(reactions["party"]["users"], [self.new_user])
+		self.assertNotIn("Party", reactions)
 		self.assertEqual(
 			frappe.get_all("Raven Mention", {"parent": channel_message}, pluck="user"), [self.new_user]
 		)
@@ -261,3 +284,20 @@ class TestUserMerge(IntegrationTestCase):
 			frappe.rename_doc("User", self.old_user, self.new_user, merge=True, force=True)
 		enqueued = [call.args[0] for call in enqueue.call_args_list if call.args]
 		self.assertNotIn(rewrite_user_id_in_messages, enqueued)
+
+	def test_merging_into_a_bot_keeps_the_raven_user(self):
+		frappe.db.set_value("Raven User", self.new_user, {"type": "Bot", "user": None})
+		merge_raven_users(None, old=self.old_user, new=self.new_user, merge=True)
+		self.assertTrue(frappe.db.exists("Raven User", self.old_user))
+
+	def test_plain_rename_keeps_every_mention_and_save(self):
+		renamed_user = f"renamed-{self.old_user}"
+		message = self.post(self.old_user, self.direct_message(self.old_user, self.third_user), "hello")
+		self.mention_and_save_as([self.old_user, renamed_user], message)
+		self.rename_user(renamed_user, merge=False)
+		self.assertEqual(
+			frappe.get_all("Raven Mention", {"parent": message}, pluck="user"), [renamed_user] * 2
+		)
+		self.assertEqual(
+			json.loads(frappe.db.get_value("Raven Message", message, "_liked_by")), [renamed_user] * 2
+		)
