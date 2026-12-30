@@ -62,6 +62,52 @@ class TestUserMerge(IntegrationTestCase):
 		react(message, "👍")
 		frappe.set_user("Administrator")
 
+	def store_users_in_reverse_order(self, channel: str):
+		first_user, second_user = frappe.db.get_value(
+			"Raven Channel", channel, ["dm_user_1", "dm_user_2"]
+		)
+		frappe.db.set_value(
+			"Raven Channel", channel, {"dm_user_1": second_user, "dm_user_2": first_user}
+		)
+
+	def make_channel_admin(self, channel: str, user: str):
+		frappe.db.set_value(
+			"Raven Channel Member", {"channel_id": channel, "user_id": user}, "is_admin", 1
+		)
+
+	def group_and_pin_for_third_user(self, channel: str):
+		third_user = frappe.get_doc("Raven User", self.third_user)
+		third_user.append("channel_groups", {"group_name": "People"})
+		third_user.append("grouped_channels", {"channel_id": channel, "channel_group": "People"})
+		third_user.append("pinned_channels", {"channel_id": channel})
+		third_user.save(ignore_permissions=True)
+
+	def add_static_recipient(self, channel: str) -> str:
+		return self.add_child_row(
+			"Raven Document Notification",
+			"Merge Notification",
+			"recipients",
+			"Raven Document Notification Recipients",
+			channel_type="Channel",
+			variable_type="Static",
+			value=channel,
+		)
+
+	def add_child_row(
+		self, parenttype: str, parent: str, parentfield: str, doctype: str, **values: str
+	) -> str:
+		row = frappe.get_doc(
+			{
+				"doctype": doctype,
+				"parenttype": parenttype,
+				"parent": parent,
+				"parentfield": parentfield,
+				**values,
+			}
+		)
+		row.db_insert()
+		return row.name
+
 	def members(self, channel: str) -> list[str]:
 		merged_users = [self.old_user, self.new_user, self.third_user]
 		return sorted(
@@ -96,12 +142,7 @@ class TestUserMerge(IntegrationTestCase):
 			}
 		).insert()
 		shared_channel.add_members([self.old_user, self.new_user])
-		frappe.db.set_value(
-			"Raven Channel Member",
-			{"channel_id": shared_channel.name, "user_id": self.old_user},
-			"is_admin",
-			1,
-		)
+		self.make_channel_admin(shared_channel.name, self.old_user)
 
 		old_dm_with_third = self.direct_message(self.old_user, self.third_user)
 		new_dm_with_third = self.direct_message(self.new_user, self.third_user)
@@ -113,8 +154,16 @@ class TestUserMerge(IntegrationTestCase):
 		note_to_self = self.post(self.old_user, dm_between_them, "old to new")
 		self.react_as(self.old_user, channel_message)
 		self.react_as(self.new_user, channel_message)
+		self.react_as(self.old_user, old_dm_message)
+		self.store_users_in_reverse_order(new_dm_with_third)
+		self.make_channel_admin(old_dm_with_third, self.old_user)
+		self.make_channel_admin(old_dm_with_third, self.third_user)
+		self.group_and_pin_for_third_user(old_dm_with_third)
+		notification_recipient = self.add_static_recipient(old_dm_with_third)
 
-		frappe.rename_doc("User", self.old_user, self.new_user, merge=True, force=True)
+		typed_target = f" {self.new_user.title()} "
+		frappe.rename_doc("User", self.old_user, typed_target, merge=True, force=True)
+		self.assertFalse(frappe.db.exists("Raven Message Reaction", {"owner": self.old_user}))
 		rewrite_owner_fields(self.old_user, self.new_user)
 		rewrite_user_id_in_messages(self.old_user, self.new_user)
 
@@ -147,6 +196,25 @@ class TestUserMerge(IntegrationTestCase):
 			sorted([old_dm_message, new_dm_message]),
 		)
 		self.assertEqual(self.members(new_dm_with_third), sorted([self.new_user, self.third_user]))
+		self.assertEqual(
+			frappe.db.count("Raven Channel Member", {"channel_id": new_dm_with_third, "is_admin": 1}), 2
+		)
+		first_user, second_user = sorted([self.new_user, self.third_user], reverse=True)
+		self.assertEqual(
+			frappe.db.get_value(
+				"Raven Channel", new_dm_with_third, ["dm_user_1", "dm_user_2", "channel_name"]
+			),
+			(first_user, second_user, f"{first_user} _ {second_user}"),
+		)
+		for settings in ("Raven Grouped Channels", "Raven Pinned Channels"):
+			self.assertEqual(
+				frappe.get_all(settings, {"parent": self.third_user}, pluck="channel_id"),
+				[new_dm_with_third],
+			)
+		self.assertEqual(
+			frappe.db.get_value("Raven Document Notification Recipients", notification_recipient, "value"),
+			new_dm_with_third,
+		)
 
 		self_dm = frappe.get_doc("Raven Channel", dm_between_them)
 		self.assertTrue(self_dm.is_self_message)

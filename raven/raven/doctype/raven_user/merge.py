@@ -1,3 +1,5 @@
+from collections import defaultdict
+
 import frappe
 from frappe.model.rename_doc import rename_doc
 
@@ -15,8 +17,10 @@ def merge_raven_users(doc, method=None, old=None, new=None, merge=False):
 	"""
 	if not merge or frappe.db.get_value("Raven User", old, "type") != "User":
 		return
-	if frappe.db.exists("Raven User", new):
-		RavenUserMerge(old, new).run()
+	source = frappe.db.get_value("Raven User", old)
+	target = frappe.db.get_value("Raven User", new.strip().lower())
+	if target:
+		RavenUserMerge(source, target).run()
 
 
 class RavenUserMerge:
@@ -25,12 +29,13 @@ class RavenUserMerge:
 		self.target = target
 
 	def run(self):
+		fold_memberships("Raven Channel Member", "user_id", self.source, self.target, "channel_id")
+		fold_memberships("Raven Workspace Member", "user", self.source, self.target, "workspace")
 		self.merge_direct_messages()
-		self.keep_one_membership("Raven Channel Member", "user_id", "channel_id")
-		self.keep_one_membership("Raven Workspace Member", "user", "workspace")
 		self.keep_target_poll_votes()
-		self.keep_target_reactions()
-		self.keep_target_year_recaps()
+		self.merge_reactions()
+		fold_rows("Raven Year Recap", "user", self.source, self.target, ["year"])
+		repoint_notification_recipients(self.source, self.target)
 		self.hand_over_scheduled_messages()
 		rename_doc(
 			"Raven User",
@@ -44,32 +49,44 @@ class RavenUserMerge:
 		refresh_after_user_id_change(self.source, self.target)
 
 	def merge_direct_messages(self):
+		for pair, direct_messages in self.direct_messages_by_merged_pair().items():
+			if any(self.times_source_is_in(channel) for channel in direct_messages):
+				self.merge_into_one_direct_message(pair, direct_messages)
+
+	def direct_messages_by_merged_pair(self) -> dict[tuple[str, str], list[frappe._dict]]:
+		either_user = ("in", [self.source, self.target])
 		direct_messages = frappe.get_all(
 			"Raven Channel",
 			filters={"is_direct_message": 1},
-			or_filters={"dm_user_1": self.source, "dm_user_2": self.source},
+			or_filters={"dm_user_1": either_user, "dm_user_2": either_user},
 			fields=["name", "dm_user_1", "dm_user_2"],
+			order_by="creation",
 		)
-		for direct_message in direct_messages:
-			self.merge_direct_message(direct_message)
+		by_merged_pair = defaultdict(list)
+		for channel in direct_messages:
+			by_merged_pair[self.pair_after_merge(channel)].append(channel)
+		return by_merged_pair
 
-	def merge_direct_message(self, direct_message: frappe._dict):
-		first_user, second_user = ordered_dm_pair(
+	def pair_after_merge(self, channel: frappe._dict) -> tuple[str, str]:
+		return ordered_dm_pair(
 			*(
-				self.target if user == self.source else user
-				for user in (direct_message.dm_user_1, direct_message.dm_user_2)
+				self.target if user == self.source else user for user in (channel.dm_user_1, channel.dm_user_2)
 			)
 		)
-		existing_channel = frappe.db.get_value(
-			"Raven Channel",
-			{"is_direct_message": 1, "dm_user_1": first_user, "dm_user_2": second_user},
-		)
-		if existing_channel:
-			move_channel_into(direct_message.name, existing_channel)
-			return
+
+	def times_source_is_in(self, channel: frappe._dict) -> int:
+		return (channel.dm_user_1, channel.dm_user_2).count(self.source)
+
+	def merge_into_one_direct_message(
+		self, pair: tuple[str, str], direct_messages: list[frappe._dict]
+	):
+		surviving, *merged_away = sorted(direct_messages, key=self.times_source_is_in)
+		for channel in merged_away:
+			move_channel_into(channel.name, surviving.name)
+		first_user, second_user = pair
 		frappe.db.set_value(
 			"Raven Channel",
-			direct_message.name,
+			surviving.name,
 			{
 				"dm_user_1": first_user,
 				"dm_user_2": second_user,
@@ -79,40 +96,22 @@ class RavenUserMerge:
 			update_modified=False,
 		)
 
-	def keep_one_membership(self, doctype: str, user_field: str, group_field: str):
-		duplicates = self.source_rows_shared_with_target(
-			doctype, user_field, [group_field], ["is_admin"]
-		)
-		admin_groups = [row[group_field] for row in duplicates if row.is_admin]
-		if admin_groups:
-			frappe.db.set_value(
-				doctype,
-				{user_field: self.target, group_field: ("in", admin_groups)},
-				"is_admin",
-				1,
-			)
-		delete_rows(doctype, duplicates)
-
 	def keep_target_poll_votes(self):
-		for vote in self.source_rows_shared_with_target("Raven Poll Vote", "user_id", ["poll_id"]):
+		for vote in rows_shared_with_target(
+			"Raven Poll Vote", "user_id", self.source, self.target, ["poll_id"]
+		):
 			frappe.delete_doc("Raven Poll Vote", vote.name, ignore_permissions=True)
 
-	def keep_target_reactions(self):
-		duplicates = self.source_rows_shared_with_target(
+	def merge_reactions(self):
+		duplicates = fold_rows(
 			"Raven Message Reaction",
 			"owner",
+			self.source,
+			self.target,
 			["message", "reaction_escaped"],
-			["channel_id"],
 		)
-		delete_rows("Raven Message Reaction", duplicates)
-		for message, channel_id in {(reaction.message, reaction.channel_id) for reaction in duplicates}:
-			calculate_message_reaction(message, channel_id, do_not_publish=True)
-
-	def keep_target_year_recaps(self):
-		delete_rows(
-			"Raven Year Recap",
-			self.source_rows_shared_with_target("Raven Year Recap", "user", ["year"]),
-		)
+		for message in {reaction.message for reaction in duplicates}:
+			calculate_message_reaction(message, do_not_publish=True)
 
 	def hand_over_scheduled_messages(self):
 		frappe.db.set_value(
@@ -123,33 +122,15 @@ class RavenUserMerge:
 			update_modified=False,
 		)
 
-	def source_rows_shared_with_target(
-		self,
-		doctype: str,
-		user_field: str,
-		key_fields: list[str],
-		extra_fields: list[str] | None = None,
-	) -> list[frappe._dict]:
-		def key(row: frappe._dict) -> tuple:
-			return tuple(row[field] for field in key_fields)
-
-		target_keys = {
-			key(row)
-			for row in frappe.get_all(doctype, filters={user_field: self.target}, fields=key_fields)
-		}
-		source_rows = frappe.get_all(
-			doctype,
-			filters={user_field: self.source},
-			fields=["name", *key_fields, *(extra_fields or [])],
-		)
-		return [row for row in source_rows if key(row) in target_keys]
-
 
 def move_channel_into(source_channel: str, target_channel: str):
 	moved_messages = messages_in_channel_and_its_threads(source_channel)
 	keep_latest_activity(source_channel, target_channel)
-	frappe.db.delete("Raven Channel Member", {"channel_id": source_channel})
-	frappe.db.delete("Raven Grouped Channels", {"channel_id": source_channel})
+	fold_memberships("Raven Channel Member", "channel_id", source_channel, target_channel, "user_id")
+	fold_rows("Raven Pinned Channels", "channel_id", source_channel, target_channel, ["parent"])
+	repoint_notification_recipients(source_channel, target_channel)
+	if frappe.db.exists("Raven Grouped Channels", {"channel_id": target_channel}):
+		frappe.db.delete("Raven Grouped Channels", {"channel_id": source_channel})
 	rename_doc(
 		"Raven Channel",
 		source_channel,
@@ -166,6 +147,10 @@ def move_channel_into(source_channel: str, target_channel: str):
 			queue="long",
 			enqueue_after_commit=True,
 		)
+
+
+def repoint_notification_recipients(source: str, target: str):
+	fold_rows("Raven Document Notification Recipients", "value", source, target, ["parent"])
 
 
 def keep_latest_activity(source_channel: str, target_channel: str):
@@ -195,6 +180,37 @@ def messages_in_channel_and_its_threads(channel_id: str) -> list[str]:
 		else []
 	)
 	return [message.name for message in messages] + replies
+
+
+def fold_memberships(doctype: str, merged_field: str, source: str, target: str, key_field: str):
+	admin_keys = frappe.get_all(doctype, {merged_field: source, "is_admin": 1}, pluck=key_field)
+	if admin_keys:
+		frappe.db.set_value(
+			doctype, {merged_field: target, key_field: ("in", admin_keys)}, "is_admin", 1
+		)
+	fold_rows(doctype, merged_field, source, target, [key_field])
+
+
+def fold_rows(
+	doctype: str, merged_field: str, source: str, target: str, key_fields: list[str]
+) -> list[frappe._dict]:
+	"""Moves the source's rows to the target and returns the ones dropped as duplicates."""
+	duplicates = rows_shared_with_target(doctype, merged_field, source, target, key_fields)
+	delete_rows(doctype, duplicates)
+	frappe.db.set_value(doctype, {merged_field: source}, merged_field, target, update_modified=False)
+	return duplicates
+
+
+def rows_shared_with_target(
+	doctype: str, merged_field: str, source: str, target: str, key_fields: list[str]
+) -> list[frappe._dict]:
+	def key(row: frappe._dict) -> tuple:
+		return tuple(row[field] for field in key_fields)
+
+	target_rows = frappe.get_all(doctype, {merged_field: target}, key_fields)
+	source_rows = frappe.get_all(doctype, {merged_field: source}, ["name", *key_fields])
+	target_keys = {key(row) for row in target_rows}
+	return [row for row in source_rows if key(row) in target_keys]
 
 
 def delete_rows(doctype: str, rows: list[frappe._dict]):
