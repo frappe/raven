@@ -320,7 +320,7 @@ def is_same_user(user: str, other_user: str) -> bool:
 	return user.casefold() == other_user.casefold()
 
 
-def refresh_after_user_id_change(old: str, new: str):
+def refresh_after_user_id_change(old: str, new: str, drop_duplicates: bool = False):
 	# Cached member lists still name the old ID. One call for all of them: a user can be on
 	# thousands of threads, and no membership changed, so nothing needs broadcasting.
 	delete_member_caches(
@@ -333,19 +333,22 @@ def refresh_after_user_id_change(old: str, new: str):
 		rewrite_user_id_in_messages,
 		old=old,
 		new=new,
+		drop_duplicates=drop_duplicates,
 		queue="long",
 		timeout=36000,
 		enqueue_after_commit=True,
 	)
 
 
-def rewrite_user_id_in_messages(old: str, new: str):
+def rewrite_user_id_in_messages(old: str, new: str, drop_duplicates: bool = False):
 	"""
 	Mentions keep the user ID as plain text, and a message's reactions and likes keep user
 	lists inside JSON, so none of them follow a rename. Reactions are rewritten only on the
 	messages the user reacted to, found through the reaction rows.
 	"""
-	drop_duplicate_mentions(old, new)
+	if drop_duplicates:
+		drop_duplicate_mentions(old, new)
+		drop_duplicate_saves(old, new)
 	mention = frappe.qb.DocType("Raven Mention")
 	frappe.qb.update(mention).set(mention.user, new).where(mention.user == old).run()
 
@@ -362,7 +365,6 @@ def rewrite_user_id_in_messages(old: str, new: str):
 			.where(message.name.isin(reacted))
 		).run()
 	liked_by = message._liked_by
-	drop_duplicate_saves(old, new)
 	(
 		frappe.qb.update(message)
 		.set(liked_by, Replace(liked_by, quoted_old, quoted_new))

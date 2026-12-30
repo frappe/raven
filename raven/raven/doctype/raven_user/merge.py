@@ -47,7 +47,7 @@ class RavenUserMerge:
 			ignore_permissions=True,
 			show_alert=False,
 		)
-		refresh_after_user_id_change(self.source, self.target)
+		refresh_after_user_id_change(self.source, self.target, drop_duplicates=True)
 
 	def merge_direct_messages(self):
 		for pair, direct_messages in self.direct_messages_by_merged_pair().items():
