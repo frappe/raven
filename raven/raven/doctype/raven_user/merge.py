@@ -18,7 +18,7 @@ def merge_raven_users(doc, method=None, old=None, new=None, merge=False):
 	if not merge:
 		return
 	source = frappe.db.get_value("Raven User", {"name": old, "type": "User"})
-	target = frappe.db.get_value("Raven User", new.strip().lower())
+	target = frappe.db.get_value("Raven User", {"name": new.strip().lower(), "type": "User"})
 	if source and target:
 		RavenUserMerge(source, target).run()
 
