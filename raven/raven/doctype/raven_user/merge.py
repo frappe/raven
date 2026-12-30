@@ -232,16 +232,22 @@ def rows_shared_with_target(
 	key_fields: list[str],
 	**row_filters: str,
 ) -> list[frappe._dict]:
-	def key(row: frappe._dict) -> tuple[str, ...]:
-		"""MariaDB ignores case in unique keys, so the comparison here does too."""
-		return tuple(str(row[field]).casefold() for field in key_fields)
-
-	target_rows = frappe.get_all(doctype, {merged_field: target, **row_filters}, key_fields)
+	"""
+	The database compares the keys, so they match exactly when its unique keys would clash.
+	Those never treat empty (NULL) values as equal.
+	"""
 	source_rows = frappe.get_all(
 		doctype, {merged_field: source, **row_filters}, ["name", *key_fields]
 	)
-	target_keys = {key(row) for row in target_rows}
-	return [row for row in source_rows if key(row) in target_keys]
+	return [
+		row
+		for row in source_rows
+		if all(row[field] is not None for field in key_fields)
+		and frappe.db.exists(
+			doctype,
+			{merged_field: target, **row_filters, **{field: row[field] for field in key_fields}},
+		)
+	]
 
 
 def delete_rows(doctype: str, rows: list[frappe._dict]):

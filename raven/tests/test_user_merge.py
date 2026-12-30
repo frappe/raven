@@ -180,8 +180,8 @@ class TestUserMerge(IntegrationTestCase):
 		self.react_as(self.old_user, channel_message)
 		self.react_as(self.new_user, channel_message)
 		self.react_as(self.old_user, old_dm_message)
-		self.react_with_custom_emoji_as(self.old_user, channel_message, "Party")
-		self.react_with_custom_emoji_as(self.new_user, channel_message, "party")
+		self.react_with_custom_emoji_as(self.old_user, channel_message, "Fête")
+		self.react_with_custom_emoji_as(self.new_user, channel_message, "fete")
 		self.mention_and_save_as([self.old_user.title(), self.new_user], channel_message)
 		self.store_users_in_reverse_order_and_title_case(old_dm_with_third)
 		self.store_users_in_reverse_order_and_title_case(new_dm_with_third)
@@ -268,8 +268,8 @@ class TestUserMerge(IntegrationTestCase):
 		)
 		self.assertEqual(reactions["👍"]["users"], [self.new_user])
 		self.assertEqual(reactions["👍"]["count"], 1)
-		self.assertEqual(reactions["party"]["users"], [self.new_user])
-		self.assertNotIn("Party", reactions)
+		self.assertEqual(reactions["fete"]["users"], [self.new_user])
+		self.assertNotIn("Fête", reactions)
 		self.assertEqual(
 			frappe.get_all("Raven Mention", {"parent": channel_message}, pluck="user"), [self.new_user]
 		)
