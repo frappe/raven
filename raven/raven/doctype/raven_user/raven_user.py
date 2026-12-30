@@ -321,8 +321,6 @@ def is_same_user(user: str, other_user: str) -> bool:
 
 
 def refresh_after_user_id_change(old: str, new: str, drop_duplicates: bool = False):
-	# Cached member lists still name the old ID. One call for all of them: a user can be on
-	# thousands of threads, and no membership changed, so nothing needs broadcasting.
 	delete_member_caches(
 		frappe.get_all("Raven Channel Member", filters={"user_id": new}, pluck="channel_id"),
 		frappe.get_all("Raven Workspace Member", filters={"user": new}, pluck="workspace"),
