@@ -5,7 +5,7 @@ from frappe.model.rename_doc import rename_doc
 
 from raven.api.reactions import calculate_message_reaction
 from raven.api.search import reindex_message_in_search
-from raven.raven.doctype.raven_user.raven_user import refresh_after_user_id_change
+from raven.raven.doctype.raven_user.raven_user import is_same_user, refresh_after_user_id_change
 from raven.raven_channel_management.doctype.raven_channel.raven_channel import ordered_dm_pair
 
 
@@ -69,13 +69,16 @@ class RavenUserMerge:
 
 	def pair_after_merge(self, channel: frappe._dict) -> tuple[str, str]:
 		return ordered_dm_pair(
-			*(
-				self.target if user == self.source else user for user in (channel.dm_user_1, channel.dm_user_2)
-			)
+			self.user_after_merge(channel.dm_user_1), self.user_after_merge(channel.dm_user_2)
 		)
 
+	def user_after_merge(self, user: str) -> str:
+		if is_same_user(user, self.source):
+			return self.target
+		return frappe.db.get_value("Raven User", user) or user
+
 	def times_source_is_in(self, channel: frappe._dict) -> int:
-		return (channel.dm_user_1, channel.dm_user_2).count(self.source)
+		return sum(is_same_user(user, self.source) for user in (channel.dm_user_1, channel.dm_user_2))
 
 	def merge_into_one_direct_message(
 		self, pair: tuple[str, str], direct_messages: list[frappe._dict]
@@ -204,8 +207,9 @@ def fold_rows(
 def rows_shared_with_target(
 	doctype: str, merged_field: str, source: str, target: str, key_fields: list[str]
 ) -> list[frappe._dict]:
-	def key(row: frappe._dict) -> tuple:
-		return tuple(row[field] for field in key_fields)
+	def key(row: frappe._dict) -> tuple[str, ...]:
+		"""MariaDB ignores case in unique keys, so the comparison here does too."""
+		return tuple(str(row[field]).casefold() for field in key_fields)
 
 	target_rows = frappe.get_all(doctype, {merged_field: target}, key_fields)
 	source_rows = frappe.get_all(doctype, {merged_field: source}, ["name", *key_fields])

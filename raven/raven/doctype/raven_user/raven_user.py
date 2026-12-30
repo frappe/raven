@@ -315,6 +315,11 @@ def rename_raven_user(doc, method=None, old=None, new=None, merge=False):
 	refresh_after_user_id_change(old, new)
 
 
+def is_same_user(user: str, other_user: str) -> bool:
+	"""MariaDB ignores case when it compares user IDs, so the same user can be stored in two cases."""
+	return user.casefold() == other_user.casefold()
+
+
 def refresh_after_user_id_change(old: str, new: str):
 	# Cached member lists still name the old ID. One call for all of them: a user can be on
 	# thousands of threads, and no membership changed, so nothing needs broadcasting.
@@ -369,11 +374,13 @@ def drop_duplicate_mentions(old: str, new: str):
 	mentions = frappe.get_all(
 		"Raven Mention", {"user": ("in", [old, new])}, ["name", "parent", "user"]
 	)
-	messages_mentioning_new = {mention.parent for mention in mentions if mention.user == new}
+	messages_mentioning_new = {
+		mention.parent for mention in mentions if is_same_user(mention.user, new)
+	}
 	duplicates = [
 		mention.name
 		for mention in mentions
-		if mention.user == old and mention.parent in messages_mentioning_new
+		if is_same_user(mention.user, old) and mention.parent in messages_mentioning_new
 	]
 	if duplicates:
 		frappe.db.delete("Raven Mention", {"name": ("in", duplicates)})
@@ -388,7 +395,10 @@ def drop_duplicate_saves(old: str, new: str):
 		.where(message._liked_by.like(f"%{json.dumps(new)}%"))
 	).run(as_dict=True)
 	for saved_message in saved_by_both:
-		savers = [new if user == old else user for user in json.loads(saved_message._liked_by)]
+		savers = [
+			new if is_same_user(user, old) or is_same_user(user, new) else user
+			for user in json.loads(saved_message._liked_by)
+		]
 		frappe.db.set_value(
 			"Raven Message",
 			saved_message.name,
