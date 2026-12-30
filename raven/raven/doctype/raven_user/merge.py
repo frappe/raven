@@ -76,7 +76,7 @@ class RavenUserMerge:
 	def user_after_merge(self, user: str) -> str:
 		if is_same_user(user, self.source):
 			return self.target
-		return frappe.db.get_value("Raven User", user) or user
+		return stored_user_id(user)
 
 	def times_source_is_in(self, channel: frappe._dict) -> int:
 		return sum(is_same_user(user, self.source) for user in (channel.dm_user_1, channel.dm_user_2))
@@ -125,6 +125,11 @@ class RavenUserMerge:
 			self.target,
 			update_modified=False,
 		)
+
+
+def stored_user_id(user: str) -> str:
+	"""MariaDB ignores case when it finds the user, so this returns the ID as the Raven User has it."""
+	return frappe.db.get_value("Raven User", user) or user
 
 
 def move_channel_into(source_channel: str, target_channel: str):
