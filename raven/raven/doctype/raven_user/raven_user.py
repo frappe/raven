@@ -342,11 +342,12 @@ def refresh_after_user_id_change(old: str, new: str, drop_duplicates: bool = Fal
 
 def is_rename_committed(old: str, new: str) -> bool:
 	"""
-	A rename that was rolled back can still run its queued job, and then the old User is still
-	there. MariaDB ignores case, so after a rename that only changed case the old ID finds the
-	renamed User.
+	A rename that was rolled back can still run its queued job, and then the old Raven User is
+	still there. The Raven User is checked, not the User: Frappe can commit the Raven merge and
+	run this job before it deletes the old User. A rename that only changes case keeps the same
+	Raven User.
 	"""
-	return frappe.db.exists("User", old) in (None, new)
+	return is_same_user(old, new) or not frappe.db.exists("Raven User", old)
 
 
 def rewrite_user_id_in_messages(old: str, new: str, drop_duplicates: bool = False):

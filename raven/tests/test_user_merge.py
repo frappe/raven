@@ -310,6 +310,16 @@ class TestUserMerge(IntegrationTestCase):
 			frappe.get_all("Raven Mention", {"parent": message}, pluck="user"), [self.old_user]
 		)
 
+	def test_messages_follow_a_merge_committed_before_the_old_user_is_deleted(self):
+		message = self.post(self.old_user, self.direct_message(self.old_user, self.third_user), "hello")
+		self.mention_and_save_as([self.old_user], message)
+		merge_raven_users(None, old=self.old_user, new=self.new_user, merge=True)
+		rewrite_user_id_in_messages(self.old_user, self.new_user, drop_duplicates=True)
+		self.assertTrue(frappe.db.exists("User", self.old_user))
+		self.assertEqual(
+			frappe.get_all("Raven Mention", {"parent": message}, pluck="user"), [self.new_user]
+		)
+
 	def test_messages_are_left_alone_when_the_rename_was_rolled_back(self):
 		message = self.post(self.old_user, self.direct_message(self.old_user, self.third_user), "hello")
 		both_users = [self.old_user, self.new_user]
