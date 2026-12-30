@@ -15,11 +15,11 @@ def merge_raven_users(doc, method=None, old=None, new=None, merge=False):
 	When both have a Raven User, that would leave two Raven Users for one user and two rows
 	where Raven allows one, so the old Raven User is folded into the new one first.
 	"""
-	if not merge or frappe.db.get_value("Raven User", old, "type") != "User":
+	if not merge:
 		return
-	source = frappe.db.get_value("Raven User", old)
+	source = frappe.db.get_value("Raven User", {"name": old, "type": "User"})
 	target = frappe.db.get_value("Raven User", new.strip().lower())
-	if target:
+	if source and target:
 		RavenUserMerge(source, target).run()
 
 
