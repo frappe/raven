@@ -3,6 +3,7 @@ from typing import Literal
 
 import frappe
 from frappe.model.rename_doc import rename_doc
+from pypika.terms import ExistsCriterion
 
 from raven.api.reactions import calculate_message_reaction
 from raven.api.search import reindex_message_in_search
@@ -241,18 +242,23 @@ def rows_shared_with_target(
 	The database compares the keys, so they match exactly when its unique keys would clash.
 	Those never treat empty (NULL) values as equal.
 	"""
-	source_rows = frappe.get_all(
-		doctype, {merged_field: source, **row_filters}, ["name", *key_fields]
+	source_row = frappe.qb.DocType(doctype).as_("source_row")
+	target_row = frappe.qb.DocType(doctype).as_("target_row")
+	target_twin = (
+		frappe.qb.from_(target_row).select(target_row.name).where(target_row[merged_field] == target)
 	)
-	return [
-		row
-		for row in source_rows
-		if all(row[field] is not None for field in key_fields)
-		and frappe.db.exists(
-			doctype,
-			{merged_field: target, **row_filters, **{field: row[field] for field in key_fields}},
-		)
-	]
+	for field in key_fields:
+		target_twin = target_twin.where(target_row[field] == source_row[field])
+	for field, value in row_filters.items():
+		target_twin = target_twin.where(target_row[field] == value)
+	shared = (
+		frappe.qb.from_(source_row)
+		.select(source_row.name, *[source_row[field] for field in key_fields])
+		.where(source_row[merged_field] == source)
+	)
+	for field, value in row_filters.items():
+		shared = shared.where(source_row[field] == value)
+	return shared.where(ExistsCriterion(target_twin)).run(as_dict=True)
 
 
 def delete_rows(doctype: str, rows: list[frappe._dict]):
