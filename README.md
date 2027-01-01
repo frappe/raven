@@ -66,8 +66,8 @@ It lives alongside ERPNext, HR, CRM and Helpdesk, and any document from any Frap
 
 | Raven branch | Frappe branch | Notes |
 | :----------- | :------------ | :---- |
-| main         | version-15 (15.111 or later), version-16 | Stable |
-| develop      | version-15 (15.111 or later), version-16, develop | Development |
+| main         | version-15 (15.131 or later), version-16 (16.66 or later) | Stable |
+| develop      | version-15 (15.131 or later), version-16 (16.66 or later), develop | Development |
 
 ## Getting started
 

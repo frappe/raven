@@ -32,7 +32,11 @@ ensure_newline_before_comments = true
 indent = "\t"
 
 [tool.bench.frappe-dependencies]
-frappe = ">=15.111.0,<=17.0.0-dev"
+# Raven needs Frappe 15.131.0 on version 15 and 16.66.0 on version 16.
+# Those are the first releases where whitelist() accepts rate_limit.
+# A range can hold only one lower bound, so this one covers version 15.
+# A version 16 bench older than 16.66.0 passes this check and then fails to load Raven.
+frappe = ">=15.131.0,<=17.0.0-dev"
 
 [tool.bench.assets]
 build_dir = "./apps/web"
