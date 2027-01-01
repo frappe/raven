@@ -312,31 +312,55 @@ def rename_raven_user(doc, method=None, old=None, new=None, merge=False):
 	if not frappe.db.exists("Raven User", new):
 		# The User rename already passed its own permission check.
 		rename_doc("Raven User", old, new, force=True, ignore_permissions=True, show_alert=False)
+	refresh_after_user_id_change(old, new)
 
-	# Cached member lists still name the old ID. One call for all of them: a user can be on
-	# thousands of threads, and no membership changed, so nothing needs broadcasting.
+
+def is_same_user(user: str, other_user: str) -> bool:
+	"""MariaDB ignores case when it compares user IDs, so the same user can be stored in two cases."""
+	return user.casefold() == other_user.casefold()
+
+
+def refresh_after_user_id_change(old: str, new: str, drop_duplicates: bool = False):
 	delete_member_caches(
 		frappe.get_all("Raven Channel Member", filters={"user_id": new}, pluck="channel_id"),
 		frappe.get_all("Raven Workspace Member", filters={"user": new}, pluck="workspace"),
 	)
-	frappe.get_doc("Raven User", new).invalidate_user_list_cache()
+	raven_user = frappe.get_doc("Raven User", new)
+	raven_user.invalidate_user_list_cache()
+	frappe.db.after_commit.add(raven_user.invalidate_user_list_cache)
 
 	frappe.enqueue(
 		rewrite_user_id_in_messages,
 		old=old,
 		new=new,
+		drop_duplicates=drop_duplicates,
 		queue="long",
 		timeout=36000,
 		enqueue_after_commit=True,
 	)
 
 
-def rewrite_user_id_in_messages(old: str, new: str):
+def is_rename_committed(old: str, new: str) -> bool:
+	"""
+	A rename that was rolled back can still run its queued job, and then the old Raven User is
+	still there. The Raven User is checked, not the User: Frappe can commit the Raven merge and
+	run this job before it deletes the old User. A rename that only changes case keeps the same
+	Raven User.
+	"""
+	return is_same_user(old, new) or not frappe.db.exists("Raven User", old)
+
+
+def rewrite_user_id_in_messages(old: str, new: str, drop_duplicates: bool = False):
 	"""
 	Mentions keep the user ID as plain text, and a message's reactions and likes keep user
 	lists inside JSON, so none of them follow a rename. Reactions are rewritten only on the
 	messages the user reacted to, found through the reaction rows.
 	"""
+	if not is_rename_committed(old, new):
+		return
+	if drop_duplicates:
+		drop_duplicate_mentions(old, new)
+		drop_duplicate_saves(old, new)
 	mention = frappe.qb.DocType("Raven Mention")
 	frappe.qb.update(mention).set(mention.user, new).where(mention.user == old).run()
 
@@ -358,3 +382,42 @@ def rewrite_user_id_in_messages(old: str, new: str):
 		.set(liked_by, Replace(liked_by, quoted_old, quoted_new))
 		.where(liked_by.like(f"%{quoted_old}%"))
 	).run()
+
+
+def drop_duplicate_mentions(old: str, new: str):
+	mentions = frappe.get_all(
+		"Raven Mention", {"user": ("in", [old, new])}, ["name", "parent", "user"]
+	)
+	messages_mentioning_new = {
+		mention.parent for mention in mentions if is_same_user(mention.user, new)
+	}
+	duplicates = [
+		mention.name
+		for mention in mentions
+		if is_same_user(mention.user, old) and mention.parent in messages_mentioning_new
+	]
+	if duplicates:
+		frappe.db.delete("Raven Mention", {"name": ("in", duplicates)})
+
+
+def drop_duplicate_saves(old: str, new: str):
+	message = frappe.qb.DocType("Raven Message")
+	saved_by_both = (
+		frappe.qb.from_(message)
+		.select(message.name, message._liked_by)
+		.where(message._liked_by.like(f"%{json.dumps(old)}%"))
+		.where(message._liked_by.like(f"%{json.dumps(new)}%"))
+		.for_update()
+	).run(as_dict=True)
+	for saved_message in saved_by_both:
+		savers = [
+			new if is_same_user(user, old) or is_same_user(user, new) else user
+			for user in json.loads(saved_message._liked_by)
+		]
+		frappe.db.set_value(
+			"Raven Message",
+			saved_message.name,
+			"_liked_by",
+			json.dumps(list(dict.fromkeys(savers))),
+			update_modified=False,
+		)
