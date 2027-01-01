@@ -10374,6 +10374,10 @@ msgstr "این مقدار باید یکتا باشد و نمی‌تواند فا
 msgid "This one leads to a better Raven - help us climb by reporting the error on {0}."
 msgstr "این نردبان به Raven بهتری می‌رسد - با گزارش خطا در {0} کمک کنید بالا برویم."
 
+#: raven/raven_messaging/doctype/raven_poll_vote/raven_poll_vote.py:57
+msgid "This option is not in the poll."
+msgstr "این گزینه در نظرسنجی نیست."
+
 #: raven/api/raven_poll.py:265
 msgid "This poll is already closed"
 msgstr "این نظرسنجی قبلاً بسته شده است"

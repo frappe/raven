@@ -10374,6 +10374,10 @@ msgstr "Precisa ser único e não pode conter espaços."
 msgid "This one leads to a better Raven - help us climb by reporting the error on {0}."
 msgstr "Esta leva a um Raven melhor - ajude-nos a subir relatando o erro no {0}."
 
+#: raven/raven_messaging/doctype/raven_poll_vote/raven_poll_vote.py:57
+msgid "This option is not in the poll."
+msgstr "Esta opção não está na enquete."
+
 #: raven/api/raven_poll.py:265
 msgid "This poll is already closed"
 msgstr "Esta enquete já foi encerrada"

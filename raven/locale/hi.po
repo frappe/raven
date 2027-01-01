@@ -10374,6 +10374,10 @@ msgstr "यह यूनीक होना चाहिए और इसमे�
 msgid "This one leads to a better Raven - help us climb by reporting the error on {0}."
 msgstr "यह सीढ़ी एक बेहतर Raven तक ले जाती है - {0} पर त्रुटि की रिपोर्ट करके हमें ऊपर चढ़ने में मदद करें।"
 
+#: raven/raven_messaging/doctype/raven_poll_vote/raven_poll_vote.py:57
+msgid "This option is not in the poll."
+msgstr "यह विकल्प पोल में नहीं है।"
+
 #: raven/api/raven_poll.py:265
 msgid "This poll is already closed"
 msgstr "यह पोल पहले ही बंद हो चुका है"
