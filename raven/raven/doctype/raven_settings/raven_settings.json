@@ -353,7 +353,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-20 12:00:00.000000",
+ "modified": "2026-12-29 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Raven",
  "name": "Raven Settings",
@@ -371,7 +371,7 @@
   },
   {
    "read": 1,
-   "role": "Desk User"
+   "role": "Raven User"
   },
   {
    "delete": 1,

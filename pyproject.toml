@@ -9,7 +9,6 @@ readme = "README.md"
 dynamic = ["version"]
 dependencies = [
  "openai>=2.30.0",
- "blurhash-python",
  "openai-agents>=0.17.2",
  "markitdown",
  "pandas",

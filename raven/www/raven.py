@@ -5,6 +5,7 @@ import frappe
 import frappe.sessions
 from frappe import _
 from frappe.utils.telemetry import capture
+from frappe.website.utils import get_boot_data
 
 no_cache = 1
 
@@ -17,13 +18,7 @@ def get_context(context):
 	# Manually commit the CSRF token here
 	frappe.db.commit()  # nosemgrep
 
-	if frappe.session.user == "Guest":
-		boot = frappe.website.utils.get_boot_data()
-	else:
-		try:
-			boot = frappe.sessions.get()
-		except Exception as e:
-			raise frappe.SessionBootFailed from e
+	boot = session_boot()
 
 	# Lets the client pick the socket.io port the same way desk does
 	boot["dev_server"] = frappe._dev_server
@@ -82,11 +77,18 @@ def get_context_for_dev():
 	return json.loads(get_boot())
 
 
-def get_boot():
+def session_boot() -> dict:
+	"""The website boot for a guest, the Desk boot for everyone else."""
+	if frappe.session.user == "Guest":
+		return get_boot_data()
 	try:
-		boot = frappe.sessions.get()
+		return frappe.sessions.get()
 	except Exception as e:
 		raise frappe.SessionBootFailed from e
+
+
+def get_boot():
+	boot = session_boot()
 
 	boot["push_relay_server_url"] = frappe.conf.get("push_relay_server_url")
 	boot["dev_server"] = frappe._dev_server

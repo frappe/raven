@@ -10374,6 +10374,10 @@ msgstr "Bu benzersiz olmalı ve boşluk içeremez."
 msgid "This one leads to a better Raven - help us climb by reporting the error on {0}."
 msgstr "Bu merdiven daha iyi bir Raven'a çıkıyor - hatayı {0} üzerinden bildirerek tırmanmamıza yardım edin."
 
+#: raven/raven_messaging/doctype/raven_poll_vote/raven_poll_vote.py:57
+msgid "This option is not in the poll."
+msgstr "Bu seçenek ankette yok."
+
 #: raven/api/raven_poll.py:265
 msgid "This poll is already closed"
 msgstr "Bu anket zaten kapatıldı"

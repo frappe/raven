@@ -51,6 +51,11 @@ class RavenPollVote(Document):
 		if len(selected_options) != len(set(selected_options)):
 			frappe.throw(_("Cannot select the same option multiple times."))
 
+		# Every selected option must be one of this poll's options.
+		poll_options = {option.name for option in poll.options}
+		if not set(selected_options).issubset(poll_options):
+			frappe.throw(_("This option is not in the poll."))
+
 		# Check if the poll is multi-select and the number of options selected is greater than the max choices
 		if poll.is_multi_choice and poll.max_choices and len(selected_options) > poll.max_choices:
 			frappe.throw(_(f"You cannot select more than {poll.max_choices} options for this poll."))

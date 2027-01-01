@@ -130,7 +130,7 @@ const render_attachment_rows = (frm, wrapper) => {
           <span class="ellipsis">${frappe.utils.escape_html(file.file_name)}</span>
         </label>
         &nbsp;
-        <a href="${frappe.urllib.get_full_url(file.file_url)}" target="_blank">
+        <a href="${frappe.utils.escape_html(frappe.urllib.get_full_url(file.file_url))}" target="_blank">
           ${frappe.raven.icon("link", "link-url", "xs")}
         </a>
       </p>

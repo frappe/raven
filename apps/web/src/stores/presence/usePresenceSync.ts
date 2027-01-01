@@ -9,8 +9,8 @@ type ActiveStateEvent = { user: string; active: boolean }
  *
  * Seeds the online set from get_active_users (reseeding on reconnect, which also
  * recovers any presence changes missed while disconnected), and applies each
- * raven:user_active_state_updated event live. The event broadcasts to everyone,
- * so socket.on receives it without any room subscription.
+ * raven:user_active_state_updated event live. The event goes to the Raven room,
+ * which useLoadUsers joins, so it needs no room subscription of its own.
  */
 export const usePresenceSync = () => {
     const { data } = useFrappeGetCall<{ message: string[] }>(

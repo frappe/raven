@@ -122,12 +122,6 @@ def get_users_hr_day_status():
 	return users
 
 
-@frappe.whitelist(methods=["GET"])
-def get_all_users_on_leave():
-	"""User ids on leave today. Older apps still call this."""
-	return get_users_hr_day_status()["on_leave"]
-
-
 @frappe.whitelist(methods=["POST"])
 def enable_user(user: str):
 	"""Give a user their Raven access back.
@@ -169,27 +163,6 @@ def give_raven_access(user_doc):
 	elif "Raven User" not in [role.role for role in user_doc.roles]:
 		user_doc.append("roles", {"role": "Raven User"})
 	user_doc.save()
-
-
-@frappe.whitelist(methods=["POST"])
-def add_users_to_raven(users: list[str] | str):
-
-	if isinstance(users, str):
-		users = json.loads(users)
-
-	failed_users = []
-	success_users = []
-
-	for user in users:
-		user_doc = frappe.get_doc("User", user)
-		# Only a Frappe 15 user on a role profile can't be given access.
-		if has_role_profile(user_doc) and not profiles_can_stack():
-			failed_users.append(user_doc)
-			continue
-		give_raven_access(user_doc)
-		success_users.append(user_doc)
-
-	return {"success_users": success_users, "failed_users": failed_users}
 
 
 @frappe.whitelist(methods=["POST"])

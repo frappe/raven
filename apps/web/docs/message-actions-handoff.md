@@ -48,7 +48,6 @@
 - **Link previews (Layer 4):** `Raven Link Preview` docs are already created on send (`parse_html_content` → `deferred_insert`). Lazy-fetch preview metadata on viewport via `useHasBeenInView`; render a card.
 - **Doc previews (Layer 5)** + finish the Frappe-document **attach** (composer `AttachFrappeDocumentDialog` is still a stub).
 - **Threads-list page realtime:** repoint `ThreadsList.tsx` off SWR onto `threadMetaStore` / `unreadThreadsStore` so rows live-update on `thread_reply`.
-- **Backend cleanup:** delete `get_all_votes` (`raven/api/raven_poll.py`) once v2 is retired — v3 folded voters into `get_poll`.
 
 ## Recommended order
 Edit → Create thread → Pin → Save → Forward → (then lazy-data previews). Edit is the headline gap; pin/save/create-thread are quick (APIs ready, optimistic primitives exist); forward needs new UI.

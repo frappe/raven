@@ -25,6 +25,10 @@ def raven_channel_get_typers(socket: Socket, channel: str) -> None:
 
 @realtime.on("raven_channel_typing")
 def raven_channel_typing(socket: Socket, channel: str) -> None:
+	# Only a user who has the channel open can show as typing in it.
+	if not is_viewing_channel(socket, channel):
+		return
+
 	# Join the typing room and tell the channel this user is typing.
 	socket.join(get_channel_typing_room(channel))
 	notify_typing(socket, channel, to_user=False)
@@ -35,6 +39,14 @@ def raven_channel_typing_stopped(socket: Socket, channel: str) -> None:
 	# Leave the typing room and tell the channel this user stopped.
 	socket.leave(get_channel_typing_room(channel))
 	notify_typing(socket, channel, to_user=False)
+
+
+def is_viewing_channel(socket: Socket, channel: str) -> bool:
+	"""True when the socket is in the channel's open-doc room.
+
+	Framework checks read access before it lets a socket into that room.
+	"""
+	return socket.sid in socket.participants(get_open_doc_room("Raven Channel", channel))
 
 
 def current_typers(socket: Socket, channel: str) -> list[str]:
