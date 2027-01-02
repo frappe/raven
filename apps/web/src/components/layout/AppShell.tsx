@@ -25,6 +25,8 @@ import { useChannelListSync } from "@stores/channels/useChannelListSync"
 import { useRegisterCustomEmojis } from "@hooks/useRegisterCustomEmojis"
 import { usePresenceSync } from "@stores/presence/usePresenceSync"
 import { useLeaveSync } from "@stores/leave/useLeaveSync"
+import { useCallSync } from "@stores/calls/useCallSync"
+import { useLiveCallCountSync } from "@stores/calls/useLiveCallCount"
 import { useThreadsRealtime } from "@stores/threads/useThreadsRealtime"
 import { useUnreadThreadsSync } from "@stores/threads/useUnreadThreads"
 import { useNotificationsRealtime } from "@stores/notifications/useNotificationsRealtime"
@@ -40,6 +42,7 @@ import DocumentTitle from "./DocumentTitle"
 import { AppUpdateAlert } from "./AppUpdateAlert"
 import { SessionBroadcast } from "./SessionBroadcast"
 import RavenSettingsDialog from "@components/features/settings/SettingsDialog"
+import { PageCallChip } from "@components/features/calls/chip/FloatingCallChip"
 import { SetupGate } from "@components/features/setup/SetupGate"
 import { MessageActionDialogs } from "@components/features/message/actions/MessageActionDialogs"
 
@@ -142,6 +145,10 @@ const AppListeners = ({ children }: { children: React.ReactNode }) => {
     // Scheduled messages: the single subscriber for raven_scheduled_message_updated.
     // Refreshes the badge count and rebroadcasts through the bus for the list.
     useScheduledMessagesRealtime()
+    // Calls: the single subscriber for raven_call_updated. Also leaves the call on page unload.
+    useCallSync()
+    // Seeds + live-updates how many people are in each channel's call (sidebar rows)
+    useLiveCallCountSync()
     // Focus-and-route when a push notification is clicked while a window exists
     // (sw.js posts the target URL instead of opening a duplicate tab)
     usePushNotificationNavigation()
@@ -183,8 +190,9 @@ const AppShellLayout = ({ children }: { children: React.ReactNode }) => {
     const topInset = online ? "standalone:pt-[var(--inset-top)]" : ""
 
     if (isMobile) {
-        return <div className={cn("flex h-dvh flex-col overflow-hidden", topInset)}>
+        return <div className={cn("relative flex h-dvh flex-col overflow-hidden", topInset)}>
             {banner}
+            <PageCallChip />
             {children}
         </div>
     }
@@ -194,6 +202,7 @@ const AppShellLayout = ({ children }: { children: React.ReactNode }) => {
         <RavenSettingsDialog />
         <main className={cn("flex min-w-0 flex-1 flex-col", topInset)}>
             {banner}
+            <PageCallChip />
             {children}
         </main>
     </div>

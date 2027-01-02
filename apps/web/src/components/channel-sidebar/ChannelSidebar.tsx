@@ -28,6 +28,7 @@ import {
 } from "@components/ui/dropdown-menu"
 import { Avatar, AvatarFallback, AvatarImage } from "@components/ui/avatar"
 import { ChannelIcon } from "@components/common/ChannelIcon/ChannelIcon"
+import { LiveCallCount } from "@components/features/calls/LiveCallCount"
 import { ChannelRowActions } from "@components/common/ChannelRowActions"
 import { CustomizeSidebarButton } from "@components/features/channel/CustomizeSidebar/CustomizeSidebarButton"
 import { CreateChannelDialog } from "@components/features/channel/CreateChannel/CreateChannelButton"
@@ -521,6 +522,7 @@ const ChannelRow = ({ channel, workspaceID }: { channel: ChannelListItem; worksp
                     </TooltipContent>
                 </Tooltip>
             )}
+            <LiveCallCount channelID={channel.name} />
             {/* Badge yields its slot to the kebab on hover/menu-open (display swap,
                 like the muted marker below) — the kebab appears in its place instead
                 of alongside it. */}

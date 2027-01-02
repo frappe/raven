@@ -261,6 +261,25 @@
   animation: typing-dot 1.2s ease-in-out infinite;
 }
 
+/* Voice calls: the bars beside whoever is speaking. Still with reduced motion. */
+@keyframes speaking-bar {
+
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@utility animate-speaking-bar {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: speaking-bar 0.9s ease-in-out infinite;
+  }
+}
+
 /* Workspace-grid edit mode: the iOS home-screen jiggle. ±2° keeps a 48px tile
    reading as "loose", not wobbling. Reduced-motion users get still tiles — the
    remove badges alone mark the mode. */

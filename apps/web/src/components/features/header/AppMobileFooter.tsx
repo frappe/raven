@@ -1,4 +1,5 @@
 import { useUnreadNotificationsCount } from '@hooks/useNotifications'
+import { FooterCallChip } from '@components/features/calls/chip/FloatingCallChip'
 import _ from '@lib/translate'
 import { cn } from '@lib/utils'
 import useCurrentRavenUser from '@raven/lib/hooks/useCurrentRavenUser'
@@ -55,6 +56,7 @@ const footerLinks = () => [
 const AppMobileFooter = ({ inert }: { inert?: boolean }) => {
     return (
         <AppMobileFooterContainer inert={inert}>
+            <FooterCallChip covered={Boolean(inert)} />
             <HomeLink />
             <DirectMessageLink />
             <ThreadsLink />
@@ -82,7 +84,7 @@ export const AppMobileFooterSkeleton = () => {
 // a few px over 64) made the bar overhang the bottom of every list.
 const AppMobileFooterContainer = ({ children, className, inert }: { children: React.ReactNode, className?: string, inert?: boolean }) => {
 
-    return <div className={cn("md:hidden grid grid-cols-5 shrink-0 bg-surface-elevation-2 border-t border-outline-gray-2 standalone:pb-[max(var(--inset-bottom),0.75rem)]", className)} inert={inert}>
+    return <div className={cn("relative md:hidden grid grid-cols-5 shrink-0 bg-surface-elevation-2 border-t border-outline-gray-2 standalone:pb-[max(var(--inset-bottom),0.75rem)]", className)} inert={inert}>
         {children}
     </div>
 }

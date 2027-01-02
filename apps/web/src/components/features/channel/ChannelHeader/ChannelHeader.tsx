@@ -1,6 +1,8 @@
 import { Button } from "@components/ui/button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@components/ui/tooltip"
 import { ArrowUpRight, ChevronLeft, Pin, Star } from "lucide-react"
+import { HeaderCall } from "@components/features/calls/HeaderCall"
+import { useCallView } from "@components/features/calls/hooks/useCallView"
 import { ChannelIcon } from "@components/common/ChannelIcon/ChannelIcon"
 import ChannelMembers from "./ChannelMembers"
 import ChannelMenu from "./ChannelMenu"
@@ -13,6 +15,7 @@ import { useChannel } from "@hooks/useChannel"
 import { useIsMobile } from "@hooks/use-mobile"
 import { PANE_HOSTS, useMobileBack } from "@hooks/useMobileBack"
 import _ from "@lib/translate"
+import { cn } from "@lib/utils"
 
 interface ChannelHeaderProps {
     /** Override the URL-derived channel id. Used when this header is rendered outside
@@ -59,11 +62,15 @@ const ChannelHeader = ({ channelID, showActions = true, onOpenChannel }: Channel
         setDrawerType('pins')
     }
 
+    // A narrow header can't fit the call chip beside these. Members are in the channel menu too.
+    const hasCallChip = useCallView(channelID) === "chip"
+
     const shouldShowActions = isMobile ? true : showActions
 
     return (
         <div
-            className="flex w-full shrink-0 items-center justify-between border-b border-outline-gray-2 bg-surface-base h-11 px-2"
+            // @container: the call chip drops its details in a narrow header
+            className="@container flex w-full shrink-0 items-center justify-between border-b border-outline-gray-2 bg-surface-base h-11 px-2"
         >
             <div className="flex items-center justify-center md:hidden">
                 <Button
@@ -81,7 +88,7 @@ const ChannelHeader = ({ channelID, showActions = true, onOpenChannel }: Channel
             <div className="flex items-center gap-2 min-w-0 flex-1">
                 <div className="flex items-center gap-0.5 min-w-0">
                     {shouldShowActions && (
-                        <div className="items-center justify-center hidden md:flex">
+                        <div className={cn("items-center justify-center hidden md:flex", hasCallChip && "@max-3xs:hidden")}>
                             <Tooltip>
                                 <TooltipTrigger asChild>
                                     <Button variant="ghost" size={isMobile ? "md" : "sm"} isIconButton className={isStarred ? "text-yellow-400" : ""} aria-label={_('Star')} onClick={toggleStarChannel}>
@@ -122,6 +129,7 @@ const ChannelHeader = ({ channelID, showActions = true, onOpenChannel }: Channel
 
             {/* Right side */}
             <div className="flex items-center gap-1 ms-auto shrink-0 ps-1">
+                <HeaderCall channelID={channelID} />
                 {onOpenChannel && !isMobile && (
                     <Tooltip>
                         <TooltipTrigger asChild>
@@ -132,7 +140,11 @@ const ChannelHeader = ({ channelID, showActions = true, onOpenChannel }: Channel
                         <TooltipContent>{_('Open channel')}</TooltipContent>
                     </Tooltip>
                 )}
-                {shouldShowActions && <ChannelMembers onClick={onOpenMembers} channelID={channelID} />}
+                {shouldShowActions && (
+                    <div className={cn(hasCallChip && "@max-sm:hidden")}>
+                        <ChannelMembers onClick={onOpenMembers} channelID={channelID} />
+                    </div>
+                )}
             </div>
         </div>
     )

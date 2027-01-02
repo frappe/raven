@@ -92,6 +92,8 @@ return {
       "@db": path.resolve(__dirname, "./src/db/db"),
     },
   },
+  // Finch imports this CommonJS-backed package dynamically, which the dev server does not pre-bundle.
+  optimizeDeps: { include: ["mediasoup-client"] },
   server: {
     port: 8080,
     proxy: proxyOptions

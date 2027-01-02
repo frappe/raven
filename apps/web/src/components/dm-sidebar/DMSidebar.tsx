@@ -6,6 +6,7 @@ import { useLiveQuery } from "dexie-react-hooks"
 import { useCreateDM } from "@hooks/useCreateDM"
 import { Skeleton } from "@components/ui/skeleton"
 import { Badge } from "@components/ui/badge"
+import { LiveCallCount } from "@components/features/calls/LiveCallCount"
 import { UserAvatar } from "@components/features/message/UserAvatar"
 import { WorkFromHomeIcon } from "@components/common/WorkFromHomeBadge"
 import { useUsersById } from "@hooks/useMessageRowLookups"
@@ -271,6 +272,7 @@ const DMRow = memo(function DMRow({ dmChannel, peerUser }: DMRowProps) {
         {({ isActive }) => (
             <DMRowShell
                 user={peerUser}
+                channelID={dmChannel.name}
                 name={displayName}
                 date={date}
                 lastMessage={draft || lastMessage}
@@ -351,6 +353,8 @@ function ExtraUserRow({ user }: { user: UserData }) {
 
 interface DMRowShellProps {
     user: UserData
+    /** Absent for someone without a DM yet. */
+    channelID?: string
     name: string
     date?: string
     lastMessage?: string
@@ -370,6 +374,7 @@ interface DMRowShellProps {
 
 function DMRowShell({
     user,
+    channelID,
     name,
     date = "",
     lastMessage = "",
@@ -436,6 +441,7 @@ function DMRowShell({
                         <WorkFromHomeIcon userID={user.name} />
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
+                        {channelID && <LiveCallCount channelID={channelID} />}
                         {date && (
                             <span className="text-sm md:text-2xs text-ink-gray-4">
                                 {date}
