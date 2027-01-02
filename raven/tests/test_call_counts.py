@@ -5,6 +5,7 @@ import frappe
 
 from raven.api.calls import get_live_call, get_live_call_counts, join
 from raven.raven_channel_management.doctype.raven_call.raven_call import (
+	end_if_live,
 	end_missed_calls,
 	start_call,
 )
@@ -133,6 +134,9 @@ class TestCallCounts(CallTestCase):
 				end_missed_calls()
 				self.assertEqual(get_live_call_counts(), counts)
 				frappe.db.rollback(save_point="before_job")
+
+	def test_call_deleted_during_the_hourly_job(self):
+		end_if_live("deleted")
 
 	def test_one_query_for_any_number_of_channels(self):
 		start_call(NEWER_SESSION, self.private, "room", 1)

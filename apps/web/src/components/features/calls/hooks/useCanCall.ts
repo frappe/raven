@@ -9,5 +9,5 @@ export const useCanCall = (channelID: string): boolean => {
 
     if (!window.frappe?.boot?.raven_calls_enabled || !conversation) return false
     if (conversation.is_archived || conversation.is_self_message || !conversation.member_id) return false
-    return !dmChannel || (peer !== undefined && peer.type !== "Bot")
+    return !dmChannel || (peer !== undefined && peer.type !== "Bot" && peer.enabled !== 0)
 }

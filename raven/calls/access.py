@@ -23,15 +23,14 @@ def get_joinable_channel(channel_id: str):
 
 	if channel.is_archived:
 		frappe.throw(_("This channel is archived."), frappe.PermissionError)
-	if channel.is_thread or channel.is_self_message or has_bot(channel, members):
+	if channel.is_thread or has_nobody_to_call(channel, members):
 		frappe.throw(_("Calls are not available here."), frappe.PermissionError)
 	return channel
 
 
-def has_bot(channel, members: dict) -> bool:
-	"""A bot can't join, so a direct message with one has nobody to talk to."""
+def has_nobody_to_call(channel, members: dict) -> bool:
+	"""Bots can't join. A direct message can also be with yourself or someone deactivated."""
 	if members[frappe.session.user].type == "Bot":
 		return True
-	return bool(channel.is_direct_message) and any(
-		member.type == "Bot" for member in members.values()
-	)
+	people = [member for member in members.values() if member.type != "Bot"]
+	return bool(channel.is_direct_message) and len(people) < 2

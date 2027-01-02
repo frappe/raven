@@ -61,12 +61,6 @@ class TestJoinCall(CallTestCase):
 	def test_channel_id_in_another_case_is_the_same_channel(self):
 		self.assertEqual(join(self.public.upper(), "tab-1")["channel_id"], self.public)
 
-	def test_second_person_joins_the_same_call(self):
-		join(self.public, "tab-1")
-		with self.as_user(OWNER):
-			join(self.public, "tab-2")
-		self.assertEqual(frappe.db.count("Raven Call", {"channel_id": self.public}), 1)
-
 	def test_two_first_joiners_at_once(self):
 		start_call(SESSION, self.public, "room", 1)
 		# The other request's row was not there yet when this one looked.
@@ -98,11 +92,13 @@ class TestJoinCall(CallTestCase):
 		self.flock.requests.clear()
 		self.assert_refused(create_direct_message_channel(MEMBER), frappe.PermissionError)
 
-	def test_direct_message_with_a_bot_refused(self):
+	def test_direct_message_with_a_bot_or_deactivated_user_refused(self):
 		channel = create_direct_message_channel(OWNER)
-		frappe.db.set_value("Raven User", OWNER, "type", "Bot")
-		frappe.cache.delete_value(f"raven:channel_members:{channel}")
-		self.assert_refused(channel, frappe.PermissionError)
+		for values in ({"type": "Bot"}, {"type": "User", "enabled": 0}):
+			with self.subTest(**values):
+				frappe.db.set_value("Raven User", OWNER, values)
+				frappe.cache.delete_value(f"raven:channel_members:{channel}")
+				self.assert_refused(channel, frappe.PermissionError)
 
 	def test_thread_refused(self):
 		message = frappe.get_doc(

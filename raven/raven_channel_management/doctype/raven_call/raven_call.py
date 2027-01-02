@@ -149,7 +149,10 @@ def start_call(session: str, channel_id: str, room: str, incarnation: int) -> No
 
 
 def end_if_live(name: str) -> None:
-	call = frappe.get_doc("Raven Call", name, for_update=True)
+	try:
+		call = frappe.get_doc("Raven Call", name, for_update=True)
+	except frappe.DoesNotExistError:
+		return  # Deleted with its channel in the meantime.
 	if call.status == "Live":
 		call.end(now_datetime())
 
