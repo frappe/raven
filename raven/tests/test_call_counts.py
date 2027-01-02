@@ -119,11 +119,20 @@ class TestCallCounts(CallTestCase):
 	def test_call_whose_last_event_got_lost(self):
 		self.joined(MEMBER, "one")
 		frappe.db.set_value("Raven Call", SESSION, "modified", "2020-01-01", update_modified=False)
-		end_missed_calls()
-		self.assertEqual(get_live_call_counts(), {self.public: 1})
-		self.flock.session_status = "ended"
-		end_missed_calls()
-		self.assertEqual(get_live_call_counts(), {})
+		live = {self.public: 1}
+		for status, error, counts in (
+			("active", None, live),
+			("active", "unreachable", live),
+			("ended", None, {}),
+			("active", "not_found", {}),
+		):
+			with self.subTest(status=status, error=error):
+				frappe.db.savepoint("before_job")
+				self.flock.session_status = status
+				self.flock.errors = {"/v1/sessions/get": error} if error else {}
+				end_missed_calls()
+				self.assertEqual(get_live_call_counts(), counts)
+				frappe.db.rollback(save_point="before_job")
 
 	def test_one_query_for_any_number_of_channels(self):
 		start_call(NEWER_SESSION, self.private, "room", 1)

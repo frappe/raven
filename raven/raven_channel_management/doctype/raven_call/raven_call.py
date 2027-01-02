@@ -8,7 +8,7 @@ from frappe.model.document import Document
 from frappe.utils import add_to_date, get_datetime, now_datetime
 
 from raven.calls.counts import publish_people_count
-from raven.calls.flock import FlockError
+from raven.calls.flock import FlockClient, FlockError
 from raven.calls.settings import CallSettings
 
 
@@ -133,9 +133,8 @@ def start_call(session: str, channel_id: str, room: str, incarnation: int) -> No
 	if frappe.db.exists("Raven Call", session):
 		return
 	# Flock starts a new session only after the last one ended, but its event about that can be late.
-	for name in frappe.get_all(
-		"Raven Call", {"channel_id": channel_id, "status": "Live"}, pluck="name"
-	):
+	older = {"channel_id": channel_id, "status": "Live", "name": ("!=", session)}
+	for name in frappe.get_all("Raven Call", older, pluck="name"):
 		end_if_live(name)
 	frappe.get_doc(
 		{
@@ -161,13 +160,18 @@ def end_missed_calls() -> None:
 	if not settings.enabled:
 		return
 	quiet = {"status": "Live", "modified": ("<", add_to_date(now_datetime(), hours=-1))}
-	for call in frappe.get_all("Raven Call", quiet, ["name", "room"]):
-		try:
-			session = settings.client.get_session(call.room)
-		except FlockError:
-			continue
-		if (session["session"], session["status"]) != (call.name, "active"):
-			end_if_live(call.name)
+	calls = frappe.get_all("Raven Call", quiet, ["name", "room"])
+	# All requests come first, so no database lock is held during them.
+	for name in [call.name for call in calls if is_over(settings.client, call)]:
+		end_if_live(name)
+
+
+def is_over(client: FlockClient, call: dict) -> bool:
+	try:
+		session = client.get_session(call.room)
+	except FlockError as error:
+		return error.code == "not_found"
+	return (session.get("session"), session.get("status")) != (call.name, "active")
 
 
 def find_live_call(channel_id: str) -> dict | None:

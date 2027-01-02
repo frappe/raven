@@ -14,7 +14,8 @@ def get_joinable_channel(channel_id: str):
 		frappe.throw(_("Calls are turned off on this site."), frappe.PermissionError)
 
 	# From here on only channel.name: the database also finds an ID in another letter case.
-	channel = frappe.get_cached_doc("Raven Channel", channel_id)
+	# Not cached: the cache keeps a deleted channel under an ID in another case.
+	channel = frappe.get_doc("Raven Channel", channel_id)
 	channel.check_permission("read")
 	members = get_channel_members(channel.name)
 	if frappe.session.user not in members:

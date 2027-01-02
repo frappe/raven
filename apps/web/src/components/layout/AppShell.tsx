@@ -145,7 +145,7 @@ const AppListeners = ({ children }: { children: React.ReactNode }) => {
     // Scheduled messages: the single subscriber for raven_scheduled_message_updated.
     // Refreshes the badge count and rebroadcasts through the bus for the list.
     useScheduledMessagesRealtime()
-    // Calls: the single subscriber for raven_call_updated. Also leaves the call on page unload.
+    // Calls: the single subscriber for raven_call_updated.
     useCallSync()
     // Seeds + live-updates how many people are in each channel's call (sidebar rows)
     useLiveCallCountSync()

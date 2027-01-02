@@ -1,7 +1,6 @@
 from unittest.mock import patch
 
 import frappe
-from frappe.utils import add_to_date
 
 from raven.api.calls import get_live_call, join, renew
 from raven.api.raven_channel import create_direct_message_channel
@@ -51,10 +50,13 @@ class TestJoinCall(CallTestCase):
 		self.assertNotEqual(other_site_room, room_id(channel))
 
 	def test_recreated_channel_gets_another_room(self):
-		channel = frappe.get_doc("Raven Channel", self.private)
-		old_room = room_id(channel)
-		channel.creation = add_to_date(channel.creation, seconds=1)
-		self.assertNotEqual(room_id(channel), old_room)
+		join(self.private.upper(), "tab-1")
+		with self.as_user(OWNER):
+			frappe.delete_doc("Raven Channel", self.private)
+			self.make_channel("calls-private", "Private")
+		join(self.private.upper(), "tab-1")
+		rooms = [request.body["room"] for request in self.flock.requests]
+		self.assertNotEqual(rooms[0], rooms[-1])
 
 	def test_channel_id_in_another_case_is_the_same_channel(self):
 		self.assertEqual(join(self.public.upper(), "tab-1")["channel_id"], self.public)
@@ -74,7 +76,7 @@ class TestJoinCall(CallTestCase):
 		)
 		with patch.object(frappe.db, "exists", missed):
 			start_call(SESSION, self.public, "room", 1)
-		self.assertEqual(frappe.db.count("Raven Call", {"channel_id": self.public}), 1)
+		self.assertEqual(frappe.db.get_value("Raven Call", SESSION, "status"), "Live")
 
 	def assert_refused(self, channel, exception):
 		with self.assertRaises(exception):
