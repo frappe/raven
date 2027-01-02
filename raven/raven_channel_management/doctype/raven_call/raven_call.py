@@ -5,9 +5,11 @@ from datetime import datetime
 
 import frappe
 from frappe.model.document import Document
-from frappe.utils import get_datetime
+from frappe.utils import add_to_date, get_datetime, now_datetime
 
 from raven.calls.counts import publish_people_count
+from raven.calls.flock import FlockError
+from raven.calls.settings import CallSettings
 
 
 class RavenCall(Document):
@@ -72,11 +74,6 @@ class RavenCall(Document):
 		# A participant can be deleted from Raven during a call.
 		self.flags.ignore_links = True
 		self.save(ignore_permissions=True)
-		# A late event about an old call must not replace what clients show for the one after it.
-		if not self.has_newer_live_call():
-			self.publish()
-
-	def publish(self) -> None:
 		frappe.publish_realtime(
 			"raven_call_updated",
 			{"channel_id": self.channel_id, "call": self.as_live_call()},
@@ -86,10 +83,6 @@ class RavenCall(Document):
 		)
 		if self.people != self.get_doc_before_save().people:
 			publish_people_count(self.channel_id, self.people)
-
-	def has_newer_live_call(self) -> bool:
-		newer = {"channel_id": self.channel_id, "status": "Live", "creation": (">", self.creation)}
-		return bool(frappe.db.exists("Raven Call", newer))
 
 	def as_live_call(self) -> dict | None:
 		"""What clients show for a call. None when nobody is in it."""
@@ -139,6 +132,11 @@ def start_call(session: str, channel_id: str, room: str, incarnation: int) -> No
 	"""
 	if frappe.db.exists("Raven Call", session):
 		return
+	# Flock starts a new session only after the last one ended, but its event about that can be late.
+	for name in frappe.get_all(
+		"Raven Call", {"channel_id": channel_id, "status": "Live"}, pluck="name"
+	):
+		end_if_live(name)
 	frappe.get_doc(
 		{
 			"doctype": "Raven Call",
@@ -151,11 +149,30 @@ def start_call(session: str, channel_id: str, room: str, incarnation: int) -> No
 	).insert(ignore_permissions=True, ignore_if_duplicate=True)
 
 
+def end_if_live(name: str) -> None:
+	call = frappe.get_doc("Raven Call", name, for_update=True)
+	if call.status == "Live":
+		call.end(now_datetime())
+
+
+def end_missed_calls() -> None:
+	"""Hourly. Flock gives up on an event after a day of retries, and then the call would stay live."""
+	settings = CallSettings()
+	if not settings.enabled:
+		return
+	quiet = {"status": "Live", "modified": ("<", add_to_date(now_datetime(), hours=-1))}
+	for call in frappe.get_all("Raven Call", quiet, ["name", "room"]):
+		try:
+			session = settings.client.get_session(call.room)
+		except FlockError:
+			continue
+		if (session["session"], session["status"]) != (call.name, "active"):
+			end_if_live(call.name)
+
+
 def find_live_call(channel_id: str) -> dict | None:
 	"""The caller checks that the user can read the channel."""
-	name = frappe.db.get_value(
-		"Raven Call", {"channel_id": channel_id, "status": "Live"}, order_by="creation desc"
-	)
+	name = frappe.db.get_value("Raven Call", {"channel_id": channel_id, "status": "Live"})
 	return frappe.get_doc("Raven Call", name).as_live_call() if name else None
 
 

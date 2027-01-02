@@ -3,7 +3,7 @@ import re
 import frappe
 from frappe import _
 
-from raven.calls.access import validate_can_join
+from raven.calls.access import get_joinable_channel
 from raven.calls.flock import FlockError, room_id, subject_id
 from raven.calls.settings import CallSettings
 from raven.raven_channel_management.doctype.raven_call.raven_call import RavenCall, start_call
@@ -22,8 +22,8 @@ class CallConnection:
 		self.settings = CallSettings()
 
 	def join(self, channel_id: str) -> dict:
-		validate_can_join(channel_id)
-		room = room_id(channel_id)
+		channel = get_joinable_channel(channel_id)
+		room = room_id(channel)
 		try:
 			session = self.settings.client.ensure_session(room)
 			self.validate_project(session)
@@ -31,11 +31,11 @@ class CallConnection:
 		except FlockError as error:
 			throw_flock_error(error)
 		# Saved after the requests, so no database lock is held during them.
-		start_call(session["session"], channel_id, room, session["incarnation"])
-		return self.as_response(session["session"], channel_id, grant)
+		start_call(session["session"], channel.name, room, session["incarnation"])
+		return self.as_response(session["session"], channel.name, grant)
 
 	def renew(self, call: RavenCall) -> dict:
-		validate_can_join(call.channel_id)
+		get_joinable_channel(call.channel_id)
 		if call.status == "Ended":
 			throw_call_ended()
 		try:

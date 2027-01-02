@@ -4,7 +4,10 @@ from unittest.mock import patch
 import frappe
 
 from raven.api.calls import get_live_call, get_live_call_counts, join
-from raven.raven_channel_management.doctype.raven_call.raven_call import start_call
+from raven.raven_channel_management.doctype.raven_call.raven_call import (
+	end_missed_calls,
+	start_call,
+)
 from raven.tests.test_call_case import MEMBER, OUTSIDER, OWNER, READER, SESSION, CallTestCase
 from raven.utils import get_channel_members
 
@@ -113,12 +116,14 @@ class TestCallCounts(CallTestCase):
 		self.assertEqual(events, [])
 		self.assertEqual(get_live_call_counts(), {self.public: 1})
 
-	def test_late_events_of_an_old_call_keep_the_new_one_on_screen(self):
+	def test_call_whose_last_event_got_lost(self):
 		self.joined(MEMBER, "one")
-		start_call(NEWER_SESSION, self.public, "room", 2)
-		with patch("frappe.publish_realtime") as publish:
-			self.send_event("participant_left", connection="one")
-		self.assertNotIn("raven_call_updated", [call.args[0] for call in publish.call_args_list])
+		frappe.db.set_value("Raven Call", SESSION, "modified", "2020-01-01", update_modified=False)
+		end_missed_calls()
+		self.assertEqual(get_live_call_counts(), {self.public: 1})
+		self.flock.session_status = "ended"
+		end_missed_calls()
+		self.assertEqual(get_live_call_counts(), {})
 
 	def test_one_query_for_any_number_of_channels(self):
 		start_call(NEWER_SESSION, self.private, "room", 1)

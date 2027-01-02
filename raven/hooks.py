@@ -174,9 +174,9 @@ scheduler_events = {
 	# "daily": [
 	# 	"raven.scheduler.daily"
 	# ],
-	# "hourly": [
-	# 	"raven.scheduler.hourly"
-	# ],
+	"hourly": [
+		"raven.raven_channel_management.doctype.raven_call.raven_call.end_missed_calls",
+	],
 	# "weekly": [
 	# 	"raven.scheduler.weekly"
 	# ],

@@ -5,6 +5,7 @@ import uuid
 
 import frappe
 import requests
+from frappe.utils import get_datetime
 from frappe.utils.password import get_encryption_key
 
 AUDIO_ACTIONS = ("publish_audio", "subscribe")
@@ -31,6 +32,10 @@ class FlockClient:
 	def ensure_session(self, room: str) -> dict:
 		"""The room's live session. Flock starts one if there is none."""
 		return self._post("/v1/sessions/ensure", {"room": room, "operation_id": str(uuid.uuid4())})
+
+	def get_session(self, room: str) -> dict:
+		"""The room's last session, which can be over."""
+		return self._post("/v1/sessions/get", {"room": room})
 
 	def create_grant(
 		self,
@@ -93,8 +98,9 @@ def error_code(body: object) -> str:
 	)
 
 
-def room_id(channel_id: str) -> str:
-	return opaque_id("room", channel_id)
+def room_id(channel) -> str:
+	"""A channel created again with the same name gets another room, so old members can't be in it."""
+	return opaque_id("room", f"{channel.name}:{get_datetime(channel.creation)}")
 
 
 def subject_id(user: str) -> str:

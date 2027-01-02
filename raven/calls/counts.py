@@ -23,11 +23,9 @@ def count_people_in_calls(user: str) -> dict[str, int]:
 		.on((participant.parent == call.name) & participant.left_at.isnull())
 		.select(call.channel_id, Count(participant.user).distinct())
 		.where((member.user_id == user) & (channel.is_archived == 0) & (call.status == "Live"))
-		.groupby(call.name, call.channel_id, call.creation)
-		.orderby(call.creation)
+		.groupby(call.channel_id)
 		.run()
 	)
-	# The newest call comes last and wins, as in find_live_call.
 	return {channel_id: people for channel_id, people in dict(rows).items() if people}
 
 

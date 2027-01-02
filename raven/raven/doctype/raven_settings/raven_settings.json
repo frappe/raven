@@ -316,7 +316,8 @@
    "description": "Audio calls in channels, through a Flock server",
    "fieldname": "enable_calls",
    "fieldtype": "Check",
-   "label": "Enable Calls"
+   "label": "Enable Calls",
+   "permlevel": 1
   },
   {
    "depends_on": "eval:doc.enable_calls",

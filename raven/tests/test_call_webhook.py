@@ -81,8 +81,8 @@ class TestFlockWebhook(CallTestCase):
 		self.assert_rejected(signature="")
 		self.assert_rejected(signature="é")
 		self.assert_rejected(secret="another secret")
-		self.assert_rejected(age=121)
-		self.assert_rejected(age=-130)
+		self.assert_rejected(age=301)
+		self.assert_rejected(age=-310)
 		self.assert_rejected(project="someone-else")
 
 	def test_rejected_without_a_webhook_secret(self):

@@ -65,11 +65,10 @@ describe("CallPeople", () => {
         expect(microphoneOf({ muted: true })).toBe("none")
     })
 
-    it("takes your own microphone from the session, but not while it starts", () => {
-        const participants = [you]
-        expect(listPeople({ participants, muted: true })[0].microphone).toBe("muted")
-        expect(listPeople({ participants, muted: false })[0].microphone).toBe("on")
-        expect(listPeople({ participants, muted: true, microphoneBusy: true })[0].microphone).toBe("on")
+    it("does not show you as muted while your microphone starts", () => {
+        const participants = [{ ...you, mic: { muted: true } }]
+        expect(listPeople({ participants })[0].microphone).toBe("none")
+        expect(listPeople({ participants, microphoneBusy: true })[0].microphone).toBe("on")
     })
 })
 

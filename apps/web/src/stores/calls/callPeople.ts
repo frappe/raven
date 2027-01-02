@@ -55,13 +55,9 @@ export class CallPeople {
             user: this.usersByID.get(id) ?? unknownUser(participants[0].name),
             isYou,
             speaking: participants.some(({ isSpeaking }) => isSpeaking),
-            microphone: isYou ? this.ownMicrophone() : microphoneOf(participants),
+            // Not muted while your microphone starts, so your row doesn't flash right after joining.
+            microphone: isYou && this.state.microphoneBusy ? "on" : microphoneOf(participants),
         }
-    }
-
-    /** Not muted while the microphone starts, so your row doesn't flash right after joining. */
-    private ownMicrophone(): CallMicrophone {
-        return this.state.muted && !this.state.microphoneBusy ? "muted" : "on"
     }
 }
 

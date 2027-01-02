@@ -1,6 +1,7 @@
 from unittest.mock import patch
 
 import frappe
+from frappe.utils import add_to_date
 
 from raven.api.calls import get_live_call, join, renew
 from raven.api.raven_channel import create_direct_message_channel
@@ -44,9 +45,19 @@ class TestJoinCall(CallTestCase):
 			self.assertRegex(request.body["room"], r"^[a-zA-Z0-9_-]{1,80}$")
 			self.assertNotIn(self.private, str(request.body))
 			self.assertNotIn(MEMBER, str(request.body))
+		channel = frappe.get_doc("Raven Channel", self.private)
 		with patch.object(frappe.local, "site", "other.example.com"):
-			other_site_room = room_id(self.private)
-		self.assertNotEqual(other_site_room, room_id(self.private))
+			other_site_room = room_id(channel)
+		self.assertNotEqual(other_site_room, room_id(channel))
+
+	def test_recreated_channel_gets_another_room(self):
+		channel = frappe.get_doc("Raven Channel", self.private)
+		old_room = room_id(channel)
+		channel.creation = add_to_date(channel.creation, seconds=1)
+		self.assertNotEqual(room_id(channel), old_room)
+
+	def test_channel_id_in_another_case_is_the_same_channel(self):
+		self.assertEqual(join(self.public.upper(), "tab-1")["channel_id"], self.public)
 
 	def test_second_person_joins_the_same_call(self):
 		join(self.public, "tab-1")
@@ -83,13 +94,13 @@ class TestJoinCall(CallTestCase):
 	def test_direct_message_allowed_but_not_with_self(self):
 		join(create_direct_message_channel(OWNER), "tab-1")
 		self.flock.requests.clear()
-		self.assert_refused(create_direct_message_channel(MEMBER), frappe.ValidationError)
+		self.assert_refused(create_direct_message_channel(MEMBER), frappe.PermissionError)
 
 	def test_direct_message_with_a_bot_refused(self):
 		channel = create_direct_message_channel(OWNER)
 		frappe.db.set_value("Raven User", OWNER, "type", "Bot")
 		frappe.cache.delete_value(f"raven:channel_members:{channel}")
-		self.assert_refused(channel, frappe.ValidationError)
+		self.assert_refused(channel, frappe.PermissionError)
 
 	def test_thread_refused(self):
 		message = frappe.get_doc(
@@ -111,14 +122,14 @@ class TestJoinCall(CallTestCase):
 		)
 		thread.name = message.name
 		thread.insert()
-		self.assert_refused(thread.name, frappe.ValidationError)
+		self.assert_refused(thread.name, frappe.PermissionError)
 
 	def test_archived_channel_refused(self):
 		with self.as_user(OWNER):
 			channel = frappe.get_doc("Raven Channel", self.public)
 			channel.is_archived = 1
 			channel.save()
-		self.assert_refused(self.public, frappe.ValidationError)
+		self.assert_refused(self.public, frappe.PermissionError)
 
 	def test_refused_when_calls_are_off(self):
 		join(self.public, "tab-1")
@@ -126,7 +137,7 @@ class TestJoinCall(CallTestCase):
 		with self.as_user("Administrator"):
 			self.save_settings(enable_calls=0)
 		self.flock.requests.clear()
-		self.assert_refused(self.public, frappe.ValidationError)
+		self.assert_refused(self.public, frappe.PermissionError)
 		self.assertIsNone(get_live_call(self.public))
 
 	def test_invalid_endpoint_refused(self):

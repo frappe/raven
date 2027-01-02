@@ -32,6 +32,7 @@ class FakeFlock:
 		self.errors = {}
 		self.project = "raven"
 		self.grant = None
+		self.session_status = "active"
 
 	def post(self, url, json, headers, **options):
 		path = url.removeprefix(URL)
@@ -47,8 +48,8 @@ class FakeFlock:
 			"session": SESSION,
 			"incarnation": 1,
 		}
-		if path == "/v1/sessions/ensure":
-			return {**session, "status": "active"}
+		if path.startswith("/v1/sessions/"):
+			return {**session, "status": self.session_status}
 		if path == "/v1/webhooks":
 			return {"configured": True, "key_id": "key"}
 		self.grant = {

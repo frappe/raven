@@ -1,6 +1,7 @@
 import hashlib
 import hmac
 import json
+import re
 import time
 from datetime import datetime
 from functools import cached_property
@@ -14,7 +15,8 @@ from raven.calls.settings import CallSettings
 from raven.raven_channel_management.doctype.raven_call.raven_call import RavenCall
 from raven.utils import get_channel_members
 
-MAX_AGE_SECONDS = 120
+# The window Flock documents.
+MAX_AGE_SECONDS = 300
 
 
 class FlockWebhook:
@@ -36,8 +38,7 @@ class FlockWebhook:
 
 	def is_recent(self) -> bool:
 		return (
-			self.timestamp.isascii()
-			and self.timestamp.isdigit()
+			re.fullmatch(r"[0-9]{1,12}", self.timestamp) is not None
 			and abs(time.time() - int(self.timestamp)) <= MAX_AGE_SECONDS
 		)
 
