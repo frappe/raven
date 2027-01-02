@@ -6,6 +6,8 @@ import { recomputeUnreadAnchor } from "@stores/messages/loaders"
 import ChatStream from "@components/features/message/ChatStream"
 import ChatInput from "@components/features/ChatInput/ChatInput"
 import ChannelContextDrawer from "@components/features/channel/ChannelContextDrawer"
+import { CallPanel } from "@components/features/calls/panel/CallPanel"
+import { useCallView } from "@components/features/calls/hooks/useCallView"
 import { PollDrawer } from "@components/features/message/renderers/PollDrawer"
 import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from "@components/ui/drawer"
 import { Island } from "@components/layout/Island"
@@ -106,10 +108,12 @@ export function ChatContentView({
     })
 
     // Desktop-only side rail; on mobile, poll/context drawers render as bottom sheets instead
-    const showSideRail = !isMobile && (hasThread || !!pollDrawerData || hasContextDrawer)
+    const showsCall = useCallView(channelID) === "panel"
+    const showSideRail = !isMobile && (hasThread || !!pollDrawerData || hasContextDrawer || showsCall)
     // A poll/context drawer (fixed column) overlays a thread; a thread alone takes half the area.
     const showsOverlay = !!pollDrawerData || hasContextDrawer
-    const drawerWidth = hasThread && !showsOverlay ? "w-1/2" : "w-96 max-w-[45%]"
+    // The call only shows while nothing else wants the rail. Its rows are short, so it is narrower.
+    const drawerWidth = showsCall ? "w-72 max-w-[45%]" : hasThread && !showsOverlay ? "w-1/2" : "w-96 max-w-[45%]"
 
     return (
         // CurrentChannelContext: everything inside this chat view — headers, drawers
@@ -157,6 +161,8 @@ export function ChatContentView({
                         />
                     ) : hasContextDrawer ? (
                         <ChannelContextDrawer />
+                    ) : showsCall ? (
+                        <CallPanel />
                     ) : (
                         threadDrawer
                     )}

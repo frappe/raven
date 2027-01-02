@@ -83,6 +83,10 @@ class RavenChannel(Document):
 		# delete all reminders anchored in this channel
 		frappe.db.delete("Raven Reminder", {"channel_id": self.name})
 
+		from raven.raven_channel_management.doctype.raven_call.raven_call import delete_calls_in_channel
+
+		delete_calls_in_channel(self.name)
+
 		# Delete the pinned channels
 		frappe.db.delete("Raven Pinned Channels", {"channel_id": self.name})
 

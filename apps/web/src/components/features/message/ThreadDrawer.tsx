@@ -19,6 +19,7 @@ import { FileDropZone } from "@components/features/ChatInput/FileDropZone"
 import { useComposerGate, ComposerArea } from "@components/features/ChatInput/composerGate"
 import ChatStream from "@components/features/message/ChatStream"
 import { useIsMobile } from "@hooks/use-mobile"
+import { ThreadCallChip } from "@components/features/calls/chip/ThreadCallChip"
 import { ThreadHeader } from "./ThreadHeader"
 import { ThreadRootMessage } from "./ThreadRootMessage"
 import { PollDrawer } from "./renderers/PollDrawer"
@@ -163,6 +164,7 @@ export default function ThreadDrawer({
             <div className="flex flex-col h-full w-full">
                 <PollDrawer
                     messageID={threadPoll.messageID}
+                    actions={<ThreadCallChip />}
                     onClose={() => setThreadPoll(null)}
                 />
             </div>

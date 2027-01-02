@@ -8,6 +8,7 @@ import {
     DropdownMenuTrigger,
 } from "@components/ui/dropdown-menu"
 import { UserAvatar } from "@components/features/message/UserAvatar"
+import { HeaderCall } from "@components/features/calls/HeaderCall"
 import { OnLeaveBadge } from "@components/common/OnLeaveBadge"
 import { WorkFromHomeBadge } from "@components/common/WorkFromHomeBadge"
 import { useStatusUntilLabel } from "@components/common/StatusUntil"
@@ -72,9 +73,9 @@ export function DMChannelHeader({ peer, channelID, showActions = true, onOpenCha
         <div
             // h-11 (not padding-driven): AppHeader matches this height on
             // mobile so list ↔ channel navigation doesn't jump the header
-            className="flex h-11 w-full shrink-0 items-center justify-between border-b border-outline-gray-2 bg-surface-base px-2"
+            className="@container flex h-11 w-full shrink-0 items-center justify-between border-b border-outline-gray-2 bg-surface-base px-2"
         >
-            <div className="flex items-center w-full">
+            <div className="flex items-center min-w-0 flex-1">
                 <div className="flex items-center justify-center md:hidden">
                     <Button
                         variant="ghost"
@@ -89,7 +90,7 @@ export function DMChannelHeader({ peer, channelID, showActions = true, onOpenCha
 
                 {/* Left: Avatar/Name dropdown + pinned chip */}
                 <div className="flex items-center gap-2 min-w-0">
-                    <div className="flex items-center gap-1">
+                    <div className="flex min-w-0 items-center gap-1">
                         {!shouldShowActions && (
                             // Plain identity (same look as the dropdown trigger) — no menu.
                             <div className="flex items-center gap-2 min-w-0 max-w-60 px-1.5 py-1">
@@ -102,7 +103,7 @@ export function DMChannelHeader({ peer, channelID, showActions = true, onOpenCha
                                 <Button
                                     variant="ghost"
                                     size="md"
-                                    className="gap-2 min-w-0 max-w-64 py-1"
+                                    className="gap-2 min-w-20 max-w-64 shrink py-1"
                                 >
                                     <UserAvatar
                                         user={peer}
@@ -191,29 +192,18 @@ export function DMChannelHeader({ peer, channelID, showActions = true, onOpenCha
                 </div>
             </div>
 
-            {/* Right: Open channel (panes) + command menu (mobile) + Call */}
-            {onOpenChannel && !isMobile && <div className="items-center gap-1 ms-auto flex">
-                <Tooltip>
+            {/* Right: call + open channel (panes) */}
+            <div className="flex shrink-0 items-center gap-1 ms-auto ps-1">
+                <HeaderCall channelID={channelID} />
+                {onOpenChannel && !isMobile && <Tooltip>
                     <TooltipTrigger asChild>
                         <Button variant="ghost" size="sm" isIconButton onClick={onOpenChannel} aria-label={_("Open channel")}>
                             <ArrowUpRight />
                         </Button>
                     </TooltipTrigger>
                     <TooltipContent>{_("Open channel")}</TooltipContent>
-                </Tooltip>
-                {/* <Tooltip>
-                    <TooltipTrigger asChild>
-                        <Button variant="ghost" size="sm" isIconButton>
-                            <Headset className="h-4 w-4 md:h-3 md:w-3 text-ink-gray-8/80" />
-                            <span className="sr-only">{_("Start call")}</span>
-                        </Button>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                        <p>{_("Start call")}</p>
-                    </TooltipContent>
-                </Tooltip> */}
+                </Tooltip>}
             </div>
-            }
         </div>
     )
 }

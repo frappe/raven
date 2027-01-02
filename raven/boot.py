@@ -29,6 +29,9 @@ def boot_session(bootinfo):
 	# Off hides the year recap's banner and links. The recap page itself still opens, for testing.
 	bootinfo.raven_show_year_recap = 1 if raven_settings.get("show_year_recap") else 0
 
+	# Off hides calls in the apps.
+	bootinfo.raven_calls_enabled = 1 if raven_settings.get("enable_calls") else 0
+
 	# Opens the first-admin setup flow in the web app.
 	bootinfo.raven_setup_pending = 1 if not raven_settings.setup_completed and is_setup_admin() else 0
 	bootinfo.raven_setup_asks_for_usage_data = (

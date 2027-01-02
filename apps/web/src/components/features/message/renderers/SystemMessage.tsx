@@ -4,6 +4,7 @@ import { ScrollArea } from "@components/ui/scroll-area";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@components/ui/tooltip";
 import { UserAvatar } from "@components/features/message/UserAvatar";
 import { getDateObject } from "@lib/date";
+import { callEndedLabel } from "@utils/callLabels";
 import { timeFormatAtom } from "@utils/preferences";
 import { useUsersById } from "@hooks/useMessageRowLookups";
 import { useIsMobile } from "@hooks/use-mobile";
@@ -32,6 +33,7 @@ type SystemMessageData =
     | { event: "admin_status_changed"; user: string; is_admin: boolean }
     | { event: "channel_created"; user: string; channel_name?: string }
     | { event: "thread_created"; user: string }
+    | { event: "call_ended"; call: string; duration: number; participants: string[] }
 
 const parseData = (data: SystemMessageProps["data"]): SystemMessageData | null => {
     if (!data) return null
@@ -157,6 +159,9 @@ const SystemMessage: React.FC<SystemMessageProps> = ({ message, time, data }) =>
                     : _("{0} created this channel.", [resolveName(structured.user)])
             case "thread_created":
                 return _("{0} created this thread.", [resolveName(structured.user)])
+            case "call_ended":
+                if (!structured.participants?.length) return message
+                return callEndedLabel(structured.duration, structured.participants.length)
             default:
                 // Unknown event (newer server than client?) — the plain text still works.
                 return message

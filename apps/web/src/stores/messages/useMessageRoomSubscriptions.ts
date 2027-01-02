@@ -1,5 +1,6 @@
-import { useContext, useEffect, useRef, useSyncExternalStore } from "react"
+import { useContext, useEffect, useMemo, useRef, useSyncExternalStore } from "react"
 import { FrappeConfig, FrappeContext } from "frappe-react-sdk"
+import { useCallChannelID } from "@stores/calls/useCallSession"
 import { channelMessagesStore } from "./store"
 
 export const ROOM_DOCTYPE = "Raven Channel"
@@ -74,8 +75,15 @@ const useChannelRoomSubscriptions = (channelIDs: readonly string[]) => {
 /**
  * Mounted once at the app shell: keeps message-room subscriptions in sync with
  * the channels the store keeps warm, so those channels receive live message
- * events even after the user has navigated away from them.
+ * events even after the user has navigated away from them. The channel of the
+ * current call stays subscribed too, so its roster is live after it goes cold.
  */
 export const useMessageRoomSubscriptions = () => {
-    useChannelRoomSubscriptions(useHydratedChannels())
+    const hydrated = useHydratedChannels()
+    const callChannelID = useCallChannelID()
+    const channelIDs = useMemo(
+        () => (!callChannelID || hydrated.includes(callChannelID) ? hydrated : [...hydrated, callChannelID]),
+        [hydrated, callChannelID],
+    )
+    useChannelRoomSubscriptions(channelIDs)
 }

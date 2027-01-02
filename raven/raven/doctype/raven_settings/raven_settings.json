@@ -49,6 +49,12 @@
   "push_notification_api_secret",
   "config",
   "vapid_public_key",
+  "calls_tab",
+  "enable_calls",
+  "flock_url",
+  "flock_project",
+  "flock_secret",
+  "flock_webhook_secret",
   "frappe_integrations_tab",
   "frappe_meet_hosted_urls",
   "setup_completed"
@@ -301,6 +307,53 @@
    "label": "Use Website Favicon"
   },
   {
+   "fieldname": "calls_tab",
+   "fieldtype": "Tab Break",
+   "label": "Calls"
+  },
+  {
+   "default": "0",
+   "description": "Audio calls in channels, through a Flock server",
+   "fieldname": "enable_calls",
+   "fieldtype": "Check",
+   "label": "Enable Calls",
+   "permlevel": 1
+  },
+  {
+   "depends_on": "eval:doc.enable_calls",
+   "fieldname": "flock_url",
+   "fieldtype": "Data",
+   "label": "Flock URL",
+   "length": 300,
+   "mandatory_depends_on": "eval:doc.enable_calls",
+   "permlevel": 1,
+   "placeholder": "https://flock.example.com"
+  },
+  {
+   "depends_on": "eval:doc.enable_calls",
+   "fieldname": "flock_project",
+   "fieldtype": "Data",
+   "label": "Flock Project",
+   "mandatory_depends_on": "eval:doc.enable_calls",
+   "permlevel": 1
+  },
+  {
+   "depends_on": "eval:doc.enable_calls",
+   "fieldname": "flock_secret",
+   "fieldtype": "Password",
+   "label": "Flock Secret",
+   "mandatory_depends_on": "eval:doc.enable_calls",
+   "permlevel": 1
+  },
+  {
+   "depends_on": "eval:doc.enable_calls",
+   "description": "Signs the events Flock sends to this site. Leave empty to generate one.",
+   "fieldname": "flock_webhook_secret",
+   "fieldtype": "Password",
+   "label": "Flock Webhook Secret",
+   "permlevel": 1
+  },
+  {
    "fieldname": "frappe_integrations_tab",
    "fieldtype": "Tab Break",
    "label": "Frappe Integrations"
@@ -353,7 +406,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-29 12:00:00.000000",
+ "modified": "2027-01-01 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Raven",
  "name": "Raven Settings",

@@ -43,9 +43,11 @@ export interface PollDrawerProps {
      */
     messageID: string
     onClose: () => void
+    /** Extra controls in the header, from hosts where the drawer replaces their own. */
+    actions?: React.ReactNode
 }
 
-export const PollDrawer: React.FC<PollDrawerProps> = ({ messageID, onClose }) => {
+export const PollDrawer: React.FC<PollDrawerProps> = ({ messageID, onClose, actions }) => {
     // Key + options identical to PollMessageContent's fetch — one cache entry,
     // two subscribers, both refreshed by the same realtime mutate.
     const { data } = useFrappeGetCall<{ message: PollData }>(
@@ -136,7 +138,7 @@ export const PollDrawer: React.FC<PollDrawerProps> = ({ messageID, onClose }) =>
         // the sheet by the handle's height and pushed the scroller's bottom edge off screen.
         <div className="flex min-h-0 w-full flex-1 flex-col">
             {/* Header */}
-            <div className="flex items-center justify-between px-4 py-2 md:border-b h-11 shrink-0">
+            <div className="@container flex items-center justify-between px-4 py-2 md:border-b h-11 shrink-0">
                 <div className="flex items-center gap-3 flex-1 min-w-0">
                     <h2 className="text-lg-medium mb-0">{_("Poll")}</h2>
                     {pollStatusBadge && (
@@ -147,7 +149,7 @@ export const PollDrawer: React.FC<PollDrawerProps> = ({ messageID, onClose }) =>
                     )}
                 </div>
                 <div className="flex items-center gap-2">
-
+                    {actions}
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                             <Button

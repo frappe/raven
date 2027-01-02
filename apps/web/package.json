@@ -38,6 +38,7 @@
     "@emoji-mart/react": "^1.1.1",
     "@floating-ui/dom": "^1.7.6",
     "@frappe/cloud-sdk": "0.5.0",
+    "@frappe/finch": "0.2.0-alpha.35",
     "@raven/lib": "*",
     "@rolldown/plugin-babel": "^0.2.3",
     "@tailwindcss/vite": "^4.3.0",

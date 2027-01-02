@@ -482,6 +482,31 @@ def raven_year_recap_has_permission(doc, user=None, ptype=None):
 	return ptype == "read" and "System Manager" in frappe.get_roles(user)
 
 
+def call_has_permission(doc, user=None, ptype=None):
+	"""A call is as visible as its channel. Only Raven itself changes calls."""
+	if ptype != "read":
+		return False
+	return channel_has_permission(
+		frappe.get_cached_doc("Raven Channel", doc.channel_id), user, "read"
+	)
+
+
+def raven_call_query(user=None):
+	"""Calls in the channels the user can read, by the same rules as channel_has_permission."""
+	user = frappe.db.escape(user or frappe.session.user)
+	return f"""`tabRaven Call`.channel_id in (
+		select channel.name from `tabRaven Channel` channel
+		where channel.is_thread = 0 and (
+			(channel.is_direct_message = 0 and channel.type in ('Public', 'Open') and channel.workspace in (
+				select workspace from `tabRaven Workspace Member` where user = {user}
+			))
+			or ((channel.is_direct_message = 1 or channel.type = 'Private') and channel.name in (
+				select channel_id from `tabRaven Channel Member` where user_id = {user}
+			))
+		)
+	)"""
+
+
 def raven_poll_vote_query(user):
 	if not user:
 		user = frappe.session.user

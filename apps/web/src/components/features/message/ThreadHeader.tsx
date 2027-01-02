@@ -7,6 +7,7 @@ import {
     DropdownMenuTrigger,
 } from "@components/ui/dropdown-menu"
 import { useLocation } from "react-router-dom"
+import { ThreadCallChip } from "@components/features/calls/chip/ThreadCallChip"
 import _ from "@lib/translate"
 import { useIsMobile } from "@hooks/use-mobile"
 import { PANE_HOSTS, useMobileBack } from "@hooks/useMobileBack"
@@ -48,7 +49,7 @@ export const ThreadHeader = ({ onClose, onOpenChannel, onLeave, onRequestDelete,
     const paneHost = PANE_HOSTS.find((p) => path.startsWith(p + "/"))
     const goBack = useMobileBack(paneHost ?? "/threads")
 
-    return <div className="flex items-center justify-between h-11 ps-2 pe-4 md:ps-4 md:pe-2 py-0 md:py-2 border-b shrink-0">
+    return <div className="@container flex items-center justify-between h-11 ps-2 pe-4 md:ps-4 md:pe-2 py-0 md:py-2 border-b shrink-0">
         <div className="flex min-w-0 items-center gap-1">
             <div className="flex items-center justify-center md:hidden">
                 <Button variant="ghost" size="lg" isIconButton onClick={goBack} aria-label={_("Back")}>
@@ -58,6 +59,7 @@ export const ThreadHeader = ({ onClose, onOpenChannel, onLeave, onRequestDelete,
             <h2 className="md:text-base md:font-medium text-lg-medium text-ink-gray-8">{_("Thread")}</h2>
         </div>
         <div className="flex items-center gap-2">
+            <ThreadCallChip />
             {/* Desktop: a standalone icon with a tooltip. On mobile the same
                 action lives INSIDE the menu below instead — touch has no
                 tooltips, so a bare arrow icon says nothing, and the tight
