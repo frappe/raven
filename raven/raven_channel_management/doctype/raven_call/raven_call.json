@@ -1,0 +1,99 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "prompt",
+ "creation": "2027-01-01 12:00:00.000000",
+ "description": "A call in a channel, named by its Flock session ID.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "channel_id",
+  "status",
+  "started_at",
+  "ended_at",
+  "room",
+  "incarnation",
+  "participants"
+ ],
+ "fields": [
+  {
+   "fieldname": "channel_id",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Channel",
+   "options": "Raven Channel",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "default": "Live",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Live\nEnded",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "description": "When the first person joined",
+   "fieldname": "started_at",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Started At",
+   "read_only": 1
+  },
+  {
+   "description": "When the last person left",
+   "fieldname": "ended_at",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Ended At",
+   "read_only": 1
+  },
+  {
+   "description": "The channel's ID on Flock",
+   "fieldname": "room",
+   "fieldtype": "Data",
+   "label": "Room",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "description": "Counts the sessions of this room on Flock",
+   "fieldname": "incarnation",
+   "fieldtype": "Int",
+   "label": "Incarnation",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "participants",
+   "fieldtype": "Table",
+   "label": "Participants",
+   "options": "Raven Call Participant",
+   "read_only": 1
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2027-01-01 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Raven Channel Management",
+ "name": "Raven Call",
+ "naming_rule": "Set by user",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "role": "Raven User"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

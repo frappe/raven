@@ -5,6 +5,11 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 
+from raven.calls.settings import CallSettings
+
+# Boot carries these values to clients.
+BOOT_FIELDS = ("klipy_api_key", "show_year_recap", "enable_calls")
+
 
 class RavenSettings(Document):
 	# begin: auto-generated types
@@ -27,10 +32,15 @@ class RavenSettings(Document):
 		config: DF.SmallText | None
 		department_channel_type: DF.Literal["Public", "Private"]
 		enable_ai_integration: DF.Check
+		enable_calls: DF.Check
 		enable_google_apis: DF.Check
 		enable_local_llm: DF.Check
 		enable_openai_services: DF.Check
 		enable_quiet_hours: DF.Check
+		flock_project: DF.Data | None
+		flock_secret: DF.Password | None
+		flock_url: DF.Data | None
+		flock_webhook_secret: DF.Password | None
 		frappe_meet_hosted_urls: DF.SmallText | None
 		google_processor_location: DF.Literal["us", "eu"]
 		google_project_id: DF.Data | None
@@ -58,10 +68,13 @@ class RavenSettings(Document):
 
 	def on_update(self):
 		# Boot is cached per user and carries these values; every copy is now stale.
-		if self.has_value_changed("klipy_api_key") or self.has_value_changed("show_year_recap"):
+		if any(self.has_value_changed(field) for field in BOOT_FIELDS):
 			frappe.cache.delete_key("bootinfo")
+		CallSettings(self).register_webhook()
 
 	def validate(self):
+		CallSettings(self).validate()
+
 		if self.auto_create_department_channel:
 			if not self.company_workspace_mapping:
 				frappe.throw(_("Please map the companies to the workspace before enabling this feature."))
